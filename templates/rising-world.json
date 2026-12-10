@@ -3,8 +3,8 @@
   "name": "Rising World (Unity Version)",
   "folder": "Rising World (Unity Version)",
   "category": "Sonstige",
-  "status": "new",
-  "version": 1,
+  "status": "test",
+  "version": 2,
   "minVersion": "0.45.0",
   "changelog": [
     {
@@ -14,6 +14,16 @@
         {
           "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
           "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Läuft-Erkennung („Dedicated server is ready“), Start auf dem Server bestätigt",
+          "en": "Ready detection (\"Dedicated server is ready\"), start confirmed on the server"
         }
       ]
     }
@@ -2743,7 +2753,7 @@
       "create": ""
     }
   ],
-  "ready": "^Dedicated server is ready! \\(\\d+\\.\\d+ s\\)$",
+  "ready": "Dedicated server is ready",
   "players": {
     "join": "^\\[?[\\d:]+\\]? - PLAYER CONNECT: (?<name>.+?) \\(ID: (?:\\d+?)\\)$",
     "max": "{{SET.MAXPLAYERS}}"

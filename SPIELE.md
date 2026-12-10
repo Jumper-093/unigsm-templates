@@ -26,6 +26,7 @@ Diese Liste wird mit `python3 tools/liste.py` erzeugt, nicht von Hand ändern.
 | Minecraft Bedrock | Test | `minecraft-bedrock` | 3 | Windows, Linux |
 | Necesse | Test | `necesse` | 1 | Windows, Linux |
 | Palworld | Test | `palworld` | 3 | Windows |
+| Rising World (Unity Version) | Test | `rising-world` | 2 | Windows |
 | Satisfactory | Test | `satisfactory` | 5 | Windows |
 | SCUM | Test | `scum` | 1 | Windows |
 | Sons of the Forest | Test | `sonsoftheforest` | 2 | Windows |
@@ -111,7 +112,6 @@ Diese Liste wird mit `python3 tools/liste.py` erzeugt, nicht von Hand ändern.
 | Renown | Neu (automatisch übernommen) | `renown` | 1 | Windows |
 | Ricochet | Neu (automatisch übernommen) | `ricochet` | 1 | Windows |
 | Rising Storm 2: Vietnam | Neu (automatisch übernommen) | `rising-storm2-vietnam` | 1 | Windows |
-| Rising World (Unity Version) | Neu (automatisch übernommen) | `rising-world` | 1 | Windows |
 | Romestead | Neu (automatisch übernommen) | `romestead` | 1 | Windows |
 | RuneScape: Dragonwilds | Neu (automatisch übernommen) | `runescape-dragonwilds` | 1 | Windows |
 | Sapiens | Neu (automatisch übernommen) | `sapiens` | 1 | Windows |
