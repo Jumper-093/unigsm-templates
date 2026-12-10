@@ -1,0 +1,654 @@
+{
+  "id": "scum",
+  "name": "SCUM",
+  "folder": "SCUM",
+  "category": "Survival",
+  "status": "test",
+  "version": 1,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-09",
+      "changes": [
+        {
+          "de": "Erste Version (aus AMP-Vorlage übernommen und geprüft)",
+          "en": "First version (taken from the AMP template and checked)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 3792580
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "SCUM/Binaries/Win64/SCUMServer.exe"
+    },
+    "args": [
+      "SCUM",
+      "-log",
+      "-Port={{PORT.game}}",
+      "-QueryPort={{PORT.query}}",
+      "-MaxPlayers={{SET.MAXPLAYERS}}",
+      {
+        "if": "SET.NOBATTLEYE",
+        "args": [
+          "-nobattleye"
+        ]
+      }
+    ],
+    "env": {
+      "SteamAppId": "513710"
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "client",
+      "label": {
+        "de": "Verbindung (Spielport + 2)",
+        "en": "Client (game port + 2)"
+      },
+      "protocol": "tcp",
+      "default": 7779
+    },
+    {
+      "key": "query",
+      "label": {
+        "de": "Steam-Abfrage",
+        "en": "Steam query"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 64,
+      "min": 1,
+      "max": 128
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Passwort (leer = keins)",
+        "en": "Password (empty = none)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "NOBATTLEYE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "BattlEye aus",
+        "en": "Disable BattlEye"
+      },
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "SCUM/Saved/Config/WindowsServer/ServerSettings.ini",
+      "format": "ini",
+      "create": "",
+      "title": {
+        "de": "Server und Spielablauf",
+        "en": "Server and gameplay"
+      },
+      "values": {
+        "General/scum.ServerName": "{{NAME}}",
+        "General/scum.ServerPassword": "{{SET.PASSWORD}}",
+        "General/scum.MaxPlayers": "{{SET.MAXPLAYERS|int}}"
+      },
+      "docs": {
+        "General/scum.ServerName": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Servername",
+            "en": "ServerName"
+          },
+          "desc": {
+            "de": "Kommt aus dem Namen des Servers in UniGSM.",
+            "en": "Kommt aus dem Namen des Servers in UniGSM."
+          }
+        },
+        "General/scum.ServerDescription": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Beschreibung",
+            "en": "ServerDescription"
+          },
+          "desc": {
+            "de": "Text in der Serverliste.",
+            "en": "Text in der Serverliste."
+          }
+        },
+        "General/scum.ServerPassword": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Passwort",
+            "en": "ServerPassword"
+          },
+          "desc": {
+            "de": "Wird über die Einstellung im Panel gesetzt.",
+            "en": "Wird über die Einstellung im Panel gesetzt."
+          }
+        },
+        "General/scum.MaxPlayers": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Max. Spieler",
+            "en": "MaxPlayers"
+          },
+          "desc": {
+            "de": "Wird über die Einstellung im Panel gesetzt.",
+            "en": "Wird über die Einstellung im Panel gesetzt."
+          }
+        },
+        "General/scum.ServerBannerUrl": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Banner (Adresse)",
+            "en": "ServerBannerUrl"
+          },
+          "desc": {
+            "de": "Bild für die Serverliste.",
+            "en": "Bild für die Serverliste."
+          }
+        },
+        "General/scum.ServerPlaystyle": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Spielstil",
+            "en": "ServerPlaystyle"
+          },
+          "desc": {
+            "de": "PVE, PVP oder gemischt, wird in der Liste angezeigt.",
+            "en": "PVE, PVP oder gemischt, wird in der Liste angezeigt."
+          }
+        },
+        "General/scum.WelcomeMessage": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Begrüßung",
+            "en": "WelcomeMessage"
+          },
+          "desc": {
+            "de": "Nachricht beim Beitreten.",
+            "en": "Nachricht beim Beitreten."
+          }
+        },
+        "General/scum.MessageOfTheDay": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Nachricht des Tages",
+            "en": "MessageOfTheDay"
+          },
+          "desc": {
+            "de": "Wird regelmäßig angezeigt.",
+            "en": "Wird regelmäßig angezeigt."
+          }
+        },
+        "General/scum.MessageOfTheDayCooldown": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Abstand Nachricht des Tages",
+            "en": "MessageOfTheDayCooldown"
+          },
+          "desc": {
+            "de": "Minuten zwischen den Anzeigen.",
+            "en": "Minuten zwischen den Anzeigen."
+          }
+        },
+        "General/scum.MinServerTickRate": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Min. Tickrate",
+            "en": "MinServerTickRate"
+          },
+          "desc": {
+            "de": "Untere Grenze der Server-Tickrate.",
+            "en": "Untere Grenze der Server-Tickrate."
+          }
+        },
+        "General/scum.MaxServerTickRate": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Max. Tickrate",
+            "en": "MaxServerTickRate"
+          },
+          "desc": {
+            "de": "Obere Grenze der Server-Tickrate.",
+            "en": "Obere Grenze der Server-Tickrate."
+          }
+        },
+        "General/scum.MaxPing": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Max. Ping",
+            "en": "MaxPing"
+          },
+          "desc": {
+            "de": "Spieler mit höherem Ping werden getrennt.",
+            "en": "Spieler mit höherem Ping werden getrennt."
+          }
+        },
+        "General/scum.LogoutTimer": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Abmeldezeit",
+            "en": "LogoutTimer"
+          },
+          "desc": {
+            "de": "Sekunden, die die Figur nach dem Abmelden in der Welt bleibt.",
+            "en": "Sekunden, die die Figur nach dem Abmelden in der Welt bleibt."
+          }
+        },
+        "General/scum.LogoutTimerWhileCaptured": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Abmeldezeit gefesselt",
+            "en": "LogoutTimerWhileCaptured"
+          },
+          "desc": {
+            "de": "Sekunden, wenn die Figur gefesselt ist.",
+            "en": "Sekunden, wenn die Figur gefesselt ist."
+          }
+        },
+        "General/scum.LogoutTimerInBunker": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Abmeldezeit im Bunker",
+            "en": "LogoutTimerInBunker"
+          },
+          "desc": {
+            "de": "Sekunden im Bunker.",
+            "en": "Sekunden im Bunker."
+          }
+        },
+        "General/scum.AllowFirstPerson": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Ich-Perspektive",
+            "en": "AllowFirstPerson"
+          },
+          "desc": {
+            "de": "1 = erlaubt.",
+            "en": "1 = erlaubt."
+          }
+        },
+        "General/scum.AllowThirdPerson": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Dritte Person",
+            "en": "AllowThirdPerson"
+          },
+          "desc": {
+            "de": "1 = erlaubt.",
+            "en": "1 = erlaubt."
+          }
+        },
+        "General/scum.AllowCrosshair": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Fadenkreuz",
+            "en": "AllowCrosshair"
+          },
+          "desc": {
+            "de": "1 = erlaubt.",
+            "en": "1 = erlaubt."
+          }
+        },
+        "General/scum.AllowVoting": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Abstimmungen",
+            "en": "AllowVoting"
+          },
+          "desc": {
+            "de": "1 = Spieler dürfen abstimmen (z. B. Tageszeit).",
+            "en": "1 = Spieler dürfen abstimmen (z. B. Tageszeit)."
+          }
+        },
+        "General/scum.AllowMapScreen": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Karte",
+            "en": "AllowMapScreen"
+          },
+          "desc": {
+            "de": "1 = Karte im Spiel erlaubt.",
+            "en": "1 = Karte im Spiel erlaubt."
+          }
+        },
+        "General/scum.AllowKillClaiming": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Kills beanspruchen",
+            "en": "AllowKillClaiming"
+          },
+          "desc": {
+            "de": "1 = erlaubt.",
+            "en": "1 = erlaubt."
+          }
+        },
+        "General/scum.AllowComa": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Koma",
+            "en": "AllowComa"
+          },
+          "desc": {
+            "de": "1 = Spieler fallen erst ins Koma statt zu sterben.",
+            "en": "1 = Spieler fallen erst ins Koma statt zu sterben."
+          }
+        },
+        "General/scum.AllowMinesAndTraps": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Minen und Fallen",
+            "en": "AllowMinesAndTraps"
+          },
+          "desc": {
+            "de": "1 = erlaubt.",
+            "en": "1 = erlaubt."
+          }
+        },
+        "General/scum.AllowSkillGainInSafeZones": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Fertigkeiten in Schutzzonen",
+            "en": "AllowSkillGainInSafeZones"
+          },
+          "desc": {
+            "de": "1 = Fertigkeiten steigen auch in Schutzzonen.",
+            "en": "1 = Fertigkeiten steigen auch in Schutzzonen."
+          }
+        },
+        "General/scum.AllowEvents": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Ereignisse",
+            "en": "AllowEvents"
+          },
+          "desc": {
+            "de": "1 = Ereignisse erlaubt.",
+            "en": "1 = Ereignisse erlaubt."
+          }
+        },
+        "General/scum.LimitGlobalChat": {
+          "group": {
+            "de": "Chat",
+            "en": "Chat"
+          },
+          "label": {
+            "de": "Globalen Chat begrenzen",
+            "en": "LimitGlobalChat"
+          },
+          "desc": {
+            "de": "1 = begrenzt.",
+            "en": "1 = begrenzt."
+          }
+        },
+        "General/scum.AllowGlobalChat": {
+          "group": {
+            "de": "Chat",
+            "en": "Chat"
+          },
+          "label": {
+            "de": "Globaler Chat",
+            "en": "AllowGlobalChat"
+          },
+          "desc": {
+            "de": "1 = erlaubt.",
+            "en": "1 = erlaubt."
+          }
+        },
+        "General/scum.AllowLocalChat": {
+          "group": {
+            "de": "Chat",
+            "en": "Chat"
+          },
+          "label": {
+            "de": "Lokaler Chat",
+            "en": "AllowLocalChat"
+          },
+          "desc": {
+            "de": "1 = erlaubt.",
+            "en": "1 = erlaubt."
+          }
+        },
+        "General/scum.AllowSquadChat": {
+          "group": {
+            "de": "Chat",
+            "en": "Chat"
+          },
+          "label": {
+            "de": "Squad-Chat",
+            "en": "AllowSquadChat"
+          },
+          "desc": {
+            "de": "1 = erlaubt.",
+            "en": "1 = erlaubt."
+          }
+        },
+        "General/scum.AllowAdminChat": {
+          "group": {
+            "de": "Chat",
+            "en": "Chat"
+          },
+          "label": {
+            "de": "Admin-Chat",
+            "en": "AllowAdminChat"
+          },
+          "desc": {
+            "de": "1 = erlaubt.",
+            "en": "1 = erlaubt."
+          }
+        },
+        "General/scum.HideKillNotification": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Kill-Meldungen ausblenden",
+            "en": "HideKillNotification"
+          },
+          "desc": {
+            "de": "1 = ausgeblendet.",
+            "en": "1 = ausgeblendet."
+          }
+        },
+        "General/scum.DisableTimedGifts": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Keine Zeitgeschenke",
+            "en": "DisableTimedGifts"
+          },
+          "desc": {
+            "de": "1 = aus.",
+            "en": "1 = aus."
+          }
+        },
+        "General/scum.UseMapBaseBuildingRestriction": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Bauverbotszonen der Karte",
+            "en": "UseMapBaseBuildingRestriction"
+          },
+          "desc": {
+            "de": "1 = gelten.",
+            "en": "1 = gelten."
+          }
+        },
+        "General/scum.DisableBaseBuilding": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Kein Basenbau",
+            "en": "DisableBaseBuilding"
+          },
+          "desc": {
+            "de": "1 = Basenbau aus.",
+            "en": "1 = Basenbau aus."
+          }
+        }
+      }
+    }
+  ],
+  "console": {
+    "logFile": "SCUM/Saved/Logs/SCUM.log",
+    "ignoreStdout": true
+  },
+  "memory": {
+    "default": 16384,
+    "min": 8192
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 120
+  },
+  "backup": {
+    "include": [
+      "SCUM/Saved"
+    ],
+    "exclude": [
+      "SCUM/Saved/Logs",
+      "SCUM/Saved/Crashes"
+    ]
+  },
+  "ready": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogSCUM: Global Stats:.*$",
+  "players": {
+    "join": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogSCUM: '(?:.*?) (?<id>\\d+?):(?<name>.*?)\\(\\d+\\)' logged in at:.*$",
+    "leave": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogSCUM: Warning: Prisoner logging out: (?<name>.*?) \\((?<id>\\d+?)\\)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "reset": {
+    "paths": [
+      "SCUM/Saved/SaveFiles"
+    ],
+    "hint": {
+      "de": "Löscht die Welt und alle Figuren. Einstellungen und Admin-Listen bleiben.",
+      "en": "Deletes the world and all characters. Settings and admin lists stay."
+    }
+  },
+  "image": {
+    "steam": 513710
+  }
+}

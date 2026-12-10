@@ -1,0 +1,268 @@
+{
+  "id": "projectzomboid",
+  "name": "Project Zomboid",
+  "folder": "Project Zomboid",
+  "category": "Survival",
+  "status": "stable",
+  "version": 5,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Erste Version mit Update-Hinweisen",
+          "en": "First version with update notices"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Neuer Tab „Mods“: Steam-Workshop-Mods hinzufügen, Mod-IDs aus der Beschreibung, Reihenfolge, Karten-Mods. Neue Einstellung „Format der Mod-IDs“ (Build 42 mit \\).",
+          "en": "New “Mods” tab: add Steam Workshop mods, mod IDs from the description, load order, map mods. New setting “Mod ID format” (Build 42 with \\)."
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Spielererkennung für Build 42 (fully-connected / Disconnected player)",
+          "en": "Player detection for build 42 (fully-connected / Disconnected player)"
+        },
+        {
+          "de": "Höchstzahl Spieler für die Website",
+          "en": "Max players for the website"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Fehler behoben: Servername, Ports und Admin-Passwort kamen nicht beim Spiel an (Server fragte nach dem Admin-Passwort)",
+          "en": "Fixed: server name, ports and admin password did not reach the game (server asked for the admin password)"
+        }
+      ]
+    },
+    {
+      "version": 5,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Auf Windows getestet und als stabil markiert",
+          "en": "Tested on Windows and marked as stable"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 380870
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "UniGSM_Start.bat"
+    },
+    "args": [
+      "-servername",
+      "{{SET.SERVERNAME}}",
+      "-adminpassword",
+      "{{SET.ADMINPASSWORD}}",
+      "-port",
+      "{{PORT.game}}",
+      "-udpport",
+      "{{PORT.udp}}",
+      "-cachedir={{PATH:Zomboid}}"
+    ],
+    "patch": {
+      "from": "StartServer64.bat",
+      "to": "UniGSM_Start.bat",
+      "replace": [
+        [
+          "-Xms\\d+[gGmM]",
+          "-Xms{{MEMORY}}m"
+        ],
+        [
+          "-Xmx\\d+[gGmM]",
+          "-Xmx{{MEMORY}}m"
+        ],
+        [
+          "%1 %2",
+          "{{ARGS}}"
+        ],
+        [
+          "\\bPAUSE\\b",
+          "REM"
+        ]
+      ]
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "udp",
+      "default": 16261
+    },
+    {
+      "key": "udp",
+      "label": {
+        "de": "Direktverbindung",
+        "en": "Direct connection"
+      },
+      "protocol": "udp",
+      "default": 16262
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "SERVERNAME",
+      "label": {
+        "de": "Interner Servername",
+        "en": "Internal server name"
+      },
+      "type": "text",
+      "default": "servertest",
+      "required": true,
+      "pattern": "^[A-Za-z0-9_-]{1,32}$",
+      "hint": {
+        "de": "Name der Einstellungsdatei, nur Buchstaben und Zahlen",
+        "en": "Settings file name, letters and digits only"
+      }
+    },
+    {
+      "key": "ADMINPASSWORD",
+      "label": {
+        "de": "Admin-Passwort",
+        "en": "Admin password"
+      },
+      "type": "password",
+      "required": true,
+      "min": 4
+    },
+    {
+      "key": "PASSWORD",
+      "label": {
+        "de": "Server-Passwort (leer = keins)",
+        "en": "Server password (empty = none)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 16,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "key": "PUBLIC",
+      "label": {
+        "de": "In der Serverliste anzeigen",
+        "en": "Show in server list"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MOD_FORMAT",
+      "label": {
+        "de": "Format der Mod-IDs",
+        "en": "Mod ID format"
+      },
+      "type": "select",
+      "default": "b42",
+      "options": [
+        {
+          "value": "b42",
+          "label": {
+            "de": "Build 42 (\\ModID)",
+            "en": "Build 42 (\\ModID)"
+          }
+        },
+        {
+          "value": "b41",
+          "label": {
+            "de": "Build 41 (ModID)",
+            "en": "Build 41 (ModID)"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Build 42 braucht einen \\ vor jeder Mod-ID. Ändern nur, wenn du einen alten Build 41 Server betreibst.",
+        "en": "Build 42 needs a \\ before every mod ID. Only change this for an old Build 41 server."
+      }
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "Zomboid/Server/{{SET.SERVERNAME}}.ini",
+      "format": "properties",
+      "values": {
+        "PublicName": "{{NAME}}",
+        "Password": "{{SET.PASSWORD}}",
+        "MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "Public": "{{SET.PUBLIC|bool}}",
+        "DefaultPort": "{{PORT.game}}",
+        "UDPPort": "{{PORT.udp}}",
+        "WorkshopItems": "{{WORKSHOP.ids}}",
+        "Mods": "{{WORKSHOP.mods}}",
+        "!Map": "{{WORKSHOP.mapsPrefix}}Muldraugh, KY"
+      }
+    }
+  ],
+  "memory": {
+    "default": 8192,
+    "min": 4096,
+    "java": true
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 90
+  },
+  "ready": "\\*+ SERVER STARTED \\*+|SERVER STARTED",
+  "players": {
+    "join": "(?:\\[fully-connected\\].*?username=)\"(?<name>[^\"]+)\"",
+    "leave": "(?:Disconnected player |\\[disconnect\\].*?username=)\"(?<name>[^\"]+)\"",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "say": "servermsg \"{{MESSAGE}}\"",
+  "backup": {
+    "include": [
+      "Zomboid"
+    ]
+  },
+  "workshop": {
+    "appId": 108600,
+    "items": true,
+    "modInfo": true,
+    "modPrefix": {
+      "setting": "MOD_FORMAT",
+      "values": {
+        "b42": "\\"
+      }
+    }
+  },
+  "image": {
+    "steam": 108600
+  }
+}

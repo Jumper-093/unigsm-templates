@@ -1,0 +1,173 @@
+{
+  "id": "foundry",
+  "name": "Foundry",
+  "folder": "Foundry",
+  "category": "Aufbau",
+  "status": "test",
+  "version": 2,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Erste Version mit Update-Hinweisen",
+          "en": "First version with update notices"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Spielport TCP und UDP, Bereit-Erkennung „Dedicated server is now running“",
+          "en": "Game port TCP and UDP, ready detection “Dedicated server is now running”"
+        },
+        {
+          "de": "Neue Einstellungen: öffentlich, Pause ohne Spieler",
+          "en": "New settings: public, pause when empty"
+        },
+        {
+          "de": "Höchstzahl Spieler für die Website",
+          "en": "Max players for the website"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2915550
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "FoundryDedicatedServer.exe"
+    },
+    "args": [
+      "-batchmode",
+      "-nographics",
+      "-logFile",
+      "{{PATH:logs/foundry.log}}"
+    ],
+    "env": {
+      "SteamAppId": "983870"
+    }
+  },
+  "console": {
+    "logFile": "logs/foundry.log"
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "both",
+      "default": 3724
+    },
+    {
+      "key": "query",
+      "label": {
+        "de": "Steam-Abfrage",
+        "en": "Steam query"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "WORLD",
+      "label": {
+        "de": "Weltname",
+        "en": "World name"
+      },
+      "type": "text",
+      "default": "world",
+      "required": true,
+      "pattern": "^[A-Za-z0-9_-]{1,40}$"
+    },
+    {
+      "key": "PASSWORD",
+      "label": {
+        "de": "Passwort (leer = keins)",
+        "en": "Password (empty = none)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 32
+    },
+    {
+      "key": "PUBLIC",
+      "label": {
+        "de": "In der Serverliste anzeigen",
+        "en": "Show in server list"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "PAUSE",
+      "label": {
+        "de": "Pausieren, wenn niemand online ist",
+        "en": "Pause when nobody is online"
+      },
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "app.cfg",
+      "format": "properties",
+      "create": "",
+      "values": {
+        "server_world_name": "{{SET.WORLD}}",
+        "server_name": "{{NAME}}",
+        "server_password": "{{SET.PASSWORD}}",
+        "server_port": "{{PORT.game}}",
+        "server_query_port": "{{PORT.query}}",
+        "server_max_players": "{{SET.MAXPLAYERS}}",
+        "server_persistent_data_override_folder": "{{PATH:save}}",
+        "server_is_public": "{{SET.PUBLIC|bool}}",
+        "pause_server_when_empty": "{{SET.PAUSE|bool}}"
+      }
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 60
+  },
+  "backup": {
+    "include": [
+      "save",
+      "app.cfg"
+    ]
+  },
+  "ready": "Dedicated server is now running",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 983870
+  }
+}

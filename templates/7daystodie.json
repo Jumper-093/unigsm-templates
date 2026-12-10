@@ -1,0 +1,3114 @@
+{
+  "id": "7daystodie",
+  "name": "7 Days to Die",
+  "folder": "7 Days to Die",
+  "category": "Survival",
+  "status": "stable",
+  "version": 11,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Erste Version mit Update-Hinweisen",
+          "en": "First version with update notices"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Höchstzahl Spieler für die Website, Spielbild",
+          "en": "Max players for the website, game picture"
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Auf Windows getestet und bestätigt",
+          "en": "Tested and confirmed on Windows"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Alloc's Server Fixes per Schalter",
+          "en": "Alloc's Server Fixes as a switch"
+        },
+        {
+          "de": "Web-Dashboard mit eigenem Port und Link auf der Übersicht",
+          "en": "Web dashboard on its own port with a link on the overview"
+        }
+      ]
+    },
+    {
+      "version": 5,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Befehle in der Konsole funktionieren (über Telnet, nur lokal erreichbar)",
+          "en": "Console commands work (via telnet, reachable locally only)"
+        }
+      ]
+    },
+    {
+      "version": 6,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Spielstände und serveradmin.xml liegen im Serverordner unter „Saves“ (im Dateimanager sichtbar, im Backup enthalten)",
+          "en": "Saves and serveradmin.xml are stored in the server folder under “Saves” (visible in the file manager, included in backups)"
+        }
+      ]
+    },
+    {
+      "version": 7,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Neuer Bereich „Admins und Rechte“ im Konfigurator (serveradmin.xml: Admins, Whitelist, Befehls- und Web-Rechte)",
+          "en": "New “Admins and permissions” area in the configurator (serveradmin.xml: admins, whitelist, command and web permissions)"
+        }
+      ]
+    },
+    {
+      "version": 8,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Fehler behoben: SaveGameFolder kennt 7 Days to Die V3 nicht (Server startete nicht). Spielstände und serveradmin.xml liegen wieder unter userdata\\Saves",
+          "en": "Fixed: 7 Days to Die V3 does not know SaveGameFolder (server did not start). Saves and serveradmin.xml are back under userdata\\Saves"
+        }
+      ]
+    },
+    {
+      "version": 9,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Spielstände und serveradmin.xml liegen jetzt direkt im Serverordner unter „Saves“, generierte Welten unter „GeneratedWorlds“. Vorhandene Spielstände aus userdata werden beim nächsten Start automatisch verschoben",
+          "en": "Saves and serveradmin.xml are now stored directly in the server folder under “Saves”, generated worlds under “GeneratedWorlds”. Existing saves in userdata are moved automatically on next start"
+        }
+      ]
+    },
+    {
+      "version": 10,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Web-Rechte: Funktion aus einer Liste wählen, Stufen für Ansehen, Hinzufügen, Ändern und Löschen einzeln einstellbar (Format von V3)",
+          "en": "Web permissions: pick the function from a list, set levels for view, add, change and delete separately (V3 format)"
+        }
+      ]
+    },
+    {
+      "version": 11,
+      "date": "2026-12-08",
+      "changes": [
+        {
+          "de": "Stoppen und Neustarten: erst Welt speichern (saveworld), dann sauber beenden (shutdown) über die Konsole statt Strg+C",
+          "en": "Stop and restart: save the world first (saveworld), then shut down cleanly (shutdown) via the console instead of Ctrl+C"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32",
+    "linux"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 294420
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "7DaysToDieServer.exe",
+      "linux": "7DaysToDieServer.x86_64"
+    },
+    "args": [
+      "-quit",
+      "-batchmode",
+      "-nographics",
+      "-dedicated",
+      "-configfile=serverconfig.xml",
+      "-logfile",
+      "{{PATH:logs/output_log.txt}}"
+    ]
+  },
+  "console": {
+    "logFile": "logs/output_log.txt",
+    "telnet": {
+      "port": "telnet"
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "both",
+      "default": 26900
+    },
+    {
+      "key": "game2",
+      "label": {
+        "de": "Spiel 2",
+        "en": "Game 2"
+      },
+      "protocol": "udp",
+      "default": 26901
+    },
+    {
+      "key": "game3",
+      "label": {
+        "de": "Spiel 3",
+        "en": "Game 3"
+      },
+      "protocol": "udp",
+      "default": 26902
+    },
+    {
+      "key": "web",
+      "label": {
+        "de": "Web-Dashboard",
+        "en": "Web dashboard"
+      },
+      "protocol": "tcp",
+      "default": 26905
+    },
+    {
+      "key": "telnet",
+      "label": {
+        "de": "Telnet (nur lokal, für Befehle)",
+        "en": "Telnet (local only, for commands)"
+      },
+      "protocol": "tcp",
+      "default": 26904,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "PASSWORD",
+      "label": {
+        "de": "Passwort (leer = keins)",
+        "en": "Password (empty = none)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 64
+    },
+    {
+      "key": "WORLD",
+      "label": {
+        "de": "Welt",
+        "en": "World"
+      },
+      "type": "select",
+      "default": "Navezgane",
+      "allowCustom": true,
+      "options": [
+        {
+          "value": "Navezgane",
+          "label": {
+            "de": "Navezgane (feste Karte)",
+            "en": "Navezgane (fixed map)"
+          }
+        },
+        {
+          "value": "RWG",
+          "label": {
+            "de": "Zufällige Welt (RWG)",
+            "en": "Random world (RWG)"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Vorgefertigte Welten und eigene Karten kannst du nach dem ersten Start im Konfigurator auswählen.",
+        "en": "Pre-generated worlds and your own maps can be picked in the configurator after the first start."
+      }
+    },
+    {
+      "key": "ALLOC",
+      "label": {
+        "de": "Alloc's Server Fixes",
+        "en": "Alloc's Server Fixes"
+      },
+      "type": "bool",
+      "default": false,
+      "group": {
+        "de": "Zusätze",
+        "en": "Extras"
+      },
+      "hint": {
+        "de": "Mod nur für den Server: mehr Admin-Befehle (z. B. listknownplayers, showinventory, give), mehr Infos im Log und eine Karte im Web-Dashboard. Wird beim Start automatisch geladen und beim Spiel-Update aktualisiert. Passt immer nur zur aktuellen Spielversion. Spieler brauchen nichts.",
+        "en": "Server-only mod: more admin commands (e.g. listknownplayers, showinventory, give), more log info and a map in the web dashboard. Downloaded automatically on start and updated with game updates. Only matches the current game version. Players need nothing."
+      }
+    },
+    {
+      "key": "WEBDASH",
+      "label": {
+        "de": "Web-Dashboard (Karte im Browser)",
+        "en": "Web dashboard (map in the browser)"
+      },
+      "type": "bool",
+      "default": false,
+      "group": {
+        "de": "Zusätze",
+        "en": "Extras"
+      },
+      "hint": {
+        "de": "Das eingebaute Web-Dashboard des Spiels auf einem eigenen Port. Zusammen mit Alloc’s Server Fixes zeigt es eine Karte. Der Link steht auf der Übersicht unter „Beitreten“.",
+        "en": "The game’s built-in web dashboard on its own port. Together with Alloc’s Server Fixes it shows a map. The link is on the overview under “Join”."
+      }
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "serverconfig.xml",
+      "format": "xml-property",
+      "values": {
+        "ServerName": "{{NAME}}",
+        "ServerPassword": "{{SET.PASSWORD}}",
+        "ServerPort": "{{PORT.game}}",
+        "ServerMaxPlayerCount": "{{SET.MAXPLAYERS}}",
+        "GameWorld": "{{SET.WORLD}}",
+        "UserDataFolder": "{{DIR}}",
+        "TelnetEnabled": "true",
+        "WebDashboardEnabled": "{{SET.WEBDASH|bool}}",
+        "WebDashboardPort": "{{PORT.web}}",
+        "TelnetPort": "{{PORT.telnet}}",
+        "TelnetPassword": "",
+        "?SaveGameFolder": ""
+      },
+      "docs": {
+        "ServerName": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Servername",
+            "en": "Server name"
+          },
+          "desc": {
+            "de": "Name in der Serverliste. Kommt aus dem Namen des Servers in UniGSM.",
+            "en": "Name in the server list. Comes from the server name in UniGSM."
+          }
+        },
+        "ServerDescription": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Beschreibung",
+            "en": "Description"
+          },
+          "desc": {
+            "de": "Text, den Spieler in der Serverliste sehen.",
+            "en": "Text players see in the server list."
+          }
+        },
+        "ServerWebsiteURL": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Webseite",
+            "en": "Website"
+          },
+          "desc": {
+            "de": "Link zu eurer Webseite oder eurem Discord, wird im Spiel angezeigt.",
+            "en": "Link to your website or Discord, shown in game."
+          }
+        },
+        "ServerPassword": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Passwort",
+            "en": "Password"
+          },
+          "desc": {
+            "de": "Leer = jeder kann beitreten.",
+            "en": "Empty = anyone can join."
+          }
+        },
+        "ServerLoginConfirmationText": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Begrüßungstext",
+            "en": "Login message"
+          },
+          "desc": {
+            "de": "Wird beim Beitreten angezeigt und muss bestätigt werden (z. B. Regeln). Leer = aus.",
+            "en": "Shown on join and must be confirmed (e.g. rules). Empty = off."
+          }
+        },
+        "Region": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Region",
+            "en": "Region"
+          },
+          "desc": {
+            "de": "Wo der Server steht, für die Serverliste.",
+            "en": "Where the server is, for the server list."
+          },
+          "options": [
+            {
+              "value": "NorthAmericaEast",
+              "label": {
+                "de": "Nordamerika Ost",
+                "en": "North America East"
+              }
+            },
+            {
+              "value": "NorthAmericaWest",
+              "label": {
+                "de": "Nordamerika West",
+                "en": "North America West"
+              }
+            },
+            {
+              "value": "CentralAmerica",
+              "label": {
+                "de": "Mittelamerika",
+                "en": "Central America"
+              }
+            },
+            {
+              "value": "SouthAmerica",
+              "label": {
+                "de": "Südamerika",
+                "en": "South America"
+              }
+            },
+            {
+              "value": "Europe",
+              "label": {
+                "de": "Europa",
+                "en": "Europe"
+              }
+            },
+            {
+              "value": "Russia",
+              "label": {
+                "de": "Russland",
+                "en": "Russia"
+              }
+            },
+            {
+              "value": "Asia",
+              "label": {
+                "de": "Asien",
+                "en": "Asia"
+              }
+            },
+            {
+              "value": "MiddleEast",
+              "label": {
+                "de": "Naher Osten",
+                "en": "Middle East"
+              }
+            },
+            {
+              "value": "Africa",
+              "label": {
+                "de": "Afrika",
+                "en": "Africa"
+              }
+            },
+            {
+              "value": "Oceania",
+              "label": {
+                "de": "Ozeanien",
+                "en": "Oceania"
+              }
+            }
+          ]
+        },
+        "Language": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Sprache",
+            "en": "Language"
+          },
+          "desc": {
+            "de": "Hauptsprache auf dem Server, für die Serverliste (auf Englisch, z. B. German).",
+            "en": "Main language on the server, for the server list (in English, e.g. German)."
+          }
+        },
+        "ServerVisibility": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Sichtbarkeit",
+            "en": "Visibility"
+          },
+          "desc": {
+            "de": "Wer den Server in der Liste findet.",
+            "en": "Who finds the server in the list."
+          },
+          "options": [
+            {
+              "value": "2",
+              "label": {
+                "de": "Öffentlich",
+                "en": "Public"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Nur Freunde",
+                "en": "Friends only"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Nicht gelistet",
+                "en": "Not listed"
+              }
+            }
+          ]
+        },
+        "ServerMaxPlayerCount": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Max. Spieler",
+            "en": "Max players"
+          },
+          "desc": {
+            "de": "Wie viele gleichzeitig spielen können.",
+            "en": "How many can play at once."
+          }
+        },
+        "ServerReservedSlots": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Reservierte Plätze",
+            "en": "Reserved slots"
+          },
+          "desc": {
+            "de": "Plätze, die nur Spieler mit passender Berechtigungsstufe bekommen.",
+            "en": "Slots only players with a matching permission level get."
+          }
+        },
+        "ServerReservedSlotsPermission": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Stufe für reservierte Plätze",
+            "en": "Reserved slot permission"
+          },
+          "desc": {
+            "de": "Berechtigungsstufe (0 = Admin, 1000 = jeder), die die reservierten Plätze nutzen darf.",
+            "en": "Permission level (0 = admin, 1000 = everyone) allowed to use reserved slots."
+          }
+        },
+        "ServerAdminSlots": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Admin-Plätze",
+            "en": "Admin slots"
+          },
+          "desc": {
+            "de": "Zusätzliche Plätze für Admins, auch wenn der Server voll ist.",
+            "en": "Extra slots for admins, even when the server is full."
+          }
+        },
+        "ServerAdminSlotsPermission": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Stufe für Admin-Plätze",
+            "en": "Admin slot permission"
+          },
+          "desc": {
+            "de": "Berechtigungsstufe, die die Admin-Plätze nutzen darf.",
+            "en": "Permission level allowed to use admin slots."
+          }
+        },
+        "ServerAllowCrossplay": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Crossplay",
+            "en": "Crossplay"
+          },
+          "desc": {
+            "de": "Spieler von Konsolen dürfen beitreten. Dann gelten strengere Grenzen (z. B. max. 8 Spieler).",
+            "en": "Console players may join. Stricter limits apply (e.g. max 8 players)."
+          }
+        },
+        "EACEnabled": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Anti-Cheat (EAC)",
+            "en": "Anti-cheat (EAC)"
+          },
+          "desc": {
+            "de": "Easy Anti-Cheat einschalten. Für Mods mit eigenem Code muss es aus sein.",
+            "en": "Turn on Easy Anti-Cheat. Must be off for mods with custom code."
+          }
+        },
+        "IgnoreEOSSanctions": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "EOS-Sperren ignorieren",
+            "en": "Ignore EOS sanctions"
+          },
+          "desc": {
+            "de": "Spieler dürfen trotz Sperre durch Epic Online Services beitreten.",
+            "en": "Players may join despite an Epic Online Services ban."
+          }
+        },
+        "PersistentPlayerProfiles": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Feste Spielerprofile",
+            "en": "Persistent player profiles"
+          },
+          "desc": {
+            "de": "Spieler behalten ihr Aussehen und können es nicht für jeden Server neu wählen.",
+            "en": "Players keep their look and cannot pick a new one per server."
+          }
+        },
+        "ServerPort": {
+          "group": {
+            "de": "Netzwerk",
+            "en": "Networking"
+          },
+          "label": {
+            "de": "Spiel-Port",
+            "en": "Game port"
+          },
+          "desc": {
+            "de": "Wird von UniGSM vergeben. Nur Admins können ihn unter System ändern.",
+            "en": "Assigned by UniGSM. Only admins can change it under System."
+          }
+        },
+        "ServerDisabledNetworkProtocols": {
+          "group": {
+            "de": "Netzwerk",
+            "en": "Networking"
+          },
+          "label": {
+            "de": "Abgeschaltete Netzwerkarten",
+            "en": "Disabled network protocols"
+          },
+          "desc": {
+            "de": "Netzwerkarten, die der Server nicht nutzt (z. B. SteamNetworking).",
+            "en": "Network protocols the server does not use (e.g. SteamNetworking)."
+          },
+          "adminOnly": true
+        },
+        "ServerMaxWorldTransferSpeedKiBs": {
+          "group": {
+            "de": "Netzwerk",
+            "en": "Networking"
+          },
+          "label": {
+            "de": "Max. Welt-Übertragung",
+            "en": "Max world transfer"
+          },
+          "desc": {
+            "de": "Wie schnell die Welt beim ersten Beitritt an Spieler gesendet wird, in KiB/s.",
+            "en": "How fast the world is sent to players on first join, in KiB/s."
+          },
+          "adminOnly": true
+        },
+        "WebDashboardEnabled": {
+          "group": {
+            "de": "Verwaltung",
+            "en": "Administration"
+          },
+          "label": {
+            "de": "Web-Dashboard",
+            "en": "Web dashboard"
+          },
+          "desc": {
+            "de": "Eingebaute Webseite des Spiels mit Karte.",
+            "en": "The game's built-in website with a map."
+          },
+          "reason": {
+            "de": "Aus, weil das Web-Dashboard einen eigenen Port braucht (Standard 8080, den nutzt bei dir AMP). Kommt später als eigene Einstellung mit freiem Port.",
+            "en": "Off because the web dashboard needs its own port (default 8080, used by AMP on your machine). Will come later as its own setting with a free port."
+          }
+        },
+        "WebDashboardPort": {
+          "group": {
+            "de": "Verwaltung",
+            "en": "Administration"
+          },
+          "label": {
+            "de": "Web-Dashboard-Port",
+            "en": "Web dashboard port"
+          },
+          "desc": {
+            "de": "Port des Web-Dashboards.",
+            "en": "Port of the web dashboard."
+          },
+          "adminOnly": true
+        },
+        "WebDashboardUrl": {
+          "group": {
+            "de": "Verwaltung",
+            "en": "Administration"
+          },
+          "label": {
+            "de": "Web-Dashboard-Adresse",
+            "en": "Web dashboard URL"
+          },
+          "desc": {
+            "de": "Öffentliche Adresse, falls das Dashboard hinter einem Proxy läuft.",
+            "en": "Public address if the dashboard runs behind a proxy."
+          },
+          "adminOnly": true
+        },
+        "EnableMapRendering": {
+          "group": {
+            "de": "Verwaltung",
+            "en": "Administration"
+          },
+          "label": {
+            "de": "Karte zeichnen",
+            "en": "Map rendering"
+          },
+          "desc": {
+            "de": "Erstellt Kartenbilder für das Web-Dashboard. Kostet etwas Leistung.",
+            "en": "Renders map images for the web dashboard. Costs some performance."
+          }
+        },
+        "TelnetEnabled": {
+          "group": {
+            "de": "Verwaltung",
+            "en": "Administration"
+          },
+          "label": {
+            "de": "Telnet",
+            "en": "Telnet"
+          },
+          "desc": {
+            "de": "Fernsteuerung über Telnet.",
+            "en": "Remote control via Telnet."
+          },
+          "reason": {
+            "de": "Aus Sicherheitsgründen aus: Telnet überträgt das Passwort unverschlüsselt. Befehle gehen über die Konsole in UniGSM.",
+            "en": "Off for security: Telnet sends the password unencrypted. Commands go through the UniGSM console."
+          }
+        },
+        "TelnetPort": {
+          "group": {
+            "de": "Verwaltung",
+            "en": "Administration"
+          },
+          "label": {
+            "de": "Telnet-Port",
+            "en": "Telnet port"
+          },
+          "desc": {
+            "de": "Port für Telnet.",
+            "en": "Port for Telnet."
+          },
+          "adminOnly": true
+        },
+        "TelnetPassword": {
+          "group": {
+            "de": "Verwaltung",
+            "en": "Administration"
+          },
+          "label": {
+            "de": "Telnet-Passwort",
+            "en": "Telnet password"
+          },
+          "desc": {
+            "de": "Passwort für Telnet.",
+            "en": "Password for Telnet."
+          },
+          "adminOnly": true
+        },
+        "TelnetFailedLoginLimit": {
+          "group": {
+            "de": "Verwaltung",
+            "en": "Administration"
+          },
+          "label": {
+            "de": "Telnet: Fehlversuche",
+            "en": "Telnet: failed logins"
+          },
+          "desc": {
+            "de": "Nach so vielen falschen Passwörtern wird gesperrt.",
+            "en": "Blocked after this many wrong passwords."
+          },
+          "adminOnly": true
+        },
+        "TelnetFailedLoginsBlocktime": {
+          "group": {
+            "de": "Verwaltung",
+            "en": "Administration"
+          },
+          "label": {
+            "de": "Telnet: Sperrzeit",
+            "en": "Telnet: block time"
+          },
+          "desc": {
+            "de": "Sperre in Sekunden nach zu vielen Fehlversuchen.",
+            "en": "Block in seconds after too many failed logins."
+          },
+          "adminOnly": true
+        },
+        "TerminalWindowEnabled": {
+          "group": {
+            "de": "Verwaltung",
+            "en": "Administration"
+          },
+          "label": {
+            "de": "Terminalfenster",
+            "en": "Terminal window"
+          },
+          "desc": {
+            "de": "Eigenes Konsolenfenster auf dem Server (nur Windows). Nicht nötig, UniGSM hat die Konsole.",
+            "en": "Separate console window on the server (Windows only). Not needed, UniGSM has the console."
+          },
+          "adminOnly": true
+        },
+        "AdminFileName": {
+          "group": {
+            "de": "Verwaltung",
+            "en": "Administration"
+          },
+          "label": {
+            "de": "Admin-Datei",
+            "en": "Admin file"
+          },
+          "desc": {
+            "de": "Name der Datei mit Admins und Sperren im Datenordner.",
+            "en": "Name of the file with admins and bans in the data folder."
+          },
+          "adminOnly": true
+        },
+        "HideCommandExecutionLog": {
+          "group": {
+            "de": "Verwaltung",
+            "en": "Administration"
+          },
+          "label": {
+            "de": "Befehle im Log verbergen",
+            "en": "Hide command log"
+          },
+          "desc": {
+            "de": "0 = alles zeigen, 1 = nur Telnet/Panel verbergen, 2 = auch Spieler-Befehle, 3 = alles verbergen.",
+            "en": "0 = show all, 1 = hide Telnet/panel only, 2 = also player commands, 3 = hide all."
+          },
+          "adminOnly": true
+        },
+        "MaxUncoveredMapChunksPerPlayer": {
+          "group": {
+            "de": "Verwaltung",
+            "en": "Administration"
+          },
+          "label": {
+            "de": "Aufgedeckte Karte pro Spieler",
+            "en": "Uncovered map per player"
+          },
+          "desc": {
+            "de": "Wie viele Kartenteile ein Spieler höchstens aufdecken kann (Speicherbedarf).",
+            "en": "How many map chunks a player can uncover at most (storage)."
+          }
+        },
+        "UserDataFolder": {
+          "group": {
+            "de": "Verwaltung",
+            "en": "Administration"
+          },
+          "label": {
+            "de": "Datenordner",
+            "en": "Data folder"
+          },
+          "desc": {
+            "de": "Hier liegen Speicherstände (Saves) und generierte Welten (GeneratedWorlds). UniGSM setzt den Serverordner.",
+            "en": "Saves and generated worlds (GeneratedWorlds) are stored here. UniGSM uses the server folder."
+          }
+        },
+        "SaveDataLimit": {
+          "group": {
+            "de": "Verwaltung",
+            "en": "Administration"
+          },
+          "label": {
+            "de": "Speicherplatz-Grenze",
+            "en": "Save data limit"
+          },
+          "desc": {
+            "de": "Höchster Speicherplatz für die Welt in MB (-1 = unbegrenzt).",
+            "en": "Maximum storage for the world in MB (-1 = unlimited)."
+          },
+          "adminOnly": true
+        },
+        "GameWorld": {
+          "group": {
+            "de": "Welt",
+            "en": "World"
+          },
+          "label": {
+            "de": "Welt",
+            "en": "World"
+          },
+          "desc": {
+            "de": "Navezgane ist die feste Karte, RWG erzeugt eine zufällige Welt aus Seed und Größe. Fertig erzeugte Welten (Pregen) und eigene Karten aus dem Ordner GeneratedWorlds erscheinen nach dem ersten Start in der Liste.",
+            "en": "Navezgane is the fixed map, RWG creates a random world from seed and size. Pre-generated worlds and your own maps from the GeneratedWorlds folder appear in the list after the first start."
+          },
+          "optionsFrom": {
+            "dirs": [
+              "Data/Worlds",
+              "GeneratedWorlds",
+              "userdata/GeneratedWorlds"
+            ],
+            "extra": [
+              "Navezgane",
+              "RWG"
+            ],
+            "exclude": [
+              "Empty",
+              "Playtesting"
+            ]
+          },
+          "allowCustom": true
+        },
+        "WorldGenSeed": {
+          "group": {
+            "de": "Welt",
+            "en": "World"
+          },
+          "label": {
+            "de": "Seed",
+            "en": "Seed"
+          },
+          "desc": {
+            "de": "Startwert für eine zufällige Welt. Gleicher Seed und gleiche Größe ergeben dieselbe Welt.",
+            "en": "Start value for a random world. Same seed and size give the same world."
+          },
+          "showIf": {
+            "key": "GameWorld",
+            "in": [
+              "RWG"
+            ]
+          }
+        },
+        "WorldGenSize": {
+          "group": {
+            "de": "Welt",
+            "en": "World"
+          },
+          "label": {
+            "de": "Weltgröße",
+            "en": "World size"
+          },
+          "desc": {
+            "de": "Größe der zufälligen Welt. Größer braucht mehr RAM und länger zum Erzeugen.",
+            "en": "Size of the random world. Bigger needs more RAM and takes longer to generate."
+          },
+          "options": [
+            {
+              "value": "6144",
+              "label": {
+                "de": "6144 (klein)",
+                "en": "6144 (small)"
+              }
+            },
+            {
+              "value": "8192",
+              "label": {
+                "de": "8192 (mittel)",
+                "en": "8192 (medium)"
+              }
+            },
+            {
+              "value": "10240",
+              "label": {
+                "de": "10240 (groß)",
+                "en": "10240 (large)"
+              }
+            }
+          ],
+          "showIf": {
+            "key": "GameWorld",
+            "in": [
+              "RWG"
+            ]
+          }
+        },
+        "GameName": {
+          "group": {
+            "de": "Welt",
+            "en": "World"
+          },
+          "label": {
+            "de": "Spielstand",
+            "en": "Save name"
+          },
+          "desc": {
+            "de": "Name des Spielstands. Ein neuer Name startet eine neue Welt, der alte Spielstand bleibt.",
+            "en": "Name of the save. A new name starts a new world, the old save stays."
+          }
+        },
+        "GameMode": {
+          "group": {
+            "de": "Welt",
+            "en": "World"
+          },
+          "label": {
+            "de": "Spielmodus",
+            "en": "Game mode"
+          },
+          "desc": {
+            "de": "Bei 7 Days to Die gibt es nur Survival.",
+            "en": "7 Days to Die only has survival."
+          }
+        },
+        "MaxChunkAge": {
+          "group": {
+            "de": "Welt",
+            "en": "World"
+          },
+          "label": {
+            "de": "Gebiete zurücksetzen",
+            "en": "Reset areas"
+          },
+          "desc": {
+            "de": "Nach so vielen Spieltagen ohne Besuch wird ein Gebiet zurückgesetzt (-1 = nie).",
+            "en": "After this many game days without a visit an area is reset (-1 = never)."
+          }
+        },
+        "GameDifficulty": {
+          "group": {
+            "de": "Schwierigkeit",
+            "en": "Difficulty"
+          },
+          "label": {
+            "de": "Schwierigkeit",
+            "en": "Difficulty"
+          },
+          "desc": {
+            "de": "Wie viel Schaden Gegner machen und aushalten.",
+            "en": "How much damage enemies deal and take."
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Scavenger (am leichtesten)",
+                "en": "Scavenger (easiest)"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Adventurer",
+                "en": "Adventurer"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Nomad (Standard)",
+                "en": "Nomad (default)"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Warrior",
+                "en": "Warrior"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "de": "Survivalist",
+                "en": "Survivalist"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "de": "Insane (am schwersten)",
+                "en": "Insane (hardest)"
+              }
+            }
+          ]
+        },
+        "BlockDamagePlayer": {
+          "group": {
+            "de": "Schwierigkeit",
+            "en": "Difficulty"
+          },
+          "label": {
+            "de": "Blockschaden durch Spieler",
+            "en": "Block damage by players"
+          },
+          "desc": {
+            "de": "Wie stark Spieler Blöcke beschädigen.",
+            "en": "How strongly players damage blocks."
+          },
+          "unit": {
+            "de": "%",
+            "en": "%"
+          }
+        },
+        "BlockDamageAI": {
+          "group": {
+            "de": "Schwierigkeit",
+            "en": "Difficulty"
+          },
+          "label": {
+            "de": "Blockschaden durch Zombies",
+            "en": "Block damage by zombies"
+          },
+          "desc": {
+            "de": "Wie stark Zombies Blöcke beschädigen.",
+            "en": "How strongly zombies damage blocks."
+          },
+          "unit": {
+            "de": "%",
+            "en": "%"
+          }
+        },
+        "BlockDamageAIBM": {
+          "group": {
+            "de": "Schwierigkeit",
+            "en": "Difficulty"
+          },
+          "label": {
+            "de": "Blockschaden im Blutmond",
+            "en": "Block damage in blood moon"
+          },
+          "desc": {
+            "de": "Blockschaden durch Zombies während des Blutmonds.",
+            "en": "Block damage by zombies during blood moon."
+          },
+          "unit": {
+            "de": "%",
+            "en": "%"
+          }
+        },
+        "XPMultiplier": {
+          "group": {
+            "de": "Schwierigkeit",
+            "en": "Difficulty"
+          },
+          "label": {
+            "de": "Erfahrung",
+            "en": "Experience"
+          },
+          "desc": {
+            "de": "Wie viel Erfahrung es gibt.",
+            "en": "How much experience is gained."
+          },
+          "unit": {
+            "de": "%",
+            "en": "%"
+          }
+        },
+        "PlayerSafeZoneLevel": {
+          "group": {
+            "de": "Schwierigkeit",
+            "en": "Difficulty"
+          },
+          "label": {
+            "de": "Schutzzone bis Level",
+            "en": "Safe zone up to level"
+          },
+          "desc": {
+            "de": "Bis zu diesem Level spawnen keine Zombies direkt bei neuen Spielern.",
+            "en": "Up to this level no zombies spawn right next to new players."
+          }
+        },
+        "PlayerSafeZoneHours": {
+          "group": {
+            "de": "Schwierigkeit",
+            "en": "Difficulty"
+          },
+          "label": {
+            "de": "Schutzzone Dauer",
+            "en": "Safe zone duration"
+          },
+          "desc": {
+            "de": "Wie lange die Schutzzone hält, in Spielstunden.",
+            "en": "How long the safe zone lasts, in game hours."
+          }
+        },
+        "BiomeProgression": {
+          "group": {
+            "de": "Schwierigkeit",
+            "en": "Difficulty"
+          },
+          "label": {
+            "de": "Biom-Fortschritt",
+            "en": "Biome progression"
+          },
+          "desc": {
+            "de": "Gefährliche Biome schaden ohne passende Ausrüstung (seit Version 1.0).",
+            "en": "Dangerous biomes hurt without matching gear (since version 1.0)."
+          }
+        },
+        "StormFreq": {
+          "group": {
+            "de": "Schwierigkeit",
+            "en": "Difficulty"
+          },
+          "label": {
+            "de": "Stürme",
+            "en": "Storms"
+          },
+          "desc": {
+            "de": "Wie oft Stürme kommen (0 = nie).",
+            "en": "How often storms come (0 = never)."
+          },
+          "unit": {
+            "de": "%",
+            "en": "%"
+          }
+        },
+        "BuildCreate": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Game rules"
+          },
+          "label": {
+            "de": "Kreativmodus",
+            "en": "Creative mode"
+          },
+          "desc": {
+            "de": "Alles kostenlos bauen, wie im Kreativmodus.",
+            "en": "Build everything for free, like creative mode."
+          }
+        },
+        "DayNightLength": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Game rules"
+          },
+          "label": {
+            "de": "Tageslänge",
+            "en": "Day length"
+          },
+          "desc": {
+            "de": "Echte Minuten für einen ganzen Spieltag.",
+            "en": "Real minutes for one full game day."
+          }
+        },
+        "DayLightLength": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Game rules"
+          },
+          "label": {
+            "de": "Helle Stunden",
+            "en": "Daylight hours"
+          },
+          "desc": {
+            "de": "Wie viele Spielstunden es hell ist.",
+            "en": "How many game hours it is light."
+          }
+        },
+        "DeathPenalty": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Game rules"
+          },
+          "label": {
+            "de": "Strafe beim Tod",
+            "en": "Death penalty"
+          },
+          "desc": {
+            "de": "Was nach dem Tod passiert.",
+            "en": "What happens after death."
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Nichts",
+                "en": "Nothing"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Erfahrung verlieren (Standard)",
+                "en": "Lose experience (default)"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Verletzt starten",
+                "en": "Start injured"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Permadeath (Charakter weg)",
+                "en": "Permadeath (character gone)"
+              }
+            }
+          ]
+        },
+        "DropOnDeath": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Game rules"
+          },
+          "label": {
+            "de": "Fallen lassen beim Tod",
+            "en": "Drop on death"
+          },
+          "desc": {
+            "de": "Was beim Tod liegen bleibt.",
+            "en": "What is dropped on death."
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Nichts",
+                "en": "Nothing"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Alles",
+                "en": "Everything"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Nur Werkzeuggürtel",
+                "en": "Toolbelt only"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Nur Rucksack",
+                "en": "Backpack only"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "de": "Alles löschen",
+                "en": "Delete all"
+              }
+            }
+          ]
+        },
+        "DropOnQuit": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Game rules"
+          },
+          "label": {
+            "de": "Fallen lassen beim Verlassen",
+            "en": "Drop on quit"
+          },
+          "desc": {
+            "de": "Was liegen bleibt, wenn jemand den Server verlässt.",
+            "en": "What is dropped when someone leaves."
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Nichts",
+                "en": "Nothing"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Alles",
+                "en": "Everything"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Nur Werkzeuggürtel",
+                "en": "Toolbelt only"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Nur Rucksack",
+                "en": "Backpack only"
+              }
+            }
+          ]
+        },
+        "BedrollDeadZoneSize": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Game rules"
+          },
+          "label": {
+            "de": "Schlafsack-Schutz",
+            "en": "Bedroll safe area"
+          },
+          "desc": {
+            "de": "Umkreis in Blöcken um den Schlafsack, in dem keine Zombies spawnen.",
+            "en": "Radius in blocks around the bedroll where no zombies spawn."
+          }
+        },
+        "BedrollExpiryTime": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Game rules"
+          },
+          "label": {
+            "de": "Schlafsack verfällt",
+            "en": "Bedroll expiry"
+          },
+          "desc": {
+            "de": "Nach so vielen echten Tagen offline verliert der Schlafsack seinen Schutz.",
+            "en": "After this many real days offline the bedroll loses its protection."
+          }
+        },
+        "AllowSpawnNearFriend": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Game rules"
+          },
+          "label": {
+            "de": "Neben Freunden starten",
+            "en": "Spawn near friends"
+          },
+          "desc": {
+            "de": "0 = aus, 1 = immer, 2 = nur im Waldbiom.",
+            "en": "0 = off, 1 = always, 2 = only in the forest biome."
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Immer",
+                "en": "Always"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Nur im Wald",
+                "en": "Forest only"
+              }
+            }
+          ]
+        },
+        "CameraRestrictionMode": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Game rules"
+          },
+          "label": {
+            "de": "Kamera",
+            "en": "Camera"
+          },
+          "desc": {
+            "de": "Welche Ansicht Spieler nutzen dürfen.",
+            "en": "Which view players may use."
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Frei wählbar",
+                "en": "Free"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Nur Ego-Ansicht",
+                "en": "First person only"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Nur Schulteransicht",
+                "en": "Third person only"
+              }
+            }
+          ]
+        },
+        "JarRefund": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Game rules"
+          },
+          "label": {
+            "de": "Gläser zurück",
+            "en": "Jar refund"
+          },
+          "desc": {
+            "de": "Wie viele leere Gläser man nach dem Trinken zurückbekommt.",
+            "en": "How many empty jars you get back after drinking."
+          },
+          "unit": {
+            "de": "%",
+            "en": "%"
+          }
+        },
+        "QuestProgressionDailyLimit": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Game rules"
+          },
+          "label": {
+            "de": "Quests pro Tag",
+            "en": "Quests per day"
+          },
+          "desc": {
+            "de": "Wie viele Quests pro Tag zum Händler-Fortschritt zählen.",
+            "en": "How many quests per day count towards trader progress."
+          }
+        },
+        "EnemySpawnMode": {
+          "group": {
+            "de": "Zombies",
+            "en": "Zombies"
+          },
+          "label": {
+            "de": "Gegner spawnen",
+            "en": "Enemies spawn"
+          },
+          "desc": {
+            "de": "Aus = keine Zombies und Tiere.",
+            "en": "Off = no zombies and animals."
+          }
+        },
+        "EnemyDifficulty": {
+          "group": {
+            "de": "Zombies",
+            "en": "Zombies"
+          },
+          "label": {
+            "de": "Gegner-Art",
+            "en": "Enemy type"
+          },
+          "desc": {
+            "de": "Wilde Zombies sind schneller und stärker.",
+            "en": "Feral zombies are faster and stronger."
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Wild (feral)",
+                "en": "Feral"
+              }
+            }
+          ]
+        },
+        "ZombieFeralSense": {
+          "group": {
+            "de": "Zombies",
+            "en": "Zombies"
+          },
+          "label": {
+            "de": "Feines Gespür",
+            "en": "Feral sense"
+          },
+          "desc": {
+            "de": "Wann Zombies Spieler besser wahrnehmen.",
+            "en": "When zombies sense players better."
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Tagsüber",
+                "en": "Day"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Nachts",
+                "en": "Night"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Immer",
+                "en": "Always"
+              }
+            }
+          ]
+        },
+        "ZombieMove": {
+          "group": {
+            "de": "Zombies",
+            "en": "Zombies"
+          },
+          "label": {
+            "de": "Tempo tagsüber",
+            "en": "Speed by day"
+          },
+          "desc": {
+            "de": "Wie schnell Zombies am Tag sind.",
+            "en": "How fast zombies are by day."
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Gehen",
+                "en": "Walk"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Joggen",
+                "en": "Jog"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Rennen",
+                "en": "Run"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Sprinten",
+                "en": "Sprint"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "de": "Albtraum",
+                "en": "Nightmare"
+              }
+            }
+          ]
+        },
+        "ZombieMoveNight": {
+          "group": {
+            "de": "Zombies",
+            "en": "Zombies"
+          },
+          "label": {
+            "de": "Tempo nachts",
+            "en": "Speed at night"
+          },
+          "desc": {
+            "de": "Wie schnell Zombies nachts sind.",
+            "en": "How fast zombies are at night."
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Gehen",
+                "en": "Walk"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Joggen",
+                "en": "Jog"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Rennen",
+                "en": "Run"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Sprinten",
+                "en": "Sprint"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "de": "Albtraum",
+                "en": "Nightmare"
+              }
+            }
+          ]
+        },
+        "ZombieFeralMove": {
+          "group": {
+            "de": "Zombies",
+            "en": "Zombies"
+          },
+          "label": {
+            "de": "Tempo wilder Zombies",
+            "en": "Feral speed"
+          },
+          "desc": {
+            "de": "Wie schnell wilde Zombies sind.",
+            "en": "How fast feral zombies are."
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Gehen",
+                "en": "Walk"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Joggen",
+                "en": "Jog"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Rennen",
+                "en": "Run"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Sprinten",
+                "en": "Sprint"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "de": "Albtraum",
+                "en": "Nightmare"
+              }
+            }
+          ]
+        },
+        "ZombieBMMove": {
+          "group": {
+            "de": "Zombies",
+            "en": "Zombies"
+          },
+          "label": {
+            "de": "Tempo im Blutmond",
+            "en": "Blood moon speed"
+          },
+          "desc": {
+            "de": "Wie schnell Zombies im Blutmond sind.",
+            "en": "How fast zombies are during blood moon."
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Gehen",
+                "en": "Walk"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Joggen",
+                "en": "Jog"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Rennen",
+                "en": "Run"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Sprinten",
+                "en": "Sprint"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "de": "Albtraum",
+                "en": "Nightmare"
+              }
+            }
+          ]
+        },
+        "AISmellMode": {
+          "group": {
+            "de": "Zombies",
+            "en": "Zombies"
+          },
+          "label": {
+            "de": "Geruchssinn",
+            "en": "Sense of smell"
+          },
+          "desc": {
+            "de": "Ab welchem Tempo Zombies Spieler riechen und verfolgen.",
+            "en": "From which speed zombies smell and follow players."
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Gehen",
+                "en": "Walk"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Joggen",
+                "en": "Jog"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Rennen",
+                "en": "Run"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "de": "Sprinten",
+                "en": "Sprint"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "de": "Albtraum",
+                "en": "Nightmare"
+              }
+            }
+          ]
+        },
+        "BloodMoonFrequency": {
+          "group": {
+            "de": "Blutmond",
+            "en": "Blood moon"
+          },
+          "label": {
+            "de": "Blutmond alle",
+            "en": "Blood moon every"
+          },
+          "desc": {
+            "de": "Alle wie viele Tage ein Blutmond kommt (0 = nie).",
+            "en": "Every how many days a blood moon comes (0 = never)."
+          }
+        },
+        "BloodMoonRange": {
+          "group": {
+            "de": "Blutmond",
+            "en": "Blood moon"
+          },
+          "label": {
+            "de": "Blutmond Streuung",
+            "en": "Blood moon range"
+          },
+          "desc": {
+            "de": "Um so viele Tage kann der Blutmond zufällig früher oder später kommen.",
+            "en": "The blood moon can randomly come this many days earlier or later."
+          }
+        },
+        "BloodMoonWarning": {
+          "group": {
+            "de": "Blutmond",
+            "en": "Blood moon"
+          },
+          "label": {
+            "de": "Blutmond-Warnung",
+            "en": "Blood moon warning"
+          },
+          "desc": {
+            "de": "Ab dieser Uhrzeit wird der Tag rot angezeigt (-1 = keine Warnung).",
+            "en": "From this hour the day is shown red (-1 = no warning)."
+          }
+        },
+        "BloodMoonEnemyCount": {
+          "group": {
+            "de": "Blutmond",
+            "en": "Blood moon"
+          },
+          "label": {
+            "de": "Zombies pro Spieler",
+            "en": "Zombies per player"
+          },
+          "desc": {
+            "de": "Wie viele Zombies im Blutmond gleichzeitig pro Spieler unterwegs sind.",
+            "en": "How many zombies per player are active at once during blood moon."
+          }
+        },
+        "LootAbundance": {
+          "group": {
+            "de": "Beute",
+            "en": "Loot"
+          },
+          "label": {
+            "de": "Beute-Menge",
+            "en": "Loot amount"
+          },
+          "desc": {
+            "de": "Wie viel in Kisten und Containern liegt.",
+            "en": "How much is in chests and containers."
+          },
+          "unit": {
+            "de": "%",
+            "en": "%"
+          }
+        },
+        "LootRespawnDays": {
+          "group": {
+            "de": "Beute",
+            "en": "Loot"
+          },
+          "label": {
+            "de": "Beute füllt sich nach",
+            "en": "Loot respawn"
+          },
+          "desc": {
+            "de": "Nach so vielen Spieltagen füllen sich Container wieder.",
+            "en": "After this many game days containers refill."
+          }
+        },
+        "AirDropFrequency": {
+          "group": {
+            "de": "Beute",
+            "en": "Loot"
+          },
+          "label": {
+            "de": "Versorgungsabwurf alle",
+            "en": "Air drop every"
+          },
+          "desc": {
+            "de": "Alle wie viele Spielstunden ein Versorgungspaket kommt (0 = nie).",
+            "en": "Every how many game hours a supply drop comes (0 = never)."
+          }
+        },
+        "AirDropMarker": {
+          "group": {
+            "de": "Beute",
+            "en": "Loot"
+          },
+          "label": {
+            "de": "Abwurf auf der Karte",
+            "en": "Air drop marker"
+          },
+          "desc": {
+            "de": "Zeigt den Versorgungsabwurf auf der Karte.",
+            "en": "Shows the supply drop on the map."
+          }
+        },
+        "PartySharedKillRange": {
+          "group": {
+            "de": "Mehrspieler",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Gruppen-Erfahrung Umkreis",
+            "en": "Party XP range"
+          },
+          "desc": {
+            "de": "Umkreis in Blöcken, in dem Gruppenmitglieder Erfahrung für Kills teilen.",
+            "en": "Radius in blocks within which party members share kill experience."
+          }
+        },
+        "PlayerKillingMode": {
+          "group": {
+            "de": "Mehrspieler",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "PvP",
+            "en": "PvP"
+          },
+          "desc": {
+            "de": "Wer wen angreifen darf.",
+            "en": "Who may attack whom."
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Kein PvP",
+                "en": "No PvP"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Nur Verbündete",
+                "en": "Allies only"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Nur Fremde",
+                "en": "Strangers only"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Alle",
+                "en": "Everyone"
+              }
+            }
+          ]
+        },
+        "LandClaimCount": {
+          "group": {
+            "de": "Landclaim",
+            "en": "Land claim"
+          },
+          "label": {
+            "de": "Landclaims pro Spieler",
+            "en": "Land claims per player"
+          },
+          "desc": {
+            "de": "Wie viele Landclaim-Blöcke ein Spieler setzen darf.",
+            "en": "How many land claim blocks a player may place."
+          }
+        },
+        "LandClaimSize": {
+          "group": {
+            "de": "Landclaim",
+            "en": "Land claim"
+          },
+          "label": {
+            "de": "Landclaim-Größe",
+            "en": "Land claim size"
+          },
+          "desc": {
+            "de": "Größe des geschützten Bereichs in Blöcken.",
+            "en": "Size of the protected area in blocks."
+          }
+        },
+        "LandClaimDeadZone": {
+          "group": {
+            "de": "Landclaim",
+            "en": "Land claim"
+          },
+          "label": {
+            "de": "Abstand zwischen Claims",
+            "en": "Distance between claims"
+          },
+          "desc": {
+            "de": "Mindestabstand in Blöcken zu Claims anderer Spieler.",
+            "en": "Minimum distance in blocks to other players' claims."
+          }
+        },
+        "LandClaimExpiryTime": {
+          "group": {
+            "de": "Landclaim",
+            "en": "Land claim"
+          },
+          "label": {
+            "de": "Landclaim verfällt",
+            "en": "Land claim expiry"
+          },
+          "desc": {
+            "de": "Nach so vielen echten Tagen offline verfällt der Schutz.",
+            "en": "After this many real days offline the protection expires."
+          }
+        },
+        "LandClaimDecayMode": {
+          "group": {
+            "de": "Landclaim",
+            "en": "Land claim"
+          },
+          "label": {
+            "de": "Verfall",
+            "en": "Decay"
+          },
+          "desc": {
+            "de": "Wie der Schutz abnimmt, wenn der Besitzer offline ist.",
+            "en": "How protection decreases while the owner is offline."
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Langsam (gleichmäßig)",
+                "en": "Slow (linear)"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Schnell (exponentiell)",
+                "en": "Fast (exponential)"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Kein Verfall bis zum Ablauf",
+                "en": "None until expiry"
+              }
+            }
+          ]
+        },
+        "LandClaimOnlineDurabilityModifier": {
+          "group": {
+            "de": "Landclaim",
+            "en": "Land claim"
+          },
+          "label": {
+            "de": "Härte (online)",
+            "en": "Hardness (online)"
+          },
+          "desc": {
+            "de": "Wie viel stärker Blöcke im Claim sind, wenn der Besitzer online ist (0 = unzerstörbar).",
+            "en": "How much stronger blocks in the claim are while the owner is online (0 = indestructible)."
+          }
+        },
+        "LandClaimOfflineDurabilityModifier": {
+          "group": {
+            "de": "Landclaim",
+            "en": "Land claim"
+          },
+          "label": {
+            "de": "Härte (offline)",
+            "en": "Hardness (offline)"
+          },
+          "desc": {
+            "de": "Wie viel stärker Blöcke im Claim sind, wenn der Besitzer offline ist (0 = unzerstörbar).",
+            "en": "How much stronger blocks in the claim are while the owner is offline (0 = indestructible)."
+          }
+        },
+        "LandClaimOfflineDelay": {
+          "group": {
+            "de": "Landclaim",
+            "en": "Land claim"
+          },
+          "label": {
+            "de": "Offline nach",
+            "en": "Offline after"
+          },
+          "desc": {
+            "de": "Minuten nach dem Verlassen, bis der Offline-Schutz gilt.",
+            "en": "Minutes after leaving until offline protection applies."
+          }
+        },
+        "MaxSpawnedZombies": {
+          "group": {
+            "de": "Leistung",
+            "en": "Performance"
+          },
+          "label": {
+            "de": "Max. Zombies",
+            "en": "Max zombies"
+          },
+          "desc": {
+            "de": "Wie viele Zombies es auf dem Server gleichzeitig gibt. Mehr kostet Leistung.",
+            "en": "How many zombies exist on the server at once. More costs performance."
+          }
+        },
+        "MaxSpawnedAnimals": {
+          "group": {
+            "de": "Leistung",
+            "en": "Performance"
+          },
+          "label": {
+            "de": "Max. Tiere",
+            "en": "Max animals"
+          },
+          "desc": {
+            "de": "Wie viele Tiere es gleichzeitig gibt.",
+            "en": "How many animals exist at once."
+          }
+        },
+        "ServerMaxAllowedViewDistance": {
+          "group": {
+            "de": "Leistung",
+            "en": "Performance"
+          },
+          "label": {
+            "de": "Max. Sichtweite",
+            "en": "Max view distance"
+          },
+          "desc": {
+            "de": "Höchste Sichtweite, die Spieler einstellen dürfen (6 bis 12). Mehr kostet RAM.",
+            "en": "Highest view distance players may set (6 to 12). More costs RAM."
+          }
+        },
+        "MaxQueuedMeshLayers": {
+          "group": {
+            "de": "Leistung",
+            "en": "Performance"
+          },
+          "label": {
+            "de": "Mesh-Warteschlange",
+            "en": "Mesh queue"
+          },
+          "desc": {
+            "de": "Technischer Wert für das Bauen von Geländemodellen. Weniger spart RAM.",
+            "en": "Technical value for building terrain meshes. Less saves RAM."
+          }
+        },
+        "DynamicMeshEnabled": {
+          "group": {
+            "de": "Leistung",
+            "en": "Performance"
+          },
+          "label": {
+            "de": "Dynamische Gebäude in der Ferne",
+            "en": "Dynamic mesh"
+          },
+          "desc": {
+            "de": "Zeigt veränderte Gebäude auch aus der Entfernung.",
+            "en": "Shows changed buildings from a distance too."
+          }
+        },
+        "DynamicMeshLandClaimOnly": {
+          "group": {
+            "de": "Leistung",
+            "en": "Performance"
+          },
+          "label": {
+            "de": "Nur in Landclaims",
+            "en": "Land claims only"
+          },
+          "desc": {
+            "de": "Dynamische Darstellung nur für Gebäude in Landclaims.",
+            "en": "Dynamic display only for buildings in land claims."
+          }
+        },
+        "DynamicMeshLandClaimBuffer": {
+          "group": {
+            "de": "Leistung",
+            "en": "Performance"
+          },
+          "label": {
+            "de": "Landclaim-Puffer",
+            "en": "Land claim buffer"
+          },
+          "desc": {
+            "de": "Zusätzlicher Bereich um Landclaims für die dynamische Darstellung.",
+            "en": "Extra area around land claims for the dynamic display."
+          }
+        },
+        "DynamicMeshMaxItemCache": {
+          "group": {
+            "de": "Leistung",
+            "en": "Performance"
+          },
+          "label": {
+            "de": "Dynamische Darstellung: Zwischenspeicher",
+            "en": "Dynamic mesh cache"
+          },
+          "desc": {
+            "de": "Wie viele Teile gleichzeitig verarbeitet werden. Mehr kostet RAM.",
+            "en": "How many parts are processed at once. More costs RAM."
+          }
+        },
+        "TwitchServerPermission": {
+          "group": {
+            "de": "Twitch",
+            "en": "Twitch"
+          },
+          "label": {
+            "de": "Twitch-Berechtigung",
+            "en": "Twitch permission"
+          },
+          "desc": {
+            "de": "Ab welcher Berechtigungsstufe Twitch-Integration erlaubt ist.",
+            "en": "From which permission level Twitch integration is allowed."
+          }
+        },
+        "TwitchBloodMoonAllowed": {
+          "group": {
+            "de": "Twitch",
+            "en": "Twitch"
+          },
+          "label": {
+            "de": "Twitch im Blutmond",
+            "en": "Twitch during blood moon"
+          },
+          "desc": {
+            "de": "Twitch-Aktionen auch während des Blutmonds erlauben.",
+            "en": "Allow Twitch actions during blood moon."
+          }
+        }
+      }
+    }
+  ],
+  "memory": {
+    "default": 8192,
+    "min": 4096
+  },
+  "stop": {
+    "type": "command",
+    "command": "saveworld\nshutdown",
+    "waitSec": 5,
+    "timeoutSec": 120
+  },
+  "ready": "GameServer\\.Init successful|StartGame done",
+  "players": {
+    "join": "PlayerSpawnedInWorld .*PlayerName='(?<name>[^']+)'",
+    "leave": "Player disconnected: .*PlayerName='(?<name>[^']+)'",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "backup": {
+    "include": [
+      "Saves",
+      "GeneratedWorlds",
+      "userdata",
+      "serverconfig.xml"
+    ]
+  },
+  "image": {
+    "steam": 251570
+  },
+  "addons": [
+    {
+      "key": "alloc",
+      "name": "Alloc's Server Fixes",
+      "setting": "ALLOC",
+      "url": "http://illy.bz/fi/7dtd/server_fixes.tar.gz",
+      "format": "tar.gz"
+    }
+  ],
+  "join": {
+    "modes": [
+      {
+        "if": "SET.WEBDASH",
+        "title": {
+          "de": "",
+          "en": ""
+        },
+        "show": [
+          "address",
+          "web:web"
+        ]
+      },
+      {
+        "title": {
+          "de": "",
+          "en": ""
+        },
+        "show": [
+          "address"
+        ]
+      }
+    ]
+  },
+  "lists": [
+    {
+      "key": "admins",
+      "file": "Saves/serveradmin.xml",
+      "format": "xml",
+      "path": "adminTools/users",
+      "element": "user",
+      "section": "admins",
+      "overview": false,
+      "restart": true,
+      "label": {
+        "de": "Admins und Moderatoren",
+        "en": "Admins and moderators"
+      },
+      "hint": {
+        "de": "Wer hier mit Stufe 0 steht, hat alle Admin-Rechte im Spiel und im Web-Dashboard.",
+        "en": "Anyone listed here with level 0 has all admin rights in game and in the web dashboard."
+      },
+      "title": "name",
+      "unique": "userid",
+      "max": 100,
+      "fields": [
+        {
+          "key": "name",
+          "label": {
+            "de": "Name (nur als Hinweis)",
+            "en": "Name (just a hint)"
+          },
+          "type": "text",
+          "maxLength": 60
+        },
+        {
+          "key": "platform",
+          "label": {
+            "de": "Plattform",
+            "en": "Platform"
+          },
+          "type": "select",
+          "default": "Steam",
+          "options": [
+            {
+              "value": "Steam",
+              "label": {
+                "de": "Steam",
+                "en": "Steam"
+              }
+            },
+            {
+              "value": "EOS",
+              "label": {
+                "de": "EOS (Epic-Konto des Spiels)",
+                "en": "EOS (game Epic account)"
+              }
+            },
+            {
+              "value": "XBL",
+              "label": {
+                "de": "Xbox",
+                "en": "Xbox"
+              }
+            },
+            {
+              "value": "PSN",
+              "label": {
+                "de": "PlayStation",
+                "en": "PlayStation"
+              }
+            }
+          ]
+        },
+        {
+          "key": "userid",
+          "label": {
+            "de": "Spieler-ID",
+            "en": "Player ID"
+          },
+          "type": "text",
+          "required": true,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9_-]{3,64}$",
+          "hint": {
+            "de": "Steam: die 17-stellige SteamID64 (beginnt mit 7656…). Im Spiel zeigt die Konsole sie mit listknownplayers bzw. listplayers.",
+            "en": "Steam: the 17-digit SteamID64 (starts with 7656…). In game, listknownplayers or listplayers shows it."
+          }
+        },
+        {
+          "key": "permission_level",
+          "label": {
+            "de": "Rechte-Stufe",
+            "en": "Permission level"
+          },
+          "type": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 0,
+          "hint": {
+            "de": "0 = volle Admin-Rechte, 1000 = normaler Spieler. Wer eine niedrigere Zahl hat, darf mehr.",
+            "en": "0 = full admin, 1000 = normal player. A lower number means more rights."
+          }
+        }
+      ]
+    },
+    {
+      "key": "whitelist",
+      "file": "Saves/serveradmin.xml",
+      "format": "xml",
+      "path": "adminTools/whitelist",
+      "element": "user",
+      "section": "admins",
+      "overview": false,
+      "restart": true,
+      "label": {
+        "de": "Whitelist",
+        "en": "Whitelist"
+      },
+      "hint": {
+        "de": "Achtung: Sobald hier jemand steht, dürfen nur noch Spieler aus dieser Liste und Admins beitreten.",
+        "en": "Caution: as soon as someone is listed here, only players on this list and admins can join."
+      },
+      "title": "name",
+      "unique": "userid",
+      "max": 100,
+      "fields": [
+        {
+          "key": "name",
+          "label": {
+            "de": "Name (nur als Hinweis)",
+            "en": "Name (just a hint)"
+          },
+          "type": "text",
+          "maxLength": 60
+        },
+        {
+          "key": "platform",
+          "label": {
+            "de": "Plattform",
+            "en": "Platform"
+          },
+          "type": "select",
+          "default": "Steam",
+          "options": [
+            {
+              "value": "Steam",
+              "label": {
+                "de": "Steam",
+                "en": "Steam"
+              }
+            },
+            {
+              "value": "EOS",
+              "label": {
+                "de": "EOS (Epic-Konto des Spiels)",
+                "en": "EOS (game Epic account)"
+              }
+            },
+            {
+              "value": "XBL",
+              "label": {
+                "de": "Xbox",
+                "en": "Xbox"
+              }
+            },
+            {
+              "value": "PSN",
+              "label": {
+                "de": "PlayStation",
+                "en": "PlayStation"
+              }
+            }
+          ]
+        },
+        {
+          "key": "userid",
+          "label": {
+            "de": "Spieler-ID",
+            "en": "Player ID"
+          },
+          "type": "text",
+          "required": true,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9_-]{3,64}$",
+          "hint": {
+            "de": "Steam: die 17-stellige SteamID64 (beginnt mit 7656…). Im Spiel zeigt die Konsole sie mit listknownplayers bzw. listplayers.",
+            "en": "Steam: the 17-digit SteamID64 (starts with 7656…). In game, listknownplayers or listplayers shows it."
+          }
+        }
+      ]
+    },
+    {
+      "key": "commands",
+      "file": "Saves/serveradmin.xml",
+      "format": "xml",
+      "path": "adminTools/commands",
+      "element": "permission",
+      "section": "admins",
+      "overview": false,
+      "restart": true,
+      "label": {
+        "de": "Rechte für Befehle",
+        "en": "Command permissions"
+      },
+      "hint": {
+        "de": "Welche Stufe ein Befehl braucht. Beispiel: say mit 1000 = alle dürfen. Nicht eingetragene Befehle brauchen Stufe 0.",
+        "en": "Which level a command needs. Example: say with 1000 = everyone may. Commands not listed need level 0."
+      },
+      "title": "cmd",
+      "unique": "cmd",
+      "max": 100,
+      "fields": [
+        {
+          "key": "cmd",
+          "label": {
+            "de": "Befehl",
+            "en": "Command"
+          },
+          "type": "text",
+          "required": true,
+          "maxLength": 60,
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        {
+          "key": "permission_level",
+          "label": {
+            "de": "Rechte-Stufe",
+            "en": "Permission level"
+          },
+          "type": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 0,
+          "hint": {
+            "de": "0 = volle Admin-Rechte, 1000 = normaler Spieler. Wer eine niedrigere Zahl hat, darf mehr.",
+            "en": "0 = full admin, 1000 = normal player. A lower number means more rights."
+          }
+        }
+      ]
+    },
+    {
+      "key": "webmodules",
+      "file": "Saves/serveradmin.xml",
+      "format": "xml",
+      "path": "adminTools/webmodules",
+      "element": "module",
+      "section": "admins",
+      "overview": false,
+      "restart": true,
+      "label": {
+        "de": "Rechte im Web-Dashboard",
+        "en": "Web dashboard permissions"
+      },
+      "hint": {
+        "de": "Welche Rechte-Stufe man für eine Funktion des Web-Dashboards braucht. 0 = nur Admins, 1000 = angemeldete Spieler, 2000 = jeder. Ansehen/Ändern leer lassen = gilt die Stufe der Funktion. Nicht jede Funktion kennt jede Zugriffsart (siehe webpermission list true).",
+        "en": "Which permission level a web dashboard function needs. 0 = admins only, 1000 = logged-in players, 2000 = anyone. Leave view/change empty to use the function level. Not every function supports every method (see webpermission list true)."
+      },
+      "title": "name",
+      "unique": "name",
+      "max": 100,
+      "fields": [
+        {
+          "key": "name",
+          "label": {
+            "de": "Funktion",
+            "en": "Function"
+          },
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "webevent.log",
+              "label": {
+                "de": "Live-Log (Ereignisse) (webevent.log)",
+                "en": "Live log (events) (webevent.log)"
+              }
+            },
+            {
+              "value": "webapi.Map",
+              "label": {
+                "de": "Karte (webapi.Map)",
+                "en": "Map (webapi.Map)"
+              }
+            },
+            {
+              "value": "webapi.Command",
+              "label": {
+                "de": "Konsolenbefehle (webapi.Command)",
+                "en": "Console commands (webapi.Command)"
+              }
+            },
+            {
+              "value": "webapi.Log",
+              "label": {
+                "de": "Server-Log (webapi.Log)",
+                "en": "Server log (webapi.Log)"
+              }
+            },
+            {
+              "value": "webapi.OpenAPI",
+              "label": {
+                "de": "API-Beschreibung (OpenAPI) (webapi.OpenAPI)",
+                "en": "API description (OpenAPI) (webapi.OpenAPI)"
+              }
+            },
+            {
+              "value": "webapi.Animal",
+              "label": {
+                "de": "Tiere (webapi.Animal)",
+                "en": "Animals (webapi.Animal)"
+              }
+            },
+            {
+              "value": "webapi.Bloodmoon",
+              "label": {
+                "de": "Blutmond (webapi.Bloodmoon)",
+                "en": "Blood moon (webapi.Bloodmoon)"
+              }
+            },
+            {
+              "value": "webapi.Hostile",
+              "label": {
+                "de": "Gegner (Zombies) (webapi.Hostile)",
+                "en": "Hostiles (zombies) (webapi.Hostile)"
+              }
+            },
+            {
+              "value": "webapi.Player",
+              "label": {
+                "de": "Spieler (webapi.Player)",
+                "en": "Players (webapi.Player)"
+              }
+            },
+            {
+              "value": "webapi.GamePrefs",
+              "label": {
+                "de": "Spiel-Einstellungen (webapi.GamePrefs)",
+                "en": "Game preferences (webapi.GamePrefs)"
+              }
+            },
+            {
+              "value": "webapi.GameStats",
+              "label": {
+                "de": "Spiel-Statistik (webapi.GameStats)",
+                "en": "Game stats (webapi.GameStats)"
+              }
+            },
+            {
+              "value": "webapi.SandboxSettings",
+              "label": {
+                "de": "Sandbox-Einstellungen (webapi.SandboxSettings)",
+                "en": "Sandbox settings (webapi.SandboxSettings)"
+              }
+            },
+            {
+              "value": "webapi.ServerInfo",
+              "label": {
+                "de": "Server-Infos (webapi.ServerInfo)",
+                "en": "Server info (webapi.ServerInfo)"
+              }
+            },
+            {
+              "value": "webapi.ServerStats",
+              "label": {
+                "de": "Server-Statistik (webapi.ServerStats)",
+                "en": "Server stats (webapi.ServerStats)"
+              }
+            },
+            {
+              "value": "webapi.Blacklist",
+              "label": {
+                "de": "Bannliste (webapi.Blacklist)",
+                "en": "Blacklist (webapi.Blacklist)"
+              }
+            },
+            {
+              "value": "webapi.CommandPermissions",
+              "label": {
+                "de": "Befehlsrechte (webapi.CommandPermissions)",
+                "en": "Command permissions (webapi.CommandPermissions)"
+              }
+            },
+            {
+              "value": "webapi.RegisterUser",
+              "label": {
+                "de": "Web-Konto registrieren (webapi.RegisterUser)",
+                "en": "Register web user (webapi.RegisterUser)"
+              }
+            },
+            {
+              "value": "webapi.UserPermissions",
+              "label": {
+                "de": "Benutzerrechte (webapi.UserPermissions)",
+                "en": "User permissions (webapi.UserPermissions)"
+              }
+            },
+            {
+              "value": "webapi.WebApiTokens",
+              "label": {
+                "de": "API-Schlüssel (webapi.WebApiTokens)",
+                "en": "API tokens (webapi.WebApiTokens)"
+              }
+            },
+            {
+              "value": "webapi.WebModules",
+              "label": {
+                "de": "Web-Rechte (webapi.WebModules)",
+                "en": "Web module permissions (webapi.WebModules)"
+              }
+            },
+            {
+              "value": "webapi.WebUsers",
+              "label": {
+                "de": "Web-Konten (webapi.WebUsers)",
+                "en": "Web users (webapi.WebUsers)"
+              }
+            },
+            {
+              "value": "webapi.Whitelist",
+              "label": {
+                "de": "Whitelist (webapi.Whitelist)",
+                "en": "Whitelist (webapi.Whitelist)"
+              }
+            },
+            {
+              "value": "webapi.EntityClass",
+              "label": {
+                "de": "Wesen-Arten (webapi.EntityClass)",
+                "en": "Entity classes (webapi.EntityClass)"
+              }
+            },
+            {
+              "value": "webapi.Item",
+              "label": {
+                "de": "Gegenstände (webapi.Item)",
+                "en": "Items (webapi.Item)"
+              }
+            },
+            {
+              "value": "webapi.Mods",
+              "label": {
+                "de": "Mods (webapi.Mods)",
+                "en": "Mods (webapi.Mods)"
+              }
+            },
+            {
+              "value": "webapi.SteamLoginApi",
+              "label": {
+                "de": "webapi.SteamLoginApi",
+                "en": "webapi.SteamLoginApi"
+              }
+            },
+            {
+              "value": "webapi.ExecuteConsoleCommand",
+              "label": {
+                "de": "webapi.ExecuteConsoleCommand",
+                "en": "webapi.ExecuteConsoleCommand"
+              }
+            },
+            {
+              "value": "webapi.GetAllowedCommands",
+              "label": {
+                "de": "webapi.GetAllowedCommands",
+                "en": "webapi.GetAllowedCommands"
+              }
+            },
+            {
+              "value": "webapi.GetAnimalsLocation",
+              "label": {
+                "de": "webapi.GetAnimalsLocation",
+                "en": "webapi.GetAnimalsLocation"
+              }
+            },
+            {
+              "value": "webapi.GetHostileLocation",
+              "label": {
+                "de": "webapi.GetHostileLocation",
+                "en": "webapi.GetHostileLocation"
+              }
+            },
+            {
+              "value": "webapi.GetLandClaims",
+              "label": {
+                "de": "webapi.GetLandClaims",
+                "en": "webapi.GetLandClaims"
+              }
+            },
+            {
+              "value": "webapi.GetLog",
+              "label": {
+                "de": "webapi.GetLog",
+                "en": "webapi.GetLog"
+              }
+            },
+            {
+              "value": "webapi.GetPlayerInventories",
+              "label": {
+                "de": "webapi.GetPlayerInventories",
+                "en": "webapi.GetPlayerInventories"
+              }
+            },
+            {
+              "value": "webapi.GetPlayerInventory",
+              "label": {
+                "de": "webapi.GetPlayerInventory",
+                "en": "webapi.GetPlayerInventory"
+              }
+            },
+            {
+              "value": "webapi.GetPlayerList",
+              "label": {
+                "de": "webapi.GetPlayerList",
+                "en": "webapi.GetPlayerList"
+              }
+            },
+            {
+              "value": "webapi.GetPlayersLocation",
+              "label": {
+                "de": "webapi.GetPlayersLocation",
+                "en": "webapi.GetPlayersLocation"
+              }
+            },
+            {
+              "value": "webapi.GetPlayersOnline",
+              "label": {
+                "de": "webapi.GetPlayersOnline",
+                "en": "webapi.GetPlayersOnline"
+              }
+            },
+            {
+              "value": "webapi.GetServerInfo",
+              "label": {
+                "de": "webapi.GetServerInfo",
+                "en": "webapi.GetServerInfo"
+              }
+            },
+            {
+              "value": "webapi.GetStats",
+              "label": {
+                "de": "webapi.GetStats",
+                "en": "webapi.GetStats"
+              }
+            },
+            {
+              "value": "webapi.GetWebUIUpdates",
+              "label": {
+                "de": "webapi.GetWebUIUpdates",
+                "en": "webapi.GetWebUIUpdates"
+              }
+            },
+            {
+              "value": "webapi.Markers",
+              "label": {
+                "de": "Kartenmarker (webapi.Markers)",
+                "en": "Map markers (webapi.Markers)"
+              }
+            },
+            {
+              "value": "webapi.viewallclaims",
+              "label": {
+                "de": "webapi.viewallclaims",
+                "en": "webapi.viewallclaims"
+              }
+            },
+            {
+              "value": "webapi.viewallplayers",
+              "label": {
+                "de": "webapi.viewallplayers",
+                "en": "webapi.viewallplayers"
+              }
+            }
+          ]
+        },
+        {
+          "key": "permission_level",
+          "label": {
+            "de": "Stufe der Funktion",
+            "en": "Function level"
+          },
+          "type": "number",
+          "min": 0,
+          "max": 2000,
+          "optional": true,
+          "hint": {
+            "de": "Leer = Standard des Spiels für diese Funktion.",
+            "en": "Empty = game default for this function."
+          },
+          "defaultBy": {
+            "field": "name",
+            "values": {
+              "webevent.log": 0,
+              "webapi.Map": 0,
+              "webapi.Command": 1000,
+              "webapi.Log": 0,
+              "webapi.OpenAPI": 2000,
+              "webapi.Animal": 0,
+              "webapi.Bloodmoon": 0,
+              "webapi.Hostile": 0,
+              "webapi.Player": 2000,
+              "webapi.GamePrefs": 0,
+              "webapi.GameStats": 0,
+              "webapi.SandboxSettings": 0,
+              "webapi.ServerInfo": 2000,
+              "webapi.ServerStats": 2000,
+              "webapi.Blacklist": 0,
+              "webapi.CommandPermissions": 0,
+              "webapi.RegisterUser": 2000,
+              "webapi.UserPermissions": 0,
+              "webapi.WebApiTokens": 0,
+              "webapi.WebModules": 0,
+              "webapi.WebUsers": 0,
+              "webapi.Whitelist": 0,
+              "webapi.EntityClass": 2000,
+              "webapi.Item": 2000,
+              "webapi.Mods": 2000,
+              "webapi.SteamLoginApi": 2000,
+              "webapi.ExecuteConsoleCommand": 2000,
+              "webapi.GetAllowedCommands": 2000,
+              "webapi.GetAnimalsLocation": 0,
+              "webapi.GetHostileLocation": 0,
+              "webapi.GetLandClaims": 0,
+              "webapi.GetLog": 0,
+              "webapi.GetPlayerInventories": 0,
+              "webapi.GetPlayerInventory": 0,
+              "webapi.GetPlayerList": 0,
+              "webapi.GetPlayersLocation": 0,
+              "webapi.GetPlayersOnline": 0,
+              "webapi.GetServerInfo": 0,
+              "webapi.GetStats": 2000,
+              "webapi.GetWebUIUpdates": 2000,
+              "webapi.Markers": 0,
+              "webapi.viewallclaims": 0,
+              "webapi.viewallplayers": 0
+            }
+          }
+        },
+        {
+          "key": "get",
+          "label": {
+            "de": "Ansehen (GET)",
+            "en": "View (GET)"
+          },
+          "type": "number",
+          "min": 0,
+          "max": 2000,
+          "optional": true,
+          "child": "GET"
+        },
+        {
+          "key": "post",
+          "label": {
+            "de": "Hinzufügen/Ausführen (POST)",
+            "en": "Add/execute (POST)"
+          },
+          "type": "number",
+          "min": 0,
+          "max": 2000,
+          "optional": true,
+          "child": "POST"
+        },
+        {
+          "key": "put",
+          "label": {
+            "de": "Ändern (PUT)",
+            "en": "Change (PUT)"
+          },
+          "type": "number",
+          "min": 0,
+          "max": 2000,
+          "optional": true,
+          "child": "PUT"
+        },
+        {
+          "key": "delete",
+          "label": {
+            "de": "Löschen (DELETE)",
+            "en": "Delete (DELETE)"
+          },
+          "type": "number",
+          "min": 0,
+          "max": 2000,
+          "optional": true,
+          "child": "DELETE"
+        }
+      ],
+      "children": {
+        "element": "method",
+        "name": "name",
+        "value": "permission_level",
+        "emptyValue": "inherit"
+      }
+    }
+  ],
+  "migrate": [
+    {
+      "from": "userdata/Saves",
+      "to": "Saves"
+    },
+    {
+      "from": "userdata/GeneratedWorlds",
+      "to": "GeneratedWorlds"
+    }
+  ]
+}

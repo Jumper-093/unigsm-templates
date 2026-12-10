@@ -1,0 +1,183 @@
+{
+  "id": "sonsoftheforest",
+  "name": "Sons of the Forest",
+  "folder": "Sons of the Forest",
+  "category": "Survival",
+  "status": "test",
+  "version": 2,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Erste Version mit Update-Hinweisen",
+          "en": "First version with update notices"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "dedicatedserver.cfg wird vollständig angelegt, Netzwerk-Selbsttest übersprungen (sonst verlangt der erste Start einen Neustart)",
+          "en": "dedicatedserver.cfg is created completely, network self-test skipped (otherwise the first start asks for a restart)"
+        },
+        {
+          "de": "Bereit-Erkennung „Dedicated server loaded“",
+          "en": "Ready detection “Dedicated server loaded”"
+        },
+        {
+          "de": "Spieler werden erkannt (Anzahl auf Übersicht und Website), Höchstzahl für die Website",
+          "en": "Players are detected (count on overview and website), max players for the website"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2465200
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "SonsOfTheForestDS.exe"
+    },
+    "args": [
+      "-userdatapath",
+      "{{PATH:userdata}}"
+    ],
+    "env": {
+      "SteamAppId": "1326470"
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "udp",
+      "default": 8766
+    },
+    {
+      "key": "query",
+      "label": {
+        "de": "Steam-Abfrage",
+        "en": "Steam query"
+      },
+      "protocol": "udp",
+      "default": 27016
+    },
+    {
+      "key": "blob",
+      "label": {
+        "de": "Datenabgleich",
+        "en": "Blob sync"
+      },
+      "protocol": "udp",
+      "default": 9700
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "PASSWORD",
+      "label": {
+        "de": "Passwort (leer = keins)",
+        "en": "Password (empty = none)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 8
+    },
+    {
+      "key": "MODE",
+      "label": {
+        "de": "Spielmodus",
+        "en": "Game mode"
+      },
+      "type": "select",
+      "default": "Normal",
+      "options": [
+        {
+          "value": "Normal",
+          "label": "Normal"
+        },
+        {
+          "value": "Hard",
+          "label": {
+            "de": "Schwer",
+            "en": "Hard"
+          }
+        },
+        {
+          "value": "HardSurvival",
+          "label": {
+            "de": "Hartes Überleben",
+            "en": "Hard survival"
+          }
+        },
+        {
+          "value": "Peaceful",
+          "label": {
+            "de": "Friedlich",
+            "en": "Peaceful"
+          }
+        }
+      ]
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "userdata/dedicatedserver.cfg",
+      "format": "json",
+      "create": "{\"IpAddress\": \"0.0.0.0\", \"GamePort\": 8766, \"QueryPort\": 27016, \"BlobSyncPort\": 9700, \"ServerName\": \"UniGSM\", \"MaxPlayers\": 8, \"Password\": \"\", \"LanOnly\": false, \"SaveSlot\": 1, \"SaveMode\": \"Continue\", \"GameMode\": \"Normal\", \"SaveInterval\": 600, \"IdleDayCycleSpeed\": 0.0, \"IdleTargetFramerate\": 5, \"ActiveTargetFramerate\": 60, \"LogFilesEnabled\": false, \"TimestampLogFilenames\": true, \"TimestampLogEntries\": true, \"SkipNetworkAccessibilityTest\": true, \"GameSettings\": {\"Gameplay.TreeRegrowth\": true, \"Structure.Damage\": true}, \"CustomGameModeSettings\": {}}",
+      "values": {
+        "ServerName": "{{NAME}}",
+        "GamePort": "{{PORT.game|int}}",
+        "QueryPort": "{{PORT.query|int}}",
+        "BlobSyncPort": "{{PORT.blob|int}}",
+        "MaxPlayers": "{{SET.MAXPLAYERS|int}}",
+        "Password": "{{SET.PASSWORD}}",
+        "GameMode": "{{SET.MODE}}"
+      }
+    }
+  ],
+  "memory": {
+    "default": 8192,
+    "min": 4096
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 60
+  },
+  "backup": {
+    "include": [
+      "userdata"
+    ]
+  },
+  "ready": "Dedicated server loaded|\\[Self-Tests\\] Please restart the server",
+  "players": {
+    "join": "Steam auth successful for client \\d+ with steam id (?<id>\\d+)[.,] username (?<name>.+?)$",
+    "leave": "Unregistering client \\d+ with steam id (?<id>\\d+)[.,] username (?<name>.+?)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1326470
+  }
+}

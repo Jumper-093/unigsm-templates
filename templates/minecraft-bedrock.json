@@ -1,0 +1,220 @@
+{
+  "id": "minecraft-bedrock",
+  "name": "Minecraft Bedrock",
+  "folder": "Minecraft Bedrock",
+  "category": "Sandbox",
+  "status": "test",
+  "version": 3,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Erste Version mit Update-Hinweisen",
+          "en": "First version with update notices"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Eigener Port-Bereich für Verbindungen (NetherNet, 20 UDP-Ports ab 19134), wie bei AMP. Vorher lag er auf dem Spielport.",
+          "en": "Own port range for connections (NetherNet, 20 UDP ports from 19134), like AMP. It used to share the game port."
+        },
+        {
+          "de": "Höchstzahl Spieler für die Website",
+          "en": "Max players for the website"
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Spielport auch per TCP in der Firewall freigegeben (NetherNet verbindet sich zuerst per TCP mit dem Spielport)",
+          "en": "Game port now also opened for TCP in the firewall (NetherNet first connects to the game port via TCP)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32",
+    "linux"
+  ],
+  "description": {
+    "de": "Für Konsole, Handy und Windows-Edition. Immer die neueste Version von Mojang.",
+    "en": "For consoles, phones and Windows edition. Always the latest version from Mojang."
+  },
+  "install": {
+    "type": "bedrock"
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "bedrock_server.exe",
+      "linux": "bedrock_server"
+    },
+    "args": [],
+    "env": {
+      "LD_LIBRARY_PATH": "."
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel (IPv4)",
+        "en": "Game (IPv4)"
+      },
+      "protocol": "both",
+      "default": 19132
+    },
+    {
+      "key": "game6",
+      "label": {
+        "de": "Spiel (IPv6)",
+        "en": "Game (IPv6)"
+      },
+      "protocol": "udp",
+      "default": 19133
+    },
+    {
+      "key": "transport",
+      "label": {
+        "de": "Verbindungen (NetherNet)",
+        "en": "Connections (NetherNet)"
+      },
+      "protocol": "udp",
+      "default": 19134,
+      "count": 20
+    }
+  ],
+  "portStep": 30,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 10,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "key": "GAMEMODE",
+      "label": {
+        "de": "Spielmodus",
+        "en": "Game mode"
+      },
+      "type": "select",
+      "default": "survival",
+      "options": [
+        {
+          "value": "survival",
+          "label": {
+            "de": "Überleben",
+            "en": "Survival"
+          }
+        },
+        {
+          "value": "creative",
+          "label": {
+            "de": "Kreativ",
+            "en": "Creative"
+          }
+        },
+        {
+          "value": "adventure",
+          "label": {
+            "de": "Abenteuer",
+            "en": "Adventure"
+          }
+        }
+      ]
+    },
+    {
+      "key": "ALLOWLIST",
+      "label": {
+        "de": "Nur freigegebene Spieler (Allowlist)",
+        "en": "Allowlist only"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "XBOX",
+      "label": {
+        "de": "Für Xbox-Freunde sichtbar (MCXboxBroadcast)",
+        "en": "Visible to Xbox friends (MCXboxBroadcast)"
+      },
+      "type": "bool",
+      "default": false,
+      "hint": {
+        "de": "Konsolen (Xbox, PlayStation, Switch) sehen den Server im Freunde-Tab. Beim ersten Start meldest du ein eigenes Microsoft-Zweitkonto an; Spieler fügen dessen Gamertag als Freund hinzu (Anfragen werden automatisch angenommen).",
+        "en": "Consoles (Xbox, PlayStation, Switch) see the server in the friends tab. On first start you sign in with a separate Microsoft account; players add its gamertag as a friend (requests are accepted automatically)."
+      }
+    },
+    {
+      "key": "XBOX_ADDRESS",
+      "label": {
+        "de": "Ziel-Adresse für MCXboxBroadcast",
+        "en": "Target address for MCXboxBroadcast"
+      },
+      "type": "text",
+      "default": "",
+      "pattern": "^[A-Za-z0-9.\\-:]{0,100}$",
+      "hint": {
+        "de": "Leer lassen (= dieser Rechner). Nur ändern, wenn der Bedrock-Server woanders läuft.",
+        "en": "Leave empty (= this machine). Only change if the Bedrock server runs elsewhere."
+      }
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "server.properties",
+      "format": "properties",
+      "values": {
+        "server-name": "{{NAME}}",
+        "server-port": "{{PORT.game}}",
+        "server-portv6": "{{PORT.game6}}",
+        "max-players": "{{SET.MAXPLAYERS}}",
+        "gamemode": "{{SET.GAMEMODE}}",
+        "allow-list": "{{SET.ALLOWLIST|bool}}",
+        "server-udp-ports": "{{PORT.transport|range}}"
+      }
+    }
+  ],
+  "memory": {
+    "default": 2048,
+    "min": 1024
+  },
+  "stop": {
+    "type": "command",
+    "command": "stop",
+    "timeoutSec": 30
+  },
+  "ready": "Server started\\.",
+  "players": {
+    "join": "Player connected: (?<name>[^,]+),",
+    "leave": "Player disconnected: (?<name>[^,]+),",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "say": "say {{MESSAGE}}",
+  "backup": {
+    "include": [
+      "worlds",
+      "server.properties",
+      "allowlist.json",
+      "permissions.json"
+    ]
+  },
+  "features": [
+    "xboxbroadcast"
+  ]
+}

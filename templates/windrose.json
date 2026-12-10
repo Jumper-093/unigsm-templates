@@ -1,0 +1,325 @@
+{
+  "id": "windrose",
+  "name": "Windrose",
+  "folder": "Windrose",
+  "category": "Survival",
+  "status": "stable",
+  "version": 6,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Erste Version mit Update-Hinweisen",
+          "en": "First version with update notices"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Start direkt über WindroseServer-Win64-Shipping.exe mit Konsolenausgabe (wie AMP), Steam-Bibliothek wird mitinstalliert",
+          "en": "Starts WindroseServer-Win64-Shipping.exe directly with console output (like AMP), Steam library is installed too"
+        },
+        {
+          "de": "Passwortschutz wird passend zum Passwort gesetzt, Standard 8 Spieler",
+          "en": "Password protection follows the password, default 8 players"
+        },
+        {
+          "de": "Einladungscode auf der Übersicht, Bereit-Erkennung, Spielererkennung",
+          "en": "Invite code on the overview, ready detection, player detection"
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Direktverbindung ist jetzt standardmäßig aus: Laut Windrose geht entweder Einladungscode oder Direktverbindung, nicht beides",
+          "en": "Direct connection is now off by default: according to Windrose it is either invite code or direct connection, not both"
+        },
+        {
+          "de": "Einladungscode wird nur angezeigt, wenn er auch funktioniert (Direktverbindung aus)",
+          "en": "Invite code is only shown when it works (direct connection off)"
+        },
+        {
+          "de": "Firewall-Ausnahme für das Serverprogramm, weil der Einladungscode wechselnde Ports nutzt",
+          "en": "Firewall exception for the server program, because the invite code uses changing ports"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Eigener Einladungscode als Einstellung",
+          "en": "Own invite code as a setting"
+        },
+        {
+          "de": "Übersicht erklärt, warum kein Einladungscode da ist, wenn die Direktverbindung an ist",
+          "en": "Overview explains why there is no invite code when direct connection is on"
+        }
+      ]
+    },
+    {
+      "version": 5,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Karte „Beitreten“ zeigt je nach Einstellung IP und Port oder den Einladungscode",
+          "en": "\"Join\" card shows IP and port or the invite code depending on the setting"
+        }
+      ]
+    },
+    {
+      "version": 6,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Auf Windows getestet: Beitritt über IP und Port sowie mit Einladungscode funktioniert",
+          "en": "Tested on Windows: joining via IP and port and with invite code works"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 4129620,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "R5/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "R5/Binaries/Win64/WindroseServer-Win64-Shipping.exe"
+    },
+    "args": [
+      "R5",
+      "-stdout",
+      "-FullStdOutLogOutput"
+    ],
+    "env": {
+      "SteamAppId": "3041230"
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Direktverbindung",
+        "en": "Direct connection"
+      },
+      "protocol": "both",
+      "default": 7777
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "PASSWORD",
+      "label": {
+        "de": "Passwort (leer = keins)",
+        "en": "Password (empty = none)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "INVITECODE",
+      "label": {
+        "de": "Eigener Einladungscode (leer = automatisch)",
+        "en": "Own invite code (empty = automatic)"
+      },
+      "type": "text",
+      "pattern": "^[0-9A-Za-z]{6,32}$",
+      "hint": {
+        "de": "Mindestens 6 Zeichen, nur Buchstaben und Ziffern, Groß und Klein zählt. Gilt beim nächsten Start.",
+        "en": "At least 6 characters, letters and digits only, case-sensitive. Applies on the next start."
+      }
+    },
+    {
+      "key": "MAXPLAYERS",
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 10
+    },
+    {
+      "key": "REGION",
+      "label": {
+        "de": "Region",
+        "en": "Region"
+      },
+      "type": "select",
+      "default": "EU",
+      "options": [
+        {
+          "value": "",
+          "label": {
+            "de": "Automatisch",
+            "en": "Automatic"
+          }
+        },
+        {
+          "value": "EU",
+          "label": {
+            "de": "Europa",
+            "en": "Europe"
+          }
+        },
+        {
+          "value": "SEA",
+          "label": {
+            "de": "Südostasien",
+            "en": "Southeast Asia"
+          }
+        },
+        {
+          "value": "CIS",
+          "label": "CIS"
+        }
+      ]
+    },
+    {
+      "key": "DIRECT",
+      "label": {
+        "de": "Direktverbindung über IP und Port (statt Einladungscode)",
+        "en": "Direct connection via IP and port (instead of invite code)"
+      },
+      "type": "bool",
+      "default": false,
+      "hint": {
+        "de": "Entweder oder: Aus = Beitreten mit Einladungscode (Standard, keine Portfreigabe nötig). An = Beitreten nur über IP und Port, der Einladungscode funktioniert dann nicht.",
+        "en": "Either or: off = join with invite code (default, no port forwarding needed). On = join only via IP and port, the invite code does not work then."
+      }
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "R5/ServerDescription.json",
+      "format": "json",
+      "values": {
+        "**.ServerName": "{{NAME}}",
+        "**.Password": "{{SET.PASSWORD}}",
+        "**.MaxPlayerCount": "{{SET.MAXPLAYERS|int}}",
+        "**.UserSelectedRegion": "{{SET.REGION}}",
+        "**.UseDirectConnection": "{{SET.DIRECT|bool}}",
+        "**.DirectConnectionServerPort": "{{PORT.game|int}}",
+        "**.IsPasswordProtected": "{{SET.PASSWORD|on}}",
+        "!**.InviteCode": "{{SET.INVITECODE}}"
+      },
+      "create": "{\"Version\": 1, \"ServerDescription_Persistent\": {\"PersistentServerId\": \"\", \"InviteCode\": \"\", \"IsPasswordProtected\": false, \"Password\": \"\", \"ServerName\": \"\", \"WorldIslandId\": \"\", \"MaxPlayerCount\": 8, \"UserSelectedRegion\": \"\", \"P2pProxyAddress\": \"127.0.0.1\", \"UseDirectConnection\": false, \"DirectConnectionServerAddress\": \"\", \"DirectConnectionServerPort\": 7777, \"DirectConnectionProxyAddress\": \"0.0.0.0\", \"AutoLoadLatestBackupIfHasBroken\": true}}"
+    }
+  ],
+  "memory": {
+    "default": 8192,
+    "min": 4096
+  },
+  "stop": {
+    "type": "kill"
+  },
+  "backup": {
+    "include": [
+      "R5/Saved/SaveProfiles",
+      "R5/ServerDescription.json"
+    ]
+  },
+  "notes": {
+    "de": "Early Access. Beitreten entweder mit Einladungscode (Standard) oder über IP und Port (Einstellung „Direktverbindung“), beides gleichzeitig geht nicht. Den Einladungscode zeigt die Übersicht, sobald der Server ihn erzeugt hat.",
+    "en": "Early access. Join either with the invite code (default) or via IP and port (setting “Direct connection”), not both at once. The overview shows the invite code once the server has created it."
+  },
+  "ready": "LoadMap Load map complete",
+  "players": {
+    "join": "ServerAccount\\. AccountName '(?<name>.+?)'\\. AccountId (?<id>\\S+?)\\.",
+    "leave": "Account disconnected\\. AccountId (?<id>\\S+)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "capture": [
+    {
+      "key": "invite",
+      "file": "R5/ServerDescription.json",
+      "regex": "\"InviteCode\"\\s*:\\s*\"(?<value>[A-Za-z0-9-]{4,})\"",
+      "label": {
+        "de": "Einladungscode",
+        "en": "Invite code"
+      },
+      "hint": {
+        "de": "Im Spiel unter Mehrspieler mit diesem Code beitreten.",
+        "en": "Join with this code under Multiplayer in game."
+      },
+      "if": "!SET.DIRECT",
+      "offHint": {
+        "de": "Aus, weil die Direktverbindung eingeschaltet ist. Beitreten geht dann nur über IP und Port. Für den Einladungscode die Direktverbindung unter Konfigurator → Spiel ausschalten.",
+        "en": "Off because direct connection is on. Joining then only works via IP and port. For the invite code, turn off direct connection under Configurator → Game."
+      }
+    }
+  ],
+  "image": {
+    "steam": 3041230
+  },
+  "firewallProgram": true,
+  "join": {
+    "modes": [
+      {
+        "if": "SET.DIRECT",
+        "title": {
+          "de": "IP und Port",
+          "en": "IP and port"
+        },
+        "show": [
+          "address"
+        ],
+        "port": "game",
+        "hint": {
+          "de": "Im Spiel beim Beitreten per Direktverbindung die Adresse (oder IP) und den Port eingeben.",
+          "en": "In game, enter the address (or IP) and the port when joining via direct connection."
+        },
+        "other": {
+          "de": "Lieber mit Einladungscode? Server stoppen und unter Konfigurator → Spiel die Direktverbindung ausschalten.",
+          "en": "Prefer an invite code? Stop the server and turn off direct connection under Configurator → Game."
+        }
+      },
+      {
+        "title": {
+          "de": "Einladungscode",
+          "en": "Invite code"
+        },
+        "show": [
+          "capture:invite"
+        ],
+        "hint": {
+          "de": "Im Spiel unter Mehrspieler mit diesem Code beitreten. Groß und Klein beachten.",
+          "en": "Join with this code under Multiplayer in game. Mind upper and lower case."
+        },
+        "other": {
+          "de": "Lieber über IP und Port? Server stoppen und unter Konfigurator → Spiel die Direktverbindung einschalten. Der Code gilt dann nicht mehr.",
+          "en": "Prefer IP and port? Stop the server and turn on direct connection under Configurator → Game. The code then no longer works."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "if": "SET.PASSWORD",
+        "text": {
+          "de": "Der Server hat ein Passwort. Spieler brauchen es beim Beitreten.",
+          "en": "The server has a password. Players need it to join."
+        }
+      }
+    ]
+  }
+}

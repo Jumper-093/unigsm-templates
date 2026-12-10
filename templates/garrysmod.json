@@ -1,0 +1,197 @@
+{
+  "id": "garrysmod",
+  "name": "Garry's Mod",
+  "folder": "Garrys Mod",
+  "category": "Sandbox",
+  "status": "test",
+  "version": 3,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Erste Version mit Update-Hinweisen",
+          "en": "First version with update notices"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Neuer Tab „Mods“: Workshop-Sammlung per Link setzen und Inhalt ansehen.",
+          "en": "New “Mods” tab: set the Workshop collection by link and see its contents."
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Protokoll eingeschaltet (+log on), dadurch Spielererkennung",
+          "en": "Logging on (+log on), so players are detected"
+        },
+        {
+          "de": "Spieler werden erkannt (Anzahl auf Übersicht und Website), Höchstzahl für die Website",
+          "en": "Players are detected (count on overview and website), max players for the website"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32",
+    "linux"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 4020
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "srcds.exe",
+      "linux": "srcds_run"
+    },
+    "args": [
+      "-console",
+      "-game",
+      "garrysmod",
+      "-condebug",
+      "-port",
+      "{{PORT.game}}",
+      "+map",
+      "{{SET.MAP}}",
+      "+maxplayers",
+      "{{SET.MAXPLAYERS}}",
+      "+gamemode",
+      "{{SET.GAMEMODE}}",
+      "+hostname",
+      "{{NAME}}",
+      {
+        "if": "SET.COLLECTION",
+        "args": [
+          "+host_workshop_collection",
+          "{{SET.COLLECTION}}"
+        ]
+      },
+      {
+        "if": "SET.GSLT",
+        "args": [
+          "+sv_setsteamaccount",
+          "{{SET.GSLT}}"
+        ]
+      },
+      {
+        "if": "RCON",
+        "args": [
+          "+rcon_password",
+          "{{RCON}}"
+        ]
+      },
+      "+log",
+      "on"
+    ],
+    "env": {
+      "SteamAppId": "4000"
+    }
+  },
+  "console": {
+    "logFile": "garrysmod/console.log"
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "both",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAP",
+      "label": {
+        "de": "Karte",
+        "en": "Map"
+      },
+      "type": "text",
+      "default": "gm_construct",
+      "required": true,
+      "pattern": "^[\\w-]{1,40}$"
+    },
+    {
+      "key": "GAMEMODE",
+      "label": {
+        "de": "Spielmodus",
+        "en": "Game mode"
+      },
+      "type": "text",
+      "default": "sandbox",
+      "pattern": "^[\\w-]{1,40}$"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 16,
+      "min": 2,
+      "max": 128
+    },
+    {
+      "key": "COLLECTION",
+      "label": {
+        "de": "Workshop-Sammlung (ID)",
+        "en": "Workshop collection (ID)"
+      },
+      "type": "text",
+      "pattern": "^\\d*$"
+    },
+    {
+      "key": "GSLT",
+      "label": {
+        "de": "Steam-Server-Token (GSLT)",
+        "en": "Steam server token (GSLT)"
+      },
+      "type": "password"
+    }
+  ],
+  "memory": {
+    "default": 2048,
+    "min": 1024
+  },
+  "stop": {
+    "type": "kill"
+  },
+  "ready": "Connection to Steam servers successful|VAC secure mode is activated",
+  "say": "say {{MESSAGE}}",
+  "backup": {
+    "include": [
+      "garrysmod/cfg",
+      "garrysmod/data",
+      "garrysmod/addons"
+    ]
+  },
+  "rcon": true,
+  "workshop": {
+    "appId": 4000,
+    "collection": true,
+    "collectionSetting": "COLLECTION"
+  },
+  "players": {
+    "join": "\"(?<name>.+?)<\\d+><(?!BOT>)[^>]*><[^>]*>\" entered the game",
+    "leave": "\"(?<name>.+?)<\\d+><(?!BOT>)[^>]*><[^>]*>\" disconnected",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 4000
+  }
+}

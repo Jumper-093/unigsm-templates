@@ -1,0 +1,209 @@
+{
+  "id": "empyrion",
+  "name": "Empyrion: Galactic Survival",
+  "folder": "Empyrion",
+  "category": "Survival",
+  "status": "stable",
+  "version": 5,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Erste Version mit Update-Hinweisen",
+          "en": "First version with update notices"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Neuer Tab „Mods“: Szenarien aus dem Steam Workshop laden (über SteamCMD) und als Szenario wählen.",
+          "en": "New “Mods” tab: download scenarios from the Steam Workshop (via SteamCMD) and select one."
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Server gilt erst als gestartet, wenn er Verbindungen annimmt",
+          "en": "Server counts as running once it accepts connections"
+        },
+        {
+          "de": "Spieler werden erkannt (Anzahl auf Übersicht und Website), Höchstzahl für die Website",
+          "en": "Players are detected (count on overview and website), max players for the website"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Fehler behoben: Server startete nicht (Einstellungen standen an der falschen Stelle in der dedicated.yaml). UniGSM nutzt jetzt eine eigene Datei dedicated_unigsm.yaml, die Steam-Updates nicht überschreiben",
+          "en": "Fixed: server did not start (settings were in the wrong place in dedicated.yaml). UniGSM now uses its own dedicated_unigsm.yaml that Steam updates do not overwrite"
+        },
+        {
+          "de": "Konsolenbefehle über Telnet (lokal, mit Passwort), sauberes Stoppen mit saveandexit",
+          "en": "Console commands via Telnet (local, with password), clean stop with saveandexit"
+        }
+      ]
+    },
+    {
+      "version": 5,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Auf Windows getestet und als stabil markiert",
+          "en": "Tested on Windows and marked as stable"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 530870
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "DedicatedServer/EmpyrionDedicated.exe"
+    },
+    "args": [
+      "-batchmode",
+      "-nographics",
+      "-dedicated",
+      "dedicated_unigsm.yaml",
+      "-logFile",
+      "{{PATH:Logs/unigsm.log}}"
+    ],
+    "env": {
+      "SteamAppId": "383120"
+    }
+  },
+  "console": {
+    "logFile": "Logs/unigsm.log",
+    "telnet": {
+      "port": "telnet",
+      "password": "{{TELNET}}"
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "both",
+      "default": 30000
+    },
+    {
+      "key": "p2",
+      "label": "30001",
+      "protocol": "both",
+      "default": 30001
+    },
+    {
+      "key": "p3",
+      "label": "30002",
+      "protocol": "both",
+      "default": 30002
+    },
+    {
+      "key": "p3b",
+      "label": "30003",
+      "protocol": "both",
+      "default": 30003
+    },
+    {
+      "key": "telnet",
+      "label": {
+        "de": "Telnet (nur intern)",
+        "en": "Telnet (internal only)"
+      },
+      "protocol": "tcp",
+      "default": 30004,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "PASSWORD",
+      "label": {
+        "de": "Passwort (leer = keins)",
+        "en": "Password (empty = none)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 64
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "dedicated_unigsm.yaml",
+      "format": "yaml",
+      "create": "# Von UniGSM verwaltet. Eigene Datei, damit Steam-Updates sie nicht überschreiben.\nServerConfig:\n    Srv_Port: 30000\n    Srv_Name: Empyrion Server\n    Srv_Password: \"\"\n    Srv_MaxPlayers: 8\n    Srv_ReservePlayfields: 1\n    Srv_Description: \"\"\n    Srv_Public: true\n    Srv_StopPeriod: 48\n    Tel_Enabled: true\n    Tel_Port: 30004\n    Tel_Pwd: \"\"\n    EACActive: true\n    SaveDirectory: Saves\n    MaxAllowedSizeClass: 10\n    AllowedBlueprints: All\n    HeartbeatServer: 15\n    HeartbeatClient: 30\n    LogFlags: 0\n    DisableSteamFamilySharing: false\n    KickPlayerWithPing: 300\n    TimeoutBootingPfServer: 90\n    PlayerLoginParallelCount: 5\n    PlayerLoginVipNames: \"\"\nGameConfig:\n    GameName: DediGame\n    Mode: Survival\n    Seed: 1011345\n    CustomScenario: Default Multiplayer\n",
+      "values": {
+        "ServerConfig/Srv_Port": "{{PORT.game}}",
+        "ServerConfig/Srv_Name": "{{NAME}}",
+        "ServerConfig/Srv_Password": "{{SET.PASSWORD}}",
+        "ServerConfig/Srv_MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "ServerConfig/Tel_Enabled": "true",
+        "ServerConfig/Tel_Port": "{{PORT.telnet}}",
+        "ServerConfig/Tel_Pwd": "{{TELNET}}",
+        "?GameConfig/CustomScenario": "{{WORKSHOP.active}}"
+      }
+    }
+  ],
+  "memory": {
+    "default": 8192,
+    "min": 4096
+  },
+  "stop": {
+    "type": "command",
+    "command": "saveandexit 0",
+    "timeoutSec": 120
+  },
+  "backup": {
+    "include": [
+      "Saves",
+      "dedicated_unigsm.yaml"
+    ]
+  },
+  "workshop": {
+    "appId": 383120,
+    "items": true,
+    "active": "folder",
+    "download": {
+      "target": "Content/Scenarios/{{FOLDER}}"
+    }
+  },
+  "ready": "Server started listening on port",
+  "players": {
+    "join": "-LOG-.*Player (?<id>[^/\\s]+)/'(?<name>.+?)' login ok",
+    "leave": "-LOG-.*?(?<id>[^\\s,/]+)/=/'(?<name>.+?)' disconnected",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 383120
+  }
+}

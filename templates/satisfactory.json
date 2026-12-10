@@ -1,0 +1,331 @@
+{
+  "id": "satisfactory",
+  "name": "Satisfactory",
+  "folder": "Satisfactory",
+  "category": "Aufbau",
+  "status": "test",
+  "version": 5,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-09",
+      "changes": [
+        {
+          "de": "Erste Version (aus AMP-Vorlage übernommen und geprüft)",
+          "en": "First version (taken from the AMP template and checked)"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Spielstände und Einstellungen liegen jetzt im Serverordner (SaveData) statt im Windows-Benutzerordner, damit Backups und Welt zurücksetzen greifen",
+          "en": "Save games and settings now live in the server folder (SaveData) instead of the Windows user folder, so backups and world reset work"
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Stoppen mit dem Konsolenbefehl quit (speichert und beendet sauber) statt Strg+C",
+          "en": "Stopping with the console command quit (saves and shuts down cleanly) instead of Ctrl+C"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Satisfactory liest keine Konsolenbefehle: Befehle und Stoppen laufen jetzt über die Server-Schnittstelle des Spiels. Dafür das Admin-Passwort aus dem Server-Manager eintragen.",
+          "en": "Satisfactory does not read console commands: commands and stopping now go through the game's server API. Enter the admin password from the server manager for this."
+        }
+      ]
+    },
+    {
+      "version": 5,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Spielstände liegen jetzt im Serverordner (SaveData/SaveGames), damit sie im Dateimanager und in Backups sind. Vor dem Stoppen wird gespeichert. Vorhandene Spielstände werden beim nächsten Start übernommen.",
+          "en": "Save games are now in the server folder (SaveData/SaveGames) so they are in the file manager and backups. The game is saved before stopping. Existing saves are moved over at the next start."
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1690800,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "FactoryGame/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Engine/Binaries/Win64/FactoryServer-Win64-Shipping.exe"
+    },
+    "args": [
+      "FactoryGame",
+      "-UserDir={{PATH:SaveData}}",
+      "-Port={{PORT.game}}",
+      "-ReliablePort={{PORT.reliable}}",
+      "-stdout",
+      "-FullStdOutLogOutput",
+      "-unattended",
+      "-ini:Game:[/Script/Engine.GameSession]:MaxPlayers={{SET.MAXPLAYERS}}",
+      "-ini:Engine:[/Script/FactoryGame.FGSaveSession]:mNumRotatingAutosaves={{SET.AUTOSAVES}}",
+      "-ini:ServerSettings:[/Script/FactoryGame.FGServerSubsystem]:mAutoPause={{#if SET.AUTOPAUSE}}True{{/if}}{{#if !SET.AUTOPAUSE}}False{{/if}}",
+      "-ini:ServerSettings:[/Script/FactoryGame.FGServerSubsystem]:mAutoSaveOnDisconnect={{#if SET.SAVEONLEAVE}}True{{/if}}{{#if !SET.SAVEONLEAVE}}False{{/if}}",
+      "-ini:Engine:[/Script/OnlineSubsystemUtils.IpNetDriver]:NetServerMaxTickRate={{SET.TICKRATE}}",
+      "-ini:Engine:[/Script/OnlineSubsystemUtils.IpNetDriver]:LanServerMaxTickRate={{SET.TICKRATE}}",
+      "-ini:Engine:[/Script/OnlineSubsystemUtils.IpNetDriver]:InitialConnectTimeout={{SET.CONNTIMEOUT}}",
+      "-ini:Engine:[/Script/OnlineSubsystemUtils.IpNetDriver]:ConnectionTimeout={{SET.TIMEOUT}}",
+      {
+        "if": "SET.NOSEASON",
+        "args": [
+          "-DisableSeasonalEvents"
+        ]
+      }
+    ],
+    "env": {
+      "SteamAppId": "526870"
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "both",
+      "default": 7777
+    },
+    {
+      "key": "reliable",
+      "label": {
+        "de": "Zuverlässige Verbindung",
+        "en": "Reliable port"
+      },
+      "protocol": "tcp",
+      "default": 8888
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "ADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin-Passwort (aus dem Server-Manager)",
+        "en": "Admin password (from the server manager)"
+      },
+      "type": "password",
+      "hint": {
+        "de": "Das Passwort, das du beim Beanspruchen des Servers im Spiel vergeben hast. UniGSM braucht es für Konsolenbefehle und sauberes Stoppen.",
+        "en": "The password you set when claiming the server in game. UniGSM needs it for console commands and clean stopping."
+      }
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 4,
+      "min": 1,
+      "max": 127,
+      "hint": {
+        "de": "Mehr als 4 ist offiziell nicht vorgesehen, geht aber.",
+        "en": "More than 4 is not officially intended, but works."
+      }
+    },
+    {
+      "key": "AUTOPAUSE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Pause, wenn niemand online ist",
+        "en": "Pause when nobody is online"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SAVEONLEAVE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Speichern, wenn ein Spieler geht",
+        "en": "Save when a player leaves"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "AUTOSAVES",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Anzahl automatischer Spielstände",
+        "en": "Number of autosaves"
+      },
+      "type": "number",
+      "default": 3,
+      "min": 1,
+      "max": 50
+    },
+    {
+      "key": "NOSEASON",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Saison-Events aus (z. B. FICSMAS)",
+        "en": "Seasonal events off (e.g. FICSMAS)"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "TICKRATE",
+      "group": {
+        "de": "Netzwerk",
+        "en": "Network"
+      },
+      "label": {
+        "de": "Max. Tickrate",
+        "en": "Max tick rate"
+      },
+      "type": "number",
+      "default": 30,
+      "min": 10,
+      "max": 120
+    },
+    {
+      "key": "CONNTIMEOUT",
+      "group": {
+        "de": "Netzwerk",
+        "en": "Network"
+      },
+      "label": {
+        "de": "Zeitlimit beim Verbinden (Sekunden)",
+        "en": "Initial connect timeout (seconds)"
+      },
+      "type": "number",
+      "default": 30,
+      "min": 5,
+      "max": 600
+    },
+    {
+      "key": "TIMEOUT",
+      "group": {
+        "de": "Netzwerk",
+        "en": "Network"
+      },
+      "label": {
+        "de": "Zeitlimit bestehender Verbindungen (Sekunden)",
+        "en": "Connection timeout (seconds)"
+      },
+      "type": "number",
+      "default": 20,
+      "min": 5,
+      "max": 600
+    }
+  ],
+  "join": {
+    "modes": [
+      {
+        "title": {
+          "de": "IP und Port",
+          "en": "IP and port"
+        },
+        "show": [
+          "address"
+        ],
+        "port": "game",
+        "hint": {
+          "de": "Im Spiel unter „Server-Manager“ den Server mit Adresse und Port hinzufügen. Beim ersten Mal den Server beanspruchen und ein Admin-Passwort vergeben.",
+          "en": "In game, add the server under \"Server Manager\" with address and port. The first time, claim the server and set an admin password."
+        }
+      }
+    ]
+  },
+  "memory": {
+    "default": 12288,
+    "min": 8192
+  },
+  "userLinks": [
+    {
+      "base": "localappdata",
+      "path": "FactoryGame/Saved/SaveGames/server",
+      "to": "SaveData/SaveGames/server"
+    }
+  ],
+  "console": {
+    "api": {
+      "type": "satisfactory",
+      "port": "game",
+      "password": "{{SET.ADMINPASSWORD}}"
+    }
+  },
+  "stop": {
+    "type": "api",
+    "aliases": [
+      "quit",
+      "stop",
+      "exit"
+    ],
+    "timeoutSec": 120
+  },
+  "backup": {
+    "include": [
+      "SaveData",
+      "FactoryGame/Saved"
+    ]
+  },
+  "ready": "LogInit: Display: Game Engine Initialized",
+  "players": {
+    "join": "^LogNet: Login request: \\?ClientIdentity=.+\\?EntryTicket=.+?EncryptionToken=.+\\?Name=(?<name>.+?) userId: .+\\(ForeignId=\\[Type=.+ Handle=.+ RepData=\\[(?<id>.+)\\]\\) platform: .+$",
+    "leave": "^LogNet: UChannel\\:\\:Close\\: Sending CloseBunch\\. ChIndex == .+\\. Name: \\[UChannel\\] ChIndex: .+\\, Closing: .+ \\[UNetConnection\\] RemoteAddr: .+\\, Name: .+, Driver: .+\\, IsServer: YES\\, PC: .+\\, Owner: .+\\, UniqueId: .+ \\(ForeignId=\\[Type=.+ Handle=.+ RepData=\\[(?<id>.+)\\]\\)",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "reset": {
+    "paths": [
+      "SaveData/SaveGames"
+    ],
+    "hint": {
+      "de": "Löscht alle Spielstände. Danach im Spiel eine neue Sitzung anlegen.",
+      "en": "Deletes all save games. Afterwards create a new session in game."
+    }
+  },
+  "image": {
+    "steam": 526870
+  }
+}

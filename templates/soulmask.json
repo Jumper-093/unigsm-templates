@@ -1,0 +1,331 @@
+{
+  "id": "soulmask",
+  "name": "Soulmask",
+  "folder": "Soulmask",
+  "category": "Survival",
+  "status": "test",
+  "version": 1,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-09",
+      "changes": [
+        {
+          "de": "Erste Version (aus AMP-Vorlage übernommen und geprüft)",
+          "en": "First version (taken from the AMP template and checked)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 3017310,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "WS/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "WS/Binaries/Win64/WSServer-Win64-Shipping.exe"
+    },
+    "args": [
+      "WS",
+      "{{SET.MAP}}?CustomGameMode=0",
+      "-server",
+      "-SteamServerName={{NAME}}",
+      "-Port={{PORT.game}}",
+      "-QueryPort={{PORT.query}}",
+      "-EchoPort={{PORT.telnet}}",
+      "-UTF8Output",
+      "-forcepassthrough",
+      "-stdout",
+      "-FullStdOutLogOutput",
+      "-MaxPlayers={{SET.MAXPLAYERS}}",
+      "-{{SET.MODE}}",
+      "-backup={{SET.DBSAVE}}",
+      "-saving={{SET.OBJSAVE}}",
+      "-backupinterval={{SET.BACKUPMIN}}",
+      {
+        "if": "SET.PASSWORD",
+        "args": [
+          "-PSW={{SET.PASSWORD}}"
+        ]
+      },
+      {
+        "if": "SET.ADMINPASSWORD",
+        "args": [
+          "-adminpsw={{SET.ADMINPASSWORD}}"
+        ]
+      },
+      {
+        "if": "SET.INITBACKUP",
+        "args": [
+          "-initbackup"
+        ]
+      },
+      {
+        "if": "SET.MODS",
+        "args": [
+          "-mod={{SET.MODS}}"
+        ]
+      }
+    ],
+    "env": {
+      "SteamAppId": "2646460"
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "udp",
+      "default": 8777
+    },
+    {
+      "key": "query",
+      "label": {
+        "de": "Steam-Abfrage",
+        "en": "Steam query"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "telnet",
+      "label": {
+        "de": "Konsole (Telnet, nur lokal)",
+        "en": "Console (telnet, local only)"
+      },
+      "protocol": "tcp",
+      "default": 18888,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Passwort (leer = keins)",
+        "en": "Password (empty = none)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "ADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin-Passwort (GM-Menü)",
+        "en": "Admin password (GM panel)"
+      },
+      "type": "password",
+      "hint": {
+        "de": "Öffnet im Spiel das GM-Menü. Leer = aus.",
+        "en": "Opens the GM panel in game. Empty = off."
+      }
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 50,
+      "min": 1,
+      "max": 70
+    },
+    {
+      "key": "MODE",
+      "group": {
+        "de": "Welt",
+        "en": "World"
+      },
+      "label": {
+        "de": "Modus",
+        "en": "Mode"
+      },
+      "type": "select",
+      "default": "pve",
+      "options": [
+        {
+          "value": "pve",
+          "label": {
+            "de": "PvE",
+            "en": "PvE"
+          }
+        },
+        {
+          "value": "pvp",
+          "label": {
+            "de": "PvP",
+            "en": "PvP"
+          }
+        }
+      ]
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Welt",
+        "en": "World"
+      },
+      "label": {
+        "de": "Karte",
+        "en": "Map"
+      },
+      "type": "select",
+      "default": "Level01_Main",
+      "options": [
+        {
+          "value": "Level01_Main",
+          "label": {
+            "de": "Wolkennebelwald (Standard)",
+            "en": "Cloud Mist Forest (default)"
+          }
+        },
+        {
+          "value": "DLC_Level01_Main",
+          "label": {
+            "de": "Wandernder Sand (DLC)",
+            "en": "Shifting Sands (DLC)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "DBSAVE",
+      "group": {
+        "de": "Welt",
+        "en": "World"
+      },
+      "label": {
+        "de": "Datenbank speichern alle (Sekunden)",
+        "en": "Write database every (seconds)"
+      },
+      "type": "number",
+      "default": 900,
+      "min": 60,
+      "max": 7200
+    },
+    {
+      "key": "OBJSAVE",
+      "group": {
+        "de": "Welt",
+        "en": "World"
+      },
+      "label": {
+        "de": "Objekte speichern alle (Sekunden)",
+        "en": "Save objects every (seconds)"
+      },
+      "type": "number",
+      "default": 600,
+      "min": 60,
+      "max": 7200
+    },
+    {
+      "key": "BACKUPMIN",
+      "group": {
+        "de": "Welt",
+        "en": "World"
+      },
+      "label": {
+        "de": "Eigenes Welt-Backup alle (Minuten)",
+        "en": "Own world backup every (minutes)"
+      },
+      "type": "number",
+      "default": 10,
+      "min": 1,
+      "max": 1440
+    },
+    {
+      "key": "INITBACKUP",
+      "group": {
+        "de": "Welt",
+        "en": "World"
+      },
+      "label": {
+        "de": "Backup beim Start",
+        "en": "Backup on start"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MODS",
+      "group": {
+        "de": "Mods",
+        "en": "Mods"
+      },
+      "label": {
+        "de": "Workshop-Mods (IDs)",
+        "en": "Workshop mods (IDs)"
+      },
+      "type": "text",
+      "maxLength": 2000,
+      "pattern": "^[0-9,]*$",
+      "hint": {
+        "de": "Steam-Workshop-IDs mit Komma getrennt. Der Server lädt die Mods selbst.",
+        "en": "Steam Workshop IDs separated by commas. The server downloads the mods itself."
+      }
+    }
+  ],
+  "console": {
+    "telnet": {
+      "port": "telnet"
+    }
+  },
+  "memory": {
+    "default": 16384,
+    "min": 8192
+  },
+  "stop": {
+    "type": "command",
+    "command": "SaveAndExit 5",
+    "timeoutSec": 120
+  },
+  "backup": {
+    "include": [
+      "WS/Saved"
+    ]
+  },
+  "ready": "OnCreateSessionComplete GameSession bSuccess: 1",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]logStoreGamemode: player ready\\. Addr:(?:.*?), Netuid:(?<id>\\d+?), Name:(?<name>.+)$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]logStoreGamemode: Display: player leave world\\. (?<id>\\d+?)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "reset": {
+    "paths": [
+      "WS/Saved/Worlds"
+    ],
+    "hint": {
+      "de": "Löscht die Welt mit allen Spielern und Bauten. Einstellungen bleiben.",
+      "en": "Deletes the world with all players and buildings. Settings stay."
+    }
+  },
+  "image": {
+    "steam": 2646460
+  }
+}

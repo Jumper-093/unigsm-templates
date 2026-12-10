@@ -1,0 +1,501 @@
+{
+  "id": "corekeeper",
+  "name": "Core Keeper",
+  "folder": "Core Keeper",
+  "category": "Survival",
+  "status": "test",
+  "version": 2,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-09",
+      "changes": [
+        {
+          "de": "Erste Version (aus AMP-Vorlage übernommen und geprüft)",
+          "en": "First version (taken from the AMP template and checked)"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Spiel-ID wird auch aus der Konsole und aus GameID.txt im Serverordner gelesen",
+          "en": "Game ID is also read from the console and from GameID.txt in the server folder"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1963720
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "CoreKeeperServer.exe"
+    },
+    "args": [
+      "-batchmode",
+      "-logfile",
+      "-",
+      "-datapath",
+      "{{PATH:DedicatedServer}}",
+      "-worldname",
+      "{{NAME}}",
+      "-world",
+      "{{SET.WORLD}}",
+      "-worldmode",
+      "{{SET.MODE}}",
+      "-maxplayers",
+      "{{SET.MAXPLAYERS}}",
+      {
+        "if": "SET.DIRECT",
+        "args": [
+          "-port",
+          "{{PORT.game}}"
+        ]
+      },
+      {
+        "if": "SET.PASSWORD",
+        "args": [
+          "-password",
+          "{{SET.PASSWORD}}"
+        ]
+      },
+      {
+        "if": "SET.GAMEID",
+        "args": [
+          "-gameid",
+          "{{SET.GAMEID}}"
+        ]
+      },
+      {
+        "if": "SET.SEED",
+        "args": [
+          "-worldseed",
+          "{{SET.SEED}}"
+        ]
+      },
+      {
+        "if": "SET.SEASON",
+        "args": [
+          "-season",
+          "{{SET.SEASON}}"
+        ]
+      },
+      {
+        "if": "SET.PLATFORM",
+        "args": [
+          "-allowonlyplatform",
+          "{{SET.PLATFORM}}"
+        ]
+      },
+      {
+        "if": "SET.ALLCONTENT",
+        "args": [
+          "-activateallcontent"
+        ]
+      }
+    ],
+    "env": {
+      "SteamAppId": "1621690"
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel (nur Direktverbindung)",
+        "en": "Game (direct connection only)"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "query",
+      "label": {
+        "de": "Steam-Abfrage",
+        "en": "Steam query"
+      },
+      "protocol": "udp",
+      "default": 27016
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "DIRECT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Direktverbindung über IP und Port",
+        "en": "Direct connection via IP and port"
+      },
+      "type": "bool",
+      "default": false,
+      "hint": {
+        "de": "Aus: Beitritt mit der Spiel-ID über das Steam-Netz, keine offenen Ports nötig. An: Beitritt über IP und Port, Passwort möglich.",
+        "en": "Off: join with the game ID through the Steam network, no open ports needed. On: join via IP and port, password possible."
+      }
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Passwort (nur Direktverbindung)",
+        "en": "Password (direct connection only)"
+      },
+      "type": "password",
+      "pattern": "^.{0,28}$",
+      "showIf": {
+        "key": "DIRECT",
+        "in": [
+          "true"
+        ]
+      }
+    },
+    {
+      "key": "GAMEID",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Eigene Spiel-ID (leer = zufällig)",
+        "en": "Own game ID (empty = random)"
+      },
+      "type": "text",
+      "pattern": "^([A-HJ-NP-WZa-hj-np-wz1-9]{15,28})?$",
+      "hint": {
+        "de": "15 bis 28 Zeichen, Buchstaben und Ziffern ohne Y, y, x, 0 und O.",
+        "en": "15 to 28 characters, letters and digits without Y, y, x, 0 and O."
+      }
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "key": "PLATFORM",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Plattformen",
+        "en": "Platforms"
+      },
+      "type": "select",
+      "default": "",
+      "options": [
+        {
+          "value": "",
+          "label": {
+            "de": "Alle (Crossplay)",
+            "en": "All (crossplay)"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Nur Steam",
+            "en": "Steam only"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Nur Epic Games",
+            "en": "Epic Games only"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Nur Microsoft Store",
+            "en": "Microsoft Store only"
+          }
+        }
+      ]
+    },
+    {
+      "key": "WORLD",
+      "group": {
+        "de": "Welt",
+        "en": "World"
+      },
+      "label": {
+        "de": "Welt-Nummer",
+        "en": "World number"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 99,
+      "hint": {
+        "de": "Welche Welt aus dem Ordner DedicatedServer\\worlds geladen wird. Eine neue Nummer erzeugt eine neue Welt.",
+        "en": "Which world from the DedicatedServer\\worlds folder is loaded. A new number creates a new world."
+      }
+    },
+    {
+      "key": "SEED",
+      "group": {
+        "de": "Welt",
+        "en": "World"
+      },
+      "label": {
+        "de": "Startwert für neue Welten (leer = zufällig)",
+        "en": "Seed for new worlds (empty = random)"
+      },
+      "type": "text",
+      "pattern": "^[A-Za-z0-9]{0,32}$"
+    },
+    {
+      "key": "MODE",
+      "group": {
+        "de": "Welt",
+        "en": "World"
+      },
+      "label": {
+        "de": "Weltmodus",
+        "en": "World mode"
+      },
+      "type": "select",
+      "default": "0",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Normal",
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Schwer",
+            "en": "Hard"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Kreativ",
+            "en": "Creative"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "Entspannt",
+            "en": "Casual"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Zwischen Kreativ und den anderen Modi lässt sich eine Welt später nicht mehr umstellen.",
+        "en": "A world cannot be switched between creative and the other modes later."
+      }
+    },
+    {
+      "key": "SEASON",
+      "group": {
+        "de": "Welt",
+        "en": "World"
+      },
+      "label": {
+        "de": "Jahreszeit-Event",
+        "en": "Seasonal event"
+      },
+      "type": "select",
+      "default": "",
+      "options": [
+        {
+          "value": "",
+          "label": {
+            "de": "Nach Datum (Standard)",
+            "en": "By date (default)"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Ostern",
+            "en": "Easter"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Halloween",
+            "en": "Halloween"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Weihnachten",
+            "en": "Christmas"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "Valentinstag",
+            "en": "Valentine"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "de": "Jubiläum",
+            "en": "Anniversary"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "de": "Kirschblüte",
+            "en": "Cherry blossom"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "de": "Mondneujahr",
+            "en": "Lunar new year"
+          }
+        }
+      ]
+    },
+    {
+      "key": "ALLCONTENT",
+      "group": {
+        "de": "Welt",
+        "en": "World"
+      },
+      "label": {
+        "de": "Alle Inhaltspakete aktivieren",
+        "en": "Activate all content bundles"
+      },
+      "type": "bool",
+      "default": false,
+      "hint": {
+        "de": "Schaltet neue Inhalte aus Updates in bestehenden Welten frei. Lässt sich nicht rückgängig machen.",
+        "en": "Unlocks new content from updates in existing worlds. Cannot be undone."
+      }
+    }
+  ],
+  "capture": [
+    {
+      "key": "gameid",
+      "regex": "[Gg]ame ?[Ii][Dd]\\W*(?<value>[A-Za-z0-9]{15,40})",
+      "label": {
+        "de": "Spiel-ID",
+        "en": "Game ID"
+      }
+    },
+    {
+      "key": "gameid",
+      "file": "GameID.txt",
+      "regex": "(?<value>[A-Za-z0-9]{15,40})",
+      "label": {
+        "de": "Spiel-ID",
+        "en": "Game ID"
+      }
+    },
+    {
+      "key": "gameid",
+      "file": "DedicatedServer/GameID.txt",
+      "regex": "(?<value>[A-Za-z0-9]{15,40})",
+      "label": {
+        "de": "Spiel-ID",
+        "en": "Game ID"
+      }
+    }
+  ],
+  "join": {
+    "modes": [
+      {
+        "if": "SET.DIRECT",
+        "title": {
+          "de": "IP und Port",
+          "en": "IP and port"
+        },
+        "show": [
+          "address"
+        ],
+        "port": "game",
+        "hint": {
+          "de": "Im Spiel unter „Beitreten“ die Adresse und den Port eingeben.",
+          "en": "Enter the address and port under \"Join\" in game."
+        }
+      },
+      {
+        "title": {
+          "de": "Spiel-ID",
+          "en": "Game ID"
+        },
+        "show": [
+          "capture:gameid"
+        ],
+        "hint": {
+          "de": "Im Spiel unter „Beitreten“ die Spiel-ID eingeben.",
+          "en": "Enter the game ID under \"Join\" in game."
+        }
+      }
+    ]
+  },
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 60
+  },
+  "backup": {
+    "include": [
+      "DedicatedServer"
+    ]
+  },
+  "ready": "Started session with info",
+  "players": {
+    "join": "^\\[userid:(?<id>.+?)\\] player (?<name>.+?) connected.*$",
+    "leave": "^Disconnected from userid:(?<id>.+?) with reason .+?$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "reset": {
+    "paths": [
+      "DedicatedServer/worlds"
+    ],
+    "hint": {
+      "de": "Löscht alle Welten. Spielerfiguren liegen beim Spieler und bleiben.",
+      "en": "Deletes all worlds. Player characters are stored with the players and stay."
+    }
+  },
+  "image": {
+    "steam": 1621690
+  }
+}

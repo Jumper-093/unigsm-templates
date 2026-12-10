@@ -1,0 +1,1211 @@
+{
+  "id": "abioticfactor",
+  "name": "Abiotic Factor",
+  "folder": "Abiotic Factor",
+  "category": "Survival",
+  "status": "test",
+  "version": 1,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-09",
+      "changes": [
+        {
+          "de": "Erste Version (aus AMP-Vorlage übernommen und geprüft)",
+          "en": "First version (taken from the AMP template and checked)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2857200
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "AbioticFactor/Binaries/Win64/AbioticFactorServer-Win64-Shipping.exe"
+    },
+    "args": [
+      "AbioticFactor",
+      "-stdout",
+      "-FullStdOutLogOutput",
+      "-useperfthreads",
+      "-NoAsyncLoadingThread",
+      "-Port={{PORT.game}}",
+      "-QueryPort={{PORT.query}}",
+      "-SteamServerName={{NAME}}",
+      "-SandboxIniPath=Config/WindowsServer/SandboxSettings.ini",
+      "-WorldSaveName={{SET.WORLD}}",
+      "-MaxServerPlayers={{SET.MAXPLAYERS}}",
+      {
+        "if": "SET.PASSWORD",
+        "args": [
+          "-ServerPassword={{SET.PASSWORD}}"
+        ]
+      },
+      {
+        "if": "SET.ADMINPASSWORD",
+        "args": [
+          "-AdminPassword={{SET.ADMINPASSWORD}}"
+        ]
+      },
+      {
+        "if": "SET.PLATFORM",
+        "args": [
+          "-PlatformLimited={{SET.PLATFORM}}"
+        ]
+      },
+      {
+        "if": "SET.MODS",
+        "args": [
+          "-Mods={{SET.MODS}}"
+        ]
+      },
+      {
+        "if": "SET.MODIOTOKEN",
+        "args": [
+          "-ModioToken={{SET.MODIOTOKEN}}"
+        ]
+      }
+    ],
+    "env": {
+      "SteamAppId": "427410"
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "query",
+      "label": {
+        "de": "Steam-Abfrage",
+        "en": "Steam query"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "WORLD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Name des Spielstands",
+        "en": "Save name"
+      },
+      "type": "text",
+      "default": "Cascade",
+      "required": true,
+      "pattern": "^[A-Za-z0-9_-]{1,40}$",
+      "hint": {
+        "de": "Ein neuer Name legt eine neue Welt an, die alte bleibt gespeichert.",
+        "en": "A new name creates a new world, the old one stays saved."
+      }
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Passwort (leer = keins)",
+        "en": "Password (empty = none)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "ADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin-Passwort",
+        "en": "Admin password"
+      },
+      "type": "password",
+      "hint": {
+        "de": "Mit diesem Passwort wird man im Spiel Admin. Leer = aus.",
+        "en": "With this password you become admin in game. Empty = off."
+      }
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 6,
+      "min": 1,
+      "max": 32
+    },
+    {
+      "key": "PLATFORM",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Crossplay",
+        "en": "Crossplay"
+      },
+      "type": "select",
+      "default": "",
+      "options": [
+        {
+          "value": "",
+          "label": {
+            "de": "An (alle Plattformen)",
+            "en": "On (all platforms)"
+          }
+        },
+        {
+          "value": "PC",
+          "label": {
+            "de": "Nur PC",
+            "en": "PC only"
+          }
+        },
+        {
+          "value": "Playstation",
+          "label": {
+            "de": "Nur PlayStation",
+            "en": "PlayStation only"
+          }
+        },
+        {
+          "value": "Xbox",
+          "label": {
+            "de": "Nur Xbox",
+            "en": "Xbox only"
+          }
+        }
+      ]
+    },
+    {
+      "key": "MODS",
+      "group": {
+        "de": "Mods (mod.io)",
+        "en": "Mods (mod.io)"
+      },
+      "label": {
+        "de": "Mods (mod.io-IDs)",
+        "en": "Mods (mod.io IDs)"
+      },
+      "type": "text",
+      "maxLength": 2000,
+      "pattern": "^[0-9;]*$",
+      "hint": {
+        "de": "IDs mit Semikolon getrennt, z. B. 6472275;6472552. Die ID steht auf mod.io bei der Mod. Der Server lädt die Mods selbst.",
+        "en": "IDs separated by semicolons, e.g. 6472275;6472552. The ID is shown on mod.io next to the mod. The server downloads the mods itself."
+      }
+    },
+    {
+      "key": "MODIOTOKEN",
+      "group": {
+        "de": "Mods (mod.io)",
+        "en": "Mods (mod.io)"
+      },
+      "label": {
+        "de": "mod.io-Zugangsschlüssel",
+        "en": "mod.io access token"
+      },
+      "type": "password",
+      "maxLength": 4096,
+      "hint": {
+        "de": "Eigenen Schlüssel auf mod.io unter Konto → Zugang erstellen und hier eintragen. Ohne ihn lädt der Server keine Mods.",
+        "en": "Create your own token on mod.io under Account → Access and enter it here. Without it the server cannot download mods."
+      }
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "AbioticFactor/Saved/Config/WindowsServer/SandboxSettings.ini",
+      "format": "ini",
+      "create": "[SandboxSettings]\nGameDifficulty=1\nHardcoreMode=False\nLootRespawnEnabled=False\nPowerSocketsOffAtNight=True\nDayNightCycleState=0\nDayNightCycleSpeedMultiplier=1.0\nWeatherFrequency=3\nSinkRefillRate=1.0\nFoodSpoilSpeedMultiplier=1.0\nRefrigerationEffectivenessMultiplier=1.0\nEnemySpawnRate=1.0\nEnemyHealthMultiplier=1.0\nEnemyPlayerDamageMultiplier=1.0\nEnemyDeployableDamageMultiplier=1.0\nDamageToAlliesMultiplier=0.5\nHungerSpeedMultiplier=1.0\nThirstSpeedMultiplier=1.0\nFatigueSpeedMultiplier=1.0\nContinenceSpeedMultiplier=1.0\nDetectionSpeedMultiplier=1.0\nBonusPerkPoints=0\nPlayerXPGainMultiplier=1.0\nItemStackSizeMultiplier=1.0\nItemWeightMultiplier=1.0\nItemDurabilityMultiplier=1.0\nDurabilityLossOnDeathMultiplier=0.1\nShowDeathMessages=True\nAllowRecipeSharing=True\nAllowPagers=True\nAllowTransmog=True\nDisableResearchMinigame=False\nDeathPenalties=1\nFirstTimeStartingWeapon=0\nHostAccessPlayerCorpses=True\nStorageByTag=True\nStructuralSupportLimit=5\nAllowCharacterReset=True\nBridgeSupports=2\nHomeWorlds=True\nInvisibleRadiation=False\nBaseInventorySize=12\nTaintedSinkWater=False\nRadiationDealsDamage=False\nPlayerFurnitureDestruction=False\nAllowIronMode=True\nEnemyAccuracy=2\nApocalypticAbilities=False\nMaximizeEnemySpawns=False\nAllowLocalOnlyMods=True\n",
+      "title": {
+        "de": "Spielregeln",
+        "en": "Sandbox rules"
+      },
+      "values": {},
+      "docs": {
+        "SandboxSettings/GameDifficulty": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Schwierigkeit",
+            "en": "Difficulty Level"
+          },
+          "desc": {
+            "de": "Gilt beim Anlegen einer neuen Welt für alle Werte, die nicht einzeln geändert wurden.",
+            "en": "When creating a new world save, sets (for all players) how many enemies may be present in some areas, how aggressive they are, and how fast they react in combat. Overridden to Apocalyptic if Hardcore Mode is enabled"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Schwer",
+                "en": "Hard"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Apokalyptisch",
+                "en": "Apocalyptic"
+              }
+            }
+          ]
+        },
+        "SandboxSettings/HardcoreMode": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Hardcore",
+            "en": "Enable Hardcore Mode"
+          },
+          "desc": {
+            "de": "Figuren haben nur ein Leben, die Schwierigkeit lässt sich nicht mehr ändern.",
+            "en": "If set, characters only have one life and difficulty is forced to Apocalyptic"
+          }
+        },
+        "SandboxSettings/LootRespawnEnabled": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Beute erscheint neu",
+            "en": "Enable Loot Respawn"
+          },
+          "desc": {
+            "de": "Rohstoffe (außer Möbeln) erscheinen mit der Zeit wieder.",
+            "en": "If set, resources (other than furniture) will spontaneously respawn around the Facility. Good for public servers, but can cause objects to intersect or float, and will make some resource gathering very unbalanced"
+          }
+        },
+        "SandboxSettings/PowerSocketsOffAtNight": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Strom nachts aus",
+            "en": "Shut Off Power Sockets At Night"
+          },
+          "desc": {
+            "de": "Steckdosen in der Anlage sind nachts ohne Strom.",
+            "en": "If set, power in the Facility will be shut off at night, including power sockets. Disabling this setting will make the game easier as things like Batteries will not be required. Disabling may also be required if the Day-Night Cycle State is set to 'Always night'"
+          }
+        },
+        "SandboxSettings/DayNightCycleState": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Tag und Nacht",
+            "en": "Day-Night Cycle State"
+          },
+          "desc": {
+            "de": "Normaler Wechsel, immer Tag oder immer Nacht.",
+            "en": "Sets whether to disable the day-night cycle. If 'Always day' or 'Always night', time will pass as normal, but there will be no day-night transition. Change from 'Normal' at your own risk, as that may affect things that can only happen during day or night"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Immer Tag",
+                "en": "Always day"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Immer Nacht",
+                "en": "Always night"
+              }
+            }
+          ]
+        },
+        "SandboxSettings/DayNightCycleSpeedMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Tempo Tag und Nacht",
+            "en": "Day-Night Cycle Speed Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell Tag und Nacht wechseln.",
+            "en": "Sets the speed multiplier for the day-night cycle. Higher will make clock time pass faster. This will NOT affect the speed of other cooldowns, respawn times, and so on"
+          }
+        },
+        "SandboxSettings/WeatherFrequency": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Wetter-Ereignisse",
+            "en": "Weather Frequency"
+          },
+          "desc": {
+            "de": "Wie oft Wetter-Ereignisse auftreten.",
+            "en": "Sets how often weather events are triggered. Even frequent weather still requires the correct progression to trigger, however"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "Nie",
+                "en": "Never"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Selten",
+                "en": "Infrequent"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "de": "Häufig",
+                "en": "Frequent"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "de": "Täglich",
+                "en": "Daily"
+              }
+            }
+          ]
+        },
+        "SandboxSettings/SinkRefillRate": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Nachfüllen von Waschbecken",
+            "en": "Sink Refill Rate"
+          },
+          "desc": {
+            "de": "Wie schnell sich Waschbecken von selbst füllen.",
+            "en": "Sets how quickly sinks will passively refill over time. Higher will mean sinks refill more quickly, and a lower value will make them refill more slowly. 0 = disable sink refill, making the game much more challenging"
+          }
+        },
+        "SandboxSettings/FoodSpoilSpeedMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Verderben von Essen",
+            "en": "Food Spoil Speed Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell Essen verdirbt.",
+            "en": "Sets how fast food spoils. By default, most food will eventually decay and turn into rotten food. Higher will mean faster decay, lower means slower. 0 = decay disabled"
+          }
+        },
+        "SandboxSettings/RefrigerationEffectivenessMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Wirkung von Kühlschränken",
+            "en": "Refrigeration Effectiveness Multiplier"
+          },
+          "desc": {
+            "de": "Wie gut Kühlschränke das Verderben bremsen.",
+            "en": "Sets how effective it is to refrigerate items. Also affects how effective hot items maintain their heat if they prefer staying warm and are kept in a warm location"
+          }
+        },
+        "SandboxSettings/EnemySpawnRate": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Häufigkeit von Gegnern",
+            "en": "Enemy Spawn Rate"
+          },
+          "desc": {
+            "de": "Wie oft Gegner neu erscheinen.",
+            "en": "Sets how frequently enemies respawn. Lower will increase enemy respawn timers, higher will cause enemies to respawn more quickly than normal. Minimum 0.5"
+          }
+        },
+        "SandboxSettings/EnemyHealthMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Leben der Gegner",
+            "en": "Enemy Health Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für die Lebenspunkte der Gegner.",
+            "en": "Sets the multiplier for enemy health. Lower will make enemies easier to kill, higher will mean enemies will take more damage to kill. Minimum 0.75"
+          }
+        },
+        "SandboxSettings/EnemyPlayerDamageMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Schaden an Spielern",
+            "en": "Enemy Player Damage Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für den Schaden, den Gegner Spielern zufügen.",
+            "en": "Sets how damaging enemies are, as a multiplier of their damage. Default value is tuned for a fair and balanced experience. Lower will make survivability easier, higher will make combat more challenging and enemies more lethal. Minimum 0.25"
+          }
+        },
+        "SandboxSettings/EnemyDeployableDamageMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Schaden an Aufbauten",
+            "en": "Enemy Deployable Damage Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für den Schaden, den Gegner an Möbeln und Aufbauten anrichten.",
+            "en": "Sets how much damage enemies do to deployables, as a multiplier of their damage. Lower will make bases more resistant to enemy attacks. Minimum 0.1"
+          }
+        },
+        "SandboxSettings/DamageToAlliesMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Schaden an Mitspielern",
+            "en": "Damage To Allies Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für Schaden zwischen Spielern (Standard 0,5).",
+            "en": "Sets how much damage players do to other players, as a proportion of normal damage. To allow players to engage in PvP combat, set to 1.0 (100%) or higher"
+          }
+        },
+        "SandboxSettings/HungerSpeedMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Hunger",
+            "en": "Hunger Speed Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell der Hunger steigt.",
+            "en": "Sets the multiplier for how fast Hunger increases. Higher will mean players need to eat more often"
+          }
+        },
+        "SandboxSettings/ThirstSpeedMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Durst",
+            "en": "Thirst Speed Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell der Durst steigt.",
+            "en": "Sets the multiplier for how fast Thirst increases. Higher will mean players need to drink more often"
+          }
+        },
+        "SandboxSettings/FatigueSpeedMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Müdigkeit",
+            "en": "Fatigue Speed Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell die Müdigkeit steigt.",
+            "en": "Sets the multiplier for how fast Fatigue increases. Higher will mean players get sleepier more quickly"
+          }
+        },
+        "SandboxSettings/ContinenceSpeedMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Blase",
+            "en": "Continence Speed Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell man auf die Toilette muss.",
+            "en": "Sets the multiplier for how fast Continence drains. Higher will mean players have to use the toilet more often"
+          }
+        },
+        "SandboxSettings/DetectionSpeedMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Entdecken durch Gegner",
+            "en": "Detection Speed Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell Gegner Spieler bemerken.",
+            "en": "Sets how fast enemies detect players. Above 1 will mean enemies will detect players faster than normal. Minimum 0.1"
+          }
+        },
+        "SandboxSettings/BonusPerkPoints": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Zusätzliche Perk-Punkte",
+            "en": "Bonus Perk Points"
+          },
+          "desc": {
+            "de": "Perk-Punkte zusätzlich zu denen aus der Charaktererstellung.",
+            "en": "Determines how many additional perk points are available on top of the points given by each selected job"
+          }
+        },
+        "SandboxSettings/PlayerXPGainMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Erfahrung",
+            "en": "Player XP Gain Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für gesammelte Erfahrung.",
+            "en": "Sets the multiplier for how fast XP is gained by players. Above 1 will mean XP is gained at a higher rate, below 1 will mean XP is gained slower. 0 = disable ability to level up skills"
+          }
+        },
+        "SandboxSettings/ItemStackSizeMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Stapelgröße",
+            "en": "Item Stack Size Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für die Stapelgröße von Gegenständen.",
+            "en": "Sets the multiplier for how many times items can be stacked in an inventory slot. For example, 2 = double stack height. Non-stackable items are excluded"
+          }
+        },
+        "SandboxSettings/ItemWeightMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Gewicht",
+            "en": "Item Weight Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für das Gewicht von Gegenständen.",
+            "en": "Sets the multiplier affecting how heavy items are in a player's inventory. For example, 2 = twice as heavy. For items to be lighter, set this value lower than 1"
+          }
+        },
+        "SandboxSettings/ItemDurabilityMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Haltbarkeit",
+            "en": "Item Durability Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für die Haltbarkeit von Gegenständen.",
+            "en": "Sets the multiplier for item durability. For example, 2 = double durability. To break items faster, set this value below 1"
+          }
+        },
+        "SandboxSettings/DurabilityLossOnDeathMultiplier": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Verschleiß beim Tod",
+            "en": "Durability Loss On Death Multiplier"
+          },
+          "desc": {
+            "de": "Anteil der Haltbarkeit, den Ausrüstung beim Tod verliert.",
+            "en": "Sets how much durability is lost on weapons and items in a player's inventory when respawning"
+          }
+        },
+        "SandboxSettings/ShowDeathMessages": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Todesmeldungen",
+            "en": "Show Death Messages"
+          },
+          "desc": {
+            "de": "Spieler sehen, wenn jemand stirbt.",
+            "en": "If sets, players will be notified when someone is killed by something"
+          }
+        },
+        "SandboxSettings/AllowRecipeSharing": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Rezepte teilen",
+            "en": "Allow Recipe Sharing"
+          },
+          "desc": {
+            "de": "Spieler dürfen Rezepte miteinander teilen.",
+            "en": "If set, players will be able to share item recipes with other players"
+          }
+        },
+        "SandboxSettings/AllowPagers": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Pager erlauben",
+            "en": "Allow Pagers"
+          },
+          "desc": {
+            "de": "Pager im Inventar und im Emote-Rad nutzbar.",
+            "en": "If set, Pagers will be usable in inventory and via the emote wheel. Disabling this setting will make it harder to find other players"
+          }
+        },
+        "SandboxSettings/AllowTransmog": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Aussehen ändern (Transmog)",
+            "en": "Allow Transmog"
+          },
+          "desc": {
+            "de": "Rüstung darf wie andere Rüstung aussehen.",
+            "en": "If set, players can transmogrify their armour to look like other pieces of armour using a certain piece of base equipment"
+          }
+        },
+        "SandboxSettings/DisableResearchMinigame": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Forschungs-Minispiel aus",
+            "en": "Disable Research Minigames"
+          },
+          "desc": {
+            "de": "Forschung ohne Minispiel.",
+            "en": "If set, the Research Minigames will be removed when unlocking new recipes and simply unlock the recipe right away"
+          }
+        },
+        "SandboxSettings/DeathPenalties": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Strafe beim Tod",
+            "en": "Death Penalties"
+          },
+          "desc": {
+            "de": "Was ein Spieler beim Tod behält.",
+            "en": "Sets what penalties a player receives for respawning after death (or by using the Unstick option)"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Alles behalten",
+                "en": "Keep all items"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Ausrüstung und Schnellleiste behalten (Standard)",
+                "en": "Keep equipped items & hotbar (default)"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Nur Schnellleiste behalten",
+                "en": "Keep hotbar only"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Alles verlieren",
+                "en": "Keep equipped items only"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "de": "Lose all items including hotbar",
+                "en": "Lose all items including hotbar"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "de": "All items are destroyed",
+                "en": "All items are destroyed"
+              }
+            }
+          ]
+        },
+        "SandboxSettings/FirstTimeStartingWeapon": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Startwaffe",
+            "en": "First Time Starting Weapon"
+          },
+          "desc": {
+            "de": "Waffe beim ersten Betreten der Welt.",
+            "en": "Sets the weapon players receive when spawning for the first time, in addition to starting items from their selected Job"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Keine (Standard)",
+                "en": "None (default)"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Shiv",
+                "en": "Shiv"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Desk leg",
+                "en": "Desk leg"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Kitchen knife",
+                "en": "Kitchen knife"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "de": "Starter baton",
+                "en": "Starter baton"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "de": "Pipe club",
+                "en": "Pipe club"
+              }
+            },
+            {
+              "value": "6",
+              "label": {
+                "de": "Random",
+                "en": "Random"
+              }
+            }
+          ]
+        },
+        "SandboxSettings/HostAccessPlayerCorpses": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Zugriff auf Todestaschen",
+            "en": "Allow Death Bag Inventory Access"
+          },
+          "desc": {
+            "de": "Der Gastgeber darf in die Taschen gestorbener Spieler schauen.",
+            "en": "If set, the host will be able to access the inventory items found in Death Bags, which are typically dropped by players on death"
+          }
+        },
+        "SandboxSettings/StorageByTag": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Behälter nach Art",
+            "en": "Restrict Containers"
+          },
+          "desc": {
+            "de": "Behälter nehmen nur passende Gegenstände auf.",
+            "en": "If set, containers will be restricted by item type"
+          }
+        },
+        "SandboxSettings/StructuralSupportLimit": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Traglast von Aufbauten",
+            "en": "Structural Support Limit"
+          },
+          "desc": {
+            "de": "Wie viel auf andere Möbel und Aufbauten gestellt werden darf.",
+            "en": "Sets the limit on how much furniture and other deployables can be stacked. 0 = disabled"
+          }
+        },
+        "SandboxSettings/AllowCharacterReset": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Figur zurücksetzen",
+            "en": "Allow Character Reset"
+          },
+          "desc": {
+            "de": "Spieler dürfen ihre Figur zurücksetzen.",
+            "en": "If set, allows players to reset their jobs, skills, and traits later in the game. Disabling removes the ability for scientists to change their mind"
+          }
+        },
+        "SandboxSettings/BridgeSupports": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Stützen für Brücken",
+            "en": "Bridge Supports Level"
+          },
+          "desc": {
+            "de": "Wie viele Stützen eine Brücke braucht.",
+            "en": "Bridges require two supports by default. When lowered, bridges will work with less or 0 additional support (besides the initial location the bridge is placed)"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Keine Stütze nötig",
+                "en": "No support required"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Eine Stütze nötig",
+                "en": "One support required"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Zwei Stützen nötig (Standard)",
+                "en": "Two supports required (default)"
+              }
+            }
+          ]
+        },
+        "SandboxSettings/HomeWorlds": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Heimatwelten",
+            "en": "Allow Home Worlds"
+          },
+          "desc": {
+            "de": "Heimatwelten dürfen genutzt werden.",
+            "en": "If set, Home Worlds can be used in the world. If disabled, access (for all scientists) to Home World portal worlds will be restricted. This includes free or DLC Home Worlds, such as Torii"
+          }
+        },
+        "SandboxSettings/InvisibleRadiation": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Unsichtbare Strahlung",
+            "en": "Enable Invisible Radiation"
+          },
+          "desc": {
+            "de": "Strahlung ist nicht sichtbar.",
+            "en": "If set, radiation will not show any screen effect, requiring Geiger Counters to track radiation"
+          }
+        },
+        "SandboxSettings/BaseInventorySize": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Inventar ohne Rucksack",
+            "en": "Base Inventory Size"
+          },
+          "desc": {
+            "de": "Plätze im Inventar ohne Rucksack.",
+            "en": "Sets the default inventory size when no backpack is equipped"
+          }
+        },
+        "SandboxSettings/TaintedSinkWater": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Verunreinigtes Wasser",
+            "en": "Enable Tainted Sink Water"
+          },
+          "desc": {
+            "de": "Wasser aus Waschbecken und Ähnlichem ist verunreinigt.",
+            "en": "If set, sink (or similar) drinkable water sources will instead be tainted water"
+          }
+        },
+        "SandboxSettings/RadiationDealsDamage": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Strahlung verursacht Schaden",
+            "en": "Radiation Deals Damage"
+          },
+          "desc": {
+            "de": "Strahlung schadet direkt.",
+            "en": "If set, radiation will actively deal damage to health"
+          }
+        },
+        "SandboxSettings/PlayerFurnitureDestruction": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Spieler zerstören Möbel",
+            "en": "Enable Player Furniture Destruction"
+          },
+          "desc": {
+            "de": "Spieler dürfen Möbel anderer zerstören.",
+            "en": "If set, player-built furniture will be destroyed when it reaches zero durability"
+          }
+        },
+        "SandboxSettings/AllowIronMode": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Eisen-Modus erlauben",
+            "en": "Allow Iron Mode"
+          },
+          "desc": {
+            "de": "Zusätzliche Einschränkungen für Spieler, die den Eisen-Modus wählen.",
+            "en": "If set, enables Iron Mode (additional restrictions when Hardcore is enabled). Requires Hardcore Mode to be enabled to take effect"
+          }
+        },
+        "SandboxSettings/EnemyAccuracy": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Treffsicherheit der Gegner",
+            "en": "Enemy Accuracy Level"
+          },
+          "desc": {
+            "de": "Wie genau Gegner zielen.",
+            "en": "Determines how accurate enemies are, on average"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Erbärmlich",
+                "en": "Pathetic"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Niedrig",
+                "en": "Low"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Standard",
+                "en": "Default"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Hoch",
+                "en": "High"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "de": "Präzise",
+                "en": "Precise"
+              }
+            }
+          ]
+        },
+        "SandboxSettings/ApocalypticAbilities": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Apokalyptische Fähigkeiten",
+            "en": "Apocalyptic Abilities"
+          },
+          "desc": {
+            "de": "Alle Gegner nutzen ihre stärksten Fähigkeiten.",
+            "en": "If set, all enemies can use their apocalyptic abilities even if Apocalyptic difficulty is not enabled"
+          }
+        },
+        "SandboxSettings/MaximizeEnemySpawns": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Maximale Gegner",
+            "en": "Maximize Enemy Spawns"
+          },
+          "desc": {
+            "de": "Alle Spawnpunkte für Gegner sind aktiv.",
+            "en": "If set, all enemy spawn points will be enabled, regardless of the difficulty setting or how many players are in the world"
+          }
+        },
+        "SandboxSettings/AllowLocalOnlyMods": {
+          "group": {
+            "de": "Spielregeln",
+            "en": "Sandbox"
+          },
+          "label": {
+            "de": "Eigene Mods der Spieler",
+            "en": "Allow Local Only Mods"
+          },
+          "desc": {
+            "de": "Spieler dürfen mit eigenen, nur lokalen Mods beitreten.",
+            "en": "If set, players can join with their own local-only cosmetic mods enabled"
+          }
+        }
+      }
+    }
+  ],
+  "memory": {
+    "default": 8192,
+    "min": 4096
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 60
+  },
+  "backup": {
+    "include": [
+      "AbioticFactor/Saved"
+    ]
+  },
+  "ready": "Session creation completed",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.]+:\\d+\\]\\[[\\d ]+\\]LogAbiotic: Display: CHAT LOG: (?<name>.*?) has entered the facility\\.$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.]+:\\d+\\]\\[[\\d ]+\\]LogAbiotic: Display: CHAT LOG: (?<name>.*?) has exited the facility\\.$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "reset": {
+    "paths": [
+      "AbioticFactor/Saved/SaveGames/Server/Worlds"
+    ],
+    "hint": {
+      "de": "Löscht alle Welten und Spielerfortschritte auf dem Server. Spielregeln bleiben.",
+      "en": "Deletes all worlds and player progress on the server. Sandbox rules stay."
+    }
+  },
+  "image": {
+    "steam": 427410
+  }
+}

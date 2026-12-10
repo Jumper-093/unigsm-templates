@@ -1,0 +1,1520 @@
+{
+  "id": "icarus",
+  "name": "Icarus",
+  "folder": "Icarus",
+  "category": "Survival",
+  "status": "test",
+  "version": 1,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-09",
+      "changes": [
+        {
+          "de": "Erste Version (aus AMP-Vorlage übernommen und geprüft)",
+          "en": "First version (taken from the AMP template and checked)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2089300
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Icarus/Binaries/Win64/IcarusServer-Win64-Shipping.exe"
+    },
+    "args": [
+      "Icarus",
+      "-Port={{PORT.game}}",
+      "-QueryPort={{PORT.query}}",
+      "-SteamServerName={{NAME}}",
+      "-log=Icarus.log"
+    ],
+    "env": {
+      "SteamAppId": "1149460"
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "udp",
+      "default": 17777
+    },
+    {
+      "key": "query",
+      "label": {
+        "de": "Steam-Abfrage",
+        "en": "Steam query"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Passwort (leer = keins)",
+        "en": "Password (empty = none)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "ADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin-Passwort",
+        "en": "Admin password"
+      },
+      "type": "password",
+      "hint": {
+        "de": "Im Spiel mit /AdminLogin <Passwort> zum Admin werden.",
+        "en": "Become admin in game with /AdminLogin <password>."
+      }
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 8
+    },
+    {
+      "key": "STARTUP",
+      "group": {
+        "de": "Prospekt",
+        "en": "Prospect"
+      },
+      "label": {
+        "de": "Beim Start",
+        "en": "On start"
+      },
+      "type": "select",
+      "default": "resume",
+      "options": [
+        {
+          "value": "lobby",
+          "label": {
+            "de": "In der Lobby warten",
+            "en": "Wait in lobby"
+          }
+        },
+        {
+          "value": "resume",
+          "label": {
+            "de": "Letzten Prospekt fortsetzen",
+            "en": "Resume last prospect"
+          }
+        },
+        {
+          "value": "load",
+          "label": {
+            "de": "Prospekt mit Namen laden",
+            "en": "Load prospect by name"
+          }
+        },
+        {
+          "value": "create",
+          "label": {
+            "de": "Neuen Prospekt anlegen",
+            "en": "Create new prospect"
+          }
+        }
+      ],
+      "hint": {
+        "de": "„Neu anlegen“ legt bei jedem Start einen Prospekt an. Danach am besten auf „Fortsetzen“ umstellen.",
+        "en": "\"Create\" creates a prospect on every start. Afterwards better switch to \"Resume\"."
+      }
+    },
+    {
+      "key": "SAVENAME",
+      "group": {
+        "de": "Prospekt",
+        "en": "Prospect"
+      },
+      "label": {
+        "de": "Name des Prospekts",
+        "en": "Prospect name"
+      },
+      "type": "text",
+      "default": "UniGSM01",
+      "pattern": "^[A-Za-z0-9_-]{1,40}$",
+      "showIf": {
+        "key": "STARTUP",
+        "in": [
+          "load",
+          "create"
+        ]
+      }
+    },
+    {
+      "key": "PTYPE",
+      "group": {
+        "de": "Prospekt",
+        "en": "Prospect"
+      },
+      "label": {
+        "de": "Art des Prospekts",
+        "en": "Prospect type"
+      },
+      "type": "select",
+      "default": "Tier1_Forest_Recon_0",
+      "options": [
+        {
+          "value": "Tier4_Arctic_Stockpile",
+          "label": {
+            "de": "Olympus: ADVANCED ORDER",
+            "en": "Olympus: ADVANCED ORDER"
+          }
+        },
+        {
+          "value": "Tier1_Farming",
+          "label": {
+            "de": "Olympus: AGRICULTURE",
+            "en": "Olympus: AGRICULTURE"
+          }
+        },
+        {
+          "value": "Tier1_Forest_Stockpile",
+          "label": {
+            "de": "Olympus: AGRICULTURE (Forest Stockpile)",
+            "en": "Olympus: AGRICULTURE (Forest Stockpile)"
+          }
+        },
+        {
+          "value": "Tier1_Forest_Exploration_0",
+          "label": {
+            "de": "Olympus: ARGOS",
+            "en": "Olympus: ARGOS"
+          }
+        },
+        {
+          "value": "Tier4_Arctic_Expedition_0",
+          "label": {
+            "de": "Olympus: AVALANCHE",
+            "en": "Olympus: AVALANCHE"
+          }
+        },
+        {
+          "value": "Tier1_Forest_Recon_0",
+          "label": {
+            "de": "Olympus: BEACHHEAD (Standard)",
+            "en": "Olympus: BEACHHEAD (default)"
+          }
+        },
+        {
+          "value": "Tier3_RiverLands_Stockpile_2",
+          "label": {
+            "de": "Olympus: BIG SHOT",
+            "en": "Olympus: BIG SHOT"
+          }
+        },
+        {
+          "value": "Tier2_Glacier_Recovery_0",
+          "label": {
+            "de": "Olympus: BROKEN ARROW",
+            "en": "Olympus: BROKEN ARROW"
+          }
+        },
+        {
+          "value": "Tier4_Desert_Research_2",
+          "label": {
+            "de": "Olympus: CARAPACE",
+            "en": "Olympus: CARAPACE"
+          }
+        },
+        {
+          "value": "Tier4_Arctic_Extermination_0",
+          "label": {
+            "de": "Olympus: CLEAN UP",
+            "en": "Olympus: CLEAN UP"
+          }
+        },
+        {
+          "value": "Tier3_RiverLands_Survey_0",
+          "label": {
+            "de": "Olympus: CLUSTERED",
+            "en": "Olympus: CLUSTERED"
+          }
+        },
+        {
+          "value": "Tier4_Desert_Recovery",
+          "label": {
+            "de": "Olympus: CONCEALMENT",
+            "en": "Olympus: CONCEALMENT"
+          }
+        },
+        {
+          "value": "Tier5_Omni_Research_2",
+          "label": {
+            "de": "Olympus: CRYOGENIC",
+            "en": "Olympus: CRYOGENIC"
+          }
+        },
+        {
+          "value": "Tier2_Canyon_Scan_0",
+          "label": {
+            "de": "Olympus: DEATH RAY",
+            "en": "Olympus: DEATH RAY"
+          }
+        },
+        {
+          "value": "Tier2_Glacier_Extraction_0",
+          "label": {
+            "de": "Olympus: DEEP VEIN",
+            "en": "Olympus: DEEP VEIN"
+          }
+        },
+        {
+          "value": "Tier2_Canyon_Expedition_0",
+          "label": {
+            "de": "Olympus: DRY RUN",
+            "en": "Olympus: DRY RUN"
+          }
+        },
+        {
+          "value": "Tier4_Desert_Extermination_0",
+          "label": {
+            "de": "Olympus: DUST UP",
+            "en": "Olympus: DUST UP"
+          }
+        },
+        {
+          "value": "Tier3_RiverLands_Exploration_0",
+          "label": {
+            "de": "Olympus: EDELWEISS",
+            "en": "Olympus: EDELWEISS"
+          }
+        },
+        {
+          "value": "Tier4_Desert_Expedition_0",
+          "label": {
+            "de": "Olympus: EL CAMINO",
+            "en": "Olympus: EL CAMINO"
+          }
+        },
+        {
+          "value": "Tier2_Canyon_Recovery_0",
+          "label": {
+            "de": "Olympus: FIELD TEST",
+            "en": "Olympus: FIELD TEST"
+          }
+        },
+        {
+          "value": "Tier3_RiverLands_Delivery",
+          "label": {
+            "de": "Olympus: FIRE WALK",
+            "en": "Olympus: FIRE WALK"
+          }
+        },
+        {
+          "value": "Tier1_Forest_Defence",
+          "label": {
+            "de": "Olympus: FORSAKEN",
+            "en": "Olympus: FORSAKEN"
+          }
+        },
+        {
+          "value": "Tier1_Forest_Survey_0",
+          "label": {
+            "de": "Olympus: HEADSTONE",
+            "en": "Olympus: HEADSTONE"
+          }
+        },
+        {
+          "value": "Tier2_Glacier_Exploration_0",
+          "label": {
+            "de": "Olympus: HIGH WIRE",
+            "en": "Olympus: HIGH WIRE"
+          }
+        },
+        {
+          "value": "Tier1_Forest_Construction",
+          "label": {
+            "de": "Olympus: HOMESTEAD",
+            "en": "Olympus: HOMESTEAD"
+          }
+        },
+        {
+          "value": "Tier2_Glacier_Expedition_0",
+          "label": {
+            "de": "Olympus: ICESTORM",
+            "en": "Olympus: ICESTORM"
+          }
+        },
+        {
+          "value": "Tier3_RiverLands_Scan_0",
+          "label": {
+            "de": "Olympus: INCURSION",
+            "en": "Olympus: INCURSION"
+          }
+        },
+        {
+          "value": "Tier2_Glacier_Construction_0",
+          "label": {
+            "de": "Olympus: INFLUX",
+            "en": "Olympus: INFLUX"
+          }
+        },
+        {
+          "value": "Tier1_Forest_Extermination_0",
+          "label": {
+            "de": "Olympus: KILL LIST",
+            "en": "Olympus: KILL LIST"
+          }
+        },
+        {
+          "value": "Tier3_RiverLands_Construction",
+          "label": {
+            "de": "Olympus: LIFE LINE",
+            "en": "Olympus: LIFE LINE"
+          }
+        },
+        {
+          "value": "Tier1_Forest_Scan_0",
+          "label": {
+            "de": "Olympus: LIVEWIRE",
+            "en": "Olympus: LIVEWIRE"
+          }
+        },
+        {
+          "value": "Tier4_Desert_Extermination_2",
+          "label": {
+            "de": "Olympus: LOOSE ENDS",
+            "en": "Olympus: LOOSE ENDS"
+          }
+        },
+        {
+          "value": "Tier3_RiverLands_Extraction",
+          "label": {
+            "de": "Olympus: MERIDIAN",
+            "en": "Olympus: MERIDIAN"
+          }
+        },
+        {
+          "value": "Tier4_Desert_Survey",
+          "label": {
+            "de": "Olympus: MIGRATING SANDS",
+            "en": "Olympus: MIGRATING SANDS"
+          }
+        },
+        {
+          "value": "Tier5_Omni_Olympus",
+          "label": {
+            "de": "Olympus: NIGHTFALL",
+            "en": "Olympus: NIGHTFALL"
+          }
+        },
+        {
+          "value": "Tier4_Desert_Research_0",
+          "label": {
+            "de": "Olympus: NIGHTWATCH",
+            "en": "Olympus: NIGHTWATCH"
+          }
+        },
+        {
+          "value": "Tier4_Arctic_Extraction_0",
+          "label": {
+            "de": "Olympus: PAYDAY",
+            "en": "Olympus: PAYDAY"
+          }
+        },
+        {
+          "value": "Tier1_Forest_Range",
+          "label": {
+            "de": "Olympus: POTSHOT",
+            "en": "Olympus: POTSHOT"
+          }
+        },
+        {
+          "value": "Tier2_Canyon_Stockpile2",
+          "label": {
+            "de": "Olympus: PRESERVATION",
+            "en": "Olympus: PRESERVATION"
+          }
+        },
+        {
+          "value": "Tier4_Desert_Exploration_0",
+          "label": {
+            "de": "Olympus: PROMISED LAND",
+            "en": "Olympus: PROMISED LAND"
+          }
+        },
+        {
+          "value": "Tier2_Canyon_Construction_0",
+          "label": {
+            "de": "Olympus: PYRAMID",
+            "en": "Olympus: PYRAMID"
+          }
+        },
+        {
+          "value": "Tier3_RiverLands_Stockpile_0",
+          "label": {
+            "de": "Olympus: RAMP UP",
+            "en": "Olympus: RAMP UP"
+          }
+        },
+        {
+          "value": "Tier2_Glacier_Research_0",
+          "label": {
+            "de": "Olympus: RESURGENCE",
+            "en": "Olympus: RESURGENCE"
+          }
+        },
+        {
+          "value": "Tier2_Canyon_Exploration_0",
+          "label": {
+            "de": "Olympus: SANDBLAST",
+            "en": "Olympus: SANDBLAST"
+          }
+        },
+        {
+          "value": "Tier4_Desert_Construction_0",
+          "label": {
+            "de": "Olympus: SANDBOX",
+            "en": "Olympus: SANDBOX"
+          }
+        },
+        {
+          "value": "Tier2_Canyon_LongSurvey_0",
+          "label": {
+            "de": "Olympus: SANDY BRIDGES",
+            "en": "Olympus: SANDY BRIDGES"
+          }
+        },
+        {
+          "value": "Tier2_Glacier_Scan_0",
+          "label": {
+            "de": "Olympus: SEARCHLIGHT",
+            "en": "Olympus: SEARCHLIGHT"
+          }
+        },
+        {
+          "value": "Tier4_Desert_Scan_0",
+          "label": {
+            "de": "Olympus: SEVEN PILLARS",
+            "en": "Olympus: SEVEN PILLARS"
+          }
+        },
+        {
+          "value": "Tier4_Arctic_Scan_0",
+          "label": {
+            "de": "Olympus: SNOWBLIND",
+            "en": "Olympus: SNOWBLIND"
+          }
+        },
+        {
+          "value": "Tier4_Arctic_Recovery_0",
+          "label": {
+            "de": "Olympus: SNOWCRASH",
+            "en": "Olympus: SNOWCRASH"
+          }
+        },
+        {
+          "value": "Tier2_Canyon_Stockpile",
+          "label": {
+            "de": "Olympus: SOLID METAL",
+            "en": "Olympus: SOLID METAL"
+          }
+        },
+        {
+          "value": "Tier1_Forest_WS_Stockpile",
+          "label": {
+            "de": "Olympus: SPELUNKING",
+            "en": "Olympus: SPELUNKING"
+          }
+        },
+        {
+          "value": "Tier2_Canyon_Survey_0",
+          "label": {
+            "de": "Olympus: SPIRIT LEVEL",
+            "en": "Olympus: SPIRIT LEVEL"
+          }
+        },
+        {
+          "value": "Tier5_Omni_Exploration_0",
+          "label": {
+            "de": "Olympus: SPIRIT WALK",
+            "en": "Olympus: SPIRIT WALK"
+          }
+        },
+        {
+          "value": "Tier4_Arctic_Survey_0",
+          "label": {
+            "de": "Olympus: STATION TO STATION",
+            "en": "Olympus: STATION TO STATION"
+          }
+        },
+        {
+          "value": "Tier1_Forest_Research_0",
+          "label": {
+            "de": "Olympus: STRANGE HARVEST",
+            "en": "Olympus: STRANGE HARVEST"
+          }
+        },
+        {
+          "value": "Tier4_Arctic_Exploration_0",
+          "label": {
+            "de": "Olympus: TUNDRA",
+            "en": "Olympus: TUNDRA"
+          }
+        },
+        {
+          "value": "Tier5_Omni_Research",
+          "label": {
+            "de": "Olympus: UNEARTHED",
+            "en": "Olympus: UNEARTHED"
+          }
+        },
+        {
+          "value": "Tier3_RiverLands_Research_0",
+          "label": {
+            "de": "Olympus: UPLIFT",
+            "en": "Olympus: UPLIFT"
+          }
+        },
+        {
+          "value": "Tier5_Omni_Recovery",
+          "label": {
+            "de": "Olympus: VOYAGER",
+            "en": "Olympus: VOYAGER"
+          }
+        },
+        {
+          "value": "Tier3_RiverLands_Expedition_0",
+          "label": {
+            "de": "Olympus: WATERFALL",
+            "en": "Olympus: WATERFALL"
+          }
+        },
+        {
+          "value": "Tier3_RiverLands_Extermination_0",
+          "label": {
+            "de": "Olympus: WET WORK",
+            "en": "Olympus: WET WORK"
+          }
+        },
+        {
+          "value": "STYX_D_Research_2",
+          "label": {
+            "de": "Styx: ABYSS",
+            "en": "Styx: ABYSS"
+          }
+        },
+        {
+          "value": "STYX_B_Exploration",
+          "label": {
+            "de": "Styx: ADAGIO",
+            "en": "Styx: ADAGIO"
+          }
+        },
+        {
+          "value": "STYX_C_Construction",
+          "label": {
+            "de": "Styx: ALCAZAR",
+            "en": "Styx: ALCAZAR"
+          }
+        },
+        {
+          "value": "STYX_C_Extermination2",
+          "label": {
+            "de": "Styx: AUGMENTATION",
+            "en": "Styx: AUGMENTATION"
+          }
+        },
+        {
+          "value": "STYX_C_Extermination",
+          "label": {
+            "de": "Styx: BALLISTIC",
+            "en": "Styx: BALLISTIC"
+          }
+        },
+        {
+          "value": "STYX_D_Exploration",
+          "label": {
+            "de": "Styx: CAVALCADE",
+            "en": "Styx: CAVALCADE"
+          }
+        },
+        {
+          "value": "STYX_E_Survey",
+          "label": {
+            "de": "Styx: CRESCENDO",
+            "en": "Styx: CRESCENDO"
+          }
+        },
+        {
+          "value": "STYX_E_Exploration",
+          "label": {
+            "de": "Styx: DUST",
+            "en": "Styx: DUST"
+          }
+        },
+        {
+          "value": "STYX_B_Extermination2",
+          "label": {
+            "de": "Styx: ENCROACHMENT",
+            "en": "Styx: ENCROACHMENT"
+          }
+        },
+        {
+          "value": "STYX_E_Research",
+          "label": {
+            "de": "Styx: FLATLINE",
+            "en": "Styx: FLATLINE"
+          }
+        },
+        {
+          "value": "STYX_D_Research",
+          "label": {
+            "de": "Styx: GOSSAMER",
+            "en": "Styx: GOSSAMER"
+          }
+        },
+        {
+          "value": "STYX_B_Extermination",
+          "label": {
+            "de": "Styx: HALCYON",
+            "en": "Styx: HALCYON"
+          }
+        },
+        {
+          "value": "STYX_A_Exploration",
+          "label": {
+            "de": "Styx: HEADLONG",
+            "en": "Styx: HEADLONG"
+          }
+        },
+        {
+          "value": "STYX_A_Construction",
+          "label": {
+            "de": "Styx: HIGHRISE",
+            "en": "Styx: HIGHRISE"
+          }
+        },
+        {
+          "value": "STYX_A_Extermination",
+          "label": {
+            "de": "Styx: HUSK",
+            "en": "Styx: HUSK"
+          }
+        },
+        {
+          "value": "STYX_B_Research",
+          "label": {
+            "de": "Styx: IRONCLAD",
+            "en": "Styx: IRONCLAD"
+          }
+        },
+        {
+          "value": "STYX_C_Exploration",
+          "label": {
+            "de": "Styx: KISMET",
+            "en": "Styx: KISMET"
+          }
+        },
+        {
+          "value": "STYX_D_Extermination",
+          "label": {
+            "de": "Styx: LUPINE",
+            "en": "Styx: LUPINE"
+          }
+        },
+        {
+          "value": "STYX_B_Expedition",
+          "label": {
+            "de": "Styx: MAELSTROM",
+            "en": "Styx: MAELSTROM"
+          }
+        },
+        {
+          "value": "STYX_C_Fishing",
+          "label": {
+            "de": "Styx: OASIS",
+            "en": "Styx: OASIS"
+          }
+        },
+        {
+          "value": "STYX_A_Expedition",
+          "label": {
+            "de": "Styx: OMPHALOS",
+            "en": "Styx: OMPHALOS"
+          }
+        },
+        {
+          "value": "STYX_B_Stockpile",
+          "label": {
+            "de": "Styx: OPULENCE",
+            "en": "Styx: OPULENCE"
+          }
+        },
+        {
+          "value": "STYX_E_Extraction",
+          "label": {
+            "de": "Styx: REMNANT",
+            "en": "Styx: REMNANT"
+          }
+        },
+        {
+          "value": "STYX_D_Delivery",
+          "label": {
+            "de": "Styx: RENDEZVOUS",
+            "en": "Styx: RENDEZVOUS"
+          }
+        },
+        {
+          "value": "STYX_C_Expedition",
+          "label": {
+            "de": "Styx: RICOCHET",
+            "en": "Styx: RICOCHET"
+          }
+        },
+        {
+          "value": "STYX_E_Expedition",
+          "label": {
+            "de": "Styx: VERTIGO",
+            "en": "Styx: VERTIGO"
+          }
+        },
+        {
+          "value": "STYX_D_Expedition",
+          "label": {
+            "de": "Styx: ZEPHYR",
+            "en": "Styx: ZEPHYR"
+          }
+        },
+        {
+          "value": "PRO_Ashlands_Story",
+          "label": {
+            "de": "Prometheus: ASHLANDS",
+            "en": "Prometheus: ASHLANDS"
+          }
+        },
+        {
+          "value": "PRO_A_Stockpile",
+          "label": {
+            "de": "Prometheus: CELEBRITY CHEF",
+            "en": "Prometheus: CELEBRITY CHEF"
+          }
+        },
+        {
+          "value": "PRO_D_Research",
+          "label": {
+            "de": "Prometheus: COMPOSITION",
+            "en": "Prometheus: COMPOSITION"
+          }
+        },
+        {
+          "value": "PRO_D_Recovery",
+          "label": {
+            "de": "Prometheus: CRISIS",
+            "en": "Prometheus: CRISIS"
+          }
+        },
+        {
+          "value": "PRO_A_Extraction",
+          "label": {
+            "de": "Prometheus: CRYSTAL",
+            "en": "Prometheus: CRYSTAL"
+          }
+        },
+        {
+          "value": "PRO_Story_5",
+          "label": {
+            "de": "Prometheus: DISPATCH",
+            "en": "Prometheus: DISPATCH"
+          }
+        },
+        {
+          "value": "PRO_E_Research",
+          "label": {
+            "de": "Prometheus: DROVER",
+            "en": "Prometheus: DROVER"
+          }
+        },
+        {
+          "value": "PRO_B_Exploration",
+          "label": {
+            "de": "Prometheus: ENDEAVOR",
+            "en": "Prometheus: ENDEAVOR"
+          }
+        },
+        {
+          "value": "PRO_Story_6",
+          "label": {
+            "de": "Prometheus: FRACTURE",
+            "en": "Prometheus: FRACTURE"
+          }
+        },
+        {
+          "value": "PRO_A_Exploration",
+          "label": {
+            "de": "Prometheus: HORIZON",
+            "en": "Prometheus: HORIZON"
+          }
+        },
+        {
+          "value": "PRO_Icesheet_Story",
+          "label": {
+            "de": "Prometheus: ICE SHEET",
+            "en": "Prometheus: ICE SHEET"
+          }
+        },
+        {
+          "value": "PRO_B_Extermination",
+          "label": {
+            "de": "Prometheus: MAGMATIC",
+            "en": "Prometheus: MAGMATIC"
+          }
+        },
+        {
+          "value": "PRO_C_Research",
+          "label": {
+            "de": "Prometheus: MIASMIC",
+            "en": "Prometheus: MIASMIC"
+          }
+        },
+        {
+          "value": "PRO_Story_1",
+          "label": {
+            "de": "Prometheus: NOMAD",
+            "en": "Prometheus: NOMAD"
+          }
+        },
+        {
+          "value": "PRO_Nullsector_Story",
+          "label": {
+            "de": "Prometheus: NULL SECTOR",
+            "en": "Prometheus: NULL SECTOR"
+          }
+        },
+        {
+          "value": "PRO_Story_2",
+          "label": {
+            "de": "Prometheus: OFFENDER",
+            "en": "Prometheus: OFFENDER"
+          }
+        },
+        {
+          "value": "PRO_D_Rescue",
+          "label": {
+            "de": "Prometheus: RESCUE",
+            "en": "Prometheus: RESCUE"
+          }
+        },
+        {
+          "value": "PRO_Story_3",
+          "label": {
+            "de": "Prometheus: SHADOWED",
+            "en": "Prometheus: SHADOWED"
+          }
+        },
+        {
+          "value": "PRO_D_Resupply",
+          "label": {
+            "de": "Prometheus: STRANDED",
+            "en": "Prometheus: STRANDED"
+          }
+        },
+        {
+          "value": "PRO_Story_4",
+          "label": {
+            "de": "Prometheus: TEMPEST",
+            "en": "Prometheus: TEMPEST"
+          }
+        },
+        {
+          "value": "PRO_C_Exploration",
+          "label": {
+            "de": "Prometheus: TERRA",
+            "en": "Prometheus: TERRA"
+          }
+        },
+        {
+          "value": "PRO_C_Construction",
+          "label": {
+            "de": "Prometheus: TREEHUT",
+            "en": "Prometheus: TREEHUT"
+          }
+        },
+        {
+          "value": "ELY_SQ_Ambush",
+          "label": {
+            "de": "Elysium: AMBUSH",
+            "en": "Elysium: AMBUSH"
+          }
+        },
+        {
+          "value": "ELY_SQ_Fish",
+          "label": {
+            "de": "Elysium: ANGLER",
+            "en": "Elysium: ANGLER"
+          }
+        },
+        {
+          "value": "ELY_SQ_Norex",
+          "label": {
+            "de": "Elysium: BLACK MARKET",
+            "en": "Elysium: BLACK MARKET"
+          }
+        },
+        {
+          "value": "ELY_SQ_Courier",
+          "label": {
+            "de": "Elysium: COURIER",
+            "en": "Elysium: COURIER"
+          }
+        },
+        {
+          "value": "ELY_SQ_Farmer",
+          "label": {
+            "de": "Elysium: CULTIVATION SPECIALIST",
+            "en": "Elysium: CULTIVATION SPECIALIST"
+          }
+        },
+        {
+          "value": "ELY_SQ_Yeti",
+          "label": {
+            "de": "Elysium: EVOLUTION",
+            "en": "Elysium: EVOLUTION"
+          }
+        },
+        {
+          "value": "ELY_Story_4",
+          "label": {
+            "de": "Elysium: FALLOUT",
+            "en": "Elysium: FALLOUT"
+          }
+        },
+        {
+          "value": "ELY_SQ_Fisher",
+          "label": {
+            "de": "Elysium: FISHERIES OFFICER",
+            "en": "Elysium: FISHERIES OFFICER"
+          }
+        },
+        {
+          "value": "ELY_SQ_Igloo",
+          "label": {
+            "de": "Elysium: IGLOO",
+            "en": "Elysium: IGLOO"
+          }
+        },
+        {
+          "value": "ELY_SQ_Lifeline",
+          "label": {
+            "de": "Elysium: LIFELINE",
+            "en": "Elysium: LIFELINE"
+          }
+        },
+        {
+          "value": "ELY_Story_1",
+          "label": {
+            "de": "Elysium: LOST",
+            "en": "Elysium: LOST"
+          }
+        },
+        {
+          "value": "ELY_Story_3",
+          "label": {
+            "de": "Elysium: NEXUS",
+            "en": "Elysium: NEXUS"
+          }
+        },
+        {
+          "value": "ELY_SQ_Hunter",
+          "label": {
+            "de": "Elysium: PREDATOR SPECIALIST",
+            "en": "Elysium: PREDATOR SPECIALIST"
+          }
+        },
+        {
+          "value": "ELY_Story_6",
+          "label": {
+            "de": "Elysium: RECKONING",
+            "en": "Elysium: RECKONING"
+          }
+        },
+        {
+          "value": "ELY_Story_2",
+          "label": {
+            "de": "Elysium: RELICS",
+            "en": "Elysium: RELICS"
+          }
+        },
+        {
+          "value": "ELY_Story_5",
+          "label": {
+            "de": "Elysium: RIFT",
+            "en": "Elysium: RIFT"
+          }
+        },
+        {
+          "value": "ELY_SQ_Trials",
+          "label": {
+            "de": "Elysium: TRIALS",
+            "en": "Elysium: TRIALS"
+          }
+        },
+        {
+          "value": "Outpost006_Olympus",
+          "label": {
+            "de": "Open World: Olympus",
+            "en": "Open World: Olympus"
+          }
+        },
+        {
+          "value": "OpenWorld_Styx",
+          "label": {
+            "de": "Open World: Styx",
+            "en": "Open World: Styx"
+          }
+        },
+        {
+          "value": "OpenWorld_Prometheus",
+          "label": {
+            "de": "Open World: Prometheus",
+            "en": "Open World: Prometheus"
+          }
+        },
+        {
+          "value": "OpenWorld_Elysium",
+          "label": {
+            "de": "Open World: Elysium",
+            "en": "Open World: Elysium"
+          }
+        },
+        {
+          "value": "Outpost_012",
+          "label": {
+            "de": "Outpost: AQUATICA ISLE",
+            "en": "Outpost: AQUATICA ISLE"
+          }
+        },
+        {
+          "value": "Outpost008_Arctic",
+          "label": {
+            "de": "Outpost: ARCTICUS",
+            "en": "Outpost: ARCTICUS"
+          }
+        },
+        {
+          "value": "Outpost002_Forest",
+          "label": {
+            "de": "Outpost: ARCWOOD",
+            "en": "Outpost: ARCWOOD"
+          }
+        },
+        {
+          "value": "Outpost007_Desert",
+          "label": {
+            "de": "Outpost: CACTUS",
+            "en": "Outpost: CACTUS"
+          }
+        },
+        {
+          "value": "Outpost006_Forest",
+          "label": {
+            "de": "Outpost: EVERBARK",
+            "en": "Outpost: EVERBARK"
+          }
+        },
+        {
+          "value": "Outpost009_IceVolcano",
+          "label": {
+            "de": "Outpost: FROSTFALL",
+            "en": "Outpost: FROSTFALL"
+          }
+        },
+        {
+          "value": "Outpost005_Forest",
+          "label": {
+            "de": "Outpost: HOLDFAST",
+            "en": "Outpost: HOLDFAST"
+          }
+        },
+        {
+          "value": "Outpost003_Arctic",
+          "label": {
+            "de": "Outpost: ICEHOLM",
+            "en": "Outpost: ICEHOLM"
+          }
+        },
+        {
+          "value": "Outpost004_Deset",
+          "label": {
+            "de": "Outpost: TECTON",
+            "en": "Outpost: TECTON"
+          }
+        }
+      ],
+      "showIf": {
+        "key": "STARTUP",
+        "in": [
+          "create"
+        ]
+      }
+    },
+    {
+      "key": "DIFFICULTY",
+      "group": {
+        "de": "Prospekt",
+        "en": "Prospect"
+      },
+      "label": {
+        "de": "Schwierigkeit",
+        "en": "Difficulty"
+      },
+      "type": "select",
+      "default": "2",
+      "options": [
+        {
+          "value": "1",
+          "label": {
+            "de": "Leicht",
+            "en": "Easy"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Mittel (Standard)",
+            "en": "Medium (default)"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Schwer",
+            "en": "Hard"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "Extrem",
+            "en": "Extreme"
+          }
+        }
+      ],
+      "showIf": {
+        "key": "STARTUP",
+        "in": [
+          "create"
+        ]
+      }
+    },
+    {
+      "key": "HARDCORE",
+      "group": {
+        "de": "Prospekt",
+        "en": "Prospect"
+      },
+      "label": {
+        "de": "Hardcore (keine Wiederbelebung)",
+        "en": "Hardcore (no respawn)"
+      },
+      "type": "bool",
+      "default": false,
+      "showIf": {
+        "key": "STARTUP",
+        "in": [
+          "create"
+        ]
+      }
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "Icarus/Saved/Config/WindowsServer/ServerSettings.ini",
+      "format": "ini",
+      "create": "[/Script/Icarus.DedicatedServerSettings]\nSessionName=\nJoinPassword=\nMaxPlayers=8\nAdminPassword=\nShutdownIfNotJoinedFor=-1.000000\nShutdownIfEmptyFor=-1.000000\nAllowNonAdminsToLaunchProspects=True\nAllowNonAdminsToDeleteProspects=False\nLoadProspect=\nCreateProspect=\nResumeProspect=False\nLastProspectName=\nFiberFoliageRespawn=True\nLargeStonesRespawn=True\nGameSaveFrequency=10.000000\nSaveGameOnExit=True\n",
+      "title": {
+        "de": "Servereinstellungen",
+        "en": "Server settings"
+      },
+      "values": {
+        "/Script/Icarus.DedicatedServerSettings/SessionName": "{{NAME}}",
+        "/Script/Icarus.DedicatedServerSettings/JoinPassword": "{{SET.PASSWORD}}",
+        "/Script/Icarus.DedicatedServerSettings/AdminPassword": "{{SET.ADMINPASSWORD}}",
+        "/Script/Icarus.DedicatedServerSettings/MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "/Script/Icarus.DedicatedServerSettings/ResumeProspect": "{{#if SET.STARTUP=resume}}True{{/if}}{{#if !SET.STARTUP=resume}}False{{/if}}",
+        "/Script/Icarus.DedicatedServerSettings/LoadProspect": "{{#if SET.STARTUP=load}}{{SET.SAVENAME}}{{/if}}",
+        "/Script/Icarus.DedicatedServerSettings/CreateProspect": "{{#if SET.STARTUP=create}}{{SET.PTYPE}} {{SET.DIFFICULTY}} {{#if SET.HARDCORE}}True{{/if}}{{#if !SET.HARDCORE}}False{{/if}} {{SET.SAVENAME}}{{/if}}"
+      },
+      "docs": {
+        "/Script/Icarus.DedicatedServerSettings/ShutdownIfNotJoinedFor": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Beenden, wenn niemand beitritt",
+            "en": "ShutdownIfNotJoinedFor"
+          },
+          "desc": {
+            "de": "Sekunden nach dem Start, bis der Server ohne Spieler zur Lobby zurückkehrt. -1 = nie.",
+            "en": "Sekunden nach dem Start, bis der Server ohne Spieler zur Lobby zurückkehrt. -1 = nie."
+          }
+        },
+        "/Script/Icarus.DedicatedServerSettings/ShutdownIfEmptyFor": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Beenden, wenn leer",
+            "en": "ShutdownIfEmptyFor"
+          },
+          "desc": {
+            "de": "Sekunden ohne Spieler, bis der Server den Prospekt beendet. -1 = nie.",
+            "en": "Sekunden ohne Spieler, bis der Server den Prospekt beendet. -1 = nie."
+          }
+        },
+        "/Script/Icarus.DedicatedServerSettings/AllowNonAdminsToLaunchProspects": {
+          "group": {
+            "de": "Prospekt",
+            "en": "Prospect"
+          },
+          "label": {
+            "de": "Prospekte starten ohne Admin",
+            "en": "AllowNonAdminsToLaunchProspects"
+          },
+          "desc": {
+            "de": "Auch Nicht-Admins dürfen Prospekte starten.",
+            "en": "Auch Nicht-Admins dürfen Prospekte starten."
+          }
+        },
+        "/Script/Icarus.DedicatedServerSettings/AllowNonAdminsToDeleteProspects": {
+          "group": {
+            "de": "Prospekt",
+            "en": "Prospect"
+          },
+          "label": {
+            "de": "Prospekte löschen ohne Admin",
+            "en": "AllowNonAdminsToDeleteProspects"
+          },
+          "desc": {
+            "de": "Auch Nicht-Admins dürfen Prospekte löschen.",
+            "en": "Auch Nicht-Admins dürfen Prospekte löschen."
+          }
+        },
+        "/Script/Icarus.DedicatedServerSettings/FiberFoliageRespawn": {
+          "group": {
+            "de": "Prospekt",
+            "en": "Prospect"
+          },
+          "label": {
+            "de": "Fasern wachsen nach",
+            "en": "FiberFoliageRespawn"
+          },
+          "desc": {
+            "de": "Pflanzen für Fasern wachsen nach.",
+            "en": "Pflanzen für Fasern wachsen nach."
+          }
+        },
+        "/Script/Icarus.DedicatedServerSettings/LargeStonesRespawn": {
+          "group": {
+            "de": "Prospekt",
+            "en": "Prospect"
+          },
+          "label": {
+            "de": "Große Steine erscheinen neu",
+            "en": "LargeStonesRespawn"
+          },
+          "desc": {
+            "de": "Große Steine erscheinen wieder.",
+            "en": "Große Steine erscheinen wieder."
+          }
+        },
+        "/Script/Icarus.DedicatedServerSettings/GameSaveFrequency": {
+          "group": {
+            "de": "Prospekt",
+            "en": "Prospect"
+          },
+          "label": {
+            "de": "Speicherabstand",
+            "en": "GameSaveFrequency"
+          },
+          "desc": {
+            "de": "Minuten zwischen automatischen Speicherungen.",
+            "en": "Minuten zwischen automatischen Speicherungen."
+          }
+        },
+        "/Script/Icarus.DedicatedServerSettings/SaveGameOnExit": {
+          "group": {
+            "de": "Prospekt",
+            "en": "Prospect"
+          },
+          "label": {
+            "de": "Beim Beenden speichern",
+            "en": "SaveGameOnExit"
+          },
+          "desc": {
+            "de": "Speichert beim Beenden des Servers.",
+            "en": "Speichert beim Beenden des Servers."
+          }
+        },
+        "/Script/Icarus.DedicatedServerSettings/SessionName": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Sitzungsname",
+            "en": "SessionName"
+          },
+          "desc": {
+            "de": "Name in der Serverliste. Kommt aus dem Namen des Servers in UniGSM.",
+            "en": "Name in der Serverliste. Kommt aus dem Namen des Servers in UniGSM."
+          }
+        },
+        "/Script/Icarus.DedicatedServerSettings/JoinPassword": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Passwort",
+            "en": "Server Password"
+          },
+          "desc": {
+            "de": "Passwort zum Beitreten.",
+            "en": "Sets the password to join the server. Default is no password"
+          }
+        },
+        "/Script/Icarus.DedicatedServerSettings/AdminPassword": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Admin-Passwort",
+            "en": "RCON Password"
+          },
+          "desc": {
+            "de": "Passwort für Admin-Rechte im Spiel (/AdminLogin).",
+            "en": "Sets the admin RCON password. Default is a random, strong password"
+          }
+        },
+        "/Script/Icarus.DedicatedServerSettings/MaxPlayers": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Max. Spieler",
+            "en": "MaxPlayers"
+          },
+          "desc": {
+            "de": "Höchstzahl gleichzeitiger Spieler.",
+            "en": "Höchstzahl gleichzeitiger Spieler."
+          }
+        },
+        "/Script/Icarus.DedicatedServerSettings/LoadProspect": {
+          "group": {
+            "de": "Prospekt",
+            "en": "Prospect"
+          },
+          "label": {
+            "de": "Prospekt laden",
+            "en": "LoadProspect"
+          },
+          "desc": {
+            "de": "Name des Prospekts, der beim Start geladen wird.",
+            "en": "Name des Prospekts, der beim Start geladen wird."
+          }
+        },
+        "/Script/Icarus.DedicatedServerSettings/CreateProspect": {
+          "group": {
+            "de": "Prospekt",
+            "en": "Prospect"
+          },
+          "label": {
+            "de": "Prospekt anlegen",
+            "en": "CreateProspect"
+          },
+          "desc": {
+            "de": "Typ, Schwierigkeit, Hardcore und Name eines neuen Prospekts.",
+            "en": "Typ, Schwierigkeit, Hardcore und Name eines neuen Prospekts."
+          }
+        },
+        "/Script/Icarus.DedicatedServerSettings/ResumeProspect": {
+          "group": {
+            "de": "Prospekt",
+            "en": "Prospect"
+          },
+          "label": {
+            "de": "Letzten Prospekt fortsetzen",
+            "en": "ResumeProspect"
+          },
+          "desc": {
+            "de": "Setzt beim Start den zuletzt gespielten Prospekt fort.",
+            "en": "Setzt beim Start den zuletzt gespielten Prospekt fort."
+          }
+        }
+      }
+    }
+  ],
+  "console": {
+    "logFile": "Icarus/Saved/Logs/Icarus.log",
+    "ignoreStdout": true
+  },
+  "memory": {
+    "default": 16384,
+    "min": 8192
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 60
+  },
+  "backup": {
+    "include": [
+      "Icarus/Saved"
+    ]
+  },
+  "ready": "LogInit: Display: Game Engine Initialized",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogConnectedPlayers: Display: AddConnectedPlayer - UserId: (?<id>.+?) \\| PlayerName: (?<name>.+)$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogOnline: STEAM: (?<id>.+?) has been removed\\.$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "reset": {
+    "paths": [
+      "Icarus/Saved/PlayerData"
+    ],
+    "hint": {
+      "de": "Löscht alle Prospekte und Spielerdaten auf dem Server. Einstellungen bleiben.",
+      "en": "Deletes all prospects and player data on the server. Settings stay."
+    }
+  },
+  "image": {
+    "steam": 1149460
+  }
+}

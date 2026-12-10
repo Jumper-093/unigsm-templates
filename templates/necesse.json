@@ -1,0 +1,236 @@
+{
+  "id": "necesse",
+  "name": "Necesse",
+  "folder": "Necesse",
+  "category": "Survival",
+  "status": "test",
+  "version": 1,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-09",
+      "changes": [
+        {
+          "de": "Erste Version (aus AMP-Vorlage übernommen und geprüft)",
+          "en": "First version (taken from the AMP template and checked)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32",
+    "linux"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1169370
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "jre/bin/java.exe",
+      "linux": "jre/bin/java"
+    },
+    "args": [
+      "-Xmx{{MEMORY}}M",
+      "-jar",
+      "Server.jar",
+      "-nogui",
+      "-localdir",
+      "-port",
+      "{{PORT.game}}",
+      "-world",
+      "{{SET.WORLD}}",
+      "-slots",
+      "{{SET.MAXPLAYERS}}",
+      "-pausewhenempty",
+      "{{SET.PAUSE|bool}}",
+      "-giveclientspower",
+      "{{SET.CLIENTPOWER|bool}}",
+      "-language",
+      "de",
+      {
+        "if": "SET.PASSWORD",
+        "args": [
+          "-password",
+          "{{SET.PASSWORD}}"
+        ]
+      },
+      {
+        "if": "SET.OWNER",
+        "args": [
+          "-owner",
+          "{{SET.OWNER}}"
+        ]
+      },
+      {
+        "if": "SET.MOTD",
+        "args": [
+          "-motd",
+          "{{SET.MOTD}}"
+        ]
+      }
+    ],
+    "env": {
+      "SteamAppId": "1169040"
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "udp",
+      "default": 14159
+    }
+  ],
+  "portStep": 1,
+  "settings": [
+    {
+      "key": "WORLD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Welt",
+        "en": "World"
+      },
+      "type": "text",
+      "default": "world",
+      "required": true,
+      "pattern": "^[A-Za-z0-9_-]{1,40}$",
+      "hint": {
+        "de": "Gibt es die Welt nicht, wird sie angelegt. Ein neuer Name startet eine neue Welt.",
+        "en": "If the world does not exist it is created. A new name starts a new world."
+      }
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 10,
+      "min": 1,
+      "max": 250
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Passwort (leer = keins)",
+        "en": "Password (empty = none)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "OWNER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Besitzer (Spielername)",
+        "en": "Owner (player name)"
+      },
+      "type": "text",
+      "pattern": "^[^\"]{0,40}$",
+      "hint": {
+        "de": "Dieser Spieler bekommt beim Beitreten Besitzer-Rechte.",
+        "en": "This player gets owner permissions when joining."
+      }
+    },
+    {
+      "key": "MOTD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Begrüßung",
+        "en": "Message of the day"
+      },
+      "type": "text",
+      "pattern": "^[^\"]{0,200}$"
+    },
+    {
+      "key": "PAUSE",
+      "group": {
+        "de": "Spielablauf",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Pausieren ohne Spieler",
+        "en": "Pause when empty"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CLIENTPOWER",
+      "group": {
+        "de": "Spielablauf",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Spielern mehr Kontrolle geben",
+        "en": "Give clients power"
+      },
+      "type": "bool",
+      "default": true,
+      "hint": {
+        "de": "Spieler bestimmen selbst über Treffer und Position. Fühlt sich flüssiger an, ist aber anfälliger für Cheats.",
+        "en": "Players decide hits and position themselves. Feels smoother but is more open to cheating."
+      }
+    }
+  ],
+  "memory": {
+    "default": 2048,
+    "min": 1024
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "aliases": [
+      "stop",
+      "exit"
+    ],
+    "timeoutSec": 60
+  },
+  "backup": {
+    "include": [
+      "saves",
+      "cfg",
+      "settings"
+    ]
+  },
+  "ready": "^\\[[\\d\\-]+ [\\d:]+\\] Started server using port \\d+ with \\d+ slots on world \".+\"( with password \".+\")?, game version .+$",
+  "players": {
+    "join": "^\\[[\\d\\-]+ [\\d:]+\\] Client \"(?<name>.+?)\" connected on slot (.+)\\.$",
+    "leave": "^\\[[\\d\\-]+ [\\d:]+\\] Player \\d+ \\(\"(?<name>.+)\"\\) disconnected with message: .+$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "reset": {
+    "paths": [
+      "saves"
+    ],
+    "hint": {
+      "de": "Löscht alle Welten. Einstellungen bleiben.",
+      "en": "Deletes all worlds. Settings stay."
+    }
+  },
+  "image": {
+    "steam": 1169040
+  }
+}

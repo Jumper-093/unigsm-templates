@@ -1,0 +1,4561 @@
+{
+  "id": "eco",
+  "name": "Eco",
+  "folder": "Eco",
+  "category": "Survival",
+  "status": "stable",
+  "version": 9,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Erste Version mit Update-Hinweisen",
+          "en": "First version with update notices"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Network.eco wird beim ersten Start aus der mitgelieferten Vorlage angelegt, Servername und Ports gelten sofort",
+          "en": "Network.eco is created from the bundled template on first start, server name and ports apply immediately"
+        },
+        {
+          "de": "Neue Einstellung: Max. Spieler",
+          "en": "New setting: max players"
+        },
+        {
+          "de": "Spieler werden erkannt (Anzahl auf Übersicht und Website), Höchstzahl für die Website",
+          "en": "Players are detected (count on overview and website), max players for the website"
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Anmeldung bei Strange Cloud einstellbar (Server-Token, Benutzername und Passwort oder offline). Ohne Anmeldung startet Eco nicht mehr",
+          "en": "Strange Cloud login configurable (server token, username and password or offline). Eco no longer starts without login"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Server-Token und Passwort dürfen länger sein (Eco-Tokens sind länger als 200 Zeichen)",
+          "en": "Server token and password may be longer (Eco tokens exceed 200 characters)"
+        }
+      ]
+    },
+    {
+      "version": 5,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Alle Eco-Einstellungsdateien mit deutschen und englischen Erklärungen: Schwierigkeit, Balance, Erschöpfung, Funktionen, Meteor, Simulation, Weltgenerator, Politik, Räume, Schlafen, Pause, Spieler, Sicherungen, Speichern, Wartung, Sprache, Leistung",
+          "en": "All Eco config files with German and English explanations: difficulty, balance, exhaustion, features, meteor, simulation, world generator, civics, rooms, sleep, pause, users, backups, storage, maintenance, language, performance"
+        },
+        {
+          "de": "Admins, Whitelist, gesperrte und stummgeschaltete Spieler im Konfigurator unter Admins und Rechte",
+          "en": "Admins, whitelist, banned and muted players in the configurator under admins and permissions"
+        }
+      ]
+    },
+    {
+      "version": 6,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Beitreten-Karte zeigt einen klickbaren Link zur Eco-Webseite (Karte, Wirtschaft, Gesetze)",
+          "en": "Join card shows a clickable link to the Eco web page (map, economy, laws)"
+        },
+        {
+          "de": "mod.io: Einstellungen der eingebauten Mod-Verwaltung (Updates, Abos, Sammlungen) mit Erklärungen und optionaler Zugangsschlüssel",
+          "en": "mod.io: settings of the built-in mod management (updates, subscriptions, collections) with explanations and optional access token"
+        }
+      ]
+    },
+    {
+      "version": 7,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Admins, Whitelist und reservierte Plätze an der richtigen Stelle der neuen Users.eco (UserPermission); falsch abgelegte Einträge werden beim Speichern entfernt. Sperr- und Stummliste entfallen im Panel (neues Format mit Zeitangabe, über das Spiel verwalten)",
+          "en": "Admins, whitelist and reserved slots in the right place of the new Users.eco (UserPermission); misplaced entries are removed on save. Ban and mute list removed from the panel (new format with time, manage in game)"
+        },
+        {
+          "de": "Neue Spieler-Optionen erklärt (AFK, Bewegungs-Cheats, Minikarte)",
+          "en": "New player options explained (AFK, movement hacks, minimap)"
+        }
+      ]
+    },
+    {
+      "version": 8,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Welt zurücksetzen per Knopf unter Support (mit Backup vorher)",
+          "en": "Reset world with a button under support (with backup first)"
+        }
+      ]
+    },
+    {
+      "version": 9,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Auf Windows getestet und als stabil markiert",
+          "en": "Tested on Windows and marked as stable"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32",
+    "linux"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 739590
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "EcoServer.exe",
+      "linux": "EcoServer"
+    },
+    "args": [
+      "-nogui",
+      {
+        "if": "SET.AUTH=offline",
+        "args": [
+          "-offline"
+        ]
+      },
+      {
+        "if": "SET.AUTH=token",
+        "args": [
+          "-userToken={{SET.AUTHTOKEN}}"
+        ]
+      },
+      {
+        "if": "SET.AUTH=login",
+        "args": [
+          "-username={{SET.AUTHUSER}}",
+          "-password={{SET.AUTHPASS}}"
+        ]
+      }
+    ],
+    "env": {
+      "SteamAppId": "382310"
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "udp",
+      "default": 3000
+    },
+    {
+      "key": "web",
+      "label": {
+        "de": "Webseite",
+        "en": "Web page"
+      },
+      "protocol": "tcp",
+      "default": 3001
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "AUTH",
+      "group": {
+        "de": "Strange Cloud (Anmeldung)",
+        "en": "Strange Cloud (login)"
+      },
+      "label": {
+        "de": "Anmeldung des Servers",
+        "en": "Server login"
+      },
+      "type": "select",
+      "default": "token",
+      "options": [
+        {
+          "value": "token",
+          "label": {
+            "de": "Server-Token (empfohlen)",
+            "en": "Server token (recommended)"
+          }
+        },
+        {
+          "value": "login",
+          "label": {
+            "de": "Benutzername und Passwort",
+            "en": "Username and password"
+          }
+        },
+        {
+          "value": "offline",
+          "label": {
+            "de": "Offline (ohne Strange Cloud)",
+            "en": "Offline (without Strange Cloud)"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Eco verlangt seit einiger Zeit, dass sich der Server bei Strange Loop Games anmeldet. Offline startet er ohne Anmeldung, erscheint dann aber nicht in der Serverliste.",
+        "en": "Eco requires the server to log in to Strange Loop Games. Offline starts without login but the server is not listed."
+      }
+    },
+    {
+      "key": "AUTHTOKEN",
+      "label": {
+        "de": "Server-Token",
+        "en": "Server token"
+      },
+      "type": "password",
+      "showIf": {
+        "key": "AUTH",
+        "in": [
+          "token"
+        ]
+      },
+      "hint": {
+        "de": "Auf play.eco mit deinem Eco-Konto anmelden und im Kontobereich einen Server-Token (User Token) erzeugen, dann hier einfügen.",
+        "en": "Log in on play.eco with your Eco account, create a server token (user token) in your account area and paste it here."
+      },
+      "maxLength": 4096
+    },
+    {
+      "key": "AUTHUSER",
+      "label": {
+        "de": "Eco-Benutzername",
+        "en": "Eco username"
+      },
+      "type": "text",
+      "showIf": {
+        "key": "AUTH",
+        "in": [
+          "login"
+        ]
+      }
+    },
+    {
+      "key": "AUTHPASS",
+      "label": {
+        "de": "Eco-Passwort",
+        "en": "Eco password"
+      },
+      "type": "password",
+      "showIf": {
+        "key": "AUTH",
+        "in": [
+          "login"
+        ]
+      },
+      "maxLength": 4096
+    },
+    {
+      "key": "MODIOTOKEN",
+      "label": {
+        "de": "mod.io-Zugangsschlüssel (optional)",
+        "en": "mod.io access token (optional)"
+      },
+      "type": "password",
+      "maxLength": 4096,
+      "group": {
+        "de": "Mods (mod.io)",
+        "en": "Mods (mod.io)"
+      },
+      "hint": {
+        "de": "Nur nötig, wenn Eco Mods deines mod.io-Kontos (Abos, Sammlungen) selbst installieren soll. Auf mod.io unter Konto → Zugang (API Access) einen Token erstellen und hier einfügen. Leer lassen ändert nichts am gespeicherten Token.",
+        "en": "Only needed if Eco should install mods from your mod.io account (subscriptions, collections) itself. Create a token on mod.io under account → API access and paste it here. Leaving it empty keeps the stored token."
+      }
+    },
+    {
+      "key": "PASSWORD",
+      "label": {
+        "de": "Passwort (leer = keins)",
+        "en": "Password (empty = none)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "PUBLIC",
+      "label": {
+        "de": "In der Serverliste anzeigen",
+        "en": "Show in server list"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MAXPLAYERS",
+      "label": {
+        "de": "Max. Spieler (-1 = unbegrenzt)",
+        "en": "Max players (-1 = unlimited)"
+      },
+      "type": "number",
+      "default": -1,
+      "min": -1,
+      "max": 200
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "Configs/Network.eco",
+      "format": "json",
+      "values": {
+        "**.Description": "{{NAME}}",
+        "**.GameServerPort": "{{PORT.game|int}}",
+        "**.WebServerPort": "{{PORT.web|int}}",
+        "**.Password": "{{SET.PASSWORD}}",
+        "**.PublicServer": "{{SET.PUBLIC|bool}}",
+        "**.DefaultSlots": "{{SET.MAXPLAYERS|int}}",
+        "**.Name": "{{NAME}}"
+      },
+      "createFrom": "Configs/Network.eco.template",
+      "docs": {
+        "Name": {
+          "label": {
+            "de": "Servername",
+            "en": "Server name"
+          },
+          "group": {
+            "de": "Server und Liste",
+            "en": "Server and list"
+          },
+          "desc": {
+            "de": "Name in der Serverliste. Wird aus dem Servernamen im Panel gesetzt.",
+            "en": "Name in the server list. Set from the server name in the panel."
+          }
+        },
+        "Description": {
+          "label": {
+            "de": "Kurzbeschreibung / Name",
+            "en": "Short description / name"
+          },
+          "group": {
+            "de": "Server und Liste",
+            "en": "Server and list"
+          },
+          "desc": {
+            "de": "Eco zeigt dieses Feld als Servernamen. Wird aus dem Servernamen im Panel gesetzt.",
+            "en": "Eco shows this field as the server name. Set from the server name in the panel."
+          }
+        },
+        "DetailedDescription": {
+          "label": {
+            "de": "Ausführliche Beschreibung",
+            "en": "Detailed description"
+          },
+          "group": {
+            "de": "Server und Liste",
+            "en": "Server and list"
+          },
+          "desc": {
+            "de": "Längerer Text, den Spieler sehen, wenn sie den Server in der Liste anklicken.",
+            "en": "Longer text players see when they click the server in the list."
+          }
+        },
+        "PublicServer": {
+          "label": {
+            "de": "Öffentlich in der Liste",
+            "en": "Public in the list"
+          },
+          "group": {
+            "de": "Server und Liste",
+            "en": "Server and list"
+          },
+          "desc": {
+            "de": "Server erscheint in der Eco-Serverliste. Wird über die Einstellung oben gesteuert.",
+            "en": "Server appears in the Eco server list. Controlled by the setting above."
+          }
+        },
+        "Password": {
+          "label": {
+            "de": "Passwort",
+            "en": "Password"
+          },
+          "group": {
+            "de": "Server und Liste",
+            "en": "Server and list"
+          },
+          "desc": {
+            "de": "Passwort zum Beitreten. Spieler auf der Whitelist brauchen keins. Wird über die Einstellung oben gesteuert.",
+            "en": "Password to join. Whitelisted players do not need it. Controlled by the setting above."
+          }
+        },
+        "ServerCategory": {
+          "label": {
+            "de": "Kategorie",
+            "en": "Category"
+          },
+          "group": {
+            "de": "Server und Liste",
+            "en": "Server and list"
+          },
+          "desc": {
+            "de": "In welcher Kategorie der Server angezeigt wird, wenn Spieler ein neues Spiel suchen.",
+            "en": "Which category the server is listed under when players look for a new game."
+          },
+          "options": [
+            {
+              "value": "None",
+              "label": {
+                "de": "Keine",
+                "en": "None"
+              }
+            },
+            {
+              "value": "Beginner",
+              "label": {
+                "de": "Anfänger",
+                "en": "Beginner"
+              }
+            },
+            {
+              "value": "BeginnerHard",
+              "label": {
+                "de": "Anfänger (schwer)",
+                "en": "Beginner (hard)"
+              }
+            },
+            {
+              "value": "Established",
+              "label": {
+                "de": "Etabliert",
+                "en": "Established"
+              }
+            },
+            {
+              "value": "Strange",
+              "label": {
+                "de": "Strange (offiziell)",
+                "en": "Strange (official)"
+              }
+            }
+          ]
+        },
+        "DiscordAddress": {
+          "label": {
+            "de": "Discord-Einladung",
+            "en": "Discord invite"
+          },
+          "group": {
+            "de": "Server und Liste",
+            "en": "Server and list"
+          },
+          "desc": {
+            "de": "Nur der Code nach discord.gg/ (z. B. abc123). Spieler bekommen dann einen Link zu eurem Discord.",
+            "en": "Only the code after discord.gg/ (e.g. abc123). Players get a link to your Discord."
+          }
+        },
+        "Playtime": {
+          "label": {
+            "de": "Spielzeiten",
+            "en": "Play times"
+          },
+          "group": {
+            "de": "Server und Liste",
+            "en": "Server and list"
+          },
+          "desc": {
+            "de": "Freitext, wann auf dem Server meistens gespielt wird (z. B. \"abends\"). Erscheint in der Serverliste.",
+            "en": "Free text describing when people usually play (e.g. \"evenings\"). Shown in the server list."
+          }
+        },
+        "DefaultSlots": {
+          "label": {
+            "de": "Spieler-Plätze",
+            "en": "Player slots"
+          },
+          "group": {
+            "de": "Server und Liste",
+            "en": "Server and list"
+          },
+          "desc": {
+            "de": "Höchstzahl gleichzeitiger Spieler, -1 = unbegrenzt. Wird über die Einstellung oben gesteuert.",
+            "en": "Maximum concurrent players, -1 = unlimited. Controlled by the setting above."
+          }
+        },
+        "MaxConnections": {
+          "label": {
+            "de": "Max. Verbindungen",
+            "en": "Max connections"
+          },
+          "group": {
+            "de": "Server und Liste",
+            "en": "Server and list"
+          },
+          "desc": {
+            "de": "Höchstzahl gleichzeitiger Verbindungen, -1 = unbegrenzt.",
+            "en": "Maximum concurrent connections, -1 = unlimited."
+          }
+        },
+        "IPAddress": {
+          "label": {
+            "de": "IP-Bindung",
+            "en": "IP binding"
+          },
+          "group": {
+            "de": "Verbindung",
+            "en": "Connection"
+          },
+          "desc": {
+            "de": "Interne Adresse, auf der der Server lauscht. Any = alle. Nur ändern, wenn du genau weißt warum, sonst startet der Server nicht.",
+            "en": "Internal address the server listens on. Any = all. Only change if you know why, otherwise the server will not start."
+          },
+          "adminOnly": true
+        },
+        "RemoteAddress": {
+          "label": {
+            "de": "Öffentliche Adresse",
+            "en": "Public address"
+          },
+          "group": {
+            "de": "Verbindung",
+            "en": "Connection"
+          },
+          "desc": {
+            "de": "Öffentliche Adresse mit Port (z. B. panel.dasunikat.net:3000), die an Spieler gemeldet wird. Leer = automatisch.",
+            "en": "Public address with port (e.g. panel.dasunikat.net:3000) reported to players. Empty = automatic."
+          }
+        },
+        "GameServerPort": {
+          "label": {
+            "de": "Spielport",
+            "en": "Game port"
+          },
+          "group": {
+            "de": "Verbindung",
+            "en": "Connection"
+          },
+          "desc": {
+            "de": "Port, über den Spieler beitreten. Vergibt das Panel.",
+            "en": "Port players join on. Assigned by the panel."
+          }
+        },
+        "WebServerPort": {
+          "label": {
+            "de": "Webseiten-Port",
+            "en": "Web page port"
+          },
+          "group": {
+            "de": "Verbindung",
+            "en": "Connection"
+          },
+          "desc": {
+            "de": "Port der Eco-Webseite (Karte, Wirtschaft, Gesetze). Vergibt das Panel.",
+            "en": "Port of the Eco web page (map, economy, laws). Assigned by the panel."
+          }
+        },
+        "WebServerUrl": {
+          "label": {
+            "de": "Webseiten-Adresse",
+            "en": "Web page URL"
+          },
+          "group": {
+            "de": "Verbindung",
+            "en": "Connection"
+          },
+          "desc": {
+            "de": "Öffentliche Adresse der Eco-Webseite, falls sie anders erreichbar ist (z. B. mit HTTPS). Leer = IP und Port.",
+            "en": "Public URL of the Eco web page if it is reachable differently (e.g. via HTTPS). Empty = IP and port."
+          },
+          "adminOnly": true
+        },
+        "Rate": {
+          "label": {
+            "de": "Aktualisierungsrate",
+            "en": "Update rate"
+          },
+          "group": {
+            "de": "Verbindung",
+            "en": "Connection"
+          },
+          "desc": {
+            "de": "Wie oft pro Sekunde der Server Spieler aktualisiert. Zu niedrig = ruckelige Welt, zu hoch = Paketverlust. Standard 20.",
+            "en": "How often per second the server updates clients. Too low = choppy world, too high = packet loss. Default 20."
+          },
+          "unit": {
+            "de": "pro Sekunde",
+            "en": "per second"
+          }
+        },
+        "UPnPEnabled": {
+          "label": {
+            "de": "UPnP",
+            "en": "UPnP"
+          },
+          "group": {
+            "de": "Verbindung",
+            "en": "Connection"
+          },
+          "desc": {
+            "de": "Ports automatisch am Router freigeben. Auf einem Server mit eigener IP nicht nötig.",
+            "en": "Open ports on the router automatically. Not needed on a server with its own IP."
+          }
+        },
+        "RconServerPort": {
+          "label": {
+            "de": "RCON-Port",
+            "en": "RCON port"
+          },
+          "group": {
+            "de": "Verbindung",
+            "en": "Connection"
+          },
+          "desc": {
+            "de": "Port für Fernsteuerung per RCON.",
+            "en": "Port for remote control via RCON."
+          },
+          "adminOnly": true
+        },
+        "RconIPAddress": {
+          "label": {
+            "de": "RCON-IP-Bindung",
+            "en": "RCON IP binding"
+          },
+          "group": {
+            "de": "Verbindung",
+            "en": "Connection"
+          },
+          "desc": {
+            "de": "Adresse, auf der RCON lauscht. Any = alle.",
+            "en": "Address RCON listens on. Any = all."
+          },
+          "adminOnly": true
+        },
+        "ListModsInServerBrowser": {
+          "label": {
+            "de": "Mods in der Serverliste zeigen",
+            "en": "List mods in server browser"
+          },
+          "group": {
+            "de": "Server und Liste",
+            "en": "Server and list"
+          },
+          "desc": {
+            "de": "Mods aus der mod.io-Anbindung in der Eco-Serverliste anzeigen.",
+            "en": "Show mods from the mod.io integration in the Eco server list."
+          }
+        }
+      },
+      "title": {
+        "de": "Netzwerk und Serverliste",
+        "en": "Network and server list"
+      }
+    },
+    {
+      "path": "Configs/Difficulty.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/Difficulty.eco.template",
+      "title": {
+        "de": "Schwierigkeit",
+        "en": "Difficulty"
+      },
+      "hideMissing": true,
+      "docs": {
+        "CollaborationPreset": {
+          "label": {
+            "de": "Zusammenarbeit (Voreinstellung)",
+            "en": "Collaboration preset"
+          },
+          "group": {
+            "de": "Fortschritt und Fähigkeiten",
+            "en": "Progress and skills"
+          },
+          "desc": {
+            "de": "Wie sehr Spieler aufeinander angewiesen sind. Hoch = Spezialisierungen teurer, mehr Handel nötig. Setzt mehrere Werte unten gemeinsam.",
+            "en": "How much players depend on each other. High = specialties cost more, more trading needed. Sets several values below together."
+          },
+          "options": [
+            {
+              "value": "NoCollaboration",
+              "label": {
+                "de": "Keine (allein spielbar)",
+                "en": "None (solo)"
+              }
+            },
+            {
+              "value": "LowCollaboration",
+              "label": {
+                "de": "Niedrig",
+                "en": "Low"
+              }
+            },
+            {
+              "value": "MediumCollaboration",
+              "label": {
+                "de": "Mittel",
+                "en": "Medium"
+              }
+            },
+            {
+              "value": "HighCollaboration",
+              "label": {
+                "de": "Hoch",
+                "en": "High"
+              }
+            },
+            {
+              "value": "Custom",
+              "label": {
+                "de": "Eigene Werte",
+                "en": "Custom"
+              }
+            }
+          ],
+          "allowCustom": true
+        },
+        "SpecialtyCostMultiplier": {
+          "label": {
+            "de": "Kosten für Spezialisierungen",
+            "en": "Specialty cost"
+          },
+          "group": {
+            "de": "Fortschritt und Fähigkeiten",
+            "en": "Progress and skills"
+          },
+          "desc": {
+            "de": "Faktor für die Kosten neuer Spezialisierungen. Unter 1 = günstiger, über 1 = teurer.",
+            "en": "Multiplier for learning new specialties. Below 1 = cheaper, above 1 = more expensive."
+          },
+          "unit": {
+            "de": "Faktor",
+            "en": "factor"
+          }
+        },
+        "SkillGainMultiplier": {
+          "label": {
+            "de": "Tempo der Fähigkeitspunkte",
+            "en": "Skill point rate"
+          },
+          "group": {
+            "de": "Fortschritt und Fähigkeiten",
+            "en": "Progress and skills"
+          },
+          "desc": {
+            "de": "Faktor, wie schnell Fähigkeitspunkte über die Zeit kommen. Über 1 = schneller.",
+            "en": "Multiplier for how fast skill points are gained over time. Above 1 = faster."
+          },
+          "unit": {
+            "de": "Faktor",
+            "en": "factor"
+          }
+        },
+        "SpecialtyExperiencePerLevel": {
+          "label": {
+            "de": "Erfahrung pro Stufe",
+            "en": "Experience per level"
+          },
+          "group": {
+            "de": "Fortschritt und Fähigkeiten",
+            "en": "Progress and skills"
+          },
+          "desc": {
+            "de": "Wie viel Erfahrung eine Stufe in einer Spezialisierung braucht. Höher = langsamerer Aufstieg. Standard 25.",
+            "en": "Experience needed per specialty level. Higher = slower levelling. Default 25."
+          }
+        },
+        "SpecialtyRefundPercentage": {
+          "label": {
+            "de": "Erstattung beim Verlernen",
+            "en": "Refund when unlearning"
+          },
+          "group": {
+            "de": "Fortschritt und Fähigkeiten",
+            "en": "Progress and skills"
+          },
+          "desc": {
+            "de": "Anteil der Punkte, den man beim Entfernen einer Spezialisierung zurückbekommt (0,5 = 50 %).",
+            "en": "Share of points refunded when removing a specialty (0.5 = 50%)."
+          },
+          "unit": {
+            "de": "Anteil 0 bis 1",
+            "en": "share 0 to 1"
+          }
+        },
+        "PlayerExperiencePerSpecialtyExperience": {
+          "label": {
+            "de": "Spieler-Erfahrung aus Spezialisierung",
+            "en": "Player XP from specialty XP"
+          },
+          "group": {
+            "de": "Fortschritt und Fähigkeiten",
+            "en": "Progress and skills"
+          },
+          "desc": {
+            "de": "Anteil der Spezialisierungs-Erfahrung, der zusätzlich als Spieler-Erfahrung zählt. Für öffentliche Server nicht empfohlen.",
+            "en": "Share of specialty experience also counted as player experience. Not recommended for public servers."
+          }
+        },
+        "GiveStakesAndClaimsEvenWhenSettlementsAreEnabled": {
+          "label": {
+            "de": "Grundstücke trotz Siedlungen",
+            "en": "Claims despite settlements"
+          },
+          "group": {
+            "de": "Siedlungen",
+            "en": "Settlements"
+          },
+          "desc": {
+            "de": "Auch bei eingeschalteten Siedlungen beim Aufstieg Grundstückspfähle und -papiere vergeben.",
+            "en": "Grant claim stakes and papers on level-up even when settlements are enabled."
+          }
+        },
+        "ClaimStakesGrantedUponSkillscrollConsumed": {
+          "label": {
+            "de": "Grundstückspfähle pro Fähigkeitsrolle",
+            "en": "Claim stakes per skill scroll"
+          },
+          "group": {
+            "de": "Siedlungen",
+            "en": "Settlements"
+          },
+          "desc": {
+            "de": "Wie viele Pfähle ein Spieler bekommt, wenn er eine Fähigkeitsrolle liest.",
+            "en": "Claim stakes granted when a player reads a skill scroll."
+          }
+        },
+        "ClaimPapersGrantedUponSkillscrollConsumed": {
+          "label": {
+            "de": "Grundstückspapiere pro Fähigkeitsrolle",
+            "en": "Claim papers per skill scroll"
+          },
+          "group": {
+            "de": "Siedlungen",
+            "en": "Settlements"
+          },
+          "desc": {
+            "de": "Wie viele Papiere ein Spieler bekommt, wenn er eine Fähigkeitsrolle liest.",
+            "en": "Claim papers granted when a player reads a skill scroll."
+          }
+        },
+        "CraftResourceModifier": {
+          "label": {
+            "de": "Rohstoffkosten beim Herstellen",
+            "en": "Crafting resource cost"
+          },
+          "group": {
+            "de": "Gegenstände und Handwerk",
+            "en": "Items and crafting"
+          },
+          "desc": {
+            "de": "Faktor für die benötigten Rohstoffe. Unter 1 = weniger Material.",
+            "en": "Multiplier for required resources. Below 1 = less material."
+          },
+          "unit": {
+            "de": "Faktor",
+            "en": "factor"
+          }
+        },
+        "CraftTimeModifier": {
+          "label": {
+            "de": "Herstellungszeit",
+            "en": "Crafting time"
+          },
+          "group": {
+            "de": "Gegenstände und Handwerk",
+            "en": "Items and crafting"
+          },
+          "desc": {
+            "de": "Faktor für die Dauer beim Herstellen. Unter 1 = schneller.",
+            "en": "Multiplier for crafting time. Below 1 = faster."
+          },
+          "unit": {
+            "de": "Faktor",
+            "en": "factor"
+          }
+        },
+        "StackSizeModifier": {
+          "label": {
+            "de": "Stapelgröße",
+            "en": "Stack size"
+          },
+          "group": {
+            "de": "Gegenstände und Handwerk",
+            "en": "Items and crafting"
+          },
+          "desc": {
+            "de": "Faktor für die maximale Stapelgröße von Gegenständen. Gilt nach einem Neustart.",
+            "en": "Multiplier for the maximum item stack size. Applies after a restart."
+          },
+          "unit": {
+            "de": "Faktor",
+            "en": "factor"
+          }
+        },
+        "WeightModifier": {
+          "label": {
+            "de": "Gewicht",
+            "en": "Weight"
+          },
+          "group": {
+            "de": "Gegenstände und Handwerk",
+            "en": "Items and crafting"
+          },
+          "desc": {
+            "de": "Faktor für das Gewicht von Gegenständen. Gilt nach einem Neustart.",
+            "en": "Multiplier for item weight. Applies after a restart."
+          },
+          "unit": {
+            "de": "Faktor",
+            "en": "factor"
+          }
+        },
+        "FuelModifier": {
+          "label": {
+            "de": "Brennstoff-Ertrag",
+            "en": "Fuel yield"
+          },
+          "group": {
+            "de": "Gegenstände und Handwerk",
+            "en": "Items and crafting"
+          },
+          "desc": {
+            "de": "Faktor, wie lange Brennstoff hält. Gilt nach einem Neustart.",
+            "en": "Multiplier for how long fuel lasts. Applies after a restart."
+          },
+          "unit": {
+            "de": "Faktor",
+            "en": "factor"
+          }
+        },
+        "ConnectionRangeModifier": {
+          "label": {
+            "de": "Lager-Reichweite",
+            "en": "Storage range"
+          },
+          "group": {
+            "de": "Gegenstände und Handwerk",
+            "en": "Items and crafting"
+          },
+          "desc": {
+            "de": "Faktor für die Reichweite, in der Werkbänke auf Lager zugreifen. Gilt nach einem Neustart.",
+            "en": "Multiplier for the range in which workstations reach storage. Applies after a restart."
+          },
+          "unit": {
+            "de": "Faktor",
+            "en": "factor"
+          }
+        },
+        "EndgameCraftCost": {
+          "label": {
+            "de": "Kosten Endspiel (Laser, Computerlabor)",
+            "en": "Endgame cost (laser, computer lab)"
+          },
+          "group": {
+            "de": "Gegenstände und Handwerk",
+            "en": "Items and crafting"
+          },
+          "desc": {
+            "de": "Teurer macht das Ende (Meteor zerstören) schwerer. Laufende Aufträge bleiben unverändert.",
+            "en": "Expensive makes the endgame (destroying the meteor) harder. Running work orders are unchanged."
+          },
+          "options": [
+            {
+              "value": "Normal",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "Expensive",
+              "label": {
+                "de": "Teuer",
+                "en": "Expensive"
+              }
+            }
+          ]
+        },
+        "SkillbookCraftCost": {
+          "label": {
+            "de": "Kosten für Fähigkeitsbücher",
+            "en": "Skill book cost"
+          },
+          "group": {
+            "de": "Gegenstände und Handwerk",
+            "en": "Items and crafting"
+          },
+          "desc": {
+            "de": "Herstellungskosten für Fähigkeitsbücher.",
+            "en": "Crafting cost for skill books."
+          },
+          "options": [
+            {
+              "value": "Normal",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "Expensive",
+              "label": {
+                "de": "Teuer",
+                "en": "Expensive"
+              }
+            }
+          ]
+        },
+        "GrowthRateModifier": {
+          "label": {
+            "de": "Pflanzenwachstum",
+            "en": "Plant growth"
+          },
+          "group": {
+            "de": "Welt und Wasser",
+            "en": "World and water"
+          },
+          "desc": {
+            "de": "Faktor, wie schnell Pflanzen reif werden. Über 1 = schneller.",
+            "en": "Multiplier for how fast plants mature. Above 1 = faster."
+          },
+          "unit": {
+            "de": "Faktor",
+            "en": "factor"
+          }
+        },
+        "Ocean": {
+          "label": {
+            "de": "Schwimmtempo Ozean",
+            "en": "Swim speed ocean"
+          },
+          "group": {
+            "de": "Welt und Wasser",
+            "en": "World and water"
+          },
+          "desc": {
+            "de": "Faktor für das Schwimmtempo im flachen Ozean.",
+            "en": "Swim speed multiplier in the shallow ocean."
+          }
+        },
+        "DeepOcean": {
+          "label": {
+            "de": "Schwimmtempo Tiefsee",
+            "en": "Swim speed deep ocean"
+          },
+          "group": {
+            "de": "Welt und Wasser",
+            "en": "World and water"
+          },
+          "desc": {
+            "de": "Faktor für das Schwimmtempo in der Tiefsee.",
+            "en": "Swim speed multiplier in the deep ocean."
+          }
+        },
+        "AllowDeepOceanBuilding": {
+          "label": {
+            "de": "Bauen in der Tiefsee",
+            "en": "Building in deep ocean"
+          },
+          "group": {
+            "de": "Welt und Wasser",
+            "en": "World and water"
+          },
+          "desc": {
+            "de": "Erlaubt das Bauen im Tiefsee-Biom.",
+            "en": "Allows building in the deep ocean biome."
+          }
+        },
+        "PlayerCanDrownWhenSwimming": {
+          "label": {
+            "de": "Ertrinken möglich",
+            "en": "Drowning possible"
+          },
+          "group": {
+            "de": "Welt und Wasser",
+            "en": "World and water"
+          },
+          "desc": {
+            "de": "Ohne Kalorien beim Schwimmen wird der Spieler an das nächste Ufer gesetzt.",
+            "en": "Without calories while swimming the player is moved to the nearest shore."
+          }
+        }
+      }
+    },
+    {
+      "path": "Configs/Balance.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/Balance.eco.template",
+      "title": {
+        "de": "Balance",
+        "en": "Balance"
+      },
+      "hideMissing": true,
+      "docs": {
+        "ShelfLifeMultiplier": {
+          "label": {
+            "de": "Haltbarkeit von Essen",
+            "en": "Food shelf life"
+          },
+          "group": {
+            "de": "Nahrung und Spieler",
+            "en": "Food and players"
+          },
+          "desc": {
+            "de": "Faktor für die Haltbarkeit. 2 = Essen hält doppelt so lange.",
+            "en": "Shelf life multiplier. 2 = food lasts twice as long."
+          },
+          "unit": {
+            "de": "Faktor",
+            "en": "factor"
+          }
+        },
+        "CalorieMultiplierOnMove": {
+          "label": {
+            "de": "Kalorienverbrauch beim Laufen",
+            "en": "Calories when moving"
+          },
+          "group": {
+            "de": "Nahrung und Spieler",
+            "en": "Food and players"
+          },
+          "desc": {
+            "de": "Wie stark Bewegung Kalorien kostet.",
+            "en": "How much movement costs calories."
+          }
+        },
+        "MaxActivePlayers": {
+          "label": {
+            "de": "Max. aktive Spieler",
+            "en": "Max active players"
+          },
+          "group": {
+            "de": "Nahrung und Spieler",
+            "en": "Food and players"
+          },
+          "desc": {
+            "de": "Begrenzung aktiver Spieler für die Balance-Berechnung, 0 = keine.",
+            "en": "Limit of active players for balance calculations, 0 = none."
+          }
+        },
+        "RetroactiveExperienceRate": {
+          "label": {
+            "de": "Nachträgliche Erfahrung",
+            "en": "Retroactive experience"
+          },
+          "group": {
+            "de": "Nahrung und Spieler",
+            "en": "Food and players"
+          },
+          "desc": {
+            "de": "Erfahrung für Spieler, die später einsteigen, damit sie aufholen können. 0 = aus.",
+            "en": "Experience for players who join later so they can catch up. 0 = off."
+          }
+        },
+        "ExhaustionAfterHours": {
+          "label": {
+            "de": "Erschöpfung nach Stunden",
+            "en": "Exhaustion after hours"
+          },
+          "group": {
+            "de": "Nahrung und Spieler",
+            "en": "Food and players"
+          },
+          "desc": {
+            "de": "Wie viele Stunden pro Tag gespielt werden kann, bevor Arbeit keine Kalorien mehr verbraucht. 0 = keine Grenze.",
+            "en": "Hours per day before work no longer uses calories. 0 = no limit."
+          }
+        },
+        "RolloverDailyPlaytime": {
+          "label": {
+            "de": "Übrige Spielzeit mitnehmen",
+            "en": "Roll over playtime"
+          },
+          "group": {
+            "de": "Nahrung und Spieler",
+            "en": "Food and players"
+          },
+          "desc": {
+            "de": "Nicht genutzte Spielzeit geht auf den nächsten Tag über.",
+            "en": "Unused playtime carries over to the next day."
+          }
+        },
+        "MaximumPlaytimeBeforeExhausted": {
+          "label": {
+            "de": "Max. angesparte Spielzeit",
+            "en": "Max saved playtime"
+          },
+          "group": {
+            "de": "Nahrung und Spieler",
+            "en": "Food and players"
+          },
+          "desc": {
+            "de": "Obergrenze der angesparten Stunden.",
+            "en": "Upper limit of saved hours."
+          },
+          "unit": {
+            "de": "Stunden",
+            "en": "hours"
+          }
+        }
+      }
+    },
+    {
+      "path": "Configs/Exhaustion.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/Exhaustion.eco.template",
+      "title": {
+        "de": "Erschöpfung (Spielzeit pro Tag)",
+        "en": "Exhaustion (playtime per day)"
+      },
+      "hideMissing": true,
+      "docs": {
+        "RefreshLocalHours": {
+          "label": {
+            "de": "Neuer Tag um (Stunde)",
+            "en": "Reset hour"
+          },
+          "group": {
+            "de": "Erschöpfung",
+            "en": "Exhaustion"
+          },
+          "desc": {
+            "de": "Uhrzeit (0 bis 23, Ortszeit des Servers), zu der die Spielzeit neu aufgefüllt wird.",
+            "en": "Hour (0 to 23, server local time) when playtime is refilled."
+          }
+        },
+        "RefreshLocalMinutes": {
+          "label": {
+            "de": "Neuer Tag um (Minute)",
+            "en": "Reset minute"
+          },
+          "group": {
+            "de": "Erschöpfung",
+            "en": "Exhaustion"
+          },
+          "desc": {
+            "de": "Minute (0 bis 59) zur Stunde oben.",
+            "en": "Minute (0 to 59) for the hour above."
+          }
+        },
+        "AllowPlaytimeSaving": {
+          "label": {
+            "de": "Spielzeit ansparen",
+            "en": "Save playtime"
+          },
+          "group": {
+            "de": "Erschöpfung",
+            "en": "Exhaustion"
+          },
+          "desc": {
+            "de": "Nicht genutzte Zeit kommt auf ein Konto für spätere Tage.",
+            "en": "Unused time goes into a bank for later days."
+          }
+        },
+        "MaxSavedHours": {
+          "label": {
+            "de": "Max. angesparte Stunden",
+            "en": "Max saved hours"
+          },
+          "group": {
+            "de": "Erschöpfung",
+            "en": "Exhaustion"
+          },
+          "desc": {
+            "de": "Obergrenze für das Zeitkonto.",
+            "en": "Cap for the time bank."
+          },
+          "unit": {
+            "de": "Stunden",
+            "en": "hours"
+          }
+        },
+        "AllowExhaustionPauseOnRest": {
+          "label": {
+            "de": "Pause beim Ausruhen",
+            "en": "Pause while resting"
+          },
+          "group": {
+            "de": "Erschöpfung",
+            "en": "Exhaustion"
+          },
+          "desc": {
+            "de": "Sitzen oder Schlafen hält die Uhr an.",
+            "en": "Sitting or sleeping pauses the countdown."
+          }
+        },
+        "BonusHoursOnExhaustionEnabled": {
+          "label": {
+            "de": "Bonusstunden beim Einschalten",
+            "en": "Bonus hours when enabled"
+          },
+          "group": {
+            "de": "Erschöpfung",
+            "en": "Exhaustion"
+          },
+          "desc": {
+            "de": "Zusätzliche Stunden, wenn die Erschöpfung zum ersten Mal eingeschaltet wird.",
+            "en": "Extra hours when exhaustion is first turned on."
+          },
+          "unit": {
+            "de": "Stunden",
+            "en": "hours"
+          }
+        },
+        "BonusRetroactiveHoursAfterStart": {
+          "label": {
+            "de": "Bonus auch für Späteinsteiger",
+            "en": "Bonus for late joiners"
+          },
+          "group": {
+            "de": "Erschöpfung",
+            "en": "Exhaustion"
+          },
+          "desc": {
+            "de": "Spieler, die später dazukommen, bekommen den Bonus nachträglich (nur mit Ansparen).",
+            "en": "Players who join later get the bonus retroactively (only with saving)."
+          }
+        },
+        "IsExhastable": {
+          "label": {
+            "de": "Fahrzeug bei Erschöpfung gesperrt",
+            "en": "Vehicle locked when exhausted"
+          },
+          "group": {
+            "de": "Fahrzeuge",
+            "en": "Vehicles"
+          },
+          "desc": {
+            "de": "An = Fahrzeug kann erschöpft nicht benutzt werden.",
+            "en": "On = vehicle cannot be used while exhausted."
+          }
+        },
+        "MondayExhaustionRefreshHours": {
+          "label": {
+            "de": "Stunden am Montag",
+            "en": "Hours on Monday"
+          },
+          "group": {
+            "de": "Stunden pro Wochentag",
+            "en": "Hours per weekday"
+          },
+          "desc": {
+            "de": "Spielzeit, die am Montag aufgefüllt wird.",
+            "en": "Playtime granted on Monday."
+          },
+          "unit": {
+            "de": "Stunden",
+            "en": "hours"
+          }
+        },
+        "TuesdayExhaustionRefreshHours": {
+          "label": {
+            "de": "Stunden am Dienstag",
+            "en": "Hours on Tuesday"
+          },
+          "group": {
+            "de": "Stunden pro Wochentag",
+            "en": "Hours per weekday"
+          },
+          "desc": {
+            "de": "Spielzeit, die am Dienstag aufgefüllt wird.",
+            "en": "Playtime granted on Tuesday."
+          },
+          "unit": {
+            "de": "Stunden",
+            "en": "hours"
+          }
+        },
+        "WednesdayExhaustionRefreshHours": {
+          "label": {
+            "de": "Stunden am Mittwoch",
+            "en": "Hours on Wednesday"
+          },
+          "group": {
+            "de": "Stunden pro Wochentag",
+            "en": "Hours per weekday"
+          },
+          "desc": {
+            "de": "Spielzeit, die am Mittwoch aufgefüllt wird.",
+            "en": "Playtime granted on Wednesday."
+          },
+          "unit": {
+            "de": "Stunden",
+            "en": "hours"
+          }
+        },
+        "ThursdayExhaustionRefreshHours": {
+          "label": {
+            "de": "Stunden am Donnerstag",
+            "en": "Hours on Thursday"
+          },
+          "group": {
+            "de": "Stunden pro Wochentag",
+            "en": "Hours per weekday"
+          },
+          "desc": {
+            "de": "Spielzeit, die am Donnerstag aufgefüllt wird.",
+            "en": "Playtime granted on Thursday."
+          },
+          "unit": {
+            "de": "Stunden",
+            "en": "hours"
+          }
+        },
+        "FridayExhaustionRefreshHours": {
+          "label": {
+            "de": "Stunden am Freitag",
+            "en": "Hours on Friday"
+          },
+          "group": {
+            "de": "Stunden pro Wochentag",
+            "en": "Hours per weekday"
+          },
+          "desc": {
+            "de": "Spielzeit, die am Freitag aufgefüllt wird.",
+            "en": "Playtime granted on Friday."
+          },
+          "unit": {
+            "de": "Stunden",
+            "en": "hours"
+          }
+        },
+        "SaturdayExhaustionRefreshHours": {
+          "label": {
+            "de": "Stunden am Samstag",
+            "en": "Hours on Saturday"
+          },
+          "group": {
+            "de": "Stunden pro Wochentag",
+            "en": "Hours per weekday"
+          },
+          "desc": {
+            "de": "Spielzeit, die am Samstag aufgefüllt wird.",
+            "en": "Playtime granted on Saturday."
+          },
+          "unit": {
+            "de": "Stunden",
+            "en": "hours"
+          }
+        },
+        "SundayExhaustionRefreshHours": {
+          "label": {
+            "de": "Stunden am Sonntag",
+            "en": "Hours on Sunday"
+          },
+          "group": {
+            "de": "Stunden pro Wochentag",
+            "en": "Hours per weekday"
+          },
+          "desc": {
+            "de": "Spielzeit, die am Sonntag aufgefüllt wird.",
+            "en": "Playtime granted on Sunday."
+          },
+          "unit": {
+            "de": "Stunden",
+            "en": "hours"
+          }
+        }
+      }
+    },
+    {
+      "path": "Configs/Features.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/Features.eco.template",
+      "title": {
+        "de": "Funktionen",
+        "en": "Features"
+      },
+      "hideMissing": true,
+      "docs": {
+        "RentEnabled": {
+          "label": {
+            "de": "Mieten",
+            "en": "Renting"
+          },
+          "group": {
+            "de": "Funktionen",
+            "en": "Features"
+          },
+          "desc": {
+            "de": "Spieler dürfen Grundstücke von anderen mieten.",
+            "en": "Players may rent deeds from others."
+          }
+        },
+        "VoiceChatEnabled": {
+          "label": {
+            "de": "Sprachchat",
+            "en": "Voice chat"
+          },
+          "group": {
+            "de": "Funktionen",
+            "en": "Features"
+          },
+          "desc": {
+            "de": "Sprachchat im Spiel erlauben.",
+            "en": "Allow in-game voice chat."
+          }
+        },
+        "FoodVarietyMultiplierEnabled": {
+          "label": {
+            "de": "Bonus für Abwechslung beim Essen",
+            "en": "Food variety bonus"
+          },
+          "group": {
+            "de": "Funktionen",
+            "en": "Features"
+          },
+          "desc": {
+            "de": "Wer abwechslungsreich isst, bekommt mehr Fähigkeitspunkte.",
+            "en": "Eating a varied diet grants more skill points."
+          }
+        },
+        "FoodTastinessMultiplierEnabled": {
+          "label": {
+            "de": "Lieblingsessen und Heißhunger",
+            "en": "Taste and cravings"
+          },
+          "group": {
+            "de": "Funktionen",
+            "en": "Features"
+          },
+          "desc": {
+            "de": "Jeder Spieler mag Essen unterschiedlich, dazu kommt ab und zu Heißhunger mit Bonus.",
+            "en": "Each player likes food differently, plus occasional cravings with a bonus."
+          }
+        },
+        "PlacementOnSurfaces": {
+          "label": {
+            "de": "Auf Oberflächen platzieren",
+            "en": "Place on surfaces"
+          },
+          "group": {
+            "de": "Funktionen",
+            "en": "Features"
+          },
+          "desc": {
+            "de": "Gegenstände dürfen auf Tischen und anderen Flächen stehen.",
+            "en": "Items may be placed on tables and other surfaces."
+          }
+        },
+        "SettlementEnabled": {
+          "label": {
+            "de": "Siedlungen",
+            "en": "Settlements"
+          },
+          "group": {
+            "de": "Funktionen",
+            "en": "Features"
+          },
+          "desc": {
+            "de": "Siedlungssystem an oder aus. Beeinflusst die Grundstücks-Einstellungen in Difficulty/Balance.",
+            "en": "Settlement system on or off. Affects claim settings in Difficulty/Balance."
+          }
+        },
+        "CultureEnabled": {
+          "label": {
+            "de": "Kultur",
+            "en": "Culture"
+          },
+          "group": {
+            "de": "Funktionen",
+            "en": "Features"
+          },
+          "desc": {
+            "de": "Siedlungen können über Kultur andere Siedlungen übernehmen.",
+            "en": "Settlements can take over others through culture."
+          }
+        },
+        "AllowFaceTrackingOnServer": {
+          "label": {
+            "de": "Gesichtserkennung",
+            "en": "Face tracking"
+          },
+          "group": {
+            "de": "Funktionen",
+            "en": "Features"
+          },
+          "desc": {
+            "de": "Spieler dürfen Face-Tracking nutzen.",
+            "en": "Players may use face tracking."
+          }
+        },
+        "AchievementsEnabled": {
+          "label": {
+            "de": "Erfolge",
+            "en": "Achievements"
+          },
+          "group": {
+            "de": "Funktionen",
+            "en": "Features"
+          },
+          "desc": {
+            "de": "Erfolge können auf diesem Server freigeschaltet werden.",
+            "en": "Achievements can be unlocked on this server."
+          }
+        },
+        "CameraModeEnabled": {
+          "label": {
+            "de": "Kameramodus",
+            "en": "Camera mode"
+          },
+          "group": {
+            "de": "Funktionen",
+            "en": "Features"
+          },
+          "desc": {
+            "de": "Spieler dürfen den freien Kameramodus nutzen.",
+            "en": "Players may use the free camera mode."
+          }
+        },
+        "InitialSpawnSelection": {
+          "label": {
+            "de": "Startort wählen",
+            "en": "Choose start location"
+          },
+          "group": {
+            "de": "Funktionen",
+            "en": "Features"
+          },
+          "desc": {
+            "de": "Neue Spieler wählen aus mehreren Startorten (auch Siedlungen). Aus = fester Startpunkt.",
+            "en": "New players pick from several start locations (including settlements). Off = fixed spawn."
+          }
+        },
+        "AllowMultipleTalentPicks": {
+          "label": {
+            "de": "Mehrere Talente",
+            "en": "Multiple talents"
+          },
+          "group": {
+            "de": "Funktionen",
+            "en": "Features"
+          },
+          "desc": {
+            "de": "Mehr als ein Talent pro Stufe wählbar.",
+            "en": "More than one talent per level."
+          }
+        },
+        "ExplosionCanDestroyWorldObjects": {
+          "label": {
+            "de": "Explosionen zerstören Objekte",
+            "en": "Explosions destroy objects"
+          },
+          "group": {
+            "de": "Explosionen",
+            "en": "Explosions"
+          },
+          "desc": {
+            "de": "Sprengstoff darf platzierte Objekte zerstören.",
+            "en": "Explosives may destroy placed objects."
+          }
+        },
+        "ExplosionCanDestroyConstructedBlocks": {
+          "label": {
+            "de": "Explosionen zerstören Gebautes",
+            "en": "Explosions destroy buildings"
+          },
+          "group": {
+            "de": "Explosionen",
+            "en": "Explosions"
+          },
+          "desc": {
+            "de": "Sprengstoff darf gebaute Blöcke zerstören.",
+            "en": "Explosives may destroy constructed blocks."
+          }
+        }
+      }
+    },
+    {
+      "path": "Configs/Disasters.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/Disasters.eco.template",
+      "title": {
+        "de": "Katastrophen (Meteor)",
+        "en": "Disasters (meteor)"
+      },
+      "hideMissing": true,
+      "docs": {
+        "CreateMeteor": {
+          "label": {
+            "de": "Meteor",
+            "en": "Meteor"
+          },
+          "group": {
+            "de": "Meteor",
+            "en": "Meteor"
+          },
+          "desc": {
+            "de": "Ein Meteor fliegt auf die Welt zu. Wird er nicht aufgehalten, ist das Spiel verloren.",
+            "en": "A meteor heads for the world. If it is not stopped, the game is lost."
+          }
+        },
+        "MeteorImpactDays": {
+          "label": {
+            "de": "Einschlag nach Tagen",
+            "en": "Impact after days"
+          },
+          "group": {
+            "de": "Meteor",
+            "en": "Meteor"
+          },
+          "desc": {
+            "de": "Tage bis zum Einschlag. Ändern überschreibt auch den laufenden Meteor.",
+            "en": "Days until impact. Changing it also overrides the current meteor."
+          },
+          "unit": {
+            "de": "Tage",
+            "en": "days"
+          }
+        }
+      }
+    },
+    {
+      "path": "Configs/EcoSim.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/EcoSim.eco.template",
+      "title": {
+        "de": "Simulation (Zeit, Klima, Erfahrung)",
+        "en": "Simulation (time, climate, experience)"
+      },
+      "hideMissing": true,
+      "docs": {
+        "TimeOfDayScale": {
+          "label": {
+            "de": "Länge von Tag und Nacht",
+            "en": "Day and night length"
+          },
+          "group": {
+            "de": "Zeit und Fortschritt",
+            "en": "Time and progress"
+          },
+          "desc": {
+            "de": "Spiel-Sekunden pro echter Sekunde. Höher = kürzerer Tag. Standard 48 (ein Tag = 30 Minuten). Ändert nicht die Simulation.",
+            "en": "In-game seconds per real second. Higher = shorter day. Default 48 (one day = 30 minutes). Does not change the simulation."
+          }
+        },
+        "TimeMult": {
+          "label": {
+            "de": "Spieltempo",
+            "en": "Game speed"
+          },
+          "group": {
+            "de": "Zeit und Fortschritt",
+            "en": "Time and progress"
+          },
+          "desc": {
+            "de": "Wie schnell Spielzeit vergeht, auch Herstellen und Simulation. 1 = normal.",
+            "en": "How fast game time passes, including crafting and simulation. 1 = normal."
+          },
+          "unit": {
+            "de": "Faktor",
+            "en": "factor"
+          }
+        },
+        "BaseSkillGainRate": {
+          "label": {
+            "de": "Grund-Erfahrung",
+            "en": "Base experience"
+          },
+          "group": {
+            "de": "Zeit und Fortschritt",
+            "en": "Time and progress"
+          },
+          "desc": {
+            "de": "Erfahrung, die jeder Spieler ohne weitere Boni bekommt. Standard 12.",
+            "en": "Experience every player gets without other bonuses. Default 12."
+          }
+        },
+        "SkillDamageMultiplier": {
+          "label": {
+            "de": "Fähigkeitsverlust durch Ersticken",
+            "en": "Skill loss from suffocation"
+          },
+          "group": {
+            "de": "Zeit und Fortschritt",
+            "en": "Time and progress"
+          },
+          "desc": {
+            "de": "Wie stark Ersticken Fähigkeiten kostet. 0 = aus.",
+            "en": "How much suffocation costs skills. 0 = off."
+          }
+        },
+        "PollutionMultiplier": {
+          "label": {
+            "de": "Verschmutzung",
+            "en": "Pollution"
+          },
+          "group": {
+            "de": "Klima und Verschmutzung",
+            "en": "Climate and pollution"
+          },
+          "desc": {
+            "de": "Faktor für Luftverschmutzung. Unter 1 = weniger CO2.",
+            "en": "Air pollution multiplier. Below 1 = less CO2."
+          },
+          "unit": {
+            "de": "Faktor",
+            "en": "factor"
+          }
+        },
+        "SeaLevelSimEnabled": {
+          "label": {
+            "de": "Meeresspiegel steigt",
+            "en": "Sea level rises"
+          },
+          "group": {
+            "de": "Klima und Verschmutzung",
+            "en": "Climate and pollution"
+          },
+          "desc": {
+            "de": "Bei viel CO2 steigt der Meeresspiegel.",
+            "en": "Sea level rises with high CO2."
+          }
+        },
+        "TemperatureSimEnabled": {
+          "label": {
+            "de": "Temperatur steigt",
+            "en": "Temperature rises"
+          },
+          "group": {
+            "de": "Klima und Verschmutzung",
+            "en": "Climate and pollution"
+          },
+          "desc": {
+            "de": "Bei viel CO2 steigt die Temperatur.",
+            "en": "Temperature rises with high CO2."
+          }
+        },
+        "SeaLevelsRiseAtCO2ppm": {
+          "label": {
+            "de": "Meeresspiegel steigt ab",
+            "en": "Sea rises from"
+          },
+          "group": {
+            "de": "Klima und Verschmutzung",
+            "en": "Climate and pollution"
+          },
+          "desc": {
+            "de": "CO2-Wert, ab dem der Meeresspiegel steigt.",
+            "en": "CO2 level at which the sea starts rising."
+          },
+          "unit": {
+            "de": "ppm",
+            "en": "ppm"
+          }
+        },
+        "TemperaturesRiseAtCO2ppm": {
+          "label": {
+            "de": "Temperatur steigt ab",
+            "en": "Temperature rises from"
+          },
+          "group": {
+            "de": "Klima und Verschmutzung",
+            "en": "Climate and pollution"
+          },
+          "desc": {
+            "de": "CO2-Wert, ab dem die Temperatur steigt.",
+            "en": "CO2 level at which temperature starts rising."
+          },
+          "unit": {
+            "de": "ppm",
+            "en": "ppm"
+          }
+        },
+        "MaxSeaLevelRise": {
+          "label": {
+            "de": "Max. Anstieg Meeresspiegel",
+            "en": "Max sea level rise"
+          },
+          "group": {
+            "de": "Klima und Verschmutzung",
+            "en": "Climate and pollution"
+          },
+          "desc": {
+            "de": "Höchster Anstieg des Meeresspiegels.",
+            "en": "Maximum sea level rise."
+          },
+          "unit": {
+            "de": "Meter",
+            "en": "meters"
+          }
+        },
+        "MaxTemperatureRise": {
+          "label": {
+            "de": "Max. Temperaturanstieg",
+            "en": "Max temperature rise"
+          },
+          "group": {
+            "de": "Klima und Verschmutzung",
+            "en": "Climate and pollution"
+          },
+          "desc": {
+            "de": "Höchster Temperaturanstieg.",
+            "en": "Maximum temperature rise."
+          },
+          "unit": {
+            "de": "Grad",
+            "en": "degrees"
+          }
+        },
+        "MinCO2ppm": {
+          "label": {
+            "de": "Mindest-CO2",
+            "en": "Minimum CO2"
+          },
+          "group": {
+            "de": "Klima und Verschmutzung",
+            "en": "Climate and pollution"
+          },
+          "desc": {
+            "de": "Unter diesen Wert fällt das CO2 nicht.",
+            "en": "CO2 does not fall below this value."
+          },
+          "unit": {
+            "de": "ppm",
+            "en": "ppm"
+          }
+        },
+        "PollutionPerTailingPerTick": {
+          "label": {
+            "de": "Verschmutzung durch Abraum",
+            "en": "Pollution from tailings"
+          },
+          "group": {
+            "de": "Klima und Verschmutzung",
+            "en": "Climate and pollution"
+          },
+          "desc": {
+            "de": "Verschmutzung pro Abraum-Block und Takt.",
+            "en": "Pollution per tailings block per tick."
+          }
+        },
+        "AtmosphereDisplayEnabled": {
+          "label": {
+            "de": "Atmosphäre anzeigen",
+            "en": "Show atmosphere"
+          },
+          "group": {
+            "de": "Klima und Verschmutzung",
+            "en": "Climate and pollution"
+          },
+          "desc": {
+            "de": "Atmosphärenwerte für Spieler anzeigen.",
+            "en": "Show atmosphere values to players."
+          }
+        },
+        "PlantDensity": {
+          "label": {
+            "de": "Pflanzendichte",
+            "en": "Plant density"
+          },
+          "group": {
+            "de": "Pflanzen und Simulation",
+            "en": "Plants and simulation"
+          },
+          "desc": {
+            "de": "Wie dicht Pflanzen wachsen. 1 = normal.",
+            "en": "How densely plants grow. 1 = normal."
+          }
+        },
+        "PlantScarcity": {
+          "label": {
+            "de": "Pflanzenknappheit",
+            "en": "Plant scarcity"
+          },
+          "group": {
+            "de": "Pflanzen und Simulation",
+            "en": "Plants and simulation"
+          },
+          "desc": {
+            "de": "Höher = Pflanzen seltener.",
+            "en": "Higher = plants rarer."
+          }
+        },
+        "TickContinuously": {
+          "label": {
+            "de": "Ständig simulieren",
+            "en": "Simulate continuously"
+          },
+          "group": {
+            "de": "Pflanzen und Simulation",
+            "en": "Plants and simulation"
+          },
+          "desc": {
+            "de": "Simulation läuft auch ohne Spieler weiter.",
+            "en": "Simulation keeps running without players."
+          },
+          "adminOnly": true
+        },
+        "RecordLayerHistory": {
+          "label": {
+            "de": "Verlauf der Weltdaten",
+            "en": "World data history"
+          },
+          "group": {
+            "de": "Pflanzen und Simulation",
+            "en": "Plants and simulation"
+          },
+          "desc": {
+            "de": "Wie der Verlauf (für Diagramme auf der Webseite) gespeichert wird.",
+            "en": "How history (for charts on the web page) is stored."
+          },
+          "adminOnly": true
+        },
+        "LayerHistoryBackupsPerDay": {
+          "label": {
+            "de": "Verlauf-Sicherungen pro Tag",
+            "en": "History backups per day"
+          },
+          "group": {
+            "de": "Pflanzen und Simulation",
+            "en": "Plants and simulation"
+          },
+          "desc": {
+            "de": "Wie oft der Verlauf pro Spieltag gesichert wird.",
+            "en": "How often history is saved per game day."
+          },
+          "adminOnly": true
+        }
+      }
+    },
+    {
+      "path": "Configs/WorldGenerator.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/WorldGenerator.eco.template",
+      "title": {
+        "de": "Weltgenerator",
+        "en": "World generator"
+      },
+      "hideMissing": true,
+      "docs": {
+        "Seed": {
+          "label": {
+            "de": "Seed",
+            "en": "Seed"
+          },
+          "group": {
+            "de": "Größe und Höhe",
+            "en": "Size and height"
+          },
+          "desc": {
+            "de": "Zufallszahl für die Welt. Gleicher Seed mit gleichen Einstellungen = gleiche Welt. 0 = zufällig. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Random number for the world. Same seed and settings = same world. 0 = random. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "Dimensions.x": {
+          "label": {
+            "de": "Weltbreite",
+            "en": "World width"
+          },
+          "group": {
+            "de": "Größe und Höhe",
+            "en": "Size and height"
+          },
+          "desc": {
+            "de": "Größe in Chunks (10 m). Breite und Länge müssen gleich und durch 4 teilbar sein (Standard 72, groß 160). Größer braucht viel mehr RAM und CPU. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Size in chunks (10 m). Width and length must match and be divisible by 4 (default 72, large 160). Bigger needs much more RAM and CPU. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "Dimensions.y": {
+          "label": {
+            "de": "Weltlänge",
+            "en": "World length"
+          },
+          "group": {
+            "de": "Größe und Höhe",
+            "en": "Size and height"
+          },
+          "desc": {
+            "de": "Muss gleich der Breite sein. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Must equal the width. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "WorldWidth": {
+          "label": {
+            "de": "Weltbreite",
+            "en": "World width"
+          },
+          "group": {
+            "de": "Größe und Höhe",
+            "en": "Size and height"
+          },
+          "desc": {
+            "de": "Größe in Chunks (10 m). Breite und Länge müssen gleich und durch 4 teilbar sein. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Size in chunks (10 m). Width and length must match and be divisible by 4. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "WorldLength": {
+          "label": {
+            "de": "Weltlänge",
+            "en": "World length"
+          },
+          "group": {
+            "de": "Größe und Höhe",
+            "en": "Size and height"
+          },
+          "desc": {
+            "de": "Muss gleich der Breite sein. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Must equal the width. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "Height": {
+          "label": {
+            "de": "Max. Höhe",
+            "en": "Max height"
+          },
+          "group": {
+            "de": "Größe und Höhe",
+            "en": "Size and height"
+          },
+          "desc": {
+            "de": "Höchste Geländehöhe. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Maximum terrain height. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "MaxBuildHeight": {
+          "label": {
+            "de": "Max. Bauhöhe",
+            "en": "Max build height"
+          },
+          "group": {
+            "de": "Größe und Höhe",
+            "en": "Size and height"
+          },
+          "desc": {
+            "de": "Höchste Höhe zum Bauen. Kann bei großen Welten beim Start verringert werden.",
+            "en": "Maximum build height. May be reduced on start for large worlds."
+          }
+        },
+        "WaterLevel": {
+          "label": {
+            "de": "Wasserhöhe",
+            "en": "Water level"
+          },
+          "group": {
+            "de": "Größe und Höhe",
+            "en": "Size and height"
+          },
+          "desc": {
+            "de": "Höhe des Meeresspiegels (besser durch 4 teilbar). Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Sea level height (preferably divisible by 4). Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "LandPercentRange.min": {
+          "label": {
+            "de": "Landanteil min.",
+            "en": "Land share min"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Kleinster Anteil Land an der Welt (0,65 = 65 %), der Rest ist Ozean. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Minimum share of land (0.65 = 65%), the rest is ocean. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "LandPercentRange.max": {
+          "label": {
+            "de": "Landanteil max.",
+            "en": "Land share max"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Größter Anteil Land an der Welt. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Maximum share of land. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "CoastlineSize": {
+          "label": {
+            "de": "Strandbreite",
+            "en": "Beach width"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Breite der Küste. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Width of the coast. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "ShallowOceanSize": {
+          "label": {
+            "de": "Flachwasser",
+            "en": "Shallow water"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Breite des flachen Wassers um Land. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Width of shallow water around land. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumContinentsRange.min": {
+          "label": {
+            "de": "Kontinente min.",
+            "en": "Continents min"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Kleinste Zahl an Kontinenten. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Minimum number of continents. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumContinentsRange.max": {
+          "label": {
+            "de": "Kontinente max.",
+            "en": "Continents max"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Größte Zahl an Kontinenten. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Maximum number of continents. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "ContinentAvoidRange.min": {
+          "label": {
+            "de": "Abstand Kontinente min.",
+            "en": "Continent spacing min"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Abstand zwischen Kontinenten. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Spacing between continents. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "ContinentAvoidRange.max": {
+          "label": {
+            "de": "Abstand Kontinente max.",
+            "en": "Continent spacing max"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Abstand zwischen Kontinenten. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Spacing between continents. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "IslandPercent": {
+          "label": {
+            "de": "Inselanteil",
+            "en": "Island share"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Anteil der Welt, der aus Inseln besteht. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Share of the world made of islands. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumSmallIslandsRange.min": {
+          "label": {
+            "de": "Inseln min.",
+            "en": "Islands min"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Kleinste Zahl an Inseln. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Minimum number of islands. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumSmallIslandsRange.max": {
+          "label": {
+            "de": "Inseln max.",
+            "en": "Islands max"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Größte Zahl an Inseln. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Maximum number of islands. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "IslandAvoidRange.min": {
+          "label": {
+            "de": "Abstand Inseln min.",
+            "en": "Island spacing min"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Wie weit Inseln von anderem Land entfernt sind. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "How far islands are from other land. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "IslandAvoidRange.max": {
+          "label": {
+            "de": "Abstand Inseln max.",
+            "en": "Island spacing max"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Wie weit Inseln von anderem Land entfernt sind. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "How far islands are from other land. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "LakeSizeRange.min": {
+          "label": {
+            "de": "Seegröße min.",
+            "en": "Lake size min"
+          },
+          "group": {
+            "de": "Seen, Flüsse, Krater",
+            "en": "Lakes, rivers, craters"
+          },
+          "desc": {
+            "de": "Fläche der Seen. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Lake area. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "LakeSizeRange.max": {
+          "label": {
+            "de": "Seegröße max.",
+            "en": "Lake size max"
+          },
+          "group": {
+            "de": "Seen, Flüsse, Krater",
+            "en": "Lakes, rivers, craters"
+          },
+          "desc": {
+            "de": "Fläche der Seen. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Lake area. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumLakesRange.min": {
+          "label": {
+            "de": "Seen min.",
+            "en": "Lakes min"
+          },
+          "group": {
+            "de": "Seen, Flüsse, Krater",
+            "en": "Lakes, rivers, craters"
+          },
+          "desc": {
+            "de": "Kleinste Zahl an Seen. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Minimum number of lakes. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumLakesRange.max": {
+          "label": {
+            "de": "Seen max.",
+            "en": "Lakes max"
+          },
+          "group": {
+            "de": "Seen, Flüsse, Krater",
+            "en": "Lakes, rivers, craters"
+          },
+          "desc": {
+            "de": "Größte Zahl an Seen. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Maximum number of lakes. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumRiversRange.min": {
+          "label": {
+            "de": "Flüsse min.",
+            "en": "Rivers min"
+          },
+          "group": {
+            "de": "Seen, Flüsse, Krater",
+            "en": "Lakes, rivers, craters"
+          },
+          "desc": {
+            "de": "Kleinste Zahl an Flüssen. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Minimum number of rivers. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumRiversRange.max": {
+          "label": {
+            "de": "Flüsse max.",
+            "en": "Rivers max"
+          },
+          "group": {
+            "de": "Seen, Flüsse, Krater",
+            "en": "Lakes, rivers, craters"
+          },
+          "desc": {
+            "de": "Größte Zahl an Flüssen. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Maximum number of rivers. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "RiverAvoidance": {
+          "label": {
+            "de": "Abstand Flüsse",
+            "en": "River spacing"
+          },
+          "group": {
+            "de": "Seen, Flüsse, Krater",
+            "en": "Lakes, rivers, craters"
+          },
+          "desc": {
+            "de": "Abstand zwischen Flüssen. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Spacing between rivers. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "RiverWidth": {
+          "label": {
+            "de": "Flussbreite",
+            "en": "River width"
+          },
+          "group": {
+            "de": "Seen, Flüsse, Krater",
+            "en": "Lakes, rivers, craters"
+          },
+          "desc": {
+            "de": "Breite der Flüsse in Blöcken. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "River width in blocks. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "Crater.Frequency": {
+          "label": {
+            "de": "Krater-Häufigkeit",
+            "en": "Crater frequency"
+          },
+          "group": {
+            "de": "Seen, Flüsse, Krater",
+            "en": "Lakes, rivers, craters"
+          },
+          "desc": {
+            "de": "Wie oft Krater erzeugt werden. 0 = keine. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "How often craters appear. 0 = none. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "SaveTerrainImage": {
+          "label": {
+            "de": "Biom-Karte speichern",
+            "en": "Save biome map"
+          },
+          "group": {
+            "de": "Seen, Flüsse, Krater",
+            "en": "Lakes, rivers, craters"
+          },
+          "desc": {
+            "de": "Nach dem Erzeugen eine biomes.png im Serverordner speichern.",
+            "en": "Save a biomes.png in the server folder after generation."
+          }
+        },
+        "MaxElevationOceanDistance": {
+          "label": {
+            "de": "Höhenverlauf zur Küste",
+            "en": "Elevation to coast"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Technischer Wert für den Höhenverlauf. Nur ändern, wenn du weißt was du tust. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Technical value for elevation. Only change if you know what you are doing. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "ElevationPower": {
+          "label": {
+            "de": "Höhen-Stärke",
+            "en": "Elevation power"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Technischer Wert für die Höhenverteilung. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Technical value for elevation distribution. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "AutoScale": {
+          "label": {
+            "de": "Automatisch skalieren",
+            "en": "Auto scale"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Werte an die Weltgröße anpassen. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Adapt values to world size. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "AutoScaleExponent": {
+          "label": {
+            "de": "Skalierungs-Exponent",
+            "en": "Auto scale exponent"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Technischer Wert für das Skalieren. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Technical value for scaling. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "PointRadius": {
+          "label": {
+            "de": "Zellgröße",
+            "en": "Cell size"
+          },
+          "group": {
+            "de": "Land und Wasser",
+            "en": "Land and water"
+          },
+          "desc": {
+            "de": "Technischer Wert für die Aufteilung der Welt. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Technical value for dividing the world. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "DesertPercent": {
+          "label": {
+            "de": "Anteil Wüste",
+            "en": "Share Desert"
+          },
+          "group": {
+            "de": "Biome (Anteil)",
+            "en": "Biomes (share)"
+          },
+          "desc": {
+            "de": "Anteil der Landfläche (0,15 = 15 %). Alle Anteile zusammen unter 1, der Rest wird Grasland. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Share of land (0.15 = 15%). All shares together below 1, the rest becomes grassland. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumDeserts": {
+          "label": {
+            "de": "Anzahl Wüste",
+            "en": "Count Desert"
+          },
+          "group": {
+            "de": "Biome (Anzahl)",
+            "en": "Biomes (count)"
+          },
+          "desc": {
+            "de": "Auf wie viele Gebiete sich der Anteil verteilt. Wenige = große Gebiete. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "How many areas the share is split into. Few = large areas. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "WarmForestPercent": {
+          "label": {
+            "de": "Anteil Warmer Wald",
+            "en": "Share Warm forest"
+          },
+          "group": {
+            "de": "Biome (Anteil)",
+            "en": "Biomes (share)"
+          },
+          "desc": {
+            "de": "Anteil der Landfläche (0,15 = 15 %). Alle Anteile zusammen unter 1, der Rest wird Grasland. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Share of land (0.15 = 15%). All shares together below 1, the rest becomes grassland. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumWarmForests": {
+          "label": {
+            "de": "Anzahl Warmer Wald",
+            "en": "Count Warm forest"
+          },
+          "group": {
+            "de": "Biome (Anzahl)",
+            "en": "Biomes (count)"
+          },
+          "desc": {
+            "de": "Auf wie viele Gebiete sich der Anteil verteilt. Wenige = große Gebiete. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "How many areas the share is split into. Few = large areas. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "CoolForestPercent": {
+          "label": {
+            "de": "Anteil Kühler Wald",
+            "en": "Share Cool forest"
+          },
+          "group": {
+            "de": "Biome (Anteil)",
+            "en": "Biomes (share)"
+          },
+          "desc": {
+            "de": "Anteil der Landfläche (0,15 = 15 %). Alle Anteile zusammen unter 1, der Rest wird Grasland. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Share of land (0.15 = 15%). All shares together below 1, the rest becomes grassland. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumCoolForests": {
+          "label": {
+            "de": "Anzahl Kühler Wald",
+            "en": "Count Cool forest"
+          },
+          "group": {
+            "de": "Biome (Anzahl)",
+            "en": "Biomes (count)"
+          },
+          "desc": {
+            "de": "Auf wie viele Gebiete sich der Anteil verteilt. Wenige = große Gebiete. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "How many areas the share is split into. Few = large areas. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "TaigaPercent": {
+          "label": {
+            "de": "Anteil Taiga",
+            "en": "Share Taiga"
+          },
+          "group": {
+            "de": "Biome (Anteil)",
+            "en": "Biomes (share)"
+          },
+          "desc": {
+            "de": "Anteil der Landfläche (0,15 = 15 %). Alle Anteile zusammen unter 1, der Rest wird Grasland. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Share of land (0.15 = 15%). All shares together below 1, the rest becomes grassland. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumTaigas": {
+          "label": {
+            "de": "Anzahl Taiga",
+            "en": "Count Taiga"
+          },
+          "group": {
+            "de": "Biome (Anzahl)",
+            "en": "Biomes (count)"
+          },
+          "desc": {
+            "de": "Auf wie viele Gebiete sich der Anteil verteilt. Wenige = große Gebiete. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "How many areas the share is split into. Few = large areas. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "TundraPercent": {
+          "label": {
+            "de": "Anteil Tundra",
+            "en": "Share Tundra"
+          },
+          "group": {
+            "de": "Biome (Anteil)",
+            "en": "Biomes (share)"
+          },
+          "desc": {
+            "de": "Anteil der Landfläche (0,15 = 15 %). Alle Anteile zusammen unter 1, der Rest wird Grasland. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Share of land (0.15 = 15%). All shares together below 1, the rest becomes grassland. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumTundras": {
+          "label": {
+            "de": "Anzahl Tundra",
+            "en": "Count Tundra"
+          },
+          "group": {
+            "de": "Biome (Anzahl)",
+            "en": "Biomes (count)"
+          },
+          "desc": {
+            "de": "Auf wie viele Gebiete sich der Anteil verteilt. Wenige = große Gebiete. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "How many areas the share is split into. Few = large areas. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "IcePercent": {
+          "label": {
+            "de": "Anteil Eis",
+            "en": "Share Ice"
+          },
+          "group": {
+            "de": "Biome (Anteil)",
+            "en": "Biomes (share)"
+          },
+          "desc": {
+            "de": "Anteil der Landfläche (0,15 = 15 %). Alle Anteile zusammen unter 1, der Rest wird Grasland. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Share of land (0.15 = 15%). All shares together below 1, the rest becomes grassland. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumIces": {
+          "label": {
+            "de": "Anzahl Eis",
+            "en": "Count Ice"
+          },
+          "group": {
+            "de": "Biome (Anzahl)",
+            "en": "Biomes (count)"
+          },
+          "desc": {
+            "de": "Auf wie viele Gebiete sich der Anteil verteilt. Wenige = große Gebiete. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "How many areas the share is split into. Few = large areas. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "RainforestPercent": {
+          "label": {
+            "de": "Anteil Regenwald",
+            "en": "Share Rainforest"
+          },
+          "group": {
+            "de": "Biome (Anteil)",
+            "en": "Biomes (share)"
+          },
+          "desc": {
+            "de": "Anteil der Landfläche (0,15 = 15 %). Alle Anteile zusammen unter 1, der Rest wird Grasland. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Share of land (0.15 = 15%). All shares together below 1, the rest becomes grassland. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumRainforests": {
+          "label": {
+            "de": "Anzahl Regenwald",
+            "en": "Count Rainforest"
+          },
+          "group": {
+            "de": "Biome (Anzahl)",
+            "en": "Biomes (count)"
+          },
+          "desc": {
+            "de": "Auf wie viele Gebiete sich der Anteil verteilt. Wenige = große Gebiete. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "How many areas the share is split into. Few = large areas. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "WetlandPercent": {
+          "label": {
+            "de": "Anteil Feuchtgebiet",
+            "en": "Share Wetland"
+          },
+          "group": {
+            "de": "Biome (Anteil)",
+            "en": "Biomes (share)"
+          },
+          "desc": {
+            "de": "Anteil der Landfläche (0,15 = 15 %). Alle Anteile zusammen unter 1, der Rest wird Grasland. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Share of land (0.15 = 15%). All shares together below 1, the rest becomes grassland. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumWetlands": {
+          "label": {
+            "de": "Anzahl Feuchtgebiet",
+            "en": "Count Wetland"
+          },
+          "group": {
+            "de": "Biome (Anzahl)",
+            "en": "Biomes (count)"
+          },
+          "desc": {
+            "de": "Auf wie viele Gebiete sich der Anteil verteilt. Wenige = große Gebiete. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "How many areas the share is split into. Few = large areas. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "SteppePercent": {
+          "label": {
+            "de": "Anteil Steppe",
+            "en": "Share Steppe"
+          },
+          "group": {
+            "de": "Biome (Anteil)",
+            "en": "Biomes (share)"
+          },
+          "desc": {
+            "de": "Anteil der Landfläche (0,15 = 15 %). Alle Anteile zusammen unter 1, der Rest wird Grasland. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Share of land (0.15 = 15%). All shares together below 1, the rest becomes grassland. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumSteppes": {
+          "label": {
+            "de": "Anzahl Steppe",
+            "en": "Count Steppe"
+          },
+          "group": {
+            "de": "Biome (Anzahl)",
+            "en": "Biomes (count)"
+          },
+          "desc": {
+            "de": "Auf wie viele Gebiete sich der Anteil verteilt. Wenige = große Gebiete. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "How many areas the share is split into. Few = large areas. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "HighDesertPercent": {
+          "label": {
+            "de": "Anteil Hochwüste",
+            "en": "Share High desert"
+          },
+          "group": {
+            "de": "Biome (Anteil)",
+            "en": "Biomes (share)"
+          },
+          "desc": {
+            "de": "Anteil der Landfläche (0,15 = 15 %). Alle Anteile zusammen unter 1, der Rest wird Grasland. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "Share of land (0.15 = 15%). All shares together below 1, the rest becomes grassland. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        },
+        "NumHighDeserts": {
+          "label": {
+            "de": "Anzahl Hochwüste",
+            "en": "Count High desert"
+          },
+          "group": {
+            "de": "Biome (Anzahl)",
+            "en": "Biomes (count)"
+          },
+          "desc": {
+            "de": "Auf wie viele Gebiete sich der Anteil verteilt. Wenige = große Gebiete. Wirkt nur bei einer neuen Welt (Welt löschen und neu erzeugen).",
+            "en": "How many areas the share is split into. Few = large areas. Only takes effect for a new world (delete and regenerate the world)."
+          }
+        }
+      }
+    },
+    {
+      "path": "Configs/World.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/World.eco.template",
+      "title": {
+        "de": "Welt (Leistung)",
+        "en": "World (performance)"
+      },
+      "hideMissing": true,
+      "docs": {
+        "WorldTickCPUMax": {
+          "label": {
+            "de": "CPU-Anteil der Welt",
+            "en": "World CPU share"
+          },
+          "group": {
+            "de": "Leistung",
+            "en": "Performance"
+          },
+          "desc": {
+            "de": "Wie viel eines CPU-Kerns die Welt nutzen darf (0,25 = 25 %). Nicht über 0,75.",
+            "en": "How much of a CPU core the world may use (0.25 = 25%). Not above 0.75."
+          }
+        },
+        "MinTreeSpawnDistance": {
+          "label": {
+            "de": "Mindestabstand Bäume",
+            "en": "Min tree distance"
+          },
+          "group": {
+            "de": "Leistung",
+            "en": "Performance"
+          },
+          "desc": {
+            "de": "Kleinster Abstand zwischen Bäumen. Kleiner = mehr Bäume, schlechtere Leistung.",
+            "en": "Smallest distance between trees. Smaller = more trees, worse performance."
+          }
+        }
+      }
+    },
+    {
+      "path": "Configs/WorldObjects.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/WorldObjects.eco.template",
+      "title": {
+        "de": "Weltobjekte (Leistung)",
+        "en": "World objects (performance)"
+      },
+      "hideMissing": true,
+      "docs": {
+        "ParallelWorldObjectTicks": {
+          "label": {
+            "de": "Objekte parallel berechnen",
+            "en": "Parallel object ticks"
+          },
+          "group": {
+            "de": "Leistung",
+            "en": "Performance"
+          },
+          "desc": {
+            "de": "Versuchsfunktion: Objekte gleichzeitig statt nacheinander berechnen. Kann schneller, aber instabil sein.",
+            "en": "Experimental: compute objects in parallel. Can be faster but unstable."
+          },
+          "adminOnly": true
+        },
+        "TargetTickDeltaTimeMS": {
+          "label": {
+            "de": "Ziel-Takt",
+            "en": "Target tick"
+          },
+          "group": {
+            "de": "Leistung",
+            "en": "Performance"
+          },
+          "desc": {
+            "de": "Zielzeit pro Takt in Millisekunden, 0 = automatisch.",
+            "en": "Target time per tick in milliseconds, 0 = automatic."
+          },
+          "adminOnly": true
+        }
+      }
+    },
+    {
+      "path": "Configs/Performance.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/Performance.eco.template",
+      "title": {
+        "de": "Leistung",
+        "en": "Performance"
+      },
+      "hideMissing": true,
+      "docs": {
+        "MaxTooltipCacheSize": {
+          "label": {
+            "de": "Tooltip-Zwischenspeicher",
+            "en": "Tooltip cache"
+          },
+          "group": {
+            "de": "Leistung",
+            "en": "Performance"
+          },
+          "desc": {
+            "de": "Weniger spart RAM, Tooltips laden dann evtl. langsamer.",
+            "en": "Lower saves RAM, tooltips may load slower."
+          }
+        }
+      }
+    },
+    {
+      "path": "Configs/Pause.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/Pause.eco.template",
+      "title": {
+        "de": "Pause",
+        "en": "Pause"
+      },
+      "hideMissing": true,
+      "docs": {
+        "Paused": {
+          "label": {
+            "de": "Welt pausiert",
+            "en": "World paused"
+          },
+          "group": {
+            "de": "Pause",
+            "en": "Pause"
+          },
+          "desc": {
+            "de": "Die Welt steht still, nichts wächst, der Meteor kommt nicht näher.",
+            "en": "The world stands still, nothing grows, the meteor does not approach."
+          }
+        },
+        "UnpauseAtFirstLogin": {
+          "label": {
+            "de": "Beim ersten Login fortsetzen",
+            "en": "Resume on first login"
+          },
+          "group": {
+            "de": "Pause",
+            "en": "Pause"
+          },
+          "desc": {
+            "de": "Die Pause endet, sobald sich jemand einloggt.",
+            "en": "The pause ends as soon as someone logs in."
+          }
+        }
+      }
+    },
+    {
+      "path": "Configs/Sleep.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/Sleep.eco.template",
+      "title": {
+        "de": "Schlafen",
+        "en": "Sleep"
+      },
+      "hideMissing": true,
+      "docs": {
+        "AllowFastForward": {
+          "label": {
+            "de": "Vorspulen beim Schlafen",
+            "en": "Fast forward when sleeping"
+          },
+          "group": {
+            "de": "Schlafen",
+            "en": "Sleep"
+          },
+          "desc": {
+            "de": "Schlafen alle Spieler im Bett, läuft die Zeit schneller. Für öffentliche Server nicht empfohlen.",
+            "en": "If all players sleep in a bed, time passes faster. Not recommended for public servers."
+          }
+        },
+        "SleepTimePassMultiplier": {
+          "label": {
+            "de": "Max. Tempo beim Schlafen",
+            "en": "Max sleep speed"
+          },
+          "group": {
+            "de": "Schlafen",
+            "en": "Sleep"
+          },
+          "desc": {
+            "de": "Höchster Zeitfaktor beim Schlafen.",
+            "en": "Maximum time multiplier while sleeping."
+          },
+          "unit": {
+            "de": "Faktor",
+            "en": "factor"
+          }
+        },
+        "TimeToReachMaximumTimeRate": {
+          "label": {
+            "de": "Zeit bis volles Tempo",
+            "en": "Time to full speed"
+          },
+          "group": {
+            "de": "Schlafen",
+            "en": "Sleep"
+          },
+          "desc": {
+            "de": "Sekunden bis das volle Tempo erreicht ist (sanfter Übergang).",
+            "en": "Seconds until full speed is reached (smooth transition)."
+          },
+          "unit": {
+            "de": "Sekunden",
+            "en": "seconds"
+          }
+        }
+      }
+    },
+    {
+      "path": "Configs/Rooms.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/Rooms.eco.template",
+      "title": {
+        "de": "Räume",
+        "en": "Rooms"
+      },
+      "hideMissing": true,
+      "docs": {
+        "EmptyBlocksCountAsWindows": {
+          "label": {
+            "de": "Leere Blöcke als Fenster",
+            "en": "Empty blocks as windows"
+          },
+          "group": {
+            "de": "Räume und Häuser",
+            "en": "Rooms and houses"
+          },
+          "desc": {
+            "de": "Offene Stellen in Wänden zählen als Fenster, der Raum bleibt ein Raum.",
+            "en": "Openings in walls count as windows, the room stays a room."
+          }
+        },
+        "WallBlocksPerWindow": {
+          "label": {
+            "de": "Wandblöcke pro Fenster",
+            "en": "Wall blocks per window"
+          },
+          "group": {
+            "de": "Räume und Häuser",
+            "en": "Rooms and houses"
+          },
+          "desc": {
+            "de": "Wie viele Wandblöcke pro Fenster oder Tür ohne Abzug nötig sind.",
+            "en": "Wall blocks needed per window or door without penalty."
+          }
+        },
+        "RoomCategoryDiminishingReturnRate": {
+          "label": {
+            "de": "Abzug für gleiche Räume",
+            "en": "Duplicate room penalty"
+          },
+          "group": {
+            "de": "Räume und Häuser",
+            "en": "Rooms and houses"
+          },
+          "desc": {
+            "de": "Jeder weitere Raum gleicher Art zählt nur noch so viel wie der vorige mal diesen Wert (0,5 = halb).",
+            "en": "Each further room of the same kind counts this much of the previous one (0.5 = half)."
+          }
+        }
+      }
+    },
+    {
+      "path": "Configs/Civics.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/Civics.eco.template",
+      "title": {
+        "de": "Politik und Wahlen",
+        "en": "Civics and elections"
+      },
+      "hideMissing": true,
+      "docs": {
+        "AllowOverthrow": {
+          "label": {
+            "de": "Umsturz erlauben",
+            "en": "Allow overthrow"
+          },
+          "group": {
+            "de": "Regierung",
+            "en": "Government"
+          },
+          "desc": {
+            "de": "Eine neue Verfassung in einem wertvolleren Gebäude kann die Regierung ablösen.",
+            "en": "A new constitution in a more valuable building can replace the government."
+          }
+        },
+        "ValueAdditionToOverthrow": {
+          "label": {
+            "de": "Wertvorsprung für Umsturz",
+            "en": "Value lead to overthrow"
+          },
+          "group": {
+            "de": "Regierung",
+            "en": "Government"
+          },
+          "desc": {
+            "de": "Um wie viel Prozent das neue Gebäude wertvoller sein muss.",
+            "en": "By how many percent the new building must be more valuable."
+          },
+          "unit": {
+            "de": "Prozent",
+            "en": "percent"
+          }
+        },
+        "AllowLawsToPreventLoginOrPlay": {
+          "label": {
+            "de": "Gesetze dürfen Login sperren",
+            "en": "Laws may block login"
+          },
+          "group": {
+            "de": "Regierung",
+            "en": "Government"
+          },
+          "desc": {
+            "de": "Vorsicht: Spieler könnten ein Gesetz machen, das alle aussperrt.",
+            "en": "Careful: players could pass a law that locks everyone out."
+          },
+          "adminOnly": true
+        },
+        "MaximumElectionHours": {
+          "label": {
+            "de": "Max. Wahldauer",
+            "en": "Max election duration"
+          },
+          "group": {
+            "de": "Wahlen",
+            "en": "Elections"
+          },
+          "desc": {
+            "de": "Nach so vielen Stunden endet eine Wahl, mit oder ohne Gewinner.",
+            "en": "After this many hours an election ends, with or without a winner."
+          },
+          "unit": {
+            "de": "Stunden",
+            "en": "hours"
+          }
+        },
+        "MinimumPercentOfEligibleVotersRequired": {
+          "label": {
+            "de": "Mindest-Wahlbeteiligung",
+            "en": "Minimum turnout"
+          },
+          "group": {
+            "de": "Wahlen",
+            "en": "Elections"
+          },
+          "desc": {
+            "de": "Ohne diesen Anteil an Stimmen gibt es keinen Gewinner.",
+            "en": "Without this share of votes there is no winner."
+          },
+          "unit": {
+            "de": "Prozent",
+            "en": "percent"
+          }
+        },
+        "MinimumDaysBetweenElectionsOfThisType": {
+          "label": {
+            "de": "Tage zwischen gleichen Wahlen",
+            "en": "Days between same elections"
+          },
+          "group": {
+            "de": "Wahlen",
+            "en": "Elections"
+          },
+          "desc": {
+            "de": "Wartezeit, bis dieselbe Art Wahl erneut starten darf.",
+            "en": "Waiting time before the same kind of election may start again."
+          },
+          "unit": {
+            "de": "Tage",
+            "en": "days"
+          }
+        },
+        "EndElectionEarlyWhenThisPercentHaveVoted": {
+          "label": {
+            "de": "Früher beenden ab",
+            "en": "End early from"
+          },
+          "group": {
+            "de": "Wahlen",
+            "en": "Elections"
+          },
+          "desc": {
+            "de": "Haben so viele abgestimmt, endet die Wahl früher.",
+            "en": "If this many have voted, the election ends early."
+          },
+          "unit": {
+            "de": "Prozent",
+            "en": "percent"
+          }
+        },
+        "PercentOfAllVotersToInstantWin": {
+          "label": {
+            "de": "Sofort angenommen ab",
+            "en": "Instant win from"
+          },
+          "group": {
+            "de": "Wahlen",
+            "en": "Elections"
+          },
+          "desc": {
+            "de": "Stimmen so viele aller Wähler mit Ja, ist die Wahl sofort angenommen.",
+            "en": "If this share of all voters votes yes, the election passes instantly."
+          },
+          "unit": {
+            "de": "Prozent",
+            "en": "percent"
+          }
+        },
+        "PercentOfAllVotersToInstantLose": {
+          "label": {
+            "de": "Sofort abgelehnt ab",
+            "en": "Instant loss from"
+          },
+          "group": {
+            "de": "Wahlen",
+            "en": "Elections"
+          },
+          "desc": {
+            "de": "Stimmen so viele aller Wähler mit Nein, ist die Wahl sofort abgelehnt.",
+            "en": "If this share of all voters votes no, the election fails instantly."
+          },
+          "unit": {
+            "de": "Prozent",
+            "en": "percent"
+          }
+        },
+        "AnonymousVoting": {
+          "label": {
+            "de": "Geheime Wahl",
+            "en": "Anonymous voting"
+          },
+          "group": {
+            "de": "Wahlen",
+            "en": "Elections"
+          },
+          "desc": {
+            "de": "Niemand sieht, wer wie abgestimmt hat.",
+            "en": "Nobody sees how anyone voted."
+          }
+        },
+        "TwitchVoteWeight": {
+          "label": {
+            "de": "Gewicht Twitch-Stimmen",
+            "en": "Twitch vote weight"
+          },
+          "group": {
+            "de": "Wahlen",
+            "en": "Elections"
+          },
+          "desc": {
+            "de": "Wie viel eine Stimme von Twitch-Zuschauern zählt.",
+            "en": "How much a vote from Twitch viewers counts."
+          }
+        },
+        "MaxPercentTwitchVotes": {
+          "label": {
+            "de": "Max. Anteil Twitch",
+            "en": "Max Twitch share"
+          },
+          "group": {
+            "de": "Wahlen",
+            "en": "Elections"
+          },
+          "desc": {
+            "de": "Höchster Anteil aller Twitch-Stimmen an einer Wahl.",
+            "en": "Maximum share of all Twitch votes in an election."
+          }
+        },
+        "DayRangeForActiveDemographic": {
+          "label": {
+            "de": "Aktive Spieler: Zeitraum",
+            "en": "Active players: days"
+          },
+          "group": {
+            "de": "Statistik und Zahlungen",
+            "en": "Statistics and payments"
+          },
+          "desc": {
+            "de": "So viele vergangene Tage werden für \"aktive Spieler\" geprüft.",
+            "en": "How many past days are checked for \"active players\"."
+          },
+          "unit": {
+            "de": "Tage",
+            "en": "days"
+          }
+        },
+        "HoursPlayedToBeActiveDemographic": {
+          "label": {
+            "de": "Aktive Spieler: Stunden",
+            "en": "Active players: hours"
+          },
+          "group": {
+            "de": "Statistik und Zahlungen",
+            "en": "Statistics and payments"
+          },
+          "desc": {
+            "de": "So viele Stunden im Zeitraum machen einen Spieler aktiv.",
+            "en": "This many hours in the period make a player active."
+          },
+          "unit": {
+            "de": "Stunden",
+            "en": "hours"
+          }
+        },
+        "DayRangeForAbandonedDemographic": {
+          "label": {
+            "de": "Inaktive Spieler: Zeitraum",
+            "en": "Abandoned players: days"
+          },
+          "group": {
+            "de": "Statistik und Zahlungen",
+            "en": "Statistics and payments"
+          },
+          "desc": {
+            "de": "So viele Tage werden für \"inaktive Spieler\" geprüft.",
+            "en": "How many days are checked for \"abandoned players\"."
+          },
+          "unit": {
+            "de": "Tage",
+            "en": "days"
+          }
+        },
+        "HoursPlayedToBeAbandonedDemographic": {
+          "label": {
+            "de": "Inaktive Spieler: Stunden",
+            "en": "Abandoned players: hours"
+          },
+          "group": {
+            "de": "Statistik und Zahlungen",
+            "en": "Statistics and payments"
+          },
+          "desc": {
+            "de": "Wer weniger gespielt hat, gilt als inaktiv.",
+            "en": "Players who played less count as abandoned."
+          },
+          "unit": {
+            "de": "Stunden",
+            "en": "hours"
+          }
+        },
+        "CitizenAgeForAbandonedDemographic": {
+          "label": {
+            "de": "Inaktive Spieler: Mindestalter",
+            "en": "Abandoned players: min age"
+          },
+          "group": {
+            "de": "Statistik und Zahlungen",
+            "en": "Statistics and payments"
+          },
+          "desc": {
+            "de": "Nur Bürger, die länger dabei sind, zählen als inaktiv.",
+            "en": "Only citizens older than this count as abandoned."
+          },
+          "unit": {
+            "de": "Stunden",
+            "en": "hours"
+          }
+        },
+        "MinutesBetweenCivicsUpdates": {
+          "label": {
+            "de": "Aktualisierung alle",
+            "en": "Update every"
+          },
+          "group": {
+            "de": "Statistik und Zahlungen",
+            "en": "Statistics and payments"
+          },
+          "desc": {
+            "de": "Wie oft die Gruppen neu berechnet werden.",
+            "en": "How often groups are recalculated."
+          },
+          "unit": {
+            "de": "Minuten",
+            "en": "minutes"
+          }
+        },
+        "AllowInvalidCivicContainerTimeInMinutes": {
+          "label": {
+            "de": "Gnadenfrist für Objekte",
+            "en": "Grace time for objects"
+          },
+          "group": {
+            "de": "Statistik und Zahlungen",
+            "en": "Statistics and payments"
+          },
+          "desc": {
+            "de": "Wie lange ein politisches Objekt ohne gültiges Gebäude bleiben darf.",
+            "en": "How long a civic object may stay without a valid building."
+          },
+          "unit": {
+            "de": "Minuten",
+            "en": "minutes"
+          }
+        },
+        "RecurringTransferFrequencyInMinutes": {
+          "label": {
+            "de": "Miete und Löhne alle",
+            "en": "Rent and wages every"
+          },
+          "group": {
+            "de": "Statistik und Zahlungen",
+            "en": "Statistics and payments"
+          },
+          "desc": {
+            "de": "Wie oft wiederkehrende Zahlungen fließen.",
+            "en": "How often recurring payments are made."
+          },
+          "unit": {
+            "de": "Minuten",
+            "en": "minutes"
+          }
+        },
+        "WageFrequencyMinutes": {
+          "label": {
+            "de": "Löhne alle",
+            "en": "Wages every"
+          },
+          "group": {
+            "de": "Statistik und Zahlungen",
+            "en": "Statistics and payments"
+          },
+          "desc": {
+            "de": "Wie oft Löhne gezahlt werden.",
+            "en": "How often wages are paid."
+          },
+          "unit": {
+            "de": "Minuten",
+            "en": "minutes"
+          }
+        }
+      }
+    },
+    {
+      "path": "Configs/Users.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/Users.eco.template",
+      "title": {
+        "de": "Spieler",
+        "en": "Users"
+      },
+      "hideMissing": true,
+      "docs": {
+        "MaxRepFromOnePerson": {
+          "label": {
+            "de": "Max. Ansehen von einem Spieler",
+            "en": "Max reputation from one player"
+          },
+          "group": {
+            "de": "Spieler",
+            "en": "Players"
+          },
+          "desc": {
+            "de": "Höchstes positives Ansehen, das ein Spieler einem anderen geben kann.",
+            "en": "Highest positive reputation one player can give another."
+          }
+        },
+        "MinRepFromOnePerson": {
+          "label": {
+            "de": "Min. Ansehen von einem Spieler",
+            "en": "Min reputation from one player"
+          },
+          "group": {
+            "de": "Spieler",
+            "en": "Players"
+          },
+          "desc": {
+            "de": "Stärkstes negatives Ansehen, das ein Spieler einem anderen geben kann.",
+            "en": "Most negative reputation one player can give another."
+          }
+        },
+        "UnStuckDisableTime": {
+          "label": {
+            "de": "Wartezeit /unstuck",
+            "en": "/unstuck cooldown"
+          },
+          "group": {
+            "de": "Spieler",
+            "en": "Players"
+          },
+          "desc": {
+            "de": "Sperre zwischen zwei /unstuck-Befehlen gegen Missbrauch.",
+            "en": "Cooldown between two /unstuck commands to prevent abuse."
+          },
+          "unit": {
+            "de": "Sekunden",
+            "en": "seconds"
+          }
+        },
+        "AdminCommandsLoggingLevel": {
+          "label": {
+            "de": "Admin-Befehle protokollieren",
+            "en": "Log admin commands"
+          },
+          "group": {
+            "de": "Spieler",
+            "en": "Players"
+          },
+          "desc": {
+            "de": "Was passiert, wenn ein Admin einen Admin-Befehl nutzt.",
+            "en": "What happens when an admin uses an admin command."
+          },
+          "options": [
+            {
+              "value": "None",
+              "label": {
+                "de": "Nichts",
+                "en": "Nothing"
+              }
+            },
+            {
+              "value": "LogFile",
+              "label": {
+                "de": "Nur in die Logdatei",
+                "en": "Log file only"
+              }
+            },
+            {
+              "value": "LogFileAndNotifyAdmins",
+              "label": {
+                "de": "Logdatei und Admins benachrichtigen",
+                "en": "Log file and notify admins"
+              }
+            },
+            {
+              "value": "LogFileAndNotifyEveryone",
+              "label": {
+                "de": "Logdatei und alle benachrichtigen",
+                "en": "Log file and notify everyone"
+              }
+            }
+          ]
+        },
+        "UseWaste": {
+          "label": {
+            "de": "Abfall",
+            "en": "Waste"
+          },
+          "group": {
+            "de": "Spieler",
+            "en": "Players"
+          },
+          "desc": {
+            "de": "Abfall-System für Spieler.",
+            "en": "Waste system for players."
+          }
+        },
+        "DelayNearbyFoodCheckMinutes": {
+          "label": {
+            "de": "Essen in der Nähe prüfen",
+            "en": "Nearby food check"
+          },
+          "group": {
+            "de": "Start und Sicherheit",
+            "en": "Spawn and safety"
+          },
+          "desc": {
+            "de": "Nach wie vielen Minuten geprüft wird, ob neue Spieler Essen in der Nähe haben.",
+            "en": "After how many minutes the game checks whether new players have food nearby."
+          },
+          "unit": {
+            "de": "Minuten",
+            "en": "minutes"
+          }
+        },
+        "NearbyFoodSpawnLocationRadius": {
+          "label": {
+            "de": "Radius für Start-Essen",
+            "en": "Start food radius"
+          },
+          "group": {
+            "de": "Start und Sicherheit",
+            "en": "Spawn and safety"
+          },
+          "desc": {
+            "de": "Umkreis, in dem für neue Spieler Essen erscheint.",
+            "en": "Radius in which food appears for new players."
+          }
+        },
+        "NearbyFoodSpawnCount": {
+          "label": {
+            "de": "Menge Start-Essen",
+            "en": "Start food count"
+          },
+          "group": {
+            "de": "Start und Sicherheit",
+            "en": "Spawn and safety"
+          },
+          "desc": {
+            "de": "Wie viele Essensstellen für neue Spieler erscheinen.",
+            "en": "How many food spots appear for new players."
+          }
+        },
+        "UseExactSpawnLocation": {
+          "label": {
+            "de": "Genauer Startpunkt",
+            "en": "Exact spawn point"
+          },
+          "group": {
+            "de": "Start und Sicherheit",
+            "en": "Spawn and safety"
+          },
+          "desc": {
+            "de": "Neue Spieler genau am Startpunkt unten erscheinen lassen.",
+            "en": "Spawn new players exactly at the point below."
+          }
+        },
+        "x": {
+          "label": {
+            "de": "Startpunkt X",
+            "en": "Spawn X"
+          },
+          "group": {
+            "de": "Start und Sicherheit",
+            "en": "Spawn and safety"
+          },
+          "desc": {
+            "de": "X-Koordinate des Startpunkts.",
+            "en": "X coordinate of the spawn point."
+          }
+        },
+        "y": {
+          "label": {
+            "de": "Startpunkt Y (Höhe)",
+            "en": "Spawn Y (height)"
+          },
+          "group": {
+            "de": "Start und Sicherheit",
+            "en": "Spawn and safety"
+          },
+          "desc": {
+            "de": "Höhe des Startpunkts.",
+            "en": "Height of the spawn point."
+          }
+        },
+        "z": {
+          "label": {
+            "de": "Startpunkt Z",
+            "en": "Spawn Z"
+          },
+          "group": {
+            "de": "Start und Sicherheit",
+            "en": "Spawn and safety"
+          },
+          "desc": {
+            "de": "Z-Koordinate des Startpunkts.",
+            "en": "Z coordinate of the spawn point."
+          }
+        },
+        "IgnoreVersionMismatch": {
+          "label": {
+            "de": "Andere Spielversion zulassen",
+            "en": "Allow other game version"
+          },
+          "group": {
+            "de": "Start und Sicherheit",
+            "en": "Spawn and safety"
+          },
+          "desc": {
+            "de": "Nur zum Testen: Spieler mit anderer Version dürfen verbinden. Kann seltsame Fehler machen.",
+            "en": "Testing only: players with another version may connect. Can cause strange bugs."
+          },
+          "adminOnly": true
+        },
+        "AllowDebugCalls": {
+          "label": {
+            "de": "Debug-Aufrufe",
+            "en": "Debug calls"
+          },
+          "group": {
+            "de": "Start und Sicherheit",
+            "en": "Spawn and safety"
+          },
+          "desc": {
+            "de": "Nur für Entwickler.",
+            "en": "Developers only."
+          },
+          "adminOnly": true
+        },
+        "FreecarDisableTime": {
+          "label": {
+            "de": "Wartezeit /freecar",
+            "en": "/freecar cooldown"
+          },
+          "group": {
+            "de": "Spieler",
+            "en": "Players"
+          },
+          "desc": {
+            "de": "Sperre zwischen zwei /freecar-Befehlen.",
+            "en": "Cooldown between two /freecar commands."
+          },
+          "unit": {
+            "de": "Sekunden",
+            "en": "seconds"
+          }
+        },
+        "SpawnSearchRange": {
+          "label": {
+            "de": "Suchradius Startpunkt",
+            "en": "Spawn search range"
+          },
+          "group": {
+            "de": "Start und Sicherheit",
+            "en": "Spawn and safety"
+          },
+          "desc": {
+            "de": "In diesem Umkreis sucht Eco einen freien Startplatz für neue Spieler.",
+            "en": "Radius in which Eco looks for a free spawn spot for new players."
+          }
+        },
+        "MovementHackDetection": {
+          "label": {
+            "de": "Bewegungs-Cheats erkennen",
+            "en": "Detect movement hacks"
+          },
+          "group": {
+            "de": "Start und Sicherheit",
+            "en": "Spawn and safety"
+          },
+          "desc": {
+            "de": "Ungewöhnlich schnelle Bewegungen (Speedhack, Fliegen) erkennen.",
+            "en": "Detect unusually fast movement (speed hack, flying)."
+          }
+        },
+        "RequiredOccupancyBeforeAFKKick": {
+          "label": {
+            "de": "AFK-Kick ab Belegung",
+            "en": "AFK kick from occupancy"
+          },
+          "group": {
+            "de": "Spieler",
+            "en": "Players"
+          },
+          "desc": {
+            "de": "Erst ab so vielen Spielern online werden untätige Spieler gekickt. 0 = aus.",
+            "en": "Idle players are only kicked once this many players are online. 0 = off."
+          }
+        },
+        "TimeRequiredForAFKMinutes": {
+          "label": {
+            "de": "Untätig nach",
+            "en": "Idle after"
+          },
+          "group": {
+            "de": "Spieler",
+            "en": "Players"
+          },
+          "desc": {
+            "de": "Nach so vielen Minuten ohne Aktion gilt ein Spieler als untätig. 0 = aus.",
+            "en": "After this many minutes without action a player counts as idle. 0 = off."
+          },
+          "unit": {
+            "de": "Minuten",
+            "en": "minutes"
+          }
+        },
+        "HidePlayerPositionInTooltip": {
+          "label": {
+            "de": "Position im Tooltip verbergen",
+            "en": "Hide position in tooltip"
+          },
+          "group": {
+            "de": "Spieler",
+            "en": "Players"
+          },
+          "desc": {
+            "de": "Spielerpositionen nicht in Tooltips anzeigen.",
+            "en": "Do not show player positions in tooltips."
+          }
+        },
+        "HidePlayerIconInMinimap": {
+          "label": {
+            "de": "Spieler auf Minikarte verbergen",
+            "en": "Hide players on minimap"
+          },
+          "group": {
+            "de": "Spieler",
+            "en": "Players"
+          },
+          "desc": {
+            "de": "Andere Spieler nicht auf der Minikarte zeigen.",
+            "en": "Do not show other players on the minimap."
+          }
+        }
+      }
+    },
+    {
+      "path": "Configs/Backup.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/Backup.eco.template",
+      "title": {
+        "de": "Eco-eigene Sicherungen",
+        "en": "Eco's own backups"
+      },
+      "hideMissing": true,
+      "docs": {
+        "Enabled": {
+          "label": {
+            "de": "Eco-Sicherungen",
+            "en": "Eco backups"
+          },
+          "group": {
+            "de": "Sicherungen von Eco",
+            "en": "Eco backups"
+          },
+          "desc": {
+            "de": "Eco legt selbst Sicherungen im Ordner Backups an (zusätzlich zu den Panel-Backups).",
+            "en": "Eco creates its own backups in the Backups folder (in addition to panel backups)."
+          }
+        },
+        "BackupFrequencyInHours": {
+          "label": {
+            "de": "Sicherung alle",
+            "en": "Backup every"
+          },
+          "group": {
+            "de": "Sicherungen von Eco",
+            "en": "Eco backups"
+          },
+          "desc": {
+            "de": "Wie oft Eco sichert.",
+            "en": "How often Eco backs up."
+          },
+          "unit": {
+            "de": "Stunden",
+            "en": "hours"
+          }
+        },
+        "MaxBackupsInLastHour": {
+          "label": {
+            "de": "Sicherungen der letzten Stunde",
+            "en": "Backups in last hour"
+          },
+          "group": {
+            "de": "Sicherungen von Eco",
+            "en": "Eco backups"
+          },
+          "desc": {
+            "de": "Wie viele Sicherungen der letzten Stunde behalten werden.",
+            "en": "How many backups from the last hour are kept."
+          }
+        },
+        "MaxHourlyBackups": {
+          "label": {
+            "de": "Stündliche Sicherungen",
+            "en": "Hourly backups"
+          },
+          "group": {
+            "de": "Sicherungen von Eco",
+            "en": "Eco backups"
+          },
+          "desc": {
+            "de": "Wie viele stündliche Sicherungen behalten werden.",
+            "en": "How many hourly backups are kept."
+          }
+        },
+        "MaxDailyBackups": {
+          "label": {
+            "de": "Tägliche Sicherungen",
+            "en": "Daily backups"
+          },
+          "group": {
+            "de": "Sicherungen von Eco",
+            "en": "Eco backups"
+          },
+          "desc": {
+            "de": "Wie viele tägliche Sicherungen behalten werden.",
+            "en": "How many daily backups are kept."
+          }
+        },
+        "MaxWeeklyBackups": {
+          "label": {
+            "de": "Wöchentliche Sicherungen",
+            "en": "Weekly backups"
+          },
+          "group": {
+            "de": "Sicherungen von Eco",
+            "en": "Eco backups"
+          },
+          "desc": {
+            "de": "Wie viele wöchentliche Sicherungen behalten werden.",
+            "en": "How many weekly backups are kept."
+          }
+        },
+        "HeadBackupEnabled": {
+          "label": {
+            "de": "Zusätzliche aktuelle Sicherung",
+            "en": "Head backup"
+          },
+          "group": {
+            "de": "Sicherungen von Eco",
+            "en": "Eco backups"
+          },
+          "desc": {
+            "de": "Zusätzlich immer eine ganz aktuelle Sicherung halten.",
+            "en": "Always keep an extra latest backup."
+          }
+        }
+      }
+    },
+    {
+      "path": "Configs/Storage.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/Storage.eco.template",
+      "title": {
+        "de": "Speichern",
+        "en": "Storage"
+      },
+      "hideMissing": true,
+      "docs": {
+        "SaveName": {
+          "label": {
+            "de": "Name des Spielstands",
+            "en": "Save name"
+          },
+          "group": {
+            "de": "Speichern",
+            "en": "Saving"
+          },
+          "desc": {
+            "de": "Welcher Spielstand beim Start geladen wird.",
+            "en": "Which save is loaded at start."
+          },
+          "adminOnly": true
+        },
+        "SaveFrequency": {
+          "label": {
+            "de": "Speichern alle",
+            "en": "Save every"
+          },
+          "group": {
+            "de": "Speichern",
+            "en": "Saving"
+          },
+          "desc": {
+            "de": "Wie oft geänderte Daten auf die Platte geschrieben werden.",
+            "en": "How often changed data is written to disk."
+          },
+          "unit": {
+            "de": "Sekunden",
+            "en": "seconds"
+          }
+        },
+        "CleanupFilesOnExceptions": {
+          "label": {
+            "de": "Fehlerhafte Objekte entfernen",
+            "en": "Remove broken objects"
+          },
+          "group": {
+            "de": "Speichern",
+            "en": "Saving"
+          },
+          "desc": {
+            "de": "Objekte, die beim Laden scheitern, entfernen.",
+            "en": "Remove objects that fail to load."
+          }
+        },
+        "StorageDirectory": {
+          "label": {
+            "de": "Speicherordner",
+            "en": "Storage folder"
+          },
+          "group": {
+            "de": "Speichern",
+            "en": "Saving"
+          },
+          "desc": {
+            "de": "Ordner für den Spielstand. Die Panel-Backups sichern \"Storage\", deshalb nicht ändern.",
+            "en": "Folder for the save. Panel backups save \"Storage\", so do not change it."
+          },
+          "adminOnly": true
+        },
+        "NewGameTemplate": {
+          "label": {
+            "de": "Vorlage für neue Welt",
+            "en": "New world template"
+          },
+          "group": {
+            "de": "Speichern",
+            "en": "Saving"
+          },
+          "desc": {
+            "de": "Datei, aus der eine neue Welt entsteht. Leer = Welt wird erzeugt.",
+            "en": "File a new world is created from. Empty = world is generated."
+          },
+          "adminOnly": true
+        }
+      }
+    },
+    {
+      "path": "Configs/Maintenance.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/Maintenance.eco.template",
+      "title": {
+        "de": "Wartung",
+        "en": "Maintenance"
+      },
+      "hideMissing": true,
+      "docs": {
+        "AutoShutdownHour": {
+          "label": {
+            "de": "Neustart um (Stunde)",
+            "en": "Restart at (hour)"
+          },
+          "group": {
+            "de": "Automatischer Neustart",
+            "en": "Automatic restart"
+          },
+          "desc": {
+            "de": "Eco fährt zu dieser Stunde herunter, das Panel startet neu. -1 = aus. Alternativ die Automatik im Zeitplan-Tab nutzen.",
+            "en": "Eco shuts down at this hour, the panel restarts it. -1 = off. Alternatively use the schedule tab."
+          }
+        },
+        "AutoShutdownReason": {
+          "label": {
+            "de": "Nachricht beim Neustart",
+            "en": "Restart message"
+          },
+          "group": {
+            "de": "Automatischer Neustart",
+            "en": "Automatic restart"
+          },
+          "desc": {
+            "de": "Text, den Spieler vor dem Neustart sehen.",
+            "en": "Text players see before the restart."
+          }
+        },
+        "CountdownStart": {
+          "label": {
+            "de": "Countdown",
+            "en": "Countdown"
+          },
+          "group": {
+            "de": "Automatischer Neustart",
+            "en": "Automatic restart"
+          },
+          "desc": {
+            "de": "Sekunden vor dem Neustart, ab denen heruntergezählt wird.",
+            "en": "Seconds before the restart when the countdown starts."
+          },
+          "unit": {
+            "de": "Sekunden",
+            "en": "seconds"
+          }
+        }
+      }
+    },
+    {
+      "path": "Configs/Localization.eco",
+      "format": "json",
+      "values": {},
+      "createFrom": "Configs/Localization.eco.template",
+      "title": {
+        "de": "Sprache",
+        "en": "Language"
+      },
+      "hideMissing": true,
+      "docs": {
+        "Language": {
+          "label": {
+            "de": "Sprache im Spiel",
+            "en": "In-game language"
+          },
+          "group": {
+            "de": "Sprache",
+            "en": "Language"
+          },
+          "desc": {
+            "de": "Sprache für Server-Nachrichten. Gilt vollständig erst nach einem Neustart.",
+            "en": "Language for server messages. Fully applies after a restart."
+          },
+          "options": [
+            {
+              "value": "English",
+              "label": {
+                "de": "Englisch",
+                "en": "English"
+              }
+            },
+            {
+              "value": "German",
+              "label": {
+                "de": "Deutsch",
+                "en": "German"
+              }
+            },
+            {
+              "value": "French",
+              "label": {
+                "de": "Französisch",
+                "en": "French"
+              }
+            },
+            {
+              "value": "Spanish",
+              "label": {
+                "de": "Spanisch",
+                "en": "Spanish"
+              }
+            },
+            {
+              "value": "Portuguese, Brazilian",
+              "label": {
+                "de": "Portugiesisch (Brasilien)",
+                "en": "Portuguese (Brazil)"
+              }
+            },
+            {
+              "value": "Russian",
+              "label": {
+                "de": "Russisch",
+                "en": "Russian"
+              }
+            },
+            {
+              "value": "Korean",
+              "label": {
+                "de": "Koreanisch",
+                "en": "Korean"
+              }
+            },
+            {
+              "value": "Chinese Simplified",
+              "label": {
+                "de": "Chinesisch (vereinfacht)",
+                "en": "Chinese (simplified)"
+              }
+            }
+          ],
+          "allowCustom": true
+        }
+      }
+    },
+    {
+      "path": "Configs/ModKit.eco",
+      "format": "json",
+      "values": {
+        "!**.ModIoAccessToken": "{{SET.MODIOTOKEN}}"
+      },
+      "createFrom": "Configs/ModKit.eco.template",
+      "title": {
+        "de": "Mods und mod.io",
+        "en": "Mods and mod.io"
+      },
+      "hideMissing": true,
+      "docs": {
+        "ModIoAccessToken": {
+          "label": {
+            "de": "mod.io-Zugangsschlüssel",
+            "en": "mod.io access token"
+          },
+          "group": {
+            "de": "mod.io",
+            "en": "mod.io"
+          },
+          "desc": {
+            "de": "Wird über die Einstellung „mod.io-Zugangsschlüssel“ oben gesetzt.",
+            "en": "Set via the \"mod.io access token\" setting above."
+          }
+        },
+        "ModUpdateMode": {
+          "label": {
+            "de": "Bei Mod-Updates",
+            "en": "On mod updates"
+          },
+          "group": {
+            "de": "mod.io",
+            "en": "mod.io"
+          },
+          "desc": {
+            "de": "Was passiert, wenn es neue Versionen gibt: nur melden, herunterladen oder gleich installieren (gilt nach Neustart).",
+            "en": "What happens when new versions exist: notify only, download, or install right away (applies after a restart)."
+          },
+          "options": [
+            {
+              "value": "Notify",
+              "label": {
+                "de": "Nur melden",
+                "en": "Notify only"
+              }
+            },
+            {
+              "value": "Download",
+              "label": {
+                "de": "Herunterladen",
+                "en": "Download"
+              }
+            },
+            {
+              "value": "Install",
+              "label": {
+                "de": "Installieren",
+                "en": "Install"
+              }
+            }
+          ]
+        },
+        "UpdateCheckIntervalHours": {
+          "label": {
+            "de": "Nach Updates suchen alle",
+            "en": "Check for updates every"
+          },
+          "group": {
+            "de": "mod.io",
+            "en": "mod.io"
+          },
+          "desc": {
+            "de": "Wie oft Eco bei mod.io nach neuen Versionen der verfolgten Mods sucht.",
+            "en": "How often Eco checks mod.io for new versions of tracked mods."
+          },
+          "unit": {
+            "de": "Stunden",
+            "en": "hours"
+          }
+        },
+        "CheckForUpdatesOnStartup": {
+          "label": {
+            "de": "Beim Start nach Updates suchen",
+            "en": "Check on startup"
+          },
+          "group": {
+            "de": "mod.io",
+            "en": "mod.io"
+          },
+          "desc": {
+            "de": "Kurz nach dem Start nach neuen Mod-Versionen suchen.",
+            "en": "Check for new mod versions shortly after start."
+          }
+        },
+        "NotifyAdminsOfModUpdates": {
+          "label": {
+            "de": "Admins benachrichtigen",
+            "en": "Notify admins"
+          },
+          "group": {
+            "de": "mod.io",
+            "en": "mod.io"
+          },
+          "desc": {
+            "de": "Admins bekommen im Spiel eine Meldung, wenn Mod-Updates da sind.",
+            "en": "Admins get an in-game message when mod updates are available."
+          }
+        },
+        "TrackModIoSubscriptions": {
+          "label": {
+            "de": "Abos des Kontos verfolgen",
+            "en": "Track account subscriptions"
+          },
+          "group": {
+            "de": "mod.io",
+            "en": "mod.io"
+          },
+          "desc": {
+            "de": "Alle Mods, die das mod.io-Konto abonniert hat, installiert und aktuell halten (auch später abonnierte). Braucht den Zugangsschlüssel.",
+            "en": "Keep all mods subscribed by the mod.io account installed and up to date (including later ones). Needs the access token."
+          }
+        },
+        "FollowModIoCollections": {
+          "label": {
+            "de": "Abonnierte Sammlungen verfolgen",
+            "en": "Follow subscribed collections"
+          },
+          "group": {
+            "de": "mod.io",
+            "en": "mod.io"
+          },
+          "desc": {
+            "de": "Wie oben, aber für abonnierte Sammlungen.",
+            "en": "Same as above, for subscribed collections."
+          }
+        },
+        "SubscribeOnModIo": {
+          "label": {
+            "de": "Auf mod.io mit abonnieren",
+            "en": "Subscribe on mod.io too"
+          },
+          "group": {
+            "de": "mod.io",
+            "en": "mod.io"
+          },
+          "desc": {
+            "de": "Verfolgen oder Entfernen einer Mod im Spiel abonniert bzw. kündigt sie auch im mod.io-Konto.",
+            "en": "Tracking or untracking a mod in game also subscribes or unsubscribes the mod.io account."
+          }
+        },
+        "WhitelistEnabled": {
+          "label": {
+            "de": "Nur freigegebene Mods laden",
+            "en": "Load whitelisted mods only"
+          },
+          "group": {
+            "de": "Mods allgemein",
+            "en": "Mods general"
+          },
+          "desc": {
+            "de": "An = nur Mods aus der Freigabeliste werden geladen, aus = alle im Ordner Mods.",
+            "en": "On = only whitelisted mods are loaded, off = all in the Mods folder."
+          }
+        },
+        "LiveUpdateUnityFiles": {
+          "label": {
+            "de": "Unity-Dateien live aktualisieren",
+            "en": "Live update Unity files"
+          },
+          "group": {
+            "de": "Mods allgemein",
+            "en": "Mods general"
+          },
+          "desc": {
+            "de": "Nur für Mod-Entwickler.",
+            "en": "For mod developers only."
+          },
+          "adminOnly": true
+        },
+        "PreserveGeneratedModsAssembly": {
+          "label": {
+            "de": "Erzeugte Mod-DLL behalten",
+            "en": "Keep generated mod DLL"
+          },
+          "group": {
+            "de": "Mods allgemein",
+            "en": "Mods general"
+          },
+          "desc": {
+            "de": "Nur für Mod-Entwickler.",
+            "en": "For mod developers only."
+          },
+          "adminOnly": true
+        }
+      }
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 60
+  },
+  "backup": {
+    "include": [
+      "Storage",
+      "Configs"
+    ]
+  },
+  "ready": "Server Initialization\\s*\\.\\.\\.\\s+Finished|Serverinitialisierung\\s*\\.\\.\\.\\s+Abgeschlossen",
+  "players": {
+    "join": "\\[NidToolbox\\]: (?<name>.+?) has logged in",
+    "leave": "\\[NidToolbox\\]: (?<name>.+?) has logged out",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 382310
+  },
+  "lists": [
+    {
+      "key": "admins",
+      "file": "Configs/Users.eco",
+      "path": "UserPermission/Admins/Collection/System.String/$values",
+      "altPaths": [
+        "Admins/System.String/$values",
+        "Admins",
+        "Admins/$values"
+      ],
+      "mustExist": true,
+      "scalar": "id",
+      "label": {
+        "de": "Admins",
+        "en": "Admins"
+      },
+      "hint": {
+        "de": "Spieler mit Admin-Rechten im Spiel (Admin-Befehle, /serverui). Gilt nach einem Neustart.",
+        "en": "Players with in-game admin rights (admin commands, /serverui). Applies after a restart."
+      },
+      "title": "id",
+      "unique": "id",
+      "max": 100,
+      "restart": true,
+      "section": "admins",
+      "overview": false,
+      "fields": [
+        {
+          "key": "id",
+          "label": {
+            "de": "Spieler-ID",
+            "en": "Player ID"
+          },
+          "type": "text",
+          "required": true,
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9_\\-]{3,40}$",
+          "hint": {
+            "de": "Steam64-ID (17 Ziffern, beginnt mit 7656119) oder SLG-ID (z. B. slg123456). Nicht der Name.",
+            "en": "Steam64 ID (17 digits, starts with 7656119) or SLG ID (e.g. slg123456). Not the name."
+          }
+        }
+      ],
+      "dropKeys": [
+        "Admins"
+      ]
+    },
+    {
+      "key": "whitelist",
+      "file": "Configs/Users.eco",
+      "path": "UserPermission/WhiteList/Collection/System.String/$values",
+      "altPaths": [
+        "WhiteList/System.String/$values",
+        "WhiteList",
+        "WhiteList/$values"
+      ],
+      "mustExist": true,
+      "scalar": "id",
+      "label": {
+        "de": "Whitelist",
+        "en": "Whitelist"
+      },
+      "hint": {
+        "de": "Diese Spieler dürfen ohne Passwort beitreten.",
+        "en": "These players may join without the password."
+      },
+      "title": "id",
+      "unique": "id",
+      "max": 100,
+      "restart": true,
+      "section": "admins",
+      "overview": false,
+      "fields": [
+        {
+          "key": "id",
+          "label": {
+            "de": "Spieler-ID",
+            "en": "Player ID"
+          },
+          "type": "text",
+          "required": true,
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9_\\-]{3,40}$",
+          "hint": {
+            "de": "Steam64-ID (17 Ziffern, beginnt mit 7656119) oder SLG-ID (z. B. slg123456). Nicht der Name.",
+            "en": "Steam64 ID (17 digits, starts with 7656119) or SLG ID (e.g. slg123456). Not the name."
+          }
+        }
+      ],
+      "dropKeys": [
+        "WhiteList"
+      ]
+    },
+    {
+      "key": "reserved",
+      "file": "Configs/Users.eco",
+      "path": "UserPermission/UsersWithReservedSlotsAtQueue/Collection/System.String/$values",
+      "altPaths": [
+        "UsersWithReservedSlotsAtQueue/System.String/$values",
+        "UsersWithReservedSlotsAtQueue",
+        "UsersWithReservedSlotsAtQueue/$values"
+      ],
+      "mustExist": true,
+      "scalar": "id",
+      "label": {
+        "de": "Reservierte Plätze",
+        "en": "Reserved slots"
+      },
+      "hint": {
+        "de": "Diese Spieler kommen bei vollem Server an der Warteschlange vorbei.",
+        "en": "These players skip the queue when the server is full."
+      },
+      "title": "id",
+      "unique": "id",
+      "max": 100,
+      "restart": true,
+      "section": "admins",
+      "overview": false,
+      "fields": [
+        {
+          "key": "id",
+          "label": {
+            "de": "Spieler-ID",
+            "en": "Player ID"
+          },
+          "type": "text",
+          "required": true,
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9_\\-]{3,40}$",
+          "hint": {
+            "de": "Steam64-ID (17 Ziffern, beginnt mit 7656119) oder SLG-ID (z. B. slg123456). Nicht der Name.",
+            "en": "Steam64 ID (17 digits, starts with 7656119) or SLG ID (e.g. slg123456). Not the name."
+          }
+        }
+      ]
+    }
+  ],
+  "join": {
+    "modes": [
+      {
+        "title": {
+          "de": "",
+          "en": ""
+        },
+        "show": [
+          "address",
+          "web:web"
+        ]
+      }
+    ]
+  },
+  "reset": {
+    "paths": [
+      "Storage"
+    ],
+    "hint": {
+      "de": "Gelöscht wird der Ordner „Storage“: Welt, Gebäude, Spieler-Fortschritt, Gesetze und Wirtschaft. Die Einstellungen (Configs), Mods und die Admin-Liste bleiben. Weltgröße und Weltgenerator wirken erst mit der neuen Welt.",
+      "en": "The folder \"Storage\" is deleted: world, buildings, player progress, laws and economy. Settings (Configs), mods and the admin list stay. World size and world generator only take effect with the new world."
+    }
+  }
+}

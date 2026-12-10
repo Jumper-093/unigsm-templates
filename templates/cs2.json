@@ -1,0 +1,239 @@
+{
+  "id": "cs2",
+  "name": "Counter-Strike 2",
+  "folder": "CS2",
+  "category": "Shooter",
+  "status": "test",
+  "version": 3,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Erste Version mit Update-Hinweisen",
+          "en": "First version with update notices"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Neuer Tab „Mods“: Workshop-Karten und Sammlung, Workshop-Karte als Startkarte.",
+          "en": "New “Mods” tab: Workshop maps and collection, Workshop map as start map."
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Steam-Bibliothek (steamclient) wird mitinstalliert, wie bei AMP",
+          "en": "Steam library (steamclient) is installed too, like AMP"
+        },
+        {
+          "de": "Server schreibt Spieler-Ereignisse ins Protokoll (-serverlogging), dadurch Spielererkennung ohne Bots",
+          "en": "Server logs player events (-serverlogging), players are detected without bots"
+        },
+        {
+          "de": "Spieler werden erkannt (Anzahl auf Übersicht und Website), Höchstzahl für die Website",
+          "en": "Players are detected (count on overview and website), max players for the website"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32",
+    "linux"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 730,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "game/bin/win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "game/bin/win64/cs2.exe",
+      "linux": "game/cs2.sh"
+    },
+    "args": [
+      "-dedicated",
+      "-console",
+      "-usercon",
+      "-condebug",
+      "-serverlogging",
+      "-port",
+      "{{PORT.game}}",
+      {
+        "if": "!WORKSHOP.active",
+        "args": [
+          "+map",
+          "{{SET.MAP}}"
+        ]
+      },
+      {
+        "if": "WORKSHOP.active",
+        "args": [
+          "+host_workshop_map",
+          "{{WORKSHOP.active}}"
+        ]
+      },
+      "+maxplayers",
+      "{{SET.MAXPLAYERS}}",
+      "+game_type",
+      "{{SET.GAMETYPE}}",
+      "+game_mode",
+      "{{SET.GAMEMODE}}",
+      "+hostname",
+      "{{NAME}}",
+      {
+        "if": "SET.PASSWORD",
+        "args": [
+          "+sv_password",
+          "{{SET.PASSWORD}}"
+        ]
+      },
+      {
+        "if": "SET.GSLT",
+        "args": [
+          "+sv_setsteamaccount",
+          "{{SET.GSLT}}"
+        ]
+      },
+      {
+        "if": "RCON",
+        "args": [
+          "+rcon_password",
+          "{{RCON}}"
+        ]
+      },
+      {
+        "if": "WORKSHOP.collection",
+        "args": [
+          "+host_workshop_collection",
+          "{{WORKSHOP.collection}}"
+        ]
+      }
+    ],
+    "env": {
+      "SteamAppId": "730"
+    }
+  },
+  "console": {
+    "logFile": "game/csgo/console.log"
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "both",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAP",
+      "label": {
+        "de": "Karte",
+        "en": "Map"
+      },
+      "type": "text",
+      "default": "de_dust2",
+      "required": true,
+      "pattern": "^[\\w-]{1,40}$"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 10,
+      "min": 2,
+      "max": 64
+    },
+    {
+      "key": "GAMETYPE",
+      "label": {
+        "de": "game_type",
+        "en": "game_type"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 6
+    },
+    {
+      "key": "GAMEMODE",
+      "label": {
+        "de": "game_mode (0 Casual, 1 Competitive)",
+        "en": "game_mode (0 casual, 1 competitive)"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 6
+    },
+    {
+      "key": "PASSWORD",
+      "label": {
+        "de": "Passwort (leer = keins)",
+        "en": "Password (empty = none)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "GSLT",
+      "label": {
+        "de": "Steam-Server-Token (GSLT, für öffentliche Server)",
+        "en": "Steam server token (GSLT, for public servers)"
+      },
+      "type": "password"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "ready": "Connection to Steam servers successful|GC Connection established|hibernating|Host activate",
+  "say": "say {{MESSAGE}}",
+  "backup": {
+    "include": [
+      "game/csgo/cfg"
+    ]
+  },
+  "rcon": true,
+  "workshop": {
+    "appId": 730,
+    "items": true,
+    "collection": true,
+    "active": "item"
+  },
+  "players": {
+    "join": "\"(?<name>.+?)<\\d+><(?!BOT>)[^>]*><[^>]*>\" entered the game",
+    "leave": "\"(?<name>.+?)<\\d+><(?!BOT>)[^>]*><[^>]*>\" disconnected",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 730
+  }
+}

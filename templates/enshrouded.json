@@ -1,0 +1,249 @@
+{
+  "id": "enshrouded",
+  "name": "Enshrouded",
+  "folder": "Enshrouded",
+  "category": "Survival",
+  "status": "stable",
+  "version": 4,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Erste Version mit Update-Hinweisen",
+          "en": "First version with update notices"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Enshrouded nutzt nur noch einen Port (queryPort, TCP und UDP). Der alte Spielport entfällt.",
+          "en": "Enshrouded now uses a single port (queryPort, TCP and UDP). The old game port is removed."
+        },
+        {
+          "de": "enshrouded_server.json wird vollständig angelegt",
+          "en": "enshrouded_server.json is created completely"
+        },
+        {
+          "de": "Spieler werden erkannt (Anzahl auf Übersicht und Website), Höchstzahl für die Website",
+          "en": "Players are detected (count on overview and website), max players for the website"
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Benutzergruppen (Passwörter und Rechte) auf der Übersicht sehen und unter Konfigurator → Spiel bearbeiten",
+          "en": "See user groups (passwords and rights) on the overview and edit them under Configurator → Game"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Auf dem Server getestet: kein Test-Hinweis mehr",
+          "en": "Tested on the server: no test notice anymore"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2278520
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "enshrouded_server.exe"
+    },
+    "args": [],
+    "env": {
+      "SteamAppId": "1203620"
+    }
+  },
+  "console": {
+    "logFile": "logs/enshrouded_server.log",
+    "ignoreStdout": true
+  },
+  "ports": [
+    {
+      "key": "query",
+      "label": {
+        "de": "Spiel und Steam-Abfrage",
+        "en": "Game and Steam query"
+      },
+      "protocol": "both",
+      "default": 15637
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "SLOTS",
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 16,
+      "min": 1,
+      "max": 16
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "enshrouded_server.json",
+      "format": "json",
+      "create": "{\"name\": \"UniGSM\", \"saveDirectory\": \"./savegame\", \"logDirectory\": \"./logs\", \"ip\": \"0.0.0.0\", \"queryPort\": 15637, \"slotCount\": 16, \"tags\": [], \"voiceChatMode\": \"Proximity\", \"enableVoiceChat\": false, \"enableTextChat\": false, \"gameSettingsPreset\": \"Default\", \"userGroups\": [], \"bannedAccounts\": []}",
+      "values": {
+        "name": "{{NAME}}",
+        "queryPort": "{{PORT.query|int}}",
+        "slotCount": "{{SET.SLOTS|int}}",
+        "saveDirectory": "./savegame",
+        "logDirectory": "./logs"
+      }
+    }
+  ],
+  "memory": {
+    "default": 8192,
+    "min": 4096
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 60
+  },
+  "ready": "'HostOnline' \\(up\\)|HostOnline|Host_Online",
+  "backup": {
+    "include": [
+      "savegame",
+      "enshrouded_server.json"
+    ]
+  },
+  "notes": {
+    "de": "Benutzergruppen mit Passwörtern und Rechten bearbeitest du unter Konfigurator → Spiel. Änderungen gelten nach einem Neustart.",
+    "en": "Edit user groups with passwords and rights under Configurator → Game. Changes apply after a restart."
+  },
+  "players": {
+    "join": "\\[server\\] Player '(?<name>.+?)' logged in",
+    "leave": "\\[server\\] Remove Player '(?<name>.+?)'",
+    "max": "{{SET.SLOTS}}"
+  },
+  "image": {
+    "steam": 1203620
+  },
+  "lists": [
+    {
+      "key": "userGroups",
+      "file": "enshrouded_server.json",
+      "path": "userGroups",
+      "label": {
+        "de": "Benutzergruppen",
+        "en": "User groups"
+      },
+      "hint": {
+        "de": "Jede Gruppe hat ein eigenes Passwort. Wer beim Beitreten das Passwort einer Gruppe eingibt, bekommt deren Rechte.",
+        "en": "Each group has its own password. Whoever enters a group password when joining gets that group’s rights."
+      },
+      "title": "name",
+      "unique": "name",
+      "max": 20,
+      "restart": true,
+      "fields": [
+        {
+          "key": "name",
+          "label": {
+            "de": "Name",
+            "en": "Name"
+          },
+          "type": "text",
+          "required": true,
+          "maxLength": 40
+        },
+        {
+          "key": "password",
+          "label": {
+            "de": "Passwort",
+            "en": "Password"
+          },
+          "type": "password",
+          "maxLength": 64,
+          "hint": {
+            "de": "Leer = ohne Passwort",
+            "en": "Empty = no password"
+          }
+        },
+        {
+          "key": "canKickBan",
+          "label": {
+            "de": "Spieler kicken und bannen",
+            "en": "Kick and ban players"
+          },
+          "type": "bool",
+          "default": false
+        },
+        {
+          "key": "canAccessInventories",
+          "label": {
+            "de": "Truhen und Lager öffnen",
+            "en": "Access inventories"
+          },
+          "type": "bool",
+          "default": true
+        },
+        {
+          "key": "canEditWorld",
+          "label": {
+            "de": "Welt bearbeiten",
+            "en": "Edit the world"
+          },
+          "type": "bool",
+          "default": true
+        },
+        {
+          "key": "canEditBase",
+          "label": {
+            "de": "Basis bearbeiten",
+            "en": "Edit bases"
+          },
+          "type": "bool",
+          "default": true
+        },
+        {
+          "key": "canExtendBase",
+          "label": {
+            "de": "Basis erweitern",
+            "en": "Extend bases"
+          },
+          "type": "bool",
+          "default": true
+        },
+        {
+          "key": "reservedSlots",
+          "label": {
+            "de": "Reservierte Plätze",
+            "en": "Reserved slots"
+          },
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 16,
+          "hint": {
+            "de": "So viele Plätze bleiben für diese Gruppe frei",
+            "en": "This many slots stay free for this group"
+          }
+        }
+      ]
+    }
+  ]
+}

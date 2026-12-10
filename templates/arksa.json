@@ -1,0 +1,1751 @@
+{
+  "id": "arksa",
+  "name": "ARK: Survival Ascended",
+  "folder": "ARK Survival Ascended",
+  "category": "Survival",
+  "status": "test",
+  "version": 1,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-09",
+      "changes": [
+        {
+          "de": "Erste Version (aus AMP-Vorlage übernommen und geprüft)",
+          "en": "First version (taken from the AMP template and checked)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2430930
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "ShooterGame/Binaries/Win64/ArkAscendedServer.exe"
+    },
+    "args": [
+      "{{SET.MAP}}?listen?Port={{PORT.game}}?RCONEnabled=True?RCONPort={{PORT.rcon}}?ServerAdminPassword={{#if SET.ADMINPASSWORD}}{{SET.ADMINPASSWORD}}{{/if}}{{#if !SET.ADMINPASSWORD}}{{CONSOLE}}{{/if}}{{#if SET.DIFFICULTY}}?OverrideOfficialDifficulty={{SET.DIFFICULTY}}{{/if}}",
+      "-WinLiveMaxPlayers={{SET.MAXPLAYERS}}",
+      "-ServerPlatform={{SET.PLATFORM}}",
+      "-culture={{SET.LANGUAGE}}",
+      "-NoGameAnalytics",
+      "-servergamelog",
+      {
+        "if": "SET.MODS",
+        "args": [
+          "-mods={{SET.MODS}}"
+        ]
+      },
+      {
+        "if": "SET.NOBATTLEYE",
+        "args": [
+          "-NoBattlEye"
+        ]
+      },
+      {
+        "if": "SET.IDLEKICK",
+        "args": [
+          "-EnableIdlePlayerKick"
+        ]
+      },
+      {
+        "if": "SET.CLUSTERID",
+        "args": [
+          "-clusterID={{SET.CLUSTERID}}",
+          "-ClusterDirOverride={{PATH:../_ark-cluster}}"
+        ]
+      }
+    ],
+    "env": {
+      "SteamAppId": "2399830"
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "rcon",
+      "label": {
+        "de": "RCON (nur lokal)",
+        "en": "RCON (local only)"
+      },
+      "protocol": "tcp",
+      "default": 27020,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Karte",
+        "en": "Map"
+      },
+      "type": "select",
+      "default": "TheIsland_WP",
+      "allowCustom": true,
+      "options": [
+        {
+          "value": "TheIsland_WP",
+          "label": {
+            "de": "The Island (Standard)",
+            "en": "The Island (default)"
+          }
+        },
+        {
+          "value": "ScorchedEarth_WP",
+          "label": {
+            "de": "Scorched Earth",
+            "en": "Scorched Earth"
+          }
+        },
+        {
+          "value": "TheCenter_WP",
+          "label": {
+            "de": "The Center",
+            "en": "The Center"
+          }
+        },
+        {
+          "value": "Aberration_WP",
+          "label": {
+            "de": "Aberration",
+            "en": "Aberration"
+          }
+        },
+        {
+          "value": "Extinction_WP",
+          "label": {
+            "de": "Extinction",
+            "en": "Extinction"
+          }
+        },
+        {
+          "value": "Astraeos_WP",
+          "label": {
+            "de": "Astraeos",
+            "en": "Astraeos"
+          }
+        },
+        {
+          "value": "Ragnarok_WP",
+          "label": {
+            "de": "Ragnarok",
+            "en": "Ragnarok"
+          }
+        },
+        {
+          "value": "Valguero_WP",
+          "label": {
+            "de": "Valguero",
+            "en": "Valguero"
+          }
+        },
+        {
+          "value": "LostColony_WP",
+          "label": {
+            "de": "Lost Colony",
+            "en": "Lost Colony"
+          }
+        },
+        {
+          "value": "Genesis_WP",
+          "label": {
+            "de": "Genesis",
+            "en": "Genesis"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Für eine Mod-Karte deren Namen eintragen (z. B. Svartalfheim_WP) und die Mod-ID unter Mods angeben.",
+        "en": "For a mod map enter its name (e.g. Svartalfheim_WP) and add the mod ID under mods."
+      }
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 70,
+      "min": 1,
+      "max": 200
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Passwort (leer = keins)",
+        "en": "Password (empty = none)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "ADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin-Passwort (leer = UniGSM erzeugt eins)",
+        "en": "Admin password (empty = generated by UniGSM)"
+      },
+      "type": "password",
+      "hint": {
+        "de": "Damit meldest du dich im Spiel mit „enablecheats <Passwort>“ als Admin an. Das Panel nutzt es auch für die Konsole.",
+        "en": "Use it in game with \"enablecheats <password>\". The panel also uses it for the console."
+      }
+    },
+    {
+      "key": "PLATFORM",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Plattformen (Crossplay)",
+        "en": "Platforms (crossplay)"
+      },
+      "type": "select",
+      "default": "ALL",
+      "allowCustom": true,
+      "options": [
+        {
+          "value": "ALL",
+          "label": {
+            "de": "Alle (PC, Xbox, PlayStation)",
+            "en": "All (PC, Xbox, PlayStation)"
+          }
+        },
+        {
+          "value": "PC",
+          "label": {
+            "de": "Nur Steam/PC",
+            "en": "Steam/PC only"
+          }
+        },
+        {
+          "value": "PC+XSX+WINGDK",
+          "label": {
+            "de": "PC und Xbox",
+            "en": "PC and Xbox"
+          }
+        }
+      ]
+    },
+    {
+      "key": "DIFFICULTY",
+      "group": {
+        "de": "Spielablauf",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Schwierigkeit (Stufe)",
+        "en": "Difficulty (level)"
+      },
+      "type": "number",
+      "min": 1,
+      "max": 20,
+      "hint": {
+        "de": "Leer = Spielstandard. 5 ergibt wilde Dinos bis Stufe 150 (offizielle Server), höher = stärkere Dinos.",
+        "en": "Empty = game default. 5 gives wild dinos up to level 150 (official servers), higher = stronger dinos."
+      }
+    },
+    {
+      "key": "PVE",
+      "group": {
+        "de": "Spielablauf",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "PvE (kein PvP)",
+        "en": "PvE (no PvP)"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "LANGUAGE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Sprache des Servers",
+        "en": "Server language"
+      },
+      "type": "select",
+      "default": "de",
+      "options": [
+        {
+          "value": "de",
+          "label": {
+            "de": "Deutsch",
+            "en": "German"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "de": "Englisch",
+            "en": "English"
+          }
+        }
+      ]
+    },
+    {
+      "key": "MODS",
+      "group": {
+        "de": "Mods",
+        "en": "Mods"
+      },
+      "label": {
+        "de": "Mods (CurseForge-IDs, mit Komma, ohne Leerzeichen)",
+        "en": "Mods (CurseForge IDs, comma separated, no spaces)"
+      },
+      "type": "text",
+      "maxLength": 1000,
+      "pattern": "^([0-9]+(,[0-9]+)*)?$",
+      "hint": {
+        "de": "Die Projekt-ID steht auf curseforge.com/ark-survival-ascended rechts bei „Project ID“. Der Server lädt und aktualisiert die Mods beim Start selbst. Reihenfolge = Ladereihenfolge.",
+        "en": "The project ID is shown on curseforge.com/ark-survival-ascended under \"Project ID\". The server downloads and updates the mods itself at start. Order = load order."
+      }
+    },
+    {
+      "key": "NOBATTLEYE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "BattlEye aus",
+        "en": "Disable BattlEye"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "IDLEKICK",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Untätige Spieler kicken",
+        "en": "Kick idle players"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CLUSTERID",
+      "group": {
+        "de": "Übertragungen (Cluster)",
+        "en": "Transfers (cluster)"
+      },
+      "label": {
+        "de": "Cluster-ID (leer = kein Cluster)",
+        "en": "Cluster ID (empty = no cluster)"
+      },
+      "type": "text",
+      "pattern": "^[A-Za-z0-9_-]{0,40}$",
+      "hint": {
+        "de": "Server mit derselben Cluster-ID teilen Uploads (Figuren, Dinos, Gegenstände). Alle Server müssen im selben Benutzerordner liegen.",
+        "en": "Servers with the same cluster ID share uploads. All servers must be in the same user folder."
+      }
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "ShooterGame/Saved/Config/WindowsServer/GameUserSettings.ini",
+      "format": "ini",
+      "create": "",
+      "title": {
+        "de": "Server und Raten",
+        "en": "Server and rates"
+      },
+      "values": {
+        "SessionSettings/SessionName": "{{NAME}}",
+        "ServerSettings/ServerPassword": "{{SET.PASSWORD}}",
+        "ServerSettings/ServerPVE": "{{SET.PVE|bool}}",
+        "ServerSettings/RCONEnabled": "True",
+        "ServerSettings/RCONPort": "{{PORT.rcon}}",
+        "/Script/Engine.GameSession/MaxPlayers": "{{SET.MAXPLAYERS|int}}"
+      },
+      "docs": {
+        "ServerSettings/ServerPassword": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Server-Passwort",
+            "en": "Server Password"
+          },
+          "desc": {
+            "de": "Passwort zum Beitreten. Leer = keins.",
+            "en": "Sets the password for players to join the server"
+          }
+        },
+        "ServerSettings/BanListURL": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Bannliste (Adresse)",
+            "en": "Banlist URL"
+          },
+          "desc": {
+            "de": "Adresse einer Bannliste. Standard ist die offizielle Liste von ARK.",
+            "en": "Sets a banlist to disallow access to the server to specified players (identified by Steam64 ID). Use either the global banlist of ARK, or a custom banlist URL"
+          }
+        },
+        "ServerSettings/AdminLogging": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Admin-Befehle im Chat zeigen",
+            "en": "Enable Admin Logging In Chat"
+          },
+          "desc": {
+            "de": "Jeder Admin-Befehl erscheint im Chat.",
+            "en": "If set, all admin commands used will be logged to in-game chat"
+          }
+        },
+        "ServerSettings/KickIdlePlayersPeriod": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Untätige kicken nach (Sekunden)",
+            "en": "Kick Idle Players Period"
+          },
+          "desc": {
+            "de": "Gilt nur, wenn „Untätige Spieler kicken“ an ist.",
+            "en": "Sets the time period after which characters that have not moved or interacted will be kicked (if Kick Idle Players is enabled)"
+          }
+        },
+        "ServerSettings/AutoSavePeriodMinutes": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Speicherabstand (Minuten)",
+            "en": "Auto Save Period"
+          },
+          "desc": {
+            "de": "Minuten zwischen automatischen Speicherungen.",
+            "en": "Sets the interval for automatic saves. 0 = constant saving, 9000000 = effectively disabled"
+          }
+        },
+        "ServerSettings/ServerPVE": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "PvE (kein PvP)",
+            "en": "Enable PvE / Disable PvP"
+          },
+          "desc": {
+            "de": "Spieler können sich nicht gegenseitig angreifen.",
+            "en": "If set, PvE will be enabled, and PvP disabled"
+          }
+        },
+        "ServerSettings/PreventOfflinePvP": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Schutz vor Offline-Raids",
+            "en": "Enable Offline Raiding Prevention"
+          },
+          "desc": {
+            "de": "Sind alle Stammesmitglieder offline, sind Figuren, Dinos und Bauten geschützt.",
+            "en": "If set, the Offline Raiding Prevention option will be enabled, so that when all tribe members are logged off, tribe characters, creatures and structures become invulnerable. Creature starvation still applies, and characters and creatures can still die if drowned"
+          }
+        },
+        "ServerSettings/PreventOfflinePvPInterval": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Schutz beginnt nach (Sekunden)",
+            "en": "Offline Raiding Prevention Interval"
+          },
+          "desc": {
+            "de": "Wartezeit, bis der Offline-Schutz greift.",
+            "en": "Sets the time period after which Offline Raiding Prevention becomes active for tribes/players and related creatures/structures. Recommended to set a minimum for performance reasons"
+          }
+        },
+        "ServerSettings/ServerHardcore": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Hardcore",
+            "en": "Enable Hardcore Mode"
+          },
+          "desc": {
+            "de": "Nach dem Tod fängt die Figur wieder bei Stufe 1 an.",
+            "en": "If set, enables hardcore mode, meaning player characters revert to level 1 upon death"
+          }
+        },
+        "ServerSettings/DifficultyOffset": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Schwierigkeits-Versatz",
+            "en": "Difficulty Offset"
+          },
+          "desc": {
+            "de": "Alternative zur festen Schwierigkeit (0 bis 1).",
+            "en": "As an alternative to using \"Override Official Difficulty\", this setting sets the difficulty offset, which is used to calculate the difficulty level"
+          }
+        },
+        "ServerSettings/ServerCrosshair": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Fadenkreuz",
+            "en": "Enable Crosshair"
+          },
+          "desc": {
+            "de": "Spieler sehen ein Fadenkreuz.",
+            "en": "If set, each player will be shown a crosshair"
+          }
+        },
+        "ServerSettings/ServerForceNoHUD": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Kein HUD",
+            "en": "Disable HUD"
+          },
+          "desc": {
+            "de": "Anzeige für fremde Kreaturen aus.",
+            "en": "If set, the HUD (head-up display) will always be disabled for non-tribe owned NPCs"
+          }
+        },
+        "ServerSettings/ShowMapPlayerLocation": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Eigene Position auf der Karte",
+            "en": "Show Player On Map"
+          },
+          "desc": {
+            "de": "Spieler sehen ihre genaue Position auf der Karte.",
+            "en": "If set, shows each player their own precise position when they view their map"
+          }
+        },
+        "ServerSettings/AllowThirdPersonPlayer": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Dritte Person",
+            "en": "Allow Third Person View"
+          },
+          "desc": {
+            "de": "Ansicht von hinten erlaubt.",
+            "en": "If set, the third person camera is enabled"
+          }
+        },
+        "ServerSettings/ShowFloatingDamageText": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Schadenszahlen",
+            "en": "Show Floating Damage Text"
+          },
+          "desc": {
+            "de": "Schaden als Zahl anzeigen.",
+            "en": "If set, damage caused is shown in a RPG style pop-up text"
+          }
+        },
+        "ServerSettings/PreventSpawnAnimations": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Keine Aufwach-Animation",
+            "en": "Prevent Spawn Animation"
+          },
+          "desc": {
+            "de": "Spieler erscheinen ohne Animation.",
+            "en": "If set, player characters spawn and respawn without the wake-up animation"
+          }
+        },
+        "ServerSettings/PreventMateBoost": {
+          "group": {
+            "de": "Dinos",
+            "en": "Dinos"
+          },
+          "label": {
+            "de": "Kein Paarungsbonus",
+            "en": "Disable Creature Mate Boost"
+          },
+          "desc": {
+            "de": "Dinos bekommen keinen Bonus durch Partner.",
+            "en": "If set, disables creature mate boosting"
+          }
+        },
+        "ServerSettings/AllowHitMarkers": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Trefferanzeige",
+            "en": "Enable Hit Markers"
+          },
+          "desc": {
+            "de": "Treffer bei Fernkampf anzeigen.",
+            "en": "If set, enables optional hit markers for ranged attacks"
+          }
+        },
+        "ServerSettings/MaxTamedDinos": {
+          "group": {
+            "de": "Dinos",
+            "en": "Dinos"
+          },
+          "label": {
+            "de": "Max. gezähmte Dinos (Server)",
+            "en": "Maximum Tamed Creatures"
+          },
+          "desc": {
+            "de": "Höchstzahl gezähmter Dinos auf dem ganzen Server.",
+            "en": "Sets the maximum number of tamed creatures on the server. This is a global cap"
+          }
+        },
+        "ServerSettings/MaxPersonalTamedDinos": {
+          "group": {
+            "de": "Dinos",
+            "en": "Dinos"
+          },
+          "label": {
+            "de": "Max. gezähmte Dinos pro Stamm",
+            "en": "Maximum Personal Tamed Creatures"
+          },
+          "desc": {
+            "de": "0 = keine Grenze.",
+            "en": "Sets the maximum number of tamed creatures that a tribe is allowed to have. 0 = disabled"
+          }
+        },
+        "ServerSettings/MaxTributeDinos": {
+          "group": {
+            "de": "Übertragungen (Cluster)",
+            "en": "Transfers (cluster)"
+          },
+          "label": {
+            "de": "Max. hochgeladene Dinos",
+            "en": "Maximum Tribute Creatures"
+          },
+          "desc": {
+            "de": "So viele Dinos dürfen hochgeladen sein.",
+            "en": "Sets the maximum number of slots for uploaded creatures"
+          }
+        },
+        "ServerSettings/TheMaxStructuresInRange": {
+          "group": {
+            "de": "Bauen",
+            "en": "Building"
+          },
+          "label": {
+            "de": "Max. Bauteile im Umkreis",
+            "en": "Maximum Structures"
+          },
+          "desc": {
+            "de": "Höchstzahl an Bauteilen in einem Bereich.",
+            "en": "Sets the maximum number of structures that can be constructed within a certain (currently hard-coded) range"
+          }
+        },
+        "ServerSettings/MaxTributeItems": {
+          "group": {
+            "de": "Übertragungen (Cluster)",
+            "en": "Transfers (cluster)"
+          },
+          "label": {
+            "de": "Max. hochgeladene Gegenstände",
+            "en": "Maximum Tribute Items"
+          },
+          "desc": {
+            "de": "So viele Gegenstände dürfen hochgeladen sein.",
+            "en": "Sets the maximum number of slots for uploaded items and resources"
+          }
+        },
+        "ServerSettings/PreventTribeAlliances": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Keine Bündnisse",
+            "en": "Prevent Tribe Alliances"
+          },
+          "desc": {
+            "de": "Stämme dürfen keine Bündnisse schließen.",
+            "en": "If set, tribes will be prevented from creating alliances"
+          }
+        },
+        "ServerSettings/EnablePvPGamma": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Gamma im PvP",
+            "en": "Enable PvP Gamma"
+          },
+          "desc": {
+            "de": "Helligkeitsregler im PvP erlaubt.",
+            "en": "If set, allows use of console command \"gamma\" in PvP mode"
+          }
+        },
+        "ServerSettings/DisablePvEGamma": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Kein Gamma im PvE",
+            "en": "Disable PvE Gamma"
+          },
+          "desc": {
+            "de": "Helligkeitsregler im PvE verboten.",
+            "en": "If set, prevents use of console command \"gamma\" in PvE mode"
+          }
+        },
+        "ServerSettings/AlwaysNotifyPlayerJoined": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Beitritt melden",
+            "en": "Notify Player Join"
+          },
+          "desc": {
+            "de": "Jeder sieht, wenn jemand beitritt.",
+            "en": "If set, players will always be notified if someone joins the server"
+          }
+        },
+        "ServerSettings/GlobalVoiceChat": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Sprachchat für alle",
+            "en": "Enable Global Voice Chat"
+          },
+          "desc": {
+            "de": "Sprachchat ist überall zu hören.",
+            "en": "If set, voice chat will be enabled globally"
+          }
+        },
+        "ServerSettings/ProximityChat": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Textchat nur in der Nähe",
+            "en": "Enable Proximity Chat"
+          },
+          "desc": {
+            "de": "Textnachrichten sehen nur Spieler in der Nähe.",
+            "en": "If set, only players near each other can see each other's chat messages"
+          }
+        },
+        "ServerSettings/AllowCaveBuildingPVE": {
+          "group": {
+            "de": "Bauen",
+            "en": "Building"
+          },
+          "label": {
+            "de": "Bauen in Höhlen (PvE)",
+            "en": "Allow PvE Cave Building"
+          },
+          "desc": {
+            "de": "Im PvE darf in Höhlen gebaut werden.",
+            "en": "If set, allows building in caves in PvE mode"
+          }
+        },
+        "ServerSettings/AllowFlyerCarryPvE": {
+          "group": {
+            "de": "Dinos",
+            "en": "Dinos"
+          },
+          "label": {
+            "de": "Flieger tragen (PvE)",
+            "en": "Allow PvE Flyer Carry"
+          },
+          "desc": {
+            "de": "Flugdinos dürfen im PvE Kreaturen tragen.",
+            "en": "If set, flying dinosaurs will be permitted to pick up wild creatures in PvE mode"
+          }
+        },
+        "ServerSettings/DisableDinoDecayPvE": {
+          "group": {
+            "de": "Dinos",
+            "en": "Dinos"
+          },
+          "label": {
+            "de": "Kein Dino-Verfall (PvE)",
+            "en": "Disable PvE Creature Decay"
+          },
+          "desc": {
+            "de": "Gezähmte Dinos verfallen im PvE nicht.",
+            "en": "If set, the gradual (7 days) decay (or unclaiming) of creature ownership will be disabled in PvE mode. Otherwise, every creature can be claimed by any player"
+          }
+        },
+        "ServerSettings/PvPDinoDecay": {
+          "group": {
+            "de": "Dinos",
+            "en": "Dinos"
+          },
+          "label": {
+            "de": "Dino-Verfall (PvP)",
+            "en": "Enable PvP Creature Decay"
+          },
+          "desc": {
+            "de": "Gezähmte Dinos verfallen auch im PvP.",
+            "en": "If set, the gradual decay (or unclaiming) of creature ownership will be enabled in PvP mode while Offline Raid Prevention is active"
+          }
+        },
+        "ServerSettings/PreventDiseases": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Keine Krankheiten",
+            "en": "Prevent Diseases"
+          },
+          "desc": {
+            "de": "Krankheiten aus.",
+            "en": "If set, diseases will be completely disabled on the server"
+          }
+        },
+        "ServerSettings/NonPermanentDiseases": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Krankheiten nicht dauerhaft",
+            "en": "Disable Permanent Diseases"
+          },
+          "desc": {
+            "de": "Krankheiten verschwinden beim Tod.",
+            "en": "If set, diseases will not be permanent (they will be lost on respawn)"
+          }
+        },
+        "ServerSettings/AllowAnyoneBabyImprintCuddle": {
+          "group": {
+            "de": "Dinos",
+            "en": "Dinos"
+          },
+          "label": {
+            "de": "Jeder darf Babys prägen",
+            "en": "Allow Care By Anyone"
+          },
+          "desc": {
+            "de": "Nicht nur der Besitzer darf mit Babys kuscheln.",
+            "en": "If set, enables anyone to \"take care\" of baby creatures (cuddle etc), not just whomever imprinted on it"
+          }
+        },
+        "ServerSettings/DisableImprintDinoBuff": {
+          "group": {
+            "de": "Dinos",
+            "en": "Dinos"
+          },
+          "label": {
+            "de": "Kein Prägebonus",
+            "en": "Disable Imprint Creature Buff"
+          },
+          "desc": {
+            "de": "Geprägte Dinos bekommen keinen Bonus.",
+            "en": "If set, disables the creature imprinting player Stat Bonus (where whomever specifically imprinted on the creature, and raised it to have an imprinting quality, gets extra damage/resistance buff)"
+          }
+        },
+        "ServerSettings/AllowRaidDinoFeeding": {
+          "group": {
+            "de": "Dinos",
+            "en": "Dinos"
+          },
+          "label": {
+            "de": "Titanosaurier füttern",
+            "en": "Allow Raid Dinosaur Feeding"
+          },
+          "desc": {
+            "de": "Raid-Dinos dürfen dauerhaft gefüttert werden.",
+            "en": "If set, allows Titanosaurs to be permanently tamed (ie they can be fed). Note: The Island only spawns a maximum of 3 Titanosaurs, so 3 tamed ones will ultimately block any more spawning"
+          }
+        },
+        "ServerSettings/AllowMultipleAttachedC4": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Mehrere C4 an Dinos",
+            "en": "Allow Multiple Attached C4"
+          },
+          "desc": {
+            "de": "Mehrere Sprengladungen an einem Dino erlaubt.",
+            "en": "If enabled, more than one C4 can be attached per creature"
+          }
+        },
+        "ServerSettings/DisableWeatherFog": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Kein Nebel",
+            "en": "Disable Weather Fog"
+          },
+          "desc": {
+            "de": "Nebel aus.",
+            "en": "If set, fog is disabled"
+          }
+        },
+        "ServerSettings/RandomSupplyCratePoints": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Zufällige Versorgungskisten",
+            "en": "Enable Random Supply Crate Points"
+          },
+          "desc": {
+            "de": "Kisten erscheinen an zufälligen Orten.",
+            "en": "If enabled, supply drops will be in random locations"
+          }
+        },
+        "ServerSettings/DayCycleSpeedScale": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Tagesablauf-Tempo",
+            "en": "Day/Night Cycle Speed Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell ein ganzer Tag vergeht.",
+            "en": "Sets the scaling factor for the server day/night cycle. The default value 1 sets the same speed as a singleplayer game, ie 1 minute real time = approx 28 minutes server time. A scale of 0.035 would set a day/night cycle of approx 24 hours real time"
+          }
+        },
+        "ServerSettings/DayTimeSpeedScale": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Tempo am Tag",
+            "en": "Day Time Speed Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell der Tag vergeht.",
+            "en": "Sets the scaling factor for the length of each server day, relative to the length of each night. Lowering this value increases the day length"
+          }
+        },
+        "ServerSettings/NightTimeSpeedScale": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Tempo in der Nacht",
+            "en": "Night Time Speed Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell die Nacht vergeht.",
+            "en": "Sets the scaling factor for the length of each server night, relative to the length of each day. Lowering this value increases the night length"
+          }
+        },
+        "ServerSettings/XPMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Erfahrung",
+            "en": "XP Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für Erfahrungspunkte.",
+            "en": "Sets the scaling factor for experience (XP) received by players, tribes and dinosaurs for various actions. The default value 1 provides the same experience as a singleplayer game. Higher values increase XP amounts awarded, lower values decrease it"
+          }
+        },
+        "ServerSettings/PlayerCharacterFoodDrainMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Hunger (Spieler)",
+            "en": "Player Food Drain Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell Spieler Hunger bekommen.",
+            "en": "Sets the scaling factor for player characters' food consumption. Higher values increase food consumption (player characters get hungry faster)"
+          }
+        },
+        "ServerSettings/PlayerCharacterWaterDrainMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Durst (Spieler)",
+            "en": "Player Water Drain Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell Spieler Durst bekommen.",
+            "en": "Sets the scaling factor for player characters' water consumption. Higher values increase water consumption (player characters get thirsty faster)"
+          }
+        },
+        "ServerSettings/PlayerCharacterHealthRecoveryMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Heilung (Spieler)",
+            "en": "Player Health Recovery Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell Spieler heilen.",
+            "en": "Sets the scaling factor for player characters' health recovery. Higher values increase the recovery rate (player characters heal faster)"
+          }
+        },
+        "ServerSettings/PlayerCharacterStaminaDrainMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Ausdauerverbrauch (Spieler)",
+            "en": "Player Stamina Drain Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell Spieler Ausdauer verbrauchen.",
+            "en": "Sets the scaling factor for player characters' stamina consumption. Higher values increase stamina consumption (player characters get tired faster)"
+          }
+        },
+        "ServerSettings/PlayerDamageMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Schaden (Spieler)",
+            "en": "Player Damage Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für Schaden, den Spieler austeilen.",
+            "en": "Sets the scaling factor for the damage that players cause with their attacks. The default value 1 causes normal damage. Higher values increase damage, lower values decrease it"
+          }
+        },
+        "ServerSettings/PlayerResistanceMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Widerstand (Spieler)",
+            "en": "Player Resistance Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für erlittenen Schaden (kleiner = weniger Schaden).",
+            "en": "Sets the scaling factor for players' damage resistance when attacked. The default value 1 causes normal damage. Higher values decrease resistance, increasing damage per attack. Lower values increase it, reducing damage per attack"
+          }
+        },
+        "ServerSettings/DinoCharacterFoodDrainMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Hunger (Dinos)",
+            "en": "Creature Food Drain Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell Dinos Hunger bekommen.",
+            "en": "Sets the scaling factor for creatures' food consumption. Higher values increase food consumption (creatures get hungry faster)"
+          }
+        },
+        "ServerSettings/DinoCharacterHealthRecoveryMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Heilung (Dinos)",
+            "en": "Creature Health Recovery Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell Dinos heilen.",
+            "en": "Sets the scaling factor for creatures' health recovery. Higher values increase the recovery rate (creatures heal faster)"
+          }
+        },
+        "ServerSettings/DinoCharacterStaminaDrainMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Ausdauerverbrauch (Dinos)",
+            "en": "Creature Stamina Drain Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell Dinos Ausdauer verbrauchen.",
+            "en": "Sets the scaling factor for creatures' stamina consumption. Higher values increase stamina consumption (creatures get tired faster)"
+          }
+        },
+        "ServerSettings/DinoDamageMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Schaden (Dinos)",
+            "en": "Creature Damage Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für Schaden, den Dinos austeilen.",
+            "en": "Sets the scaling factor for the damage that wild creatures cause with their attacks. The default value 1 causes normal damage. Higher values increase damage, lower values decrease it"
+          }
+        },
+        "ServerSettings/DinoResistanceMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Widerstand (Dinos)",
+            "en": "Creature Resistance Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für erlittenen Schaden bei Dinos.",
+            "en": "Sets the scaling factor for wild creatures' damage resistance when attacked. The default value 1 causes normal damage. Higher values decrease resistance, increasing damage per attack. Lower values increase it, reducing damage per attack"
+          }
+        },
+        "ServerSettings/PvEDinoDecayPeriodMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Dino-Verfallszeit (PvE)",
+            "en": "PvE Creature Decay Period Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für die Zeit bis zum Verfall.",
+            "en": "Set the scaling factor for the unclaiming speed of creatures in PvE mode. Requires Disable PvE Creature Decay to be off"
+          }
+        },
+        "ServerSettings/StructurePreventResourceRadiusMultiplier": {
+          "group": {
+            "de": "Bauen",
+            "en": "Building"
+          },
+          "label": {
+            "de": "Rohstoff-Sperrradius um Bauten",
+            "en": "Structure Prevent Resources Radius Multiplier"
+          },
+          "desc": {
+            "de": "Wie weit um Bauten keine Rohstoffe nachwachsen.",
+            "en": "Sets how resources regrow closer or farther away from structures. Values higher than 1.0 increase the distance around structures where resources are not allowed to grow back. Values between 0 and 1.0 reduce it"
+          }
+        },
+        "ServerSettings/StructureResistanceMultiplier": {
+          "group": {
+            "de": "Bauen",
+            "en": "Building"
+          },
+          "label": {
+            "de": "Widerstand (Bauten)",
+            "en": "Structure Resistance Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für erlittenen Schaden an Bauten.",
+            "en": "Sets the scaling factor for structures' damage resistance when attacked. The default value 1 causes normal damage. Higher values decrease resistance, increasing damage per attack. Lower values increase it, reducing damage per attack"
+          }
+        },
+        "ServerSettings/PerPlatformMaxStructuresMultiplier": {
+          "group": {
+            "de": "Bauen",
+            "en": "Building"
+          },
+          "label": {
+            "de": "Bauteile pro Plattform",
+            "en": "Maximum Platform Structures Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für die Höchstzahl auf Plattformsätteln.",
+            "en": "Sets the scaling factor for the maximum number of structures placeable on platform saddles and rafts. NOTE: high values may lead to lag"
+          }
+        },
+        "ServerSettings/HarvestAmountMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Ernte-Menge",
+            "en": "Harvest Amount Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für gesammelte Rohstoffe.",
+            "en": "Sets the scaling factor for yields from all harvesting activities (chopping down trees, picking berries, carving carcasses, mining rocks, etc). Higher values increase the amount harvested with each strike"
+          }
+        },
+        "ServerSettings/HarvestHealthMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Ernte-Haltbarkeit",
+            "en": "Harvest Health Multiplier"
+          },
+          "desc": {
+            "de": "Wie oft man Bäume und Steine schlagen kann.",
+            "en": "Sets the scaling factor for the \"health\" of harvestable items (trees, rocks, carcasses, etc). Higher values increase the number of strikes needed to destroy them, increasing harvest yields"
+          }
+        },
+        "ServerSettings/ResourcesRespawnPeriodMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Nachwachsen von Rohstoffen",
+            "en": "Resources Respawn Period Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für die Zeit bis zum Nachwachsen (kleiner = schneller).",
+            "en": "Sets the scaling factor for the resource node respawn rate (trees, rocks, bushes, etc). Lower values cause nodes to respawn more frequently"
+          }
+        },
+        "ServerSettings/TamingSpeedMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Zähmtempo",
+            "en": "Creature Taming Speed Multiplier"
+          },
+          "desc": {
+            "de": "Wie schnell Dinos gezähmt werden.",
+            "en": "Sets the scaling factor for creature taming speed. Higher values make taming faster"
+          }
+        },
+        "ServerSettings/OxygenSwimSpeedStatMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Schwimmtempo durch Sauerstoff",
+            "en": "Oxygen Swim Speed Multiplier"
+          },
+          "desc": {
+            "de": "Wie stark Sauerstoff-Punkte das Schwimmtempo erhöhen.",
+            "en": "Sets the scaling factor for swim speed, relative to the level spent in oxygen"
+          }
+        },
+        "ServerSettings/ItemStackSizeMultiplier": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Stapelgröße",
+            "en": "Item Stack Size Multiplier"
+          },
+          "desc": {
+            "de": "Faktor für die Stapelgröße von Gegenständen.",
+            "en": "Sets the scaling factor for the global item stack size. All default stack sizes will be multiplied by this value (excluding items that have a stack size of 1 by default)"
+          }
+        },
+        "ServerSettings/DisableStructureDecayPvE": {
+          "group": {
+            "de": "Bauen",
+            "en": "Building"
+          },
+          "label": {
+            "de": "Kein Verfall von Bauten (PvE)",
+            "en": "Disable PvE Structure Decay"
+          },
+          "desc": {
+            "de": "Bauten verfallen im PvE nicht.",
+            "en": "If set, the gradual (7 days) decay of player structures will be disabled in PvE mode"
+          }
+        },
+        "ServerSettings/OverrideStructurePlatformPrevention": {
+          "group": {
+            "de": "Bauen",
+            "en": "Building"
+          },
+          "label": {
+            "de": "Geschütze auf Plattformen",
+            "en": "Override Structure Platform Prevention"
+          },
+          "desc": {
+            "de": "Geschütze auf Plattformsätteln erlauben.",
+            "en": "If set, turret and spike structures will be buildable and functional on platform saddles"
+          }
+        },
+        "ServerSettings/EnableExtraStructurePreventionVolumes": {
+          "group": {
+            "de": "Bauen",
+            "en": "Building"
+          },
+          "label": {
+            "de": "Mehr Bauverbotszonen",
+            "en": "Disable Building In Rich Resource Areas"
+          },
+          "desc": {
+            "de": "Zusätzliche Gebiete, in denen nicht gebaut werden darf.",
+            "en": "If set, completely disables building in specific resource-rich areas, in particular setup on The Island around the major mountains"
+          }
+        },
+        "ServerSettings/PvEAllowStructuresAtSupplyDrops": {
+          "group": {
+            "de": "Bauen",
+            "en": "Building"
+          },
+          "label": {
+            "de": "Bauen an Versorgungskisten (PvE)",
+            "en": "Allow PvE Structures At Supply Drops"
+          },
+          "desc": {
+            "de": "Im PvE darf nahe Kisten gebaut werden.",
+            "en": "If set, building near supply drop points will be allowed in PvE mode"
+          }
+        },
+        "ServerSettings/AlwaysAllowStructurePickup": {
+          "group": {
+            "de": "Bauen",
+            "en": "Building"
+          },
+          "label": {
+            "de": "Bauteile immer aufheben",
+            "en": "Always Allow Structure Pickup"
+          },
+          "desc": {
+            "de": "Bauteile können jederzeit wieder aufgehoben werden.",
+            "en": "If set, the timer on the quick pick-up system will be disabled"
+          }
+        },
+        "ServerSettings/StructurePickupHoldDuration": {
+          "group": {
+            "de": "Bauen",
+            "en": "Building"
+          },
+          "label": {
+            "de": "Aufheben: Haltezeit",
+            "en": "Structure Pickup Hold Duration"
+          },
+          "desc": {
+            "de": "Sekunden, die man zum Aufheben gedrückt halten muss.",
+            "en": "Sets the quick pick-up hold duration. 0 = instant pick-up"
+          }
+        },
+        "ServerSettings/StructurePickupTimeAfterPlacement": {
+          "group": {
+            "de": "Bauen",
+            "en": "Building"
+          },
+          "label": {
+            "de": "Aufheben: Zeitfenster",
+            "en": "Structure Pickup Time After Placement"
+          },
+          "desc": {
+            "de": "Sekunden nach dem Bauen, in denen Aufheben geht.",
+            "en": "Sets the amount of time after placement that quick pick-up is available"
+          }
+        },
+        "ServerSettings/NoTributeDownloads": {
+          "group": {
+            "de": "Übertragungen (Cluster)",
+            "en": "Transfers (cluster)"
+          },
+          "label": {
+            "de": "Keine Downloads",
+            "en": "Prevent Character Download"
+          },
+          "desc": {
+            "de": "Nichts aus anderen Servern herunterladen.",
+            "en": "If set, prevents the download of characters from a cluster to the server"
+          }
+        },
+        "ServerSettings/PreventDownloadSurvivors": {
+          "group": {
+            "de": "Übertragungen (Cluster)",
+            "en": "Transfers (cluster)"
+          },
+          "label": {
+            "de": "Keine Figuren herunterladen",
+            "en": "Prevent Survivor Download"
+          },
+          "desc": {
+            "de": "Figuren aus anderen Servern sperren.",
+            "en": "If set, prevents the download of survivors from a cluster to the server"
+          }
+        },
+        "ServerSettings/PreventDownloadItems": {
+          "group": {
+            "de": "Übertragungen (Cluster)",
+            "en": "Transfers (cluster)"
+          },
+          "label": {
+            "de": "Keine Gegenstände herunterladen",
+            "en": "Prevent Item Download"
+          },
+          "desc": {
+            "de": "Gegenstände aus anderen Servern sperren.",
+            "en": "If set, prevents the download of items from a cluster to the server"
+          }
+        },
+        "ServerSettings/PreventDownloadDinos": {
+          "group": {
+            "de": "Übertragungen (Cluster)",
+            "en": "Transfers (cluster)"
+          },
+          "label": {
+            "de": "Keine Dinos herunterladen",
+            "en": "Prevent Creature Download"
+          },
+          "desc": {
+            "de": "Dinos aus anderen Servern sperren.",
+            "en": "If set, prevents the download of tamed creatures from a cluster to the server"
+          }
+        },
+        "ServerSettings/PreventUploadSurvivors": {
+          "group": {
+            "de": "Übertragungen (Cluster)",
+            "en": "Transfers (cluster)"
+          },
+          "label": {
+            "de": "Keine Figuren hochladen",
+            "en": "Prevent Survivor Upload"
+          },
+          "desc": {
+            "de": "Figuren dürfen nicht hochgeladen werden.",
+            "en": "If set, prevents the upload of survivors from the server to a cluster"
+          }
+        },
+        "ServerSettings/PreventUploadItems": {
+          "group": {
+            "de": "Übertragungen (Cluster)",
+            "en": "Transfers (cluster)"
+          },
+          "label": {
+            "de": "Keine Gegenstände hochladen",
+            "en": "Prevent Item Upload"
+          },
+          "desc": {
+            "de": "Gegenstände dürfen nicht hochgeladen werden.",
+            "en": "If set, prevents the upload of items from the server to a cluster"
+          }
+        },
+        "ServerSettings/PreventUploadDinos": {
+          "group": {
+            "de": "Übertragungen (Cluster)",
+            "en": "Transfers (cluster)"
+          },
+          "label": {
+            "de": "Keine Dinos hochladen",
+            "en": "Prevent Creature Upload"
+          },
+          "desc": {
+            "de": "Dinos dürfen nicht hochgeladen werden.",
+            "en": "If set, prevents the upload of tamed creatures from the server to a cluster"
+          }
+        },
+        "SessionSettings/SessionName": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Servername",
+            "en": "Server name"
+          },
+          "desc": {
+            "de": "Kommt aus dem Namen des Servers in UniGSM.",
+            "en": "Taken from the server name in UniGSM."
+          }
+        },
+        "/Script/Engine.GameSession/MaxPlayers": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Max. Spieler",
+            "en": "Max players"
+          },
+          "desc": {
+            "de": "Wird über die Einstellung im Panel gesetzt.",
+            "en": "Set via the panel setting."
+          }
+        },
+        "MessageOfTheDay/Message": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Begrüßung (MOTD)",
+            "en": "Message of the day"
+          },
+          "desc": {
+            "de": "Nachricht beim Beitreten.",
+            "en": "Message shown when joining."
+          }
+        },
+        "MessageOfTheDay/Duration": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Begrüßung: Anzeigedauer",
+            "en": "MOTD duration"
+          },
+          "desc": {
+            "de": "Sekunden, die die Begrüßung angezeigt wird.",
+            "en": "Seconds the message is shown."
+          }
+        }
+      }
+    },
+    {
+      "path": "ShooterGame/Saved/Config/WindowsServer/Game.ini",
+      "format": "ini",
+      "create": "",
+      "title": {
+        "de": "Spielregeln",
+        "en": "Game rules"
+      },
+      "values": {},
+      "docs": {
+        "/Script/ShooterGame.ShooterGameMode/MaxNumberOfPlayersInTribe": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Max. Spieler pro Stamm",
+            "en": "Maximum Players In Tribe"
+          },
+          "desc": {
+            "de": "0 = keine Grenze.",
+            "en": "Sets the maximum number of players in each tribe. 0 = no limit, 1 = tribes effectively disabled"
+          }
+        },
+        "/Script/ShooterGame.ShooterGameMode/bDisableFriendlyFire": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Kein Eigenbeschuss (PvP)",
+            "en": "Disable PvP Friendly Fire"
+          },
+          "desc": {
+            "de": "Stammesmitglieder können sich im PvP nicht verletzen.",
+            "en": "If set, prevents friendly fire among tribe-mates, tribe-dinosaurs and tribe-structures on PvP servers"
+          }
+        },
+        "/Script/ShooterGame.ShooterGameMode/bPvEDisableFriendlyFire": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Kein Eigenbeschuss (PvE)",
+            "en": "Disable PvE Friendly Fire"
+          },
+          "desc": {
+            "de": "Stammesmitglieder können sich im PvE nicht verletzen.",
+            "en": "If set, prevents friendly fire among tribe-mates, tribe-dinosaurs and tribe-structures on PvE servers"
+          }
+        },
+        "/Script/ShooterGame.ShooterGameMode/bDisableLootCrates": {
+          "group": {
+            "de": "Spielablauf",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Keine Beutekisten",
+            "en": "Disable Loot Crates"
+          },
+          "desc": {
+            "de": "Versorgungskisten aus.",
+            "en": "If set, loot crates will not spawn. Artifact crates will still spawn"
+          }
+        },
+        "/Script/ShooterGame.ShooterGameMode/ResourceNoReplenishRadiusPlayers": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Rohstoff-Sperrradius um Spieler",
+            "en": "Player Radius For No Resource Replenish"
+          },
+          "desc": {
+            "de": "Wie weit um Spieler keine Rohstoffe nachwachsen.",
+            "en": "Sets the distance around players where resources are not allowed to grow back. Values higher than 1 increase it, values between 0 and 1 reduce it"
+          }
+        },
+        "/Script/ShooterGame.ShooterGameMode/ResourceNoReplenishRadiusStructures": {
+          "group": {
+            "de": "Raten und Faktoren",
+            "en": "Rates and multipliers"
+          },
+          "label": {
+            "de": "Rohstoff-Sperrradius um Bauten",
+            "en": "Structure Radius For No Resource Replenish"
+          },
+          "desc": {
+            "de": "Wie weit um Bauten keine Rohstoffe nachwachsen.",
+            "en": "Sets the distance around structures where resources are not allowed to grow back. Values higher than 1 increase it, values between 0 and 1 reduce it"
+          }
+        },
+        "/Script/ShooterGame.ShooterGameMode/bPassiveDefensesDamageRiderlessDinos": {
+          "group": {
+            "de": "Dinos",
+            "en": "Dinos"
+          },
+          "label": {
+            "de": "Fallen treffen reiterlose Dinos",
+            "en": "Enable Passive Defence Damage"
+          },
+          "desc": {
+            "de": "Passive Verteidigung verletzt Dinos ohne Reiter.",
+            "en": "If set, wild and riderless dinosaurs can take damage from passive defence structures like spikewalls"
+          }
+        },
+        "/Script/ShooterGame.ShooterGameMode/bDisableStructurePlacementCollision": {
+          "group": {
+            "de": "Bauen",
+            "en": "Building"
+          },
+          "label": {
+            "de": "Bauen ohne Kollision",
+            "en": "Disable Structure Placement Collision"
+          },
+          "desc": {
+            "de": "Bauteile dürfen sich überschneiden.",
+            "en": "If set, allows for structures to clip into the terrain"
+          }
+        }
+      }
+    }
+  ],
+  "console": {
+    "rcon": {
+      "port": "rcon",
+      "password": "{{#if SET.ADMINPASSWORD}}{{SET.ADMINPASSWORD}}{{/if}}{{#if !SET.ADMINPASSWORD}}{{CONSOLE}}{{/if}}"
+    }
+  },
+  "memory": {
+    "default": 16384,
+    "min": 12288
+  },
+  "stop": {
+    "type": "command",
+    "command": "SaveWorld\nDoExit",
+    "waitSec": 5,
+    "aliases": [
+      "doexit",
+      "quit"
+    ],
+    "timeoutSec": 180
+  },
+  "backup": {
+    "include": [
+      "ShooterGame/Saved"
+    ],
+    "exclude": [
+      "ShooterGame/Saved/Logs",
+      "ShooterGame/Saved/Crashes"
+    ]
+  },
+  "players": {
+    "join": "^[\\d\\.]+_[\\d\\.]+: (?<name>.+?) \\[UniqueNetId:(?<id>.+?) Platform:.*\\] joined this ARK!(?:\\n \\n )?$",
+    "leave": "^[\\d\\.]+_[\\d\\.]+: (?<name>.+?) \\[UniqueNetId:(?<id>.+?) Platform:.*\\] left this ARK!(?:\\n \\n )?$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "reset": {
+    "paths": [
+      "ShooterGame/Saved/SavedArksLocal"
+    ],
+    "hint": {
+      "de": "Löscht alle Welten, Figuren und Stämme. Einstellungen bleiben.",
+      "en": "Deletes all worlds, characters and tribes. Settings stay."
+    }
+  },
+  "image": {
+    "steam": 2399830
+  }
+}

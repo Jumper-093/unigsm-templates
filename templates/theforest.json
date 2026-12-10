@@ -1,0 +1,469 @@
+{
+  "id": "theforest",
+  "name": "The Forest",
+  "folder": "The Forest",
+  "category": "Survival",
+  "status": "test",
+  "version": 1,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-09",
+      "changes": [
+        {
+          "de": "Erste Version (aus AMP-Vorlage übernommen und geprüft)",
+          "en": "First version (taken from the AMP template and checked)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 556450
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "TheForestDedicatedServer.exe"
+    },
+    "args": [
+      "-batchmode",
+      "-nographics",
+      "-showlogs",
+      "-serverIP",
+      "0.0.0.0",
+      "-serverSteamPort",
+      "{{PORT.steam}}",
+      "-serverGamePort",
+      "{{PORT.game}}",
+      "-serverQueryPort",
+      "{{PORT.query}}",
+      "-serverName",
+      "{{NAME}}",
+      "-serverPlayers",
+      "{{SET.MAXPLAYERS}}",
+      "-serverAutoSaveInterval",
+      "{{SET.SAVEINTERVAL}}",
+      "-difficulty",
+      "{{SET.DIFFICULTY}}",
+      "-initType",
+      "{{SET.INITTYPE}}",
+      "-slot",
+      "{{SET.SLOT}}",
+      "-targetFpsIdle",
+      "5",
+      "-targetFpsActive",
+      "60",
+      "-savefolderpath",
+      "{{PATH:saves}}/",
+      {
+        "if": "SET.PASSWORD",
+        "args": [
+          "-serverPassword",
+          "{{SET.PASSWORD}}"
+        ]
+      },
+      {
+        "if": "SET.ADMINPASSWORD",
+        "args": [
+          "-serverPasswordAdmin",
+          "{{SET.ADMINPASSWORD}}"
+        ]
+      },
+      {
+        "if": "SET.TOKEN",
+        "args": [
+          "-serverSteamAccount",
+          "{{SET.TOKEN}}"
+        ]
+      },
+      "-veganMode",
+      "{{#if SET.VEGAN}}on{{/if}}{{#if !SET.VEGAN}}off{{/if}}",
+      "-vegetarianMode",
+      "{{#if SET.VEGETARIAN}}on{{/if}}{{#if !SET.VEGETARIAN}}off{{/if}}",
+      "-allowBuildingDestruction",
+      "{{#if SET.DESTRUCTION}}on{{/if}}{{#if !SET.DESTRUCTION}}off{{/if}}",
+      "-treeRegrowMode",
+      "{{#if SET.REGROW}}on{{/if}}{{#if !SET.REGROW}}off{{/if}}",
+      "-allowCheats",
+      "{{#if SET.CHEATS}}on{{/if}}{{#if !SET.CHEATS}}off{{/if}}",
+      "-resetHolesMode",
+      "{{#if SET.RESETHOLES}}on{{/if}}{{#if !SET.RESETHOLES}}off{{/if}}",
+      "-allowEnemiesCreativeMode",
+      "{{#if SET.CREATIVEENEMIES}}on{{/if}}{{#if !SET.CREATIVEENEMIES}}off{{/if}}",
+      "-realisticPlayerDamage",
+      "{{#if SET.REALISTIC}}on{{/if}}{{#if !SET.REALISTIC}}off{{/if}}",
+      "-enableVAC",
+      "{{#if SET.VAC}}on{{/if}}{{#if !SET.VAC}}off{{/if}}"
+    ],
+    "env": {
+      "SteamAppId": "242760"
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "query",
+      "label": {
+        "de": "Steam-Abfrage",
+        "en": "Steam query"
+      },
+      "protocol": "both",
+      "default": 27016
+    },
+    {
+      "key": "steam",
+      "label": {
+        "de": "Steam",
+        "en": "Steam"
+      },
+      "protocol": "both",
+      "default": 8766
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 8
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Passwort (leer = keins)",
+        "en": "Password (empty = none)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "ADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin-Passwort (leer = keins)",
+        "en": "Admin password (empty = none)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "TOKEN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Steam-Server-Token (freiwillig)",
+        "en": "Steam server token (optional)"
+      },
+      "type": "password",
+      "hint": {
+        "de": "Mit Token bleibt der Server dauerhaft in der Liste. Erstellen auf steamcommunity.com/dev/managegameservers mit App-ID 242760.",
+        "en": "With a token the server stays listed permanently. Create it at steamcommunity.com/dev/managegameservers with app ID 242760."
+      }
+    },
+    {
+      "key": "SLOT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Speicherplatz",
+        "en": "Save slot"
+      },
+      "type": "select",
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": {
+            "de": "1",
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "2",
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "3",
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "4",
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "de": "5",
+            "en": "5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "INITTYPE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Beim Start",
+        "en": "On start"
+      },
+      "type": "select",
+      "default": "Continue",
+      "options": [
+        {
+          "value": "Continue",
+          "label": {
+            "de": "Spielstand fortsetzen",
+            "en": "Continue save"
+          }
+        },
+        {
+          "value": "New",
+          "label": {
+            "de": "Neues Spiel (überschreibt den Platz)",
+            "en": "New game (overwrites the slot)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "SAVEINTERVAL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Speicherabstand (Minuten)",
+        "en": "Save interval (minutes)"
+      },
+      "type": "number",
+      "default": 15,
+      "min": 15,
+      "max": 120
+    },
+    {
+      "key": "DIFFICULTY",
+      "group": {
+        "de": "Spielablauf",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Schwierigkeit",
+        "en": "Difficulty"
+      },
+      "type": "select",
+      "default": "Normal",
+      "options": [
+        {
+          "value": "Peaceful",
+          "label": {
+            "de": "Friedlich",
+            "en": "Peaceful"
+          }
+        },
+        {
+          "value": "Normal",
+          "label": {
+            "de": "Normal",
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "Hard",
+          "label": {
+            "de": "Schwer",
+            "en": "Hard"
+          }
+        }
+      ]
+    },
+    {
+      "key": "VEGAN",
+      "group": {
+        "de": "Spielablauf",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Veganer-Modus (keine Gegner)",
+        "en": "Vegan mode (no enemies)"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "VEGETARIAN",
+      "group": {
+        "de": "Spielablauf",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Vegetarier-Modus (keine Gegner am Tag)",
+        "en": "Vegetarian mode (no enemies during the day)"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "DESTRUCTION",
+      "group": {
+        "de": "Spielablauf",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Gebäude zerstörbar",
+        "en": "Allow building destruction"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "REGROW",
+      "group": {
+        "de": "Spielablauf",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Bäume wachsen nach (10 % beim Schlafen)",
+        "en": "Trees regrow (10% when sleeping)"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CHEATS",
+      "group": {
+        "de": "Spielablauf",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Cheats erlauben (Debug-Konsole)",
+        "en": "Allow cheats (debug console)"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "RESETHOLES",
+      "group": {
+        "de": "Spielablauf",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Löcher in Bauten beim Laden reparieren",
+        "en": "Reset structure holes on load"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CREATIVEENEMIES",
+      "group": {
+        "de": "Spielablauf",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Gegner im Kreativmodus",
+        "en": "Enemies in creative mode"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "REALISTIC",
+      "group": {
+        "de": "Spielablauf",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Realistischer Schaden",
+        "en": "Realistic player damage"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "VAC",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "VAC (Anti-Cheat)",
+        "en": "VAC (anti-cheat)"
+      },
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 60
+  },
+  "backup": {
+    "include": [
+      "saves"
+    ]
+  },
+  "ready": "^GameServer init success.*$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "reset": {
+    "paths": [
+      "saves"
+    ],
+    "hint": {
+      "de": "Löscht alle Spielstände.",
+      "en": "Deletes all save games."
+    }
+  },
+  "image": {
+    "steam": 242760
+  }
+}

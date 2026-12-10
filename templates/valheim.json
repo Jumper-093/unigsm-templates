@@ -1,0 +1,257 @@
+{
+  "id": "valheim",
+  "name": "Valheim",
+  "folder": "Valheim",
+  "category": "Survival",
+  "status": "stable",
+  "version": 4,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Erste Version mit Update-Hinweisen",
+          "en": "First version with update notices"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Spieler verlassen den Server jetzt auch in der Liste (Zuordnung über die Sitzung)",
+          "en": "Players now also leave the list (matched by session)"
+        },
+        {
+          "de": "Neue Einstellung: Schwierigkeit (Welt-Voreinstellung)",
+          "en": "New setting: difficulty (world preset)"
+        },
+        {
+          "de": "Höchstzahl Spieler (10) für die Website",
+          "en": "Max players (10) for the website"
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Mods von Thunderstore im Mods-Tab, BepInEx per Knopf",
+          "en": "Mods from Thunderstore in the Mods tab, BepInEx with one click"
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Auf Windows getestet und bestätigt",
+          "en": "Tested and confirmed on Windows"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32",
+    "linux"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 896660
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "valheim_server.exe",
+      "linux": "valheim_server.x86_64"
+    },
+    "args": [
+      "-nographics",
+      "-batchmode",
+      "-name",
+      "{{NAME}}",
+      "-port",
+      "{{PORT.game}}",
+      "-world",
+      "{{SET.WORLD}}",
+      "-password",
+      "{{SET.PASSWORD}}",
+      "-public",
+      "{{SET.PUBLIC|01}}",
+      "-savedir",
+      "{{PATH:save}}",
+      {
+        "if": "SET.CROSSPLAY",
+        "args": [
+          "-crossplay"
+        ]
+      },
+      {
+        "if": "SET.PRESET",
+        "args": [
+          "-preset",
+          "{{SET.PRESET}}"
+        ]
+      },
+      "-logFile",
+      "{{PATH:logs/valheim.log}}"
+    ],
+    "env": {
+      "SteamAppId": "892970"
+    }
+  },
+  "console": {
+    "logFile": "logs/valheim.log"
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "udp",
+      "default": 2456
+    },
+    {
+      "key": "query",
+      "label": {
+        "de": "Steam-Abfrage",
+        "en": "Steam query"
+      },
+      "protocol": "udp",
+      "default": 2457
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "WORLD",
+      "label": {
+        "de": "Weltname",
+        "en": "World name"
+      },
+      "type": "text",
+      "default": "Dedicated",
+      "required": true,
+      "pattern": "^[A-Za-z0-9_-]{1,40}$"
+    },
+    {
+      "key": "PASSWORD",
+      "label": {
+        "de": "Passwort (mind. 5 Zeichen)",
+        "en": "Password (min. 5 characters)"
+      },
+      "type": "password",
+      "required": true,
+      "min": 5
+    },
+    {
+      "key": "PUBLIC",
+      "label": {
+        "de": "In der Serverliste anzeigen",
+        "en": "Show in server list"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "CROSSPLAY",
+      "label": {
+        "de": "Crossplay (Xbox, Game Pass)",
+        "en": "Crossplay (Xbox, Game Pass)"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PRESET",
+      "label": {
+        "de": "Schwierigkeit (Welt-Voreinstellung)",
+        "en": "Difficulty (world preset)"
+      },
+      "type": "select",
+      "default": "normal",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "casual",
+          "label": {
+            "de": "Gemütlich",
+            "en": "Casual"
+          }
+        },
+        {
+          "value": "easy",
+          "label": {
+            "de": "Leicht",
+            "en": "Easy"
+          }
+        },
+        {
+          "value": "hard",
+          "label": {
+            "de": "Schwer",
+            "en": "Hard"
+          }
+        },
+        {
+          "value": "hardcore",
+          "label": "Hardcore"
+        },
+        {
+          "value": "immersive",
+          "label": {
+            "de": "Immersiv",
+            "en": "Immersive"
+          }
+        },
+        {
+          "value": "hammer",
+          "label": {
+            "de": "Hammer (Bauen ohne Grenzen)",
+            "en": "Hammer (build freely)"
+          }
+        }
+      ]
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 60
+  },
+  "ready": "Game server connected",
+  "players": {
+    "join": "Got character ZDOID from (?<name>.+?) : (?<id>-?\\d+):\\d+",
+    "leave": "Destroying abandoned non persistent zdo -?\\d+:\\d+ owner (?<id>-?\\d+)",
+    "max": "10"
+  },
+  "backup": {
+    "include": [
+      "save"
+    ]
+  },
+  "notes": {
+    "de": "Das Passwort darf nicht im Servernamen vorkommen.",
+    "en": "The password must not be part of the server name."
+  },
+  "image": {
+    "steam": 892970
+  },
+  "thunderstore": {
+    "community": "valheim",
+    "loader": "denikson-BepInExPack_Valheim",
+    "loaderFolder": "BepInExPack_Valheim"
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "id": "sunkenland",
+  "name": "Sunkenland",
+  "folder": "Sunkenland",
+  "category": "Survival",
+  "status": "test",
+  "version": 1,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-09",
+      "changes": [
+        {
+          "de": "Erste Version (aus AMP-Vorlage übernommen und geprüft)",
+          "en": "First version (taken from the AMP template and checked)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2667530
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Sunkenland-DedicatedServer.exe"
+    },
+    "args": [
+      "-nographics",
+      "-batchmode",
+      "-logFile",
+      "-",
+      "-port",
+      "{{PORT.game}}",
+      "-publicPort",
+      "{{PORT.game}}",
+      "-worldGuid",
+      "{{SET.WORLD}}",
+      "-maxPlayerCapacity",
+      "{{SET.MAXPLAYERS}}",
+      "-region",
+      "{{SET.REGION}}",
+      {
+        "if": "SET.PASSWORD",
+        "args": [
+          "-password",
+          "{{SET.PASSWORD}}"
+        ]
+      },
+      {
+        "if": "SET.INVISIBLE",
+        "args": [
+          "-makeSessionInvisible"
+        ]
+      }
+    ],
+    "env": {
+      "SteamAppId": "2080690"
+    }
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "WORLD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Welt-GUID",
+        "en": "World GUID"
+      },
+      "type": "text",
+      "required": true,
+      "pattern": "^[0-9a-fA-F-]{36}$",
+      "hint": {
+        "de": "Sunkenland erstellt keine Welt selbst. Lege im Spiel eine Welt an und lade den Ordner aus %USERPROFILE%\\AppData\\LocalLow\\Vector3 Studio\\Sunkenland\\Worlds in den Ordner „Worlds“ dieses Servers hoch. Die GUID ist der Teil des Ordnernamens nach dem ~.",
+        "en": "Sunkenland does not create a world itself. Create a world in the game and upload its folder from %USERPROFILE%\\AppData\\LocalLow\\Vector3 Studio\\Sunkenland\\Worlds into this server's \"Worlds\" folder. The GUID is the part of the folder name after the ~."
+      }
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max. Spieler",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 15,
+      "min": 1,
+      "max": 15
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Passwort (max. 8 Zeichen, leer = keins)",
+        "en": "Password (max 8 characters, empty = none)"
+      },
+      "type": "password",
+      "maxLength": 8
+    },
+    {
+      "key": "REGION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Region",
+        "en": "Region"
+      },
+      "type": "select",
+      "default": "eu",
+      "options": [
+        {
+          "value": "asia",
+          "label": {
+            "de": "Asien",
+            "en": "Asia"
+          }
+        },
+        {
+          "value": "cn",
+          "label": {
+            "de": "China (Festland)",
+            "en": "Chinese Mainland"
+          }
+        },
+        {
+          "value": "jp",
+          "label": {
+            "de": "Japan",
+            "en": "Japan"
+          }
+        },
+        {
+          "value": "eu",
+          "label": {
+            "de": "Europa",
+            "en": "Europe"
+          }
+        },
+        {
+          "value": "sa",
+          "label": {
+            "de": "Südamerika",
+            "en": "South America"
+          }
+        },
+        {
+          "value": "kr",
+          "label": {
+            "de": "Südkorea",
+            "en": "South Korea"
+          }
+        },
+        {
+          "value": "us",
+          "label": {
+            "de": "USA Ost",
+            "en": "USA, East"
+          }
+        },
+        {
+          "value": "usw",
+          "label": {
+            "de": "USA West",
+            "en": "USA, West"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Spieler müssen im Spiel dieselbe Region gewählt haben.",
+        "en": "Players must select the same region in the game."
+      }
+    },
+    {
+      "key": "INVISIBLE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "In der Liste verstecken",
+        "en": "Hide from the list"
+      },
+      "type": "bool",
+      "default": false,
+      "hint": {
+        "de": "Beitritt dann nur über die Server-ID oder Steam-Einladung.",
+        "en": "Joining is then only possible via server ID or Steam invite."
+      }
+    }
+  ],
+  "userLinks": [
+    {
+      "base": "locallow",
+      "path": "Vector3 Studio/Sunkenland/Worlds",
+      "to": "Worlds"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 60
+  },
+  "backup": {
+    "include": [
+      "Worlds"
+    ]
+  },
+  "ready": "Server Start Complete",
+  "capture": [
+    {
+      "key": "serverid",
+      "regex": "ServerID is '(?<value>[^']+)'",
+      "label": {
+        "de": "Server-ID",
+        "en": "Server ID"
+      }
+    }
+  ],
+  "join": {
+    "modes": [
+      {
+        "title": {
+          "de": "Server-ID",
+          "en": "Server ID"
+        },
+        "show": [
+          "capture:serverid"
+        ],
+        "hint": {
+          "de": "Im Spiel unter Mehrspieler die Server-ID eingeben oder den Server in der Liste suchen.",
+          "en": "Enter the server ID under multiplayer in the game or find the server in the list."
+        }
+      }
+    ]
+  },
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 2080690
+  }
+}

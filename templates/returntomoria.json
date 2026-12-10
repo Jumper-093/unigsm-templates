@@ -1,0 +1,1338 @@
+{
+  "id": "returntomoria",
+  "name": "The Lord of the Rings: Return to Moria",
+  "folder": "Return to Moria",
+  "category": "Survival",
+  "status": "stable",
+  "version": 3,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Erste Version mit Update-Hinweisen",
+          "en": "First version with update notices"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Höchstzahl Spieler (8) für die Website, Spielbild",
+          "en": "Max players (8) for the website, game picture"
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-04",
+      "changes": [
+        {
+          "de": "Auf Windows getestet und als stabil markiert",
+          "en": "Tested on Windows and marked as stable"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "description": {
+    "de": "Koop-Survival für bis zu 8 Zwerge. Crossplay mit Steam, Epic, PlayStation 5 und Xbox Series X|S.",
+    "en": "Co-op survival for up to 8 dwarves. Crossplay with Steam, Epic, PlayStation 5 and Xbox Series X|S."
+  },
+  "notes": {
+    "de": "Beitreten: im Spiel unter Mehrspieler per Einladungscode (steht auf der Übersicht) oder per Name in der Suche, am PC auch über „Erweiterte Optionen“ mit IP und Port. Crossplay ist immer an. Kosmetik-DLCs (Rohan, Yule-Tide, Ent-craft, Orc Hunter) braucht nur der Spieler, nicht der Server. Spielerrechte (bauen, Lager, sperren) stehen in MoriaServerPermissions.txt, die Willkommensnachricht in MoriaServerRules.txt (Dateimanager, nur bei gestopptem Server bearbeiten). Spielstände: Moria/Saved/SaveGamesDedicated.",
+    "en": "How to join: in game under Multiplayer with the invite code (shown on the overview) or by name in the search, on PC also via “Advanced options” with IP and port. Crossplay is always on. Cosmetic DLCs (Rohan, Yule-Tide, Ent-craft, Orc Hunter) are needed by the player only, not the server. Player rights (build, storage, block) are in MoriaServerPermissions.txt, the welcome message in MoriaServerRules.txt (file manager, edit only while stopped). Saves: Moria/Saved/SaveGamesDedicated."
+  },
+  "install": {
+    "type": "steamcmd",
+    "appId": 3349480,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "Moria/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Moria/Binaries/Win64/MoriaServer-Win64-Shipping.exe"
+    },
+    "args": [
+      "Moria",
+      "-log"
+    ],
+    "env": {
+      "SteamAppId": "2933130"
+    }
+  },
+  "console": {
+    "logFile": "Moria/Saved/Logs/Moria.log",
+    "ignoreStdout": true
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "both",
+      "default": 7777
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "WORLD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Name der Welt (auch Servername)",
+        "en": "World name (also server name)"
+      },
+      "type": "text",
+      "default": "Moria",
+      "required": true,
+      "pattern": "^[^\"'\\\\]{1,64}$",
+      "hint": {
+        "de": "Spieler sehen diesen Namen bei der Suche. Ein neuer Name startet eine neue Welt, die alte bleibt gespeichert. Keine Anführungszeichen oder Apostrophe.",
+        "en": "Players see this name when searching. A new name starts a new world, the old one stays saved. No quotes or apostrophes."
+      }
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Passwort (leer = keins)",
+        "en": "Password (empty = none)"
+      },
+      "type": "password",
+      "pattern": "^[^\"\\r\\n]{0,1024}$"
+    },
+    {
+      "key": "TYPE",
+      "group": {
+        "de": "Neue Welt",
+        "en": "New world"
+      },
+      "label": {
+        "de": "Spielmodus",
+        "en": "Game mode"
+      },
+      "type": "select",
+      "default": "campaign",
+      "options": [
+        {
+          "value": "campaign",
+          "label": {
+            "de": "Kampagne (Geschichte)",
+            "en": "Campaign (story)"
+          }
+        },
+        {
+          "value": "sandbox",
+          "label": {
+            "de": "Sandbox (freies Spiel)",
+            "en": "Sandbox (free play)"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Gilt nur, wenn eine neue Welt erstellt wird. Bestehende Welten behalten ihre Werte.",
+        "en": "Only applies when a new world is created. Existing worlds keep their values."
+      }
+    },
+    {
+      "key": "SEED",
+      "group": {
+        "de": "Neue Welt",
+        "en": "New world"
+      },
+      "label": {
+        "de": "Seed",
+        "en": "Seed"
+      },
+      "type": "text",
+      "default": "random",
+      "pattern": "^(random|-?[0-9]{1,10})$",
+      "hint": {
+        "de": "random = zufällig, oder eine Zahl für eine bestimmte Welt.",
+        "en": "random = random, or a number for a specific world."
+      }
+    },
+    {
+      "key": "DIFFICULTY",
+      "group": {
+        "de": "Neue Welt",
+        "en": "New world"
+      },
+      "label": {
+        "de": "Schwierigkeit",
+        "en": "Difficulty"
+      },
+      "type": "select",
+      "default": "normal",
+      "options": [
+        {
+          "value": "story",
+          "label": {
+            "de": "Geschichte (leicht)",
+            "en": "Story (easy)"
+          }
+        },
+        {
+          "value": "solo",
+          "label": {
+            "de": "Solo",
+            "en": "Solo"
+          }
+        },
+        {
+          "value": "normal",
+          "label": {
+            "de": "Normal",
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "hard",
+          "label": {
+            "de": "Schwer",
+            "en": "Hard"
+          }
+        },
+        {
+          "value": "custom",
+          "label": {
+            "de": "Eigene (einzeln einstellen)",
+            "en": "Custom (set individually)"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Bei „Eigene“ erscheinen die einzelnen Regler. Im laufenden Spiel geht es auch per Konsolenbefehl setdifficulty.",
+        "en": "With “Custom” the individual sliders appear. In a running game you can also use the console command setdifficulty."
+      }
+    },
+    {
+      "key": "D_COMBAT",
+      "group": {
+        "de": "Eigene Schwierigkeit",
+        "en": "Custom difficulty"
+      },
+      "label": {
+        "de": "Kampf",
+        "en": "Combat"
+      },
+      "type": "select",
+      "default": "default",
+      "options": [
+        {
+          "value": "verylow",
+          "label": {
+            "de": "Sehr niedrig",
+            "en": "Very low"
+          }
+        },
+        {
+          "value": "low",
+          "label": {
+            "de": "Niedrig",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "default",
+          "label": {
+            "de": "Standard",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "de": "Hoch",
+            "en": "High"
+          }
+        },
+        {
+          "value": "veryhigh",
+          "label": {
+            "de": "Sehr hoch",
+            "en": "Very high"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Schaden und Lebenspunkte der Gegner.",
+        "en": "Enemy damage and hit points."
+      },
+      "showIf": {
+        "key": "DIFFICULTY",
+        "in": [
+          "custom"
+        ]
+      }
+    },
+    {
+      "key": "D_AGGRO",
+      "group": {
+        "de": "Eigene Schwierigkeit",
+        "en": "Custom difficulty"
+      },
+      "label": {
+        "de": "Aggressivität der Gegner",
+        "en": "Enemy aggression"
+      },
+      "type": "select",
+      "default": "high",
+      "options": [
+        {
+          "value": "verylow",
+          "label": {
+            "de": "Sehr niedrig",
+            "en": "Very low"
+          }
+        },
+        {
+          "value": "low",
+          "label": {
+            "de": "Niedrig",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "default",
+          "label": {
+            "de": "Standard",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "de": "Hoch",
+            "en": "High"
+          }
+        },
+        {
+          "value": "veryhigh",
+          "label": {
+            "de": "Sehr hoch",
+            "en": "Very high"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Wie oft Gegner angreifen und wie viele gleichzeitig.",
+        "en": "How often enemies attack and how many at once."
+      },
+      "showIf": {
+        "key": "DIFFICULTY",
+        "in": [
+          "custom"
+        ]
+      }
+    },
+    {
+      "key": "D_SURVIVAL",
+      "group": {
+        "de": "Eigene Schwierigkeit",
+        "en": "Custom difficulty"
+      },
+      "label": {
+        "de": "Überleben",
+        "en": "Survival"
+      },
+      "type": "select",
+      "default": "default",
+      "options": [
+        {
+          "value": "verylow",
+          "label": {
+            "de": "Sehr niedrig",
+            "en": "Very low"
+          }
+        },
+        {
+          "value": "low",
+          "label": {
+            "de": "Niedrig",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "default",
+          "label": {
+            "de": "Standard",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "de": "Hoch",
+            "en": "High"
+          }
+        },
+        {
+          "value": "veryhigh",
+          "label": {
+            "de": "Sehr hoch",
+            "en": "Very high"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Stärke der Buffs, wie schnell Verzweiflung kommt und wie schnell Ausdauer, Energie und Hunger sinken.",
+        "en": "Buff strength, how fast despair sets in and how fast stamina, energy and hunger drop."
+      },
+      "showIf": {
+        "key": "DIFFICULTY",
+        "in": [
+          "custom"
+        ]
+      }
+    },
+    {
+      "key": "D_MINING",
+      "group": {
+        "de": "Eigene Schwierigkeit",
+        "en": "Custom difficulty"
+      },
+      "label": {
+        "de": "Erz beim Abbau",
+        "en": "Mining drops"
+      },
+      "type": "select",
+      "default": "default",
+      "options": [
+        {
+          "value": "verylow",
+          "label": {
+            "de": "Sehr niedrig",
+            "en": "Very low"
+          }
+        },
+        {
+          "value": "low",
+          "label": {
+            "de": "Niedrig",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "default",
+          "label": {
+            "de": "Standard",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "de": "Hoch",
+            "en": "High"
+          }
+        },
+        {
+          "value": "veryhigh",
+          "label": {
+            "de": "Sehr hoch",
+            "en": "Very high"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Wie viel Erz eine Ader liefert.",
+        "en": "How much ore a vein gives."
+      },
+      "showIf": {
+        "key": "DIFFICULTY",
+        "in": [
+          "custom"
+        ]
+      }
+    },
+    {
+      "key": "D_WORLD",
+      "group": {
+        "de": "Eigene Schwierigkeit",
+        "en": "Custom difficulty"
+      },
+      "label": {
+        "de": "Beute von Gegnern",
+        "en": "World drops"
+      },
+      "type": "select",
+      "default": "default",
+      "options": [
+        {
+          "value": "verylow",
+          "label": {
+            "de": "Sehr niedrig",
+            "en": "Very low"
+          }
+        },
+        {
+          "value": "low",
+          "label": {
+            "de": "Niedrig",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "default",
+          "label": {
+            "de": "Standard",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "de": "Hoch",
+            "en": "High"
+          }
+        },
+        {
+          "value": "veryhigh",
+          "label": {
+            "de": "Sehr hoch",
+            "en": "Very high"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Belohnungen für besiegte Orks und andere Gegner.",
+        "en": "Rewards for defeating orcs and other enemies."
+      },
+      "showIf": {
+        "key": "DIFFICULTY",
+        "in": [
+          "custom"
+        ]
+      }
+    },
+    {
+      "key": "D_HORDE",
+      "group": {
+        "de": "Eigene Schwierigkeit",
+        "en": "Custom difficulty"
+      },
+      "label": {
+        "de": "Horden",
+        "en": "Hordes"
+      },
+      "type": "select",
+      "default": "default",
+      "options": [
+        {
+          "value": "verylow",
+          "label": {
+            "de": "Sehr niedrig",
+            "en": "Very low"
+          }
+        },
+        {
+          "value": "low",
+          "label": {
+            "de": "Niedrig",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "default",
+          "label": {
+            "de": "Standard",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "de": "Hoch",
+            "en": "High"
+          }
+        },
+        {
+          "value": "veryhigh",
+          "label": {
+            "de": "Sehr hoch",
+            "en": "Very high"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Wie oft laute Aktionen (z. B. Abbau) eine Ork-Horde auslösen.",
+        "en": "How often loud actions (e.g. mining) trigger an orc horde."
+      },
+      "showIf": {
+        "key": "DIFFICULTY",
+        "in": [
+          "custom"
+        ]
+      }
+    },
+    {
+      "key": "D_SIEGE",
+      "group": {
+        "de": "Eigene Schwierigkeit",
+        "en": "Custom difficulty"
+      },
+      "label": {
+        "de": "Belagerungen",
+        "en": "Sieges"
+      },
+      "type": "select",
+      "default": "default",
+      "options": [
+        {
+          "value": "verylow",
+          "label": {
+            "de": "Sehr niedrig",
+            "en": "Very low"
+          }
+        },
+        {
+          "value": "low",
+          "label": {
+            "de": "Niedrig",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "default",
+          "label": {
+            "de": "Standard",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "de": "Hoch",
+            "en": "High"
+          }
+        },
+        {
+          "value": "veryhigh",
+          "label": {
+            "de": "Sehr hoch",
+            "en": "Very high"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Wie oft Orks eure Basis angreifen.",
+        "en": "How often orcs attack your base."
+      },
+      "showIf": {
+        "key": "DIFFICULTY",
+        "in": [
+          "custom"
+        ]
+      }
+    },
+    {
+      "key": "D_PATROL",
+      "group": {
+        "de": "Eigene Schwierigkeit",
+        "en": "Custom difficulty"
+      },
+      "label": {
+        "de": "Patrouillen",
+        "en": "Patrols"
+      },
+      "type": "select",
+      "default": "default",
+      "options": [
+        {
+          "value": "verylow",
+          "label": {
+            "de": "Sehr niedrig",
+            "en": "Very low"
+          }
+        },
+        {
+          "value": "low",
+          "label": {
+            "de": "Niedrig",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "default",
+          "label": {
+            "de": "Standard",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "de": "Hoch",
+            "en": "High"
+          }
+        },
+        {
+          "value": "veryhigh",
+          "label": {
+            "de": "Sehr hoch",
+            "en": "Very high"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Wie oft Gruppen von Orks und anderen Gegnern auftauchen.",
+        "en": "How often groups of orcs and other enemies appear."
+      },
+      "showIf": {
+        "key": "DIFFICULTY",
+        "in": [
+          "custom"
+        ]
+      }
+    },
+    {
+      "key": "DLC",
+      "group": {
+        "de": "Erweiterungen (DLC)",
+        "en": "Expansions (DLC)"
+      },
+      "label": {
+        "de": "Durin's Folk für neue Welten",
+        "en": "Durin's Folk for new worlds"
+      },
+      "type": "select",
+      "default": "DurinsFolk",
+      "options": [
+        {
+          "value": "DurinsFolk",
+          "label": {
+            "de": "An (Durin's Folk)",
+            "en": "On (Durin's Folk)"
+          }
+        },
+        {
+          "value": "",
+          "label": {
+            "de": "Aus (nur Hauptspiel)",
+            "en": "Off (base game only)"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Erweiterung mit NPCs, Handel, Expeditionen und neuen Gebieten. Jeder Spieler braucht sie selbst, um die Inhalte zu nutzen.",
+        "en": "Expansion with NPCs, trading, expeditions and new areas. Each player needs to own it to use the content."
+      }
+    },
+    {
+      "key": "DLC_UPGRADE",
+      "group": {
+        "de": "Erweiterungen (DLC)",
+        "en": "Expansions (DLC)"
+      },
+      "label": {
+        "de": "Bestehende Welt auf Durin's Folk umstellen",
+        "en": "Upgrade existing world to Durin's Folk"
+      },
+      "type": "select",
+      "default": "",
+      "options": [
+        {
+          "value": "",
+          "label": {
+            "de": "Nein",
+            "en": "No"
+          }
+        },
+        {
+          "value": "DurinsFolk",
+          "label": {
+            "de": "Ja, beim nächsten Start",
+            "en": "Yes, on next start"
+          }
+        }
+      ],
+      "hint": {
+        "de": "Achtung: Kann nicht rückgängig gemacht werden. Vorher ein Backup machen.",
+        "en": "Warning: cannot be undone. Make a backup first."
+      }
+    },
+    {
+      "key": "ADVERTISE",
+      "group": {
+        "de": "Netzwerk und Leistung",
+        "en": "Network and performance"
+      },
+      "label": {
+        "de": "Gemeldete Adresse",
+        "en": "Advertised address"
+      },
+      "type": "select",
+      "default": "auto",
+      "allowCustom": true,
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "de": "Automatisch (empfohlen)",
+            "en": "Automatic (recommended)"
+          }
+        },
+        {
+          "value": "local",
+          "label": {
+            "de": "Nur Heimnetz (LAN)",
+            "en": "Local network only (LAN)"
+          }
+        }
+      ],
+      "pattern": "^(auto|local|[0-9A-Fa-f.:]{3,45})$",
+      "hint": {
+        "de": "Adresse, die der Server an Spieler meldet. Nur ändern, wenn die öffentliche IP falsch erkannt wird; dann die IP eintragen.",
+        "en": "Address the server reports to players. Only change it if the public IP is detected wrongly; then enter the IP."
+      }
+    },
+    {
+      "key": "FPS",
+      "group": {
+        "de": "Netzwerk und Leistung",
+        "en": "Network and performance"
+      },
+      "label": {
+        "de": "Server-FPS (Tickrate)",
+        "en": "Server FPS (tick rate)"
+      },
+      "type": "number",
+      "default": 60,
+      "min": 10,
+      "max": 60,
+      "hint": {
+        "de": "60 ist Standard. Bei hoher CPU-Last 30 versuchen.",
+        "en": "60 is default. Try 30 if CPU load is high."
+      }
+    },
+    {
+      "key": "AREAS",
+      "group": {
+        "de": "Netzwerk und Leistung",
+        "en": "Network and performance"
+      },
+      "label": {
+        "de": "Geladene Bereiche",
+        "en": "Loaded areas"
+      },
+      "type": "number",
+      "default": 12,
+      "min": 4,
+      "max": 32,
+      "hint": {
+        "de": "Wie viele Bereiche gleichzeitig geladen sind. 12 reicht für 8 Spieler, weniger spart RAM und CPU.",
+        "en": "How many areas are loaded at once. 12 is enough for 8 players, fewer saves RAM and CPU."
+      }
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "MoriaServerConfig.ini",
+      "format": "ini",
+      "create": "[Main]\nOptionalPassword=\n\n[World]\nName=\"Moria\"\nOptionalWorldFilename=\n\n[World.Create]\nType=campaign\nSeed=random\n\nDifficulty.Preset=normal\nDifficulty.Custom.CombatDifficulty=default\nDifficulty.Custom.EnemyAggression=high\nDifficulty.Custom.SurvivalDifficulty=default\nDifficulty.Custom.MiningDrops=default\nDifficulty.Custom.WorldDrops=default\nDifficulty.Custom.HordeFrequency=default\nDifficulty.Custom.SiegeFrequency=default\nDifficulty.Custom.PatrolFrequency=default\n\nOptionalDLC.Array=\"DurinsFolk\"\nUpgradeOptionalDLC.Array=\"\"\n\n[Host]\nListenAddress=\nListenPort=7777\nAdvertiseAddress=auto\nAdvertisePort=-1\nInitialConnectionRetryTime=60\nAfterDisconnectionRetryTime=600\n\n[Console]\nEnabled=false\n\n[Performance]\nServerFPS=60\nLoadedAreaLimit=12\n",
+      "values": {
+        "Main/OptionalPassword": "{{SET.PASSWORD}}",
+        "World/Name": "{{SET.WORLD}}",
+        "World.Create/Type": "{{SET.TYPE}}",
+        "World.Create/Seed": "{{SET.SEED}}",
+        "World.Create/Difficulty.Preset": "{{SET.DIFFICULTY}}",
+        "World.Create/OptionalDLC.Array": "{{SET.DLC}}",
+        "World.Create/UpgradeOptionalDLC.Array": "{{SET.DLC_UPGRADE}}",
+        "Host/ListenPort": "{{PORT.game}}",
+        "Host/AdvertiseAddress": "{{SET.ADVERTISE}}",
+        "Host/AdvertisePort": "-1",
+        "Console/Enabled": "false",
+        "Performance/ServerFPS": "{{SET.FPS}}",
+        "Performance/LoadedAreaLimit": "{{SET.AREAS}}",
+        "World.Create/Difficulty.Custom.CombatDifficulty": "{{SET.D_COMBAT}}",
+        "World.Create/Difficulty.Custom.EnemyAggression": "{{SET.D_AGGRO}}",
+        "World.Create/Difficulty.Custom.SurvivalDifficulty": "{{SET.D_SURVIVAL}}",
+        "World.Create/Difficulty.Custom.MiningDrops": "{{SET.D_MINING}}",
+        "World.Create/Difficulty.Custom.WorldDrops": "{{SET.D_WORLD}}",
+        "World.Create/Difficulty.Custom.HordeFrequency": "{{SET.D_HORDE}}",
+        "World.Create/Difficulty.Custom.SiegeFrequency": "{{SET.D_SIEGE}}",
+        "World.Create/Difficulty.Custom.PatrolFrequency": "{{SET.D_PATROL}}"
+      },
+      "docs": {
+        "Main/OptionalPassword": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Passwort",
+            "en": "Password"
+          },
+          "desc": {
+            "de": "Passwort zum Beitreten, Groß- und Kleinschreibung zählt. Leer = jeder darf rein.",
+            "en": "Password to join, case sensitive. Empty = anyone can join."
+          }
+        },
+        "World/Name": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Name der Welt",
+            "en": "World name"
+          },
+          "desc": {
+            "de": "Welt, die geladen wird; gibt es sie nicht, wird sie neu erstellt. Erscheint bei der Serversuche.",
+            "en": "World to load; if it does not exist, it is created. Shown in the server search."
+          }
+        },
+        "World/OptionalWorldFilename": {
+          "group": {
+            "de": "Server",
+            "en": "Server"
+          },
+          "label": {
+            "de": "Dateiname der Welt",
+            "en": "World file name"
+          },
+          "desc": {
+            "de": "Optional: eine bestimmte Speicherdatei laden (MW_….sav in Moria/Saved/SaveGamesDedicated). Hilfreich, wenn zwei Welten gleich heißen.",
+            "en": "Optional: load a specific save file (MW_….sav in Moria/Saved/SaveGamesDedicated). Useful if two worlds share a name."
+          }
+        },
+        "World.Create/Type": {
+          "group": {
+            "de": "Neue Welt",
+            "en": "New world"
+          },
+          "label": {
+            "de": "Spielmodus",
+            "en": "Game mode"
+          },
+          "desc": {
+            "de": "Kampagne mit Geschichte oder Sandbox zum freien Spielen. Nur für neue Welten.",
+            "en": "Campaign with story or sandbox for free play. New worlds only."
+          }
+        },
+        "World.Create/Seed": {
+          "group": {
+            "de": "Neue Welt",
+            "en": "New world"
+          },
+          "label": {
+            "de": "Seed",
+            "en": "Seed"
+          },
+          "desc": {
+            "de": "random oder eine Zahl. Nur für neue Welten.",
+            "en": "random or a number. New worlds only."
+          }
+        },
+        "World.Create/Difficulty.Preset": {
+          "group": {
+            "de": "Neue Welt",
+            "en": "New world"
+          },
+          "label": {
+            "de": "Schwierigkeit",
+            "en": "Difficulty"
+          },
+          "desc": {
+            "de": "story, solo, normal, hard oder custom (dann gelten die eigenen Werte). Nur für neue Welten.",
+            "en": "story, solo, normal, hard or custom (then the custom values apply). New worlds only."
+          }
+        },
+        "World.Create/OptionalDLC.Array": {
+          "group": {
+            "de": "Erweiterungen (DLC)",
+            "en": "Expansions (DLC)"
+          },
+          "label": {
+            "de": "DLC für neue Welten",
+            "en": "DLC for new worlds"
+          },
+          "desc": {
+            "de": "Erweiterungen, die neue Welten bekommen (DurinsFolk). Einmal aktiv, lässt es sich in der Welt nicht mehr abschalten.",
+            "en": "Expansions new worlds get (DurinsFolk). Once active it cannot be turned off for that world."
+          }
+        },
+        "World.Create/UpgradeOptionalDLC.Array": {
+          "group": {
+            "de": "Erweiterungen (DLC)",
+            "en": "Expansions (DLC)"
+          },
+          "label": {
+            "de": "Bestehende Welt umstellen",
+            "en": "Upgrade existing world"
+          },
+          "desc": {
+            "de": "Fügt einer vorhandenen Welt beim Start die Erweiterung hinzu. Nicht umkehrbar.",
+            "en": "Adds the expansion to an existing world on start. Cannot be undone."
+          }
+        },
+        "Host/ListenAddress": {
+          "group": {
+            "de": "Netzwerk und Leistung",
+            "en": "Network and performance"
+          },
+          "label": {
+            "de": "Lokale IP",
+            "en": "Bind address"
+          },
+          "desc": {
+            "de": "Leer = auf allen Netzwerkkarten lauschen. Nur bei mehreren IPs auf dem Server ändern.",
+            "en": "Empty = listen on all network adapters. Only change with several IPs on the server."
+          },
+          "adminOnly": true
+        },
+        "Host/ListenPort": {
+          "group": {
+            "de": "Netzwerk und Leistung",
+            "en": "Network and performance"
+          },
+          "label": {
+            "de": "Port",
+            "en": "Port"
+          },
+          "desc": {
+            "de": "Spielport. Wird von UniGSM vergeben und kann nur von Admins unter System geändert werden.",
+            "en": "Game port. Assigned by UniGSM, only admins can change it under System."
+          }
+        },
+        "Host/AdvertiseAddress": {
+          "group": {
+            "de": "Netzwerk und Leistung",
+            "en": "Network and performance"
+          },
+          "label": {
+            "de": "Gemeldete Adresse",
+            "en": "Advertised address"
+          },
+          "desc": {
+            "de": "auto, local oder eine feste IP, die Spielern gemeldet wird.",
+            "en": "auto, local or a fixed IP reported to players."
+          }
+        },
+        "Host/AdvertisePort": {
+          "group": {
+            "de": "Netzwerk und Leistung",
+            "en": "Network and performance"
+          },
+          "label": {
+            "de": "Gemeldeter Port",
+            "en": "Advertised port"
+          },
+          "desc": {
+            "de": "-1 = gleicher Port wie oben.",
+            "en": "-1 = same port as above."
+          },
+          "reason": {
+            "de": "UniGSM meldet immer den echten Port, sonst finden Spieler den Server nicht.",
+            "en": "UniGSM always reports the real port, otherwise players cannot find the server."
+          }
+        },
+        "Host/InitialConnectionRetryTime": {
+          "group": {
+            "de": "Netzwerk und Leistung",
+            "en": "Network and performance"
+          },
+          "label": {
+            "de": "Wiederholung beim Start",
+            "en": "Retry on start"
+          },
+          "desc": {
+            "de": "So lange versucht der Server beim Start, das Hosting aufzubauen.",
+            "en": "How long the server keeps trying to start hosting."
+          },
+          "unit": {
+            "de": "Sekunden",
+            "en": "seconds"
+          }
+        },
+        "Host/AfterDisconnectionRetryTime": {
+          "group": {
+            "de": "Netzwerk und Leistung",
+            "en": "Network and performance"
+          },
+          "label": {
+            "de": "Wiederholung nach Abbruch",
+            "en": "Retry after disconnect"
+          },
+          "desc": {
+            "de": "So lange versucht der Server, das Hosting nach einem Verbindungsabbruch neu aufzubauen.",
+            "en": "How long the server tries to re-host after the connection drops."
+          },
+          "unit": {
+            "de": "Sekunden",
+            "en": "seconds"
+          }
+        },
+        "Console/Enabled": {
+          "group": {
+            "de": "Konsole",
+            "en": "Console"
+          },
+          "label": {
+            "de": "Konsolenfenster",
+            "en": "Console window"
+          },
+          "desc": {
+            "de": "Eigenes Fenster für Befehle.",
+            "en": "Separate window for commands."
+          },
+          "reason": {
+            "de": "Auf einem Windows-Dienst sieht niemand das Fenster. UniGSM liest stattdessen das Log mit.",
+            "en": "Nobody sees the window on a Windows service. UniGSM reads the log instead."
+          }
+        },
+        "Performance/ServerFPS": {
+          "group": {
+            "de": "Netzwerk und Leistung",
+            "en": "Network and performance"
+          },
+          "label": {
+            "de": "Server-FPS",
+            "en": "Server FPS"
+          },
+          "desc": {
+            "de": "Tickrate des Servers, 10 bis 60.",
+            "en": "Server tick rate, 10 to 60."
+          }
+        },
+        "Performance/LoadedAreaLimit": {
+          "group": {
+            "de": "Netzwerk und Leistung",
+            "en": "Network and performance"
+          },
+          "label": {
+            "de": "Geladene Bereiche",
+            "en": "Loaded areas"
+          },
+          "desc": {
+            "de": "4 bis 32. Mehr braucht deutlich mehr RAM, CPU und Bandbreite.",
+            "en": "4 to 32. More needs a lot more RAM, CPU and bandwidth."
+          }
+        },
+        "World.Create/Difficulty.Custom.CombatDifficulty": {
+          "group": {
+            "de": "Eigene Schwierigkeit",
+            "en": "Custom difficulty"
+          },
+          "label": {
+            "de": "Kampf",
+            "en": "Combat"
+          },
+          "desc": {
+            "de": "Schaden und Lebenspunkte der Gegner. Gilt nur bei Schwierigkeit „custom“.",
+            "en": "Enemy damage and hit points. Only with difficulty “custom”."
+          },
+          "showIf": {
+            "key": "World.Create/Difficulty.Preset",
+            "in": [
+              "custom"
+            ]
+          }
+        },
+        "World.Create/Difficulty.Custom.EnemyAggression": {
+          "group": {
+            "de": "Eigene Schwierigkeit",
+            "en": "Custom difficulty"
+          },
+          "label": {
+            "de": "Aggressivität der Gegner",
+            "en": "Enemy aggression"
+          },
+          "desc": {
+            "de": "Wie oft Gegner angreifen und wie viele gleichzeitig. Gilt nur bei Schwierigkeit „custom“.",
+            "en": "How often enemies attack and how many at once. Only with difficulty “custom”."
+          },
+          "showIf": {
+            "key": "World.Create/Difficulty.Preset",
+            "in": [
+              "custom"
+            ]
+          }
+        },
+        "World.Create/Difficulty.Custom.SurvivalDifficulty": {
+          "group": {
+            "de": "Eigene Schwierigkeit",
+            "en": "Custom difficulty"
+          },
+          "label": {
+            "de": "Überleben",
+            "en": "Survival"
+          },
+          "desc": {
+            "de": "Stärke der Buffs, wie schnell Verzweiflung kommt und wie schnell Ausdauer, Energie und Hunger sinken. Gilt nur bei Schwierigkeit „custom“.",
+            "en": "Buff strength, how fast despair sets in and how fast stamina, energy and hunger drop. Only with difficulty “custom”."
+          },
+          "showIf": {
+            "key": "World.Create/Difficulty.Preset",
+            "in": [
+              "custom"
+            ]
+          }
+        },
+        "World.Create/Difficulty.Custom.MiningDrops": {
+          "group": {
+            "de": "Eigene Schwierigkeit",
+            "en": "Custom difficulty"
+          },
+          "label": {
+            "de": "Erz beim Abbau",
+            "en": "Mining drops"
+          },
+          "desc": {
+            "de": "Wie viel Erz eine Ader liefert. Gilt nur bei Schwierigkeit „custom“.",
+            "en": "How much ore a vein gives. Only with difficulty “custom”."
+          },
+          "showIf": {
+            "key": "World.Create/Difficulty.Preset",
+            "in": [
+              "custom"
+            ]
+          }
+        },
+        "World.Create/Difficulty.Custom.WorldDrops": {
+          "group": {
+            "de": "Eigene Schwierigkeit",
+            "en": "Custom difficulty"
+          },
+          "label": {
+            "de": "Beute von Gegnern",
+            "en": "World drops"
+          },
+          "desc": {
+            "de": "Belohnungen für besiegte Orks und andere Gegner. Gilt nur bei Schwierigkeit „custom“.",
+            "en": "Rewards for defeating orcs and other enemies. Only with difficulty “custom”."
+          },
+          "showIf": {
+            "key": "World.Create/Difficulty.Preset",
+            "in": [
+              "custom"
+            ]
+          }
+        },
+        "World.Create/Difficulty.Custom.HordeFrequency": {
+          "group": {
+            "de": "Eigene Schwierigkeit",
+            "en": "Custom difficulty"
+          },
+          "label": {
+            "de": "Horden",
+            "en": "Hordes"
+          },
+          "desc": {
+            "de": "Wie oft laute Aktionen (z. B. Abbau) eine Ork-Horde auslösen. Gilt nur bei Schwierigkeit „custom“.",
+            "en": "How often loud actions (e.g. mining) trigger an orc horde. Only with difficulty “custom”."
+          },
+          "showIf": {
+            "key": "World.Create/Difficulty.Preset",
+            "in": [
+              "custom"
+            ]
+          }
+        },
+        "World.Create/Difficulty.Custom.SiegeFrequency": {
+          "group": {
+            "de": "Eigene Schwierigkeit",
+            "en": "Custom difficulty"
+          },
+          "label": {
+            "de": "Belagerungen",
+            "en": "Sieges"
+          },
+          "desc": {
+            "de": "Wie oft Orks eure Basis angreifen. Gilt nur bei Schwierigkeit „custom“.",
+            "en": "How often orcs attack your base. Only with difficulty “custom”."
+          },
+          "showIf": {
+            "key": "World.Create/Difficulty.Preset",
+            "in": [
+              "custom"
+            ]
+          }
+        },
+        "World.Create/Difficulty.Custom.PatrolFrequency": {
+          "group": {
+            "de": "Eigene Schwierigkeit",
+            "en": "Custom difficulty"
+          },
+          "label": {
+            "de": "Patrouillen",
+            "en": "Patrols"
+          },
+          "desc": {
+            "de": "Wie oft Gruppen von Orks und anderen Gegnern auftauchen. Gilt nur bei Schwierigkeit „custom“.",
+            "en": "How often groups of orcs and other enemies appear. Only with difficulty “custom”."
+          },
+          "showIf": {
+            "key": "World.Create/Difficulty.Preset",
+            "in": [
+              "custom"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "memory": {
+    "default": 8192,
+    "min": 4096
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 60
+  },
+  "ready": "[Ii]nvite [Cc]ode",
+  "players": {
+    "join": "Login request.*?Name=(?<name>.+?)\\?Profile.*?EOS:\\|(?<id>[^\\s,]+)",
+    "leave": "UNetConnection::Close.*?UniqueId: EOS:\\|(?<id>[^\\s,]+)",
+    "max": "8"
+  },
+  "capture": [
+    {
+      "key": "invite",
+      "file": "Moria/Saved/Config/Status.json",
+      "ready": true,
+      "regex": "\"[^\"]*[Ii]nvite[^\"]*\"\\s*:\\s*\"(?<value>[A-Za-z0-9-]{4,})\"",
+      "label": {
+        "de": "Einladungscode",
+        "en": "Invite code"
+      },
+      "hint": {
+        "de": "Im Spiel: Mehrspieler → Andere Welt beitreten → Code eingeben. Funktioniert auf PC, PlayStation und Xbox.",
+        "en": "In game: Multiplayer → Join other world → enter code. Works on PC, PlayStation and Xbox."
+      }
+    }
+  ],
+  "backup": {
+    "include": [
+      "Moria/Saved/SaveGamesDedicated",
+      "Moria/Saved/Config",
+      "MoriaServerConfig.ini",
+      "MoriaServerPermissions.txt",
+      "MoriaServerRules.txt"
+    ]
+  },
+  "credits": "Konfigurationsdaten teilweise nach CubeCoders/AMPTemplates (MIT-Lizenz, Copyright (c) 2024 CubeCoders Limited)",
+  "image": {
+    "steam": 2933130
+  }
+}

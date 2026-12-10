@@ -1,0 +1,86 @@
+{
+  "id": "minecraft-java",
+  "name": "Minecraft Java",
+  "folder": "Minecraft",
+  "category": "Sandbox",
+  "status": "stable",
+  "version": 2,
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "de": "Erste Version mit Update-Hinweisen",
+          "en": "First version with update notices"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "de": "Höchstzahl Spieler aus server.properties (für die Website)",
+          "en": "Max players from server.properties (for the website)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32",
+    "linux"
+  ],
+  "description": {
+    "de": "Vanilla oder Paper, Version frei wählbar.",
+    "en": "Vanilla or Paper, any version."
+  },
+  "install": {
+    "type": "minecraft"
+  },
+  "start": {
+    "type": "java",
+    "jar": "server.jar",
+    "args": [
+      "nogui"
+    ]
+  },
+  "ports": [
+    {
+      "key": "game",
+      "label": {
+        "de": "Spiel",
+        "en": "Game"
+      },
+      "protocol": "both",
+      "default": 25565
+    }
+  ],
+  "portStep": 1,
+  "settings": [],
+  "memory": {
+    "default": 2048,
+    "min": 512,
+    "java": true
+  },
+  "stop": {
+    "type": "command",
+    "command": "stop",
+    "timeoutSec": 60
+  },
+  "ready": "Done \\([\\d.,]+s\\)!",
+  "players": {
+    "join": ": (?<name>\\w{2,16}) joined the game",
+    "leave": ": (?<name>\\w{2,16}) left the game",
+    "maxFrom": {
+      "path": "server.properties",
+      "format": "properties",
+      "key": "max-players"
+    }
+  },
+  "say": "tellraw @a [{\"text\":\"[UniGSM] \",\"color\":\"light_purple\",\"bold\":true},{\"text\":\"{{MESSAGE}}\",\"color\":\"white\",\"bold\":false}]",
+  "eula": true,
+  "features": [
+    "minecraft"
+  ]
+}
