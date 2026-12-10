@@ -1,0 +1,206 @@
+{
+  "id": "swords-n-magic-and-stuff",
+  "name": "Swords 'n Magic and Stuff",
+  "folder": "Swords 'n Magic and Stuff",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2058450
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "SNM2020/Binaries/Win64/SNMASServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "SNM2020 -Port={{PORT.gameport}} -QueryPort={{PORT.queryport}} -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "810040",
+      "SNM_OWNER_STEAM_ID": "{{SET.DEDSRV_OWNERSTEAMID}}",
+      "SNM_NAME": "{{SET.DEDSRV_NAME}}",
+      "SNM_PASSWORD": "{{SET.DEDSRV_PASSWORD}}",
+      "SNM_MAX_PLAYERS": "{{SET.MAXPLAYERS}}",
+      "SNM_DAYS_UNTIL_RESET": "{{SET.DEDSRV_DAYSUNTILRESET}}",
+      "SNM_RESET_TIME_OF_DAY": "{{SET.DEDSRV_RESETTIMEOFDAY}}",
+      "SNM_RESET_WARNINGS_IN_MINUTES": "{{SET.DEDSRV_RESETWARNINGSINMINUTES}}"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "DEDSRV_OWNERSTEAMID",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Owner/Admin",
+        "en": "Server Owner/Admin"
+      },
+      "hint": {
+        "de": "Sets the Steam64 ID of the server owner/admin",
+        "en": "Sets the Steam64 ID of the server owner/admin"
+      },
+      "type": "text"
+    },
+    {
+      "key": "DEDSRV_NAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Name",
+        "en": "Server Name"
+      },
+      "hint": {
+        "de": "Sets the name of the server. Must be between 2 and 5 UNIQUE words (no duplicates, case insensitive). See 'SNM2020/Saved/Logs/Allowed-Words.txt' for approved words. Empty = random name on each start",
+        "en": "Sets the name of the server. Must be between 2 and 5 UNIQUE words (no duplicates, case insensitive). See 'SNM2020/Saved/Logs/Allowed-Words.txt' for approved words. Empty = random name on each start"
+      },
+      "type": "text",
+      "default": "Swords 'n Magic Server"
+    },
+    {
+      "key": "DEDSRV_PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password for players to join the server. Default is no password",
+        "en": "Sets the password for players to join the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may connect to the server at one time",
+        "en": "Sets the maximum number of players that may connect to the server at one time"
+      },
+      "type": "number",
+      "default": 16,
+      "min": 1
+    },
+    {
+      "key": "DEDSRV_DAYSUNTILRESET",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Days Until Reset",
+        "en": "Days Until Reset"
+      },
+      "hint": {
+        "de": "Sets the number of days between resets. 1 = HIGHLY recommended (otherwise strange errors may occur). If 1, and the server is started less than 3 hours before the Reset Time Of Day, it will reset on the next day (ie up to 27 hours later)",
+        "en": "Sets the number of days between resets. 1 = HIGHLY recommended (otherwise strange errors may occur). If 1, and the server is started less than 3 hours before the Reset Time Of Day, it will reset on the next day (ie up to 27 hours later)"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 1
+    },
+    {
+      "key": "DEDSRV_RESETTIMEOFDAY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Reset Time Of Day",
+        "en": "Reset Time Of Day"
+      },
+      "hint": {
+        "de": "Sets the local time of day when the server will reset. Format: HH:MM (in 24 hours format). Example: midnight = 00:00",
+        "en": "Sets the local time of day when the server will reset. Format: HH:MM (in 24 hours format). Example: midnight = 00:00"
+      },
+      "type": "text",
+      "default": "00:00"
+    },
+    {
+      "key": "DEDSRV_RESETWARNINGSINMINUTES",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Reset Warnings",
+        "en": "Reset Warnings"
+      },
+      "hint": {
+        "de": "Sets an array of when the server will warn players before reset. The array must be in descending order. Example: 60,30,5,1 (will give warnings 60, 30, 5 and 1 minutes before reset). Empty = default",
+        "en": "Sets an array of when the server will warn players before reset. The array must be in descending order. Example: 60,30,5,1 (will give warnings 60, 30, 5 and 1 minutes before reset). Empty = default"
+      },
+      "type": "text",
+      "default": "60,30,5,1"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "ready": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogSnMDedicatedServer: Succeeded to create Steam session with ID: .*$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 810040
+  }
+}

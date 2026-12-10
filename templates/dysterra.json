@@ -1,0 +1,606 @@
+{
+  "id": "dysterra",
+  "name": "Dysterra",
+  "folder": "Dysterra",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2214780
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Dysterra/Binaries/Win64/DysterraServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "-log -stdout -FullStdOutLogOutput -customserver -worldsettings=AMPServer.json -MULTIHOME=0.0.0.0 -QueryPort={{PORT.queryport}} -rconip=0.0.0.0 -rconport={{PORT.rconport}} -rconpasswd=\"{{CONSOLE}}\" {{#if SET.EACSERVER}}-EACServer {{/if}}{{#if SET.GAMESERVERLOGINTOKEN}}-GameServerLoginToken=\"{{SET.GAMESERVERLOGINTOKEN}}\"{{/if}} {{SET.CUSTOMARGS}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1527890"
+    }
+  },
+  "ports": [
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Game and Query Port",
+        "en": "Game and Query Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "Remote Management Port",
+        "en": "Remote Management Port"
+      },
+      "protocol": "tcp",
+      "default": 27010,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "EACSERVER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Easy Anti-Cheat",
+        "en": "Easy Anti-Cheat"
+      },
+      "hint": {
+        "de": "If enabled, the server runs with Easy Anti-Cheat",
+        "en": "If enabled, the server runs with Easy Anti-Cheat"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "GAMESERVERLOGINTOKEN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Server Login Token",
+        "en": "Game Server Login Token"
+      },
+      "hint": {
+        "de": "Sets an optional Steam game server login token. Create it at https://steamcommunity.com/dev/managegameservers using App ID 1527890",
+        "en": "Sets an optional Steam game server login token. Create it at https://steamcommunity.com/dev/managegameservers using App ID 1527890"
+      },
+      "type": "password"
+    },
+    {
+      "key": "CUSTOMARGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Command Line Arguments",
+        "en": "Custom Command Line Arguments"
+      },
+      "hint": {
+        "de": "Sets extra command line arguments to pass to the server",
+        "en": "Sets extra command line arguments to pass to the server"
+      },
+      "type": "text"
+    },
+    {
+      "key": "WORLDNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Name",
+        "en": "Server Name"
+      },
+      "hint": {
+        "de": "Sets the name of the server shown in the custom server list",
+        "en": "Sets the name of the server shown in the custom server list"
+      },
+      "type": "text",
+      "default": "AMP Dysterra Server"
+    },
+    {
+      "key": "WORLDINFO",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Description",
+        "en": "Server Description"
+      },
+      "hint": {
+        "de": "Sets the description shown for the server in the custom server list",
+        "en": "Sets the description shown for the server in the custom server list"
+      },
+      "type": "text"
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password players need to join. Leave empty for no password",
+        "en": "Sets the password players need to join. Leave empty for no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max Players",
+        "en": "Max Players"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that can join at once",
+        "en": "Sets the maximum number of players that can join at once"
+      },
+      "type": "number",
+      "default": 100,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "key": "BALLOWWORLDVOICECHAT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World Voice Chat",
+        "en": "World Voice Chat"
+      },
+      "hint": {
+        "de": "If enabled, players can use proximity voice chat",
+        "en": "If enabled, players can use proximity voice chat"
+      },
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "exit",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "Dysterra/WorldSettings/AMPServer.json",
+      "format": "json",
+      "values": {
+        "$.WorldName": "{{SET.WORLDNAME}}",
+        "$.WorldInfo": "{{SET.WORLDINFO}}",
+        "$.Password": "{{SET.PASSWORD}}",
+        "$.MaxPlayers": "{{SET.MAXPLAYERS|int}}",
+        "$.bAllowWorldVoiceChat": "{{#if SET.BALLOWWORLDVOICECHAT}}true{{/if}}{{#if !SET.BALLOWWORLDVOICECHAT}}false{{/if}}"
+      },
+      "docs": {
+        "$.ValueOverrides.GameTimeMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Game Time Multiplier",
+            "en": "Game Time Multiplier"
+          },
+          "desc": {
+            "de": "Sets how much faster in-game time passes than real time",
+            "en": "Sets how much faster in-game time passes than real time"
+          }
+        },
+        "$.ValueOverrides.PVPDamageMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "PvP Damage Multiplier",
+            "en": "PvP Damage Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for damage dealt between players",
+            "en": "Sets the multiplier for damage dealt between players"
+          }
+        },
+        "$.ValueOverrides.PVEDamageMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "PvE Damage Multiplier",
+            "en": "PvE Damage Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for damage dealt between players and NPCs",
+            "en": "Sets the multiplier for damage dealt between players and NPCs"
+          }
+        },
+        "$.ValueOverrides.PlayerHPMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Player HP Multiplier",
+            "en": "Player HP Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for player health",
+            "en": "Sets the multiplier for player health"
+          }
+        },
+        "$.ValueOverrides.VehiclePlayerDamageMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Vehicle Player Damage Multiplier",
+            "en": "Vehicle Player Damage Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for damage vehicles deal to players",
+            "en": "Sets the multiplier for damage vehicles deal to players"
+          }
+        },
+        "$.ValueOverrides.NPCHPMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "NPC HP Multiplier",
+            "en": "NPC HP Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for NPC health",
+            "en": "Sets the multiplier for NPC health"
+          }
+        },
+        "$.ValueOverrides.NPCCountMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "NPC Count Multiplier",
+            "en": "NPC Count Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the number of NPCs",
+            "en": "Sets the multiplier for the number of NPCs"
+          }
+        },
+        "$.ValueOverrides.ResourceDropMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Resource Drop Multiplier",
+            "en": "Resource Drop Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for resources gathered",
+            "en": "Sets the multiplier for resources gathered"
+          }
+        },
+        "$.ValueOverrides.ResourceRegenMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Resource Regen Multiplier",
+            "en": "Resource Regen Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for resource respawn speed",
+            "en": "Sets the multiplier for resource respawn speed"
+          }
+        },
+        "$.ValueOverrides.ItemMaxStackMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Item Max Stack Multiplier",
+            "en": "Item Max Stack Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for item stack sizes",
+            "en": "Sets the multiplier for item stack sizes"
+          }
+        },
+        "$.ValueOverrides.BuildPartDamageMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Build Part Damage Multiplier",
+            "en": "Build Part Damage Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for damage dealt to building parts",
+            "en": "Sets the multiplier for damage dealt to building parts"
+          }
+        },
+        "$.ValueOverrides.BuildPartCostRefundableTime": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Build Part Refund Time",
+            "en": "Build Part Refund Time"
+          },
+          "desc": {
+            "de": "Sets how long after placing a building part it can be removed for a full refund",
+            "en": "Sets how long after placing a building part it can be removed for a full refund"
+          }
+        },
+        "$.ValueOverrides.DemolishRefundMultiply": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Demolish Refund Multiplier",
+            "en": "Demolish Refund Multiplier"
+          },
+          "desc": {
+            "de": "Sets the share of the cost refunded when demolishing a building part",
+            "en": "Sets the share of the cost refunded when demolishing a building part"
+          }
+        },
+        "$.ValueOverrides.MaxTeamSize": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Max Team Size",
+            "en": "Max Team Size"
+          },
+          "desc": {
+            "de": "Sets the maximum number of players in a team",
+            "en": "Sets the maximum number of players in a team"
+          }
+        },
+        "$.ValueOverrides.CharacterProtectSlotCount": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Protected Slot Count",
+            "en": "Protected Slot Count"
+          },
+          "desc": {
+            "de": "Sets how many inventory slots keep their items on death",
+            "en": "Sets how many inventory slots keep their items on death"
+          }
+        },
+        "$.ValueOverrides.RootableOtherCharacter": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Lootable Characters",
+            "en": "Lootable Characters"
+          },
+          "desc": {
+            "de": "If enabled, players can loot other characters",
+            "en": "If enabled, players can loot other characters"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.ValueOverrides.UseEquipmentProtectMode": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Equipment Protect Mode",
+            "en": "Equipment Protect Mode"
+          },
+          "desc": {
+            "de": "If enabled, equipped items are protected on death",
+            "en": "If enabled, equipped items are protected on death"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.ValueOverrides.NotificationOtherPlayerDead": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Player Death Notifications",
+            "en": "Player Death Notifications"
+          },
+          "desc": {
+            "de": "If enabled, players are notified when other players die",
+            "en": "If enabled, players are notified when other players die"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.ValueOverrides.Rain_Probability": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Rain Probability",
+            "en": "Rain Probability"
+          },
+          "desc": {
+            "de": "Sets the chance of rain, from 0 to 1",
+            "en": "Sets the chance of rain, from 0 to 1"
+          }
+        },
+        "$.ValueOverrides.World_Lifetime": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "World Lifetime",
+            "en": "World Lifetime"
+          },
+          "desc": {
+            "de": "Sets the lifetime of the world before it ends",
+            "en": "Sets the lifetime of the world before it ends"
+          }
+        },
+        "$.ValueOverrides.World_MinLifetime": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "World Minimum Lifetime",
+            "en": "World Minimum Lifetime"
+          },
+          "desc": {
+            "de": "Sets the minimum lifetime of the world",
+            "en": "Sets the minimum lifetime of the world"
+          }
+        },
+        "$.ValueOverrides.World_MaxLifetime": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "World Maximum Lifetime",
+            "en": "World Maximum Lifetime"
+          },
+          "desc": {
+            "de": "Sets the maximum lifetime of the world",
+            "en": "Sets the maximum lifetime of the world"
+          }
+        },
+        "$.ValueOverrides.World_FinalCountdownTime": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "World Final Countdown Time",
+            "en": "World Final Countdown Time"
+          },
+          "desc": {
+            "de": "Sets the length of the final countdown before the world ends",
+            "en": "Sets the length of the final countdown before the world ends"
+          }
+        }
+      }
+    }
+  ],
+  "console": {
+    "rcon": {
+      "port": "rconport",
+      "password": "{{CONSOLE}}"
+    }
+  },
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1527890
+  }
+}

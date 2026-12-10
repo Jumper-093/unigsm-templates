@@ -1,0 +1,273 @@
+{
+  "id": "puck",
+  "name": "Puck",
+  "folder": "Puck",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 3481440
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Puck.exe"
+    },
+    "args": [],
+    "env": {
+      "SteamAppId": "2994020"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "both",
+      "default": 30609
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "NAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Name",
+        "en": "Server Name"
+      },
+      "hint": {
+        "de": "Sets the server name shown in the server browser. Unity rich text formatting is supported",
+        "en": "Sets the server name shown in the server browser. Unity rich text formatting is supported"
+      },
+      "type": "text",
+      "default": "UniGSM Puck Server"
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required to connect to the server. Default is no password",
+        "en": "Sets the password required to connect to the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "GAMEMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Mode",
+        "en": "Game Mode"
+      },
+      "hint": {
+        "de": "Sets the game mode for the server",
+        "en": "Sets the game mode for the server"
+      },
+      "type": "text",
+      "default": "public"
+    },
+    {
+      "key": "LEVEL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Level",
+        "en": "Level"
+      },
+      "hint": {
+        "de": "Sets the map/level to be loaded on the server",
+        "en": "Sets the map/level to be loaded on the server"
+      },
+      "type": "text",
+      "default": "default"
+    },
+    {
+      "key": "ISPUBLIC",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Make Server Public",
+        "en": "Make Server Public"
+      },
+      "hint": {
+        "de": "If set, the server will be visible in the server browser",
+        "en": "If set, the server will be visible in the server browser"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 12,
+      "min": 1
+    },
+    {
+      "key": "TICKRATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Tick Rate",
+        "en": "Tick Rate"
+      },
+      "hint": {
+        "de": "Sets the physics simulation and sync tick rate for the server",
+        "en": "Sets the physics simulation and sync tick rate for the server"
+      },
+      "type": "number",
+      "default": 200
+    },
+    {
+      "key": "VOIP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable VOIP",
+        "en": "Enable VOIP"
+      },
+      "hint": {
+        "de": "If set, VOIP will be enabled on the server",
+        "en": "If set, VOIP will be enabled on the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "USEWHITELIST",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Use Whitelist",
+        "en": "Use Whitelist"
+      },
+      "hint": {
+        "de": "If set, only whitelisted players can join the server. Whitelisted players must be listed in 'whitelisted_steam_ids.json'",
+        "en": "If set, only whitelisted players can join the server. Whitelisted players must be listed in 'whitelisted_steam_ids.json'"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SERVERBRANCH",
+      "group": {
+        "de": "Steam Downloads",
+        "en": "Steam Downloads"
+      },
+      "label": {
+        "de": "Server Branch",
+        "en": "Server Branch"
+      },
+      "hint": {
+        "de": "Sets the server branch to install. Update the server after switching branches",
+        "en": "Sets the server branch to install. Update the server after switching branches"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "public",
+          "label": {
+            "de": "Public (default)",
+            "en": "Public (default)"
+          }
+        },
+        {
+          "value": "pre-release",
+          "label": {
+            "de": "Pre-release",
+            "en": "Pre-release"
+          }
+        }
+      ],
+      "default": "public"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "server_config.json",
+      "format": "json",
+      "values": {
+        "$.port": "{{PORT.serverport|int}}",
+        "$.name": "{{SET.NAME}}",
+        "$.password": "{{SET.PASSWORD}}",
+        "$.gameMode": "{{SET.GAMEMODE}}",
+        "$.level": "{{SET.LEVEL}}",
+        "$.isPublic": "{{#if SET.ISPUBLIC}}true{{/if}}{{#if !SET.ISPUBLIC}}false{{/if}}",
+        "$.maxPlayers": "{{SET.MAXPLAYERS|int}}",
+        "$.tickRate": "{{SET.TICKRATE|int}}",
+        "$.useVoip": "{{#if SET.VOIP}}true{{/if}}{{#if !SET.VOIP}}false{{/if}}",
+        "$.useWhitelist": "{{#if SET.USEWHITELIST}}true{{/if}}{{#if !SET.USEWHITELIST}}false{{/if}}",
+        "ServerBranch": "{{SET.SERVERBRANCH}}"
+      }
+    }
+  ],
+  "ready": "^.*\\[INFO\\] \\[SceneManager\\] Scene load event completed on server$",
+  "players": {
+    "join": "^\\[Player]\\s+Received\\s+subscription\\s+from\\s+(?<name>\\w+)\\s*\\((?:\\d+)\\).*$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 2994020
+  }
+}

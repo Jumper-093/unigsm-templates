@@ -1,0 +1,405 @@
+{
+  "id": "counter-strike-czero",
+  "name": "Counter-Strike: Condition Zero",
+  "folder": "Counter-Strike Condition Zero",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 90
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "hlds.exe"
+    },
+    "args": [
+      {
+        "line": "-console -game czero -port {{PORT.gamerconport}} -sys_ticrate={{SET.SYS_TICRATE}} -nobreakpad {{#if SET.INSECURE}}-insecure {{/if}}{{#if SET.PINGBOOST=o0}}{{/if}}{{#if SET.PINGBOOST=o1}}-pingboost 1 {{/if}}{{#if SET.PINGBOOST=o2}}-pingboost 2 {{/if}}{{#if SET.PINGBOOST=o3}}-pingboost 3 {{/if}}{{SET.CUSTOMPARAMETERS}} {{SET.CUSTOMCONVARS}} +ip 0.0.0.0 +rcon_password \"{{CONSOLE}}\" {{#if SET.MAP}}+map \"{{#if SET.MAP=o0}}de_airstrip_cz{{/if}}{{#if SET.MAP=o1}}de_aztec_cz{{/if}}{{#if SET.MAP=o2}}de_chateau_cz{{/if}}{{#if SET.MAP=o3}}de_cbble_cz{{/if}}{{#if SET.MAP=o4}}de_corruption_cz{{/if}}{{#if SET.MAP=o5}}cs_downed_cz{{/if}}{{#if SET.MAP=o6}}de_dust_cz{{/if}}{{#if SET.MAP=o7}}de_dust2_cz{{/if}}{{#if SET.MAP=o8}}de_fastline_cz{{/if}}{{#if SET.MAP=o9}}cs_havana_cz{{/if}}{{#if SET.MAP=o10}}de_inferno_cz{{/if}}{{#if SET.MAP=o11}}cs_italy_cz{{/if}}{{#if SET.MAP=o12}}cs_militia_cz{{/if}}{{#if SET.MAP=o13}}cs_office_cz{{/if}}{{#if SET.MAP=o14}}de_piranesi_cz{{/if}}{{#if SET.MAP=o15}}de_prodigy_cz{{/if}}{{#if SET.MAP=o16}}de_sienna_cz{{/if}}{{#if SET.MAP=o17}}de_stadium_cz{{/if}}{{#if SET.MAP=o18}}de_tides_cz{{/if}}{{#if SET.MAP=o19}}de_torn_cz{{/if}}{{#if SET.MAP=o20}}de_truth_cz{{/if}}{{#if SET.MAP=o21}}de_vostok_cz{{/if}}{{#if SET.MAP=o22}}{{SET.CUSTOMMAP}}{{/if}}\"{{/if}} +maxplayers \"{{SET.MAXPLAYERS}}\" +log on"
+      }
+    ],
+    "env": {
+      "SteamAppId": "80"
+    }
+  },
+  "ports": [
+    {
+      "key": "gamerconport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "udp",
+      "default": 27015,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "SYS_TICRATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Tick Rate",
+        "en": "Tick Rate"
+      },
+      "hint": {
+        "de": "Sets the maximum number of frames per second (FPS) that the server can calculate",
+        "en": "Sets the maximum number of frames per second (FPS) that the server can calculate"
+      },
+      "type": "number",
+      "default": 100,
+      "min": 0,
+      "max": 1000
+    },
+    {
+      "key": "INSECURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Valve Anti-Cheat",
+        "en": "Disable Valve Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, Valve Anti-Cheat (VAC) will be disabled",
+        "en": "If set, Valve Anti-Cheat (VAC) will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PINGBOOST",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Ping Boost",
+        "en": "Ping Boost"
+      },
+      "hint": {
+        "de": "Selects between optimised network code stack. Setting at 2 usually reduces latency toward 1ms without loss of activity input packets",
+        "en": "Selects between optimised network code stack. Setting at 2 usually reduces latency toward 1ms without loss of activity input packets"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "None",
+            "en": "None"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "1",
+            "en": "1"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "2",
+            "en": "2"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "3",
+            "en": "3"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "CUSTOMPARAMETERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMCONVARS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Console Variables",
+        "en": "Additional Console Variables"
+      },
+      "hint": {
+        "de": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\"",
+        "en": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Initial Map",
+        "en": "Custom Initial Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected",
+        "en": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified",
+        "en": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Airstrip",
+            "en": "Airstrip"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Aztec",
+            "en": "Aztec"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Chateau",
+            "en": "Chateau"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Cobblestone",
+            "en": "Cobblestone"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Corruption",
+            "en": "Corruption"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Downed",
+            "en": "Downed"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Dust",
+            "en": "Dust"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Dust II",
+            "en": "Dust II"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Fastline",
+            "en": "Fastline"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Havana",
+            "en": "Havana"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Inferno",
+            "en": "Inferno"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Italy",
+            "en": "Italy"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Militia",
+            "en": "Militia"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Office",
+            "en": "Office"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Piranesi",
+            "en": "Piranesi"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "Prodigy",
+            "en": "Prodigy"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "Sienna",
+            "en": "Sienna"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "Stadium",
+            "en": "Stadium"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "Tides",
+            "en": "Tides"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "Torn",
+            "en": "Torn"
+          }
+        },
+        {
+          "value": "o20",
+          "label": {
+            "de": "Truth",
+            "en": "Truth"
+          }
+        },
+        {
+          "value": "o21",
+          "label": {
+            "de": "Vostok",
+            "en": "Vostok"
+          }
+        },
+        {
+          "value": "o22",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o6"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 24,
+      "min": 2,
+      "max": 32
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "ready": "^Connection to Steam servers successful\\.$",
+  "players": {
+    "join": "^(?:L )?[\\d\\/]+ - [\\d:]+: .*\"(?<name>.+?)<\\d+><STEAM_\\d+:\\d+:(?<id>\\d+?)><>\" entered the game$",
+    "leave": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><STEAM_\\d+:\\d+:(?<id>\\d+?)><.*>\" disconnected.*$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 80
+  }
+}

@@ -1,0 +1,519 @@
+{
+  "id": "killing-floor-2",
+  "name": "Killing Floor 2",
+  "folder": "Killing Floor 2",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 232130
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Binaries/Win64/KFServer.exe"
+    },
+    "args": [
+      {
+        "line": "{{#if SET.MAP=o0}}KF-Airship{{/if}}{{#if SET.MAP=o1}}KF-AshwoodAsylum{{/if}}{{#if SET.MAP=o2}}KF-Biolapse{{/if}}{{#if SET.MAP=o3}}KF-Bioticslab{{/if}}{{#if SET.MAP=o4}}KF-BlackForest{{/if}}{{#if SET.MAP=o5}}KF-BurningParis{{/if}}{{#if SET.MAP=o6}}KF-CarillonHamlet{{/if}}{{#if SET.MAP=o7}}KF-Catacombs{{/if}}{{#if SET.MAP=o8}}KF-ContainmentStation{{/if}}{{#if SET.MAP=o9}}KF-Desolation{{/if}}{{#if SET.MAP=o10}}KF-DieSector{{/if}}{{#if SET.MAP=o11}}KF-Dystopia2029{{/if}}{{#if SET.MAP=o12}}KF-Elysium{{/if}}{{#if SET.MAP=o13}}KF-EvacuationPoint{{/if}}{{#if SET.MAP=o14}}KF-Farmhouse{{/if}}{{#if SET.MAP=o15}}KF-HellmarkStation{{/if}}{{#if SET.MAP=o16}}KF-HostileGrounds{{/if}}{{#if SET.MAP=o17}}KF-InfernalRealm{{/if}}{{#if SET.MAP=o18}}KF-KrampusLair{{/if}}{{#if SET.MAP=o19}}KF-Lockdown{{/if}}{{#if SET.MAP=o20}}KF-MonsterBall{{/if}}{{#if SET.MAP=o21}}KF-Moonbase{{/if}}{{#if SET.MAP=o22}}KF-Netherhold{{/if}}{{#if SET.MAP=o23}}KF-Nightmare{{/if}}{{#if SET.MAP=o24}}KF-Nuked{{/if}}{{#if SET.MAP=o25}}KF-Outpost{{/if}}{{#if SET.MAP=o26}}KF-PowerCore_Holdout{{/if}}{{#if SET.MAP=o27}}KF-Prison{{/if}}{{#if SET.MAP=o28}}KF-Sanitarium{{/if}}{{#if SET.MAP=o29}}KF-Santasworkshop{{/if}}{{#if SET.MAP=o30}}KF-ShoppingSpree{{/if}}{{#if SET.MAP=o31}}KF-Spillway{{/if}}{{#if SET.MAP=o32}}KF-SteamFortress{{/if}}{{#if SET.MAP=o33}}KF-TheDescent{{/if}}{{#if SET.MAP=o34}}KF-TragicKingdom{{/if}}{{#if SET.MAP=o35}}KF-VolterManor{{/if}}{{#if SET.MAP=o36}}KF-ZedLanding{{/if}}{{#if SET.MAP=o37}}{{SET.CUSTOMMAP}}{{/if}}{{SET.CUSTOMURLARGS}}?Game={{#if SET.GAME=o0}}KFGameContent.KFGameInfo_Survival{{/if}}{{#if SET.GAME=o1}}KFGameContent.KFGameInfo_WeeklySurvival{{/if}}{{#if SET.GAME=o2}}KFGameContent.KFGameInfo_VersusSurvival{{/if}}{{#if SET.GAME=o3}}KFGameContent.KFGameInfo_Endless{{/if}}{{#if SET.GAME=o4}}KFGameContent.KFGameInfo_Objective{{/if}}{{#if SET.GAME=o5}}{{SET.CUSTOMGAME}}{{/if}}?MaxPlayers={{SET.MAXPLAYERS}} -Port={{PORT.port1}} -QueryPort={{PORT.port2}} -WebAdminPort={{PORT.remoteadminport}} -Multihome=0.0.0.0 {{SET.CUSTOMSWITCHES}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "232090"
+    }
+  },
+  "ports": [
+    {
+      "key": "port1",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "port2",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "remoteadminport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 9080,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Starting Map Name",
+        "en": "Custom Starting Map Name"
+      },
+      "hint": {
+        "de": "Sets a custom starting map for the server. \"Custom\" type must be selected under Starting Map",
+        "en": "Sets a custom starting map for the server. \"Custom\" type must be selected under Starting Map"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Starting Map",
+        "en": "Starting Map"
+      },
+      "hint": {
+        "de": "Set the server's starting map. Survival compatible maps denoted with \"*\". If \"Custom\" is selected, Custom Starting Map Name must also be set",
+        "en": "Set the server's starting map. Survival compatible maps denoted with \"*\". If \"Custom\" is selected, Custom Starting Map Name must also be set"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Airship",
+            "en": "Airship"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Ashwood Asylum",
+            "en": "Ashwood Asylum"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Biolapse",
+            "en": "Biolapse"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Biotics Lab*",
+            "en": "Biotics Lab*"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Black Forest",
+            "en": "Black Forest"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Burning Paris*",
+            "en": "Burning Paris*"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Carillon Hamlet",
+            "en": "Carillon Hamlet"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Catacombs",
+            "en": "Catacombs"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Containment Station",
+            "en": "Containment Station"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Desolation",
+            "en": "Desolation"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "DieSector",
+            "en": "DieSector"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Dystopia 2029",
+            "en": "Dystopia 2029"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Elysium",
+            "en": "Elysium"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Evacuation Point",
+            "en": "Evacuation Point"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Farmhouse*",
+            "en": "Farmhouse*"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "Hellmark Station",
+            "en": "Hellmark Station"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "Hostile Grounds",
+            "en": "Hostile Grounds"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "Infernal Realm",
+            "en": "Infernal Realm"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "Krampus Lair",
+            "en": "Krampus Lair"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "Lockdown",
+            "en": "Lockdown"
+          }
+        },
+        {
+          "value": "o20",
+          "label": {
+            "de": "Monster Ball",
+            "en": "Monster Ball"
+          }
+        },
+        {
+          "value": "o21",
+          "label": {
+            "de": "Moonbase",
+            "en": "Moonbase"
+          }
+        },
+        {
+          "value": "o22",
+          "label": {
+            "de": "Netherhold",
+            "en": "Netherhold"
+          }
+        },
+        {
+          "value": "o23",
+          "label": {
+            "de": "Nightmare",
+            "en": "Nightmare"
+          }
+        },
+        {
+          "value": "o24",
+          "label": {
+            "de": "Nuked",
+            "en": "Nuked"
+          }
+        },
+        {
+          "value": "o25",
+          "label": {
+            "de": "Outpost",
+            "en": "Outpost"
+          }
+        },
+        {
+          "value": "o26",
+          "label": {
+            "de": "Power Core Holdout",
+            "en": "Power Core Holdout"
+          }
+        },
+        {
+          "value": "o27",
+          "label": {
+            "de": "Prison*",
+            "en": "Prison*"
+          }
+        },
+        {
+          "value": "o28",
+          "label": {
+            "de": "Sanitarium",
+            "en": "Sanitarium"
+          }
+        },
+        {
+          "value": "o29",
+          "label": {
+            "de": "Santa's Workshop",
+            "en": "Santa's Workshop"
+          }
+        },
+        {
+          "value": "o30",
+          "label": {
+            "de": "Shopping Spree",
+            "en": "Shopping Spree"
+          }
+        },
+        {
+          "value": "o31",
+          "label": {
+            "de": "Spillway",
+            "en": "Spillway"
+          }
+        },
+        {
+          "value": "o32",
+          "label": {
+            "de": "Steam Fortress",
+            "en": "Steam Fortress"
+          }
+        },
+        {
+          "value": "o33",
+          "label": {
+            "de": "The Descent",
+            "en": "The Descent"
+          }
+        },
+        {
+          "value": "o34",
+          "label": {
+            "de": "Tragic Kingdom",
+            "en": "Tragic Kingdom"
+          }
+        },
+        {
+          "value": "o35",
+          "label": {
+            "de": "Volter Manor*",
+            "en": "Volter Manor*"
+          }
+        },
+        {
+          "value": "o36",
+          "label": {
+            "de": "ZedLanding",
+            "en": "ZedLanding"
+          }
+        },
+        {
+          "value": "o37",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o3"
+    },
+    {
+      "key": "CUSTOMURLARGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line URL Arguments",
+        "en": "Additional Command Line URL Arguments"
+      },
+      "hint": {
+        "de": "Sets additional command line URL arguments for the server (those that start with a ? (question mark)). Include the question mark but do not separate with a space. Don't use options already in AMP's settings!",
+        "en": "Sets additional command line URL arguments for the server (those that start with a ? (question mark)). Include the question mark but do not separate with a space. Don't use options already in AMP's settings!"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMGAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Starting Game Name",
+        "en": "Custom Starting Game Name"
+      },
+      "hint": {
+        "de": "Sets a custom starting game mode for the server. \"Custom\" type must be selected under Starting Game Mode",
+        "en": "Sets a custom starting game mode for the server. \"Custom\" type must be selected under Starting Game Mode"
+      },
+      "type": "text"
+    },
+    {
+      "key": "GAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Starting Game Mode",
+        "en": "Starting Game Mode"
+      },
+      "hint": {
+        "de": "Set the server's starting game mode. Not all game modes work with all maps. If \"Custom\" is selected, Custom Starting Game Name must also be set",
+        "en": "Set the server's starting game mode. Not all game modes work with all maps. If \"Custom\" is selected, Custom Starting Game Name must also be set"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Survival",
+            "en": "Survival"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Weekly",
+            "en": "Weekly"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Versus",
+            "en": "Versus"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Endless",
+            "en": "Endless"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Objective",
+            "en": "Objective"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max Players",
+        "en": "Max Players"
+      },
+      "hint": {
+        "de": "Set server maximum amount of players.",
+        "en": "Set server maximum amount of players."
+      },
+      "type": "number",
+      "default": 6,
+      "min": 1
+    },
+    {
+      "key": "CUSTOMSWITCHES",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Switches",
+        "en": "Additional Command Line Switches"
+      },
+      "hint": {
+        "de": "Sets additional command line switches for the server (those that start with a - (dash)). Include the dash and separate with a space. Don't use switches already in AMP's settings!",
+        "en": "Sets additional command line switches for the server (those that start with a - (dash)). Include the dash and separate with a space. Don't use switches already in AMP's settings!"
+      },
+      "type": "text"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "players": {
+    "join": "^\\[\\d*\\.\\d*\\] DevNet: Join succeeded: (?<name>.+?) playerid=(?<id>.+?)$",
+    "leave": "^\\[\\d*\\.\\d*\\] DevNet: CleanUp: clean up connection: RemoteAddr: .*, PlayerId: (?<id>.+?)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 232090
+  }
+}

@@ -1,0 +1,911 @@
+{
+  "id": "terratech-worlds",
+  "name": "TerraTech Worlds",
+  "folder": "TerraTech Worlds",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2533070
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "TT2/Binaries/Win64/TT2Server-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "TT2 -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "2313330"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 8
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required for players to join the server. Default is no password",
+        "en": "Sets the password required for players to join the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXBACKUPCOUNT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Backup Count",
+        "en": "Backup Count"
+      },
+      "hint": {
+        "de": "Sets the maximum number of backups",
+        "en": "Sets the maximum number of backups"
+      },
+      "type": "number",
+      "default": 25,
+      "min": 0
+    },
+    {
+      "key": "BACKUPINTERVAL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Backup Interval",
+        "en": "Backup Interval"
+      },
+      "hint": {
+        "de": "Sets how frequently backups are made",
+        "en": "Sets how frequently backups are made"
+      },
+      "type": "number",
+      "default": 3600,
+      "min": 0
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "dedicated_server_config.json",
+      "format": "json",
+      "values": {
+        "$.Port": "{{PORT.serverport|int}}",
+        "$.SlotCount": "{{SET.MAXPLAYERS|int}}",
+        "$.Password": "{{SET.PASSWORD}}",
+        "$.MaxBackupCount": "{{SET.MAXBACKUPCOUNT|int}}",
+        "$.BackupInterval": "{{SET.BACKUPINTERVAL|int}}"
+      },
+      "docs": {
+        "$.PlanetSettings.Details.DayLength": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Day Length",
+            "en": "Day Length"
+          },
+          "desc": {
+            "de": "Sets how long the day cycle is",
+            "en": "Sets how long the day cycle is"
+          },
+          "options": [
+            {
+              "value": "1200",
+              "label": {
+                "de": "20 minutes (default)",
+                "en": "20 minutes (default)"
+              }
+            },
+            {
+              "value": "1800",
+              "label": {
+                "de": "30 minutes",
+                "en": "30 minutes"
+              }
+            },
+            {
+              "value": "2700",
+              "label": {
+                "de": "45 minutes",
+                "en": "45 minutes"
+              }
+            },
+            {
+              "value": "3600",
+              "label": {
+                "de": "1 hour",
+                "en": "1 hour"
+              }
+            },
+            {
+              "value": "7200",
+              "label": {
+                "de": "2 hours",
+                "en": "2 hours"
+              }
+            },
+            {
+              "value": "14400",
+              "label": {
+                "de": "4 hours",
+                "en": "4 hours"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.WeatherEvents": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Weather Event Frequency",
+            "en": "Weather Event Frequency"
+          },
+          "desc": {
+            "de": "Sets the frequency of inhospitable weather",
+            "en": "Sets the frequency of inhospitable weather"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "Low",
+                "en": "Low"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "High",
+                "en": "High"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.HazardTargetingMode": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Natural Hazards Targeting",
+            "en": "Natural Hazards Targeting"
+          },
+          "desc": {
+            "de": "Sets the hazard targeting mode",
+            "en": "Sets the hazard targeting mode"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "No techs",
+                "en": "No techs"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Player techs (default)",
+                "en": "Player techs (default)"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Player and enemy techs",
+                "en": "Player and enemy techs"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.ResourceToughness": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Resource Toughness",
+            "en": "Resource Toughness"
+          },
+          "desc": {
+            "de": "Sets the amount of health flora and mineral deposits have",
+            "en": "Sets the amount of health flora and mineral deposits have"
+          },
+          "options": [
+            {
+              "value": "0.7",
+              "label": {
+                "de": "Low",
+                "en": "Low"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "High",
+                "en": "High"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.ResourceYield": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Resource Yield",
+            "en": "Resource Yield"
+          },
+          "desc": {
+            "de": "Sets the amount of resources that can be obtained from flora and mineral deposits",
+            "en": "Sets the amount of resources that can be obtained from flora and mineral deposits"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "Less",
+                "en": "Less"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "More",
+                "en": "More"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Lots",
+                "en": "Lots"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.EnemyDangerLevel": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enemy Danger Level",
+            "en": "Enemy Danger Level"
+          },
+          "desc": {
+            "de": "Sets how difficult enemy techs are. Affects toughness, damage, and accuracy",
+            "en": "Sets how difficult enemy techs are. Affects toughness, damage, and accuracy"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Tame",
+                "en": "Tame"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Dangerous",
+                "en": "Dangerous"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Savage",
+                "en": "Savage"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.EnemyRespawnRate": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enemy Respawn Rate",
+            "en": "Enemy Respawn Rate"
+          },
+          "desc": {
+            "de": "Sets how quickly enemies will respawn after being destroyed",
+            "en": "Sets how quickly enemies will respawn after being destroyed"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Never",
+                "en": "Never"
+              }
+            },
+            {
+              "value": "0.5",
+              "label": {
+                "de": "Slow",
+                "en": "Slow"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Fast",
+                "en": "Fast"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Extreme",
+                "en": "Extreme"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.EnemyBlockDropRate": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enemy Block Drop Rate",
+            "en": "Enemy Block Drop Rate"
+          },
+          "desc": {
+            "de": "Sets the likelihood of blocks falling from enemies rather then being destroyed",
+            "en": "Sets the likelihood of blocks falling from enemies rather then being destroyed"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "None",
+                "en": "None"
+              }
+            },
+            {
+              "value": "0.5",
+              "label": {
+                "de": "Less",
+                "en": "Less"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "More",
+                "en": "More"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Most",
+                "en": "Most"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.StructuresRequirePower": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Structure Power Requirement",
+            "en": "Enable Structure Power Requirement"
+          },
+          "desc": {
+            "de": "If set, structures that requires power will need generators to operate",
+            "en": "If set, structures that requires power will need generators to operate"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.StructurePowerGeneration": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Structure Power Generation Level",
+            "en": "Structure Power Generation Level"
+          },
+          "desc": {
+            "de": "Sets how much power generators, solar panels, and other power producing structures generate",
+            "en": "Sets how much power generators, solar panels, and other power producing structures generate"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "+50%",
+                "en": "+50%"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "+100%",
+                "en": "+100%"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.BlockLicensingEnabled": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Require Block Licensing",
+            "en": "Require Block Licensing"
+          },
+          "desc": {
+            "de": "If set, blocks/parts for techs will require licensing before they can be stored in the tech yard",
+            "en": "If set, blocks/parts for techs will require licensing before they can be stored in the tech yard"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.BlocksGloballyAccessible": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Allow Blocks Globally Accessible Without Tech Yard",
+            "en": "Allow Blocks Globally Accessible Without Tech Yard"
+          },
+          "desc": {
+            "de": "If set, players can access blocks/parts when tech is away from the tech yard",
+            "en": "If set, players can access blocks/parts when tech is away from the tech yard"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.PlayerTechPowerRegen": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Tech Power Regeneration Rate",
+            "en": "Tech Power Regeneration Rate"
+          },
+          "desc": {
+            "de": "Sets the rate at which players tech regenerates power",
+            "en": "Sets the rate at which players tech regenerates power"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Fast",
+                "en": "Fast"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.PlayerTechAutoRepair": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Tech Auto Repair Rate",
+            "en": "Tech Auto Repair Rate"
+          },
+          "desc": {
+            "de": "Sets the rate at which players tech repairs minor damage",
+            "en": "Sets the rate at which players tech repairs minor damage"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Off",
+                "en": "Off"
+              }
+            },
+            {
+              "value": "0.75",
+              "label": {
+                "de": "Slow",
+                "en": "Slow"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "Fast",
+                "en": "Fast"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.PlayerTechRepairCharges": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Cab Repair Charges",
+            "en": "Cab Repair Charges"
+          },
+          "desc": {
+            "de": "Sets the base number of cab repairs",
+            "en": "Sets the base number of cab repairs"
+          }
+        },
+        "$.PlanetSettings.Details.PlayerTechLimit": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Tech Reactor Capacity",
+            "en": "Tech Reactor Capacity"
+          },
+          "desc": {
+            "de": "Modifies the reactor capacity of cabs",
+            "en": "Modifies the reactor capacity of cabs"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "1.10",
+              "label": {
+                "de": "+10%",
+                "en": "+10%"
+              }
+            },
+            {
+              "value": "1.25",
+              "label": {
+                "de": "+25%",
+                "en": "+25%"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "+50%",
+                "en": "+50%"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "+100%",
+                "en": "+100%"
+              }
+            },
+            {
+              "value": "500002",
+              "label": {
+                "de": "Infinite",
+                "en": "Infinite"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.PlayerTechUsesPower": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Tech Energy Weapon Power Requirement",
+            "en": "Enable Tech Energy Weapon Power Requirement"
+          },
+          "desc": {
+            "de": "If set, energy weapons on techs will require battery power and have recharge cooldown",
+            "en": "If set, energy weapons on techs will require battery power and have recharge cooldown"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.PlayerUnlimitedAmmo": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Allow Unlimited Ammo",
+            "en": "Allow Unlimited Ammo"
+          },
+          "desc": {
+            "de": "If set, allows unlimited ammo",
+            "en": "If set, allows unlimited ammo"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.PlayerUnlimitedBoosterFuel": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Allow Unlimited Booster Fuel",
+            "en": "Allow Unlimited Booster Fuel"
+          },
+          "desc": {
+            "de": "If set, allows unlimited booster fuel",
+            "en": "If set, allows unlimited booster fuel"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.PlanetSettings.Details.PlayerUnlimitedOtherConsumables": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Allow Unlimited Other Consumables",
+            "en": "Allow Unlimited Other Consumables"
+          },
+          "desc": {
+            "de": "If set, allows unlimited other consumables",
+            "en": "If set, allows unlimited other consumables"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "ready": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogWorld: Bringing up level for play took: \\d+\\.\\d+$",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\].*Login request.*Name=(?<name>.+)\\?Profile.*userId: .*EOS:\\|(?<id>.+?) .*$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\].*UNetConnection::Close.*UniqueId: EOS:\\|(?<id>.+?),.*$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 2313330
+  }
+}

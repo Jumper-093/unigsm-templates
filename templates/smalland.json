@@ -1,0 +1,475 @@
+{
+  "id": "smalland",
+  "name": "Smalland: Survive the Wilds",
+  "folder": "Smalland Survive the Wilds",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 808040,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "SMALLAND/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "SMALLAND/Binaries/Win64/SMALLANDServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "SMALLAND /Game/Maps/WorldGame/WorldGame_Smalland{{#if SET.FRIENDLYFIRE}}?FRIENDLYFIRE{{/if}}{{#if SET.PEACEFULMODE}}?PEACEFULMODE{{/if}}{{#if SET.KEEPINVENTORY}}?KEEPINVENTORY{{/if}}{{#if SET.NODETERIORATION}}?NODETERIORATION{{/if}}{{#if SET.PRIVATE}}?PRIVATE{{/if}}{{#if SET.TAMEDCREATURESIMMORTAL}}?TAMEDCREATURESIMMORTAL{{/if}}{{#if SET.CROSSPLAY}}?CROSSPLAY{{/if}}?SERVERNAME=\"{{NAME}}\" {{#if SET.WORLDNAME}}WORLDNAME=\"{{SET.WORLDNAME}}\"{{/if}} {{#if SET.PASSWORD}}PASSWORD=\"{{SET.PASSWORD}}\"{{/if}} lengthofdayseconds=\"{{SET.LENGTHOFDAYSECONDS}}\" lengthofseasonseconds=\"{{SET.LENGTHOFSEASONSECONDS}}\" creaturehealthmodifier=\"{{SET.CREATUREHEALTHMODIFIER}}\" creaturedamagemodifier=\"{{SET.CREATUREDAMAGEMODIFIER}}\" creaturerespawnratemodifier=\"{{SET.CREATURERESPAWNRATEMODIFIER}}\" resourcerespawnratemodifier=\"{{SET.RESOURCERESPAWNRATEMODIFIER}}\" creaturespawnchancemodifier=\"{{SET.CREATURESPAWNCHANCEMODIFIER}}\" craftingtimemodifier=\"{{SET.CRAFTINGTIMEMODIFIER}}\" craftingfuelmodifier=\"{{SET.CRAFTINGFUELMODIFIER}}\" stormfrequencymodifier=\"{{SET.STORMFREQUENCYMODIFIER}}\" nourishmentlossmodifier=\"{{SET.NOURISHMENTLOSSMODIFIER}}\" falldamagemodifier=\"{{SET.FALLDAMAGEMODIFIER}}\"{{SET.CUSTOMOPTIONS}}?SESSIONPLATFORM=pc -ini:Engine:[EpicOnlineServices]:DeploymentId=50f2b148496e4cbbbdeefbecc2ccd6a3 -ini:Engine:[EpicOnlineServices]:DedicatedServerClientId=xyza78918KT08TkA6emolUay8yhvAAy2 -ini:Engine:[EpicOnlineServices]:DedicatedServerClientSecret=aN2GtVw7aHb6hx66HwohNM+qktFaO3vtrLSbGdTzZWk -Port={{PORT.serverport}} -NOSTEAM -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "768200",
+      "EOS_OVERRIDE_HOST_IP": "{{#if SET.EOS_OVERRIDE_HOST_IP=o0}}{{/if}}{{#if SET.EOS_OVERRIDE_HOST_IP=o1}}{{/if}}{{#if SET.EOS_OVERRIDE_HOST_IP=o2}}{{SET.MANUALPUBLICIP}}{{/if}}"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "FRIENDLYFIRE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Friendly Fire",
+        "en": "Enable Friendly Fire"
+      },
+      "hint": {
+        "de": "If set, friendly fire will be enabled, making the server a PvP server",
+        "en": "If set, friendly fire will be enabled, making the server a PvP server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PEACEFULMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Peaceful Mode",
+        "en": "Enable Peaceful Mode"
+      },
+      "hint": {
+        "de": "If set, peaceful mode will be enabled",
+        "en": "If set, peaceful mode will be enabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "KEEPINVENTORY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Keep Inventory On Death",
+        "en": "Keep Inventory On Death"
+      },
+      "hint": {
+        "de": "If set, players will keep inventory on death",
+        "en": "If set, players will keep inventory on death"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NODETERIORATION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Building Weather Deterioration",
+        "en": "Disable Building Weather Deterioration"
+      },
+      "hint": {
+        "de": "If set, building weather deterioration will be disabled",
+        "en": "If set, building weather deterioration will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PRIVATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Make Server Private",
+        "en": "Make Server Private"
+      },
+      "hint": {
+        "de": "If set, the server will be hidden in the server browser",
+        "en": "If set, the server will be hidden in the server browser"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "TAMEDCREATURESIMMORTAL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Make Tamed Creatures Immortal",
+        "en": "Make Tamed Creatures Immortal"
+      },
+      "hint": {
+        "de": "If set, tamed creatures will not die",
+        "en": "If set, tamed creatures will not die"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CROSSPLAY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Crossplay",
+        "en": "Enable Crossplay"
+      },
+      "hint": {
+        "de": "If set, the server will be visible to other platforms",
+        "en": "If set, the server will be visible to other platforms"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "WORLDNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World Name",
+        "en": "World Name"
+      },
+      "hint": {
+        "de": "Sets the world name, which corresponds to the save file name",
+        "en": "Sets the world name, which corresponds to the save file name"
+      },
+      "type": "text",
+      "default": "World"
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required to connect to the server. Default is no password",
+        "en": "Sets the password required to connect to the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "LENGTHOFDAYSECONDS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Day Length",
+        "en": "Day Length"
+      },
+      "type": "number",
+      "default": 1800
+    },
+    {
+      "key": "LENGTHOFSEASONSECONDS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Season Length",
+        "en": "Season Length"
+      },
+      "type": "number",
+      "default": 10800
+    },
+    {
+      "key": "CREATUREHEALTHMODIFIER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Creature Health Modifier",
+        "en": "Creature Health Modifier"
+      },
+      "type": "number",
+      "default": 100,
+      "min": 20,
+      "max": 300
+    },
+    {
+      "key": "CREATUREDAMAGEMODIFIER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Creature Damage Modifier",
+        "en": "Creature Damage Modifier"
+      },
+      "type": "number",
+      "default": 100,
+      "min": 20,
+      "max": 300
+    },
+    {
+      "key": "CREATURERESPAWNRATEMODIFIER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Creature Respawn Rate Modifier",
+        "en": "Creature Respawn Rate Modifier"
+      },
+      "type": "number",
+      "default": 100,
+      "min": 10,
+      "max": 1000
+    },
+    {
+      "key": "RESOURCERESPAWNRATEMODIFIER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Resource Respawn Rate Modifier",
+        "en": "Resource Respawn Rate Modifier"
+      },
+      "type": "number",
+      "default": 100,
+      "min": 10,
+      "max": 1000
+    },
+    {
+      "key": "CREATURESPAWNCHANCEMODIFIER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Creature Spawn Chance Modifier",
+        "en": "Creature Spawn Chance Modifier"
+      },
+      "type": "number",
+      "default": 100,
+      "min": 10,
+      "max": 1000
+    },
+    {
+      "key": "CRAFTINGTIMEMODIFIER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Crafting Time Modifier",
+        "en": "Crafting Time Modifier"
+      },
+      "type": "number",
+      "default": 100,
+      "min": 10,
+      "max": 1000
+    },
+    {
+      "key": "CRAFTINGFUELMODIFIER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Crafting Fuel Modifier",
+        "en": "Crafting Fuel Modifier"
+      },
+      "type": "number",
+      "default": 100,
+      "min": 10,
+      "max": 1000
+    },
+    {
+      "key": "STORMFREQUENCYMODIFIER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Storm Frequency Modifier",
+        "en": "Storm Frequency Modifier"
+      },
+      "type": "number",
+      "default": 100,
+      "min": 10,
+      "max": 1000
+    },
+    {
+      "key": "NOURISHMENTLOSSMODIFIER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Nourishment Loss Modifier",
+        "en": "Nourishment Loss Modifier"
+      },
+      "type": "number",
+      "default": 100,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "key": "FALLDAMAGEMODIFIER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Fall Damage Modifier",
+        "en": "Fall Damage Modifier"
+      },
+      "type": "number",
+      "default": 100,
+      "min": 50,
+      "max": 100
+    },
+    {
+      "key": "CUSTOMOPTIONS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Command Line Options",
+        "en": "Custom Command Line Options"
+      },
+      "hint": {
+        "de": "Sets custom command line options for the server (those that start with a ? (question mark)). Include the question mark but do not separate with a space. Don't use options already in AMP's settings!",
+        "en": "Sets custom command line options for the server (those that start with a ? (question mark)). Include the question mark but do not separate with a space. Don't use options already in AMP's settings!"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MANUALPUBLICIP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Public IP",
+        "en": "Server Public IP"
+      },
+      "hint": {
+        "de": "Sets the public IP advertised for the server, if \"Manual selection\" is selected as the Public IP Selection Mode. Useful if the host network has multiple public IPs, or the server is behind a public proxy or VPN",
+        "en": "Sets the public IP advertised for the server, if \"Manual selection\" is selected as the Public IP Selection Mode. Useful if the host network has multiple public IPs, or the server is behind a public proxy or VPN"
+      },
+      "type": "text"
+    },
+    {
+      "key": "EOS_OVERRIDE_HOST_IP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Public IP Selection Mode",
+        "en": "Public IP Selection Mode"
+      },
+      "hint": {
+        "de": "Sets whether the server or AMP should automatically select the public IP advertised for the server, or whether it should use the IP set under Server Public IP",
+        "en": "Sets whether the server or AMP should automatically select the public IP advertised for the server, or whether it should use the IP set under Server Public IP"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Server automatically selects (default)",
+            "en": "Server automatically selects (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "AMP automatically selects",
+            "en": "AMP automatically selects"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Manual selection",
+            "en": "Manual selection"
+          }
+        }
+      ],
+      "default": "o0"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "ready": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogLoad: Took \\d+.\\d+ seconds to LoadMap\\(\\/Game\\/Maps\\/WorldGame\\/WorldGame_Smalland\\)$",
+  "image": {
+    "steam": 768200
+  }
+}

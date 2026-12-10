@@ -1,0 +1,216 @@
+{
+  "id": "frozen-flame",
+  "name": "Frozen Flame",
+  "folder": "Frozen Flame",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1348640,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "FrozenFlame/Binaries/Win64/"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "FrozenFlame/Binaries/Win64/FrozenFlameServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "-Port={{PORT.gameport}} -QueryPort={{PORT.queryport}} -RconPort={{PORT.rconport}} -RconPassword={{CONSOLE}} -ip={{#if SET.PUBLICIP=o0}}{{/if}}{{#if SET.PUBLICIP=o1}}{{SET.MANUALPUBLICIP}}{{/if}} {{#if SET.NOEAC}}-noeac {{/if}}{{#if SET.PUBLICSERVER}}-ini:Engine:[URL]:MetaServerUrl=meta.frozen-flame.xyz -ini:Engine:[URL]:MetaServerSecret=TEuj7URa2horRuENjjpm3d1rqBPtHOz4 {{/if}}-MetaGameServerName=\"{{NAME}}\" {{#if SET.SERVERDEFAULTMAP}}-ini:Engine:[/Script/EngineSettings.GameMapsSettings]:ServerDefaultMap=\"{{#if SET.SERVERDEFAULTMAP=o0}}/Game/FrozenFlame/Maps/Heaven/Heaven.Heaven{{/if}}{{#if SET.SERVERDEFAULTMAP=o1}}/Game/GameModeSurvive/Maps/Survive/Survive.Survive{{/if}}\"{{/if}} -LOCALLOGTIMES FrozenFlame -stdout -FullStdOutLogOutput"
+      }
+    ]
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "both",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 25575,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MANUALPUBLICIP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Public IP",
+        "en": "Server Public IP"
+      },
+      "hint": {
+        "de": "Sets the public IP advertised for the server, if \"Manual\" is selected as the Public IP Selection Mode. Useful if the host network has multiple public IPs, or the server is behind a public proxy",
+        "en": "Sets the public IP advertised for the server, if \"Manual\" is selected as the Public IP Selection Mode. Useful if the host network has multiple public IPs, or the server is behind a public proxy"
+      },
+      "type": "text"
+    },
+    {
+      "key": "PUBLICIP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Public IP Selection Mode",
+        "en": "Public IP Selection Mode"
+      },
+      "hint": {
+        "de": "Sets whether AMP should automatically select the public IP advertised for the server, or whether it should use the IP set under Server Public IP",
+        "en": "Sets whether AMP should automatically select the public IP advertised for the server, or whether it should use the IP set under Server Public IP"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Automatic (default)",
+            "en": "Automatic (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Manual",
+            "en": "Manual"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "NOEAC",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable EasyAntiCheat",
+        "en": "Disable EasyAntiCheat"
+      },
+      "hint": {
+        "de": "If set, the server will be started without EasyAntiCheat (EAC). Clients should also be started without it",
+        "en": "If set, the server will be started without EasyAntiCheat (EAC). Clients should also be started without it"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PUBLICSERVER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Make Server Public",
+        "en": "Make Server Public"
+      },
+      "hint": {
+        "de": "If enabled, the server will be made publicly visible by setting the required meta server URL and meta server secret",
+        "en": "If enabled, the server will be made publicly visible by setting the required meta server URL and meta server secret"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SERVERDEFAULTMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Mode",
+        "en": "Game Mode"
+      },
+      "hint": {
+        "de": "Sets the game mode (default map)",
+        "en": "Sets the game mode (default map)"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Heaven/Campaign mode (default)",
+            "en": "Heaven/Campaign mode (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Cataclysm/Survival mode",
+            "en": "Cataclysm/Survival mode"
+          }
+        }
+      ],
+      "default": "o0"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "console": {
+    "rcon": {
+      "port": "rconport",
+      "password": "{{CONSOLE}}"
+    }
+  },
+  "ready": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogRCon: \\([\\d\\.:]+:\\d+\\): started connection$",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogGameEvent: Player \\((?<name>.+?):(?<id>.+?)\\) Connected$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogGameEvent: Player \\((?<name>.+?):(?<id>.+?)\\) Disconnected$"
+  },
+  "image": {
+    "steam": 715400
+  }
+}

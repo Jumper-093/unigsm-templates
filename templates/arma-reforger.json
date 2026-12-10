@@ -1,0 +1,293 @@
+{
+  "id": "arma-reforger",
+  "name": "Arma Reforger",
+  "folder": "Arma Reforger",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1874900
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "ArmaReforgerServer.exe"
+    },
+    "args": [
+      {
+        "line": "-gproj \"{{DIR}}/addons/data/ArmaReforger.gproj\" -profile \"{{DIR}}/AReforgerMaster\" -bepath \"{{DIR}}/battleye\" -a2sPort {{PORT.queryport}} -config \"{{DIR}}/Configs/serverconfig.json\" -a2sIpAddress 0.0.0.0 -listScenarios -noThrow -maxFPS \"{{SET.MAXFPS}}\" {{#if SET.FREEZECHECK}}-freezeCheck \"{{SET.FREEZECHECK}}\"{{/if}} {{#if SET.FREEZECHECKMODE}}-freezeCheckMode \"{{#if SET.FREEZECHECKMODE=o0}}{{/if}}{{#if SET.FREEZECHECKMODE=o1}}crash{{/if}}{{#if SET.FREEZECHECKMODE=o2}}minidump{{/if}}{{#if SET.FREEZECHECKMODE=o3}}kill{{/if}}\"{{/if}} {{#if SET.ADDONSVERIFY}}-addonsVerify {{/if}}{{#if SET.ADDONSREPAIR}}-addonsRepair {{/if}}{{#if SET.LOGSTATS}}-logStats {{SET.LOGSTATSINTERVAL}}{{/if}} {{SET.CUSTOMSERVERARGS}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "{{SET.RELEASEVERSION}}"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 2001
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 17777
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "udp",
+      "default": 19999,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAXFPS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server FPS Limit",
+        "en": "Server FPS Limit"
+      },
+      "hint": {
+        "de": "Sets the server FPS. Recommended to be in the range of 60 to 120 so that the server does not use all available resources",
+        "en": "Sets the server FPS. Recommended to be in the range of 60 to 120 so that the server does not use all available resources"
+      },
+      "type": "number",
+      "default": 60,
+      "min": 1
+    },
+    {
+      "key": "FREEZECHECK",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Freeze Check Period",
+        "en": "Freeze Check Period"
+      },
+      "hint": {
+        "de": "Sets the time period to forcefully crash on application freeze. 0 = completely disable detection",
+        "en": "Sets the time period to forcefully crash on application freeze. 0 = completely disable detection"
+      },
+      "type": "number",
+      "default": 300,
+      "min": 0,
+      "max": 600
+    },
+    {
+      "key": "FREEZECHECKMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Freeze Check Override",
+        "en": "Freeze Check Override"
+      },
+      "hint": {
+        "de": "Overrides the server's behaviour when a freeze is detected",
+        "en": "Overrides the server's behaviour when a freeze is detected"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Do not override (default)",
+            "en": "Do not override (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Force crash",
+            "en": "Force crash"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Generate minidump and keep running (Windows only)",
+            "en": "Generate minidump and keep running (Windows only)"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Force kill (no data collection)",
+            "en": "Force kill (no data collection)"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "ADDONSVERIFY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Mod Verification",
+        "en": "Enable Mod Verification"
+      },
+      "hint": {
+        "de": "If enabled, the server will verify the integrity of all installed mods. If any corrupted mods are found, the server will shut down and log the corrupted files",
+        "en": "If enabled, the server will verify the integrity of all installed mods. If any corrupted mods are found, the server will shut down and log the corrupted files"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ADDONSREPAIR",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Mod Repair",
+        "en": "Enable Mod Repair"
+      },
+      "hint": {
+        "de": "If enabled, the server will verify the integrity of all installed mods. If any corrupted mods are found, they will be repaired automatically. If the repair fails, the server will shut down",
+        "en": "If enabled, the server will verify the integrity of all installed mods. If any corrupted mods are found, they will be repaired automatically. If the repair fails, the server will shut down"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "LOGSTATSINTERVAL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Statistics Logging Inverval",
+        "en": "Statistics Logging Inverval"
+      },
+      "hint": {
+        "de": "Sets the interval for logging of performance statistics, if \"Log Statistics\" is enabled",
+        "en": "Sets the interval for logging of performance statistics, if \"Log Statistics\" is enabled"
+      },
+      "type": "number",
+      "default": 1000
+    },
+    {
+      "key": "LOGSTATS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Log Statistics",
+        "en": "Log Statistics"
+      },
+      "hint": {
+        "de": "If enabled, the server logs performance statistics every second or such other period set under \"Statistics Logging Interval\"",
+        "en": "If enabled, the server logs performance statistics every second or such other period set under \"Statistics Logging Interval\""
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CUSTOMSERVERARGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Server Startup Parameters",
+        "en": "Additional Server Startup Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional startup parameters that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional startup parameters that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "RELEASEVERSION",
+      "group": {
+        "de": "Steam Downloads",
+        "en": "Steam Downloads"
+      },
+      "label": {
+        "de": "Release Version",
+        "en": "Release Version"
+      },
+      "hint": {
+        "de": "Sets the release version of the server to install. Update the server after switching versions. The corresponding client version must also be used",
+        "en": "Sets the release version of the server to install. Update the server after switching versions. The corresponding client version must also be used"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "1874880",
+          "label": {
+            "de": "Main (default)",
+            "en": "Main (default)"
+          }
+        },
+        {
+          "value": "1890860",
+          "label": {
+            "de": "Experimental",
+            "en": "Experimental"
+          }
+        }
+      ],
+      "default": "1874880"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "#shutdown",
+    "timeoutSec": 30
+  },
+  "ready": "^[\\d:\\s]*ENGINE\\s+: Game successfully created\\.$",
+  "players": {
+    "join": "^\\s+DEFAULT\\s+:.*'Player #(?:.+?) (?<name>.+) \\((?:.*?):\\d+\\) connected'$",
+    "leave": "^\\s+DEFAULT\\s+:.*'Player #(?:.+?) (?<name>.+) disconnected'$"
+  },
+  "image": {
+    "steam": 1874880
+  }
+}

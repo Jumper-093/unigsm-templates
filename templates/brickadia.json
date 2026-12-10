@@ -1,0 +1,503 @@
+{
+  "id": "brickadia",
+  "name": "Brickadia",
+  "folder": "Brickadia",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 3017590
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Brickadia/Binaries/Win64/BrickadiaServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "-Port={{PORT.gameport}} -Token={{SET.TOKEN}} -UserDir=\"{{DIR}}/Data\" {{#if SET.STARTMODE=o0}}-Environment={{SET.ENVIRONMENT}}{{/if}}{{#if SET.STARTMODE=o1}}-World={{SET.WORLD}}{{/if}} -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "2199420"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "TOKEN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Token",
+        "en": "Server Token"
+      },
+      "hint": {
+        "de": "Sets the token required to register the server. Generate one from your Brickadia account",
+        "en": "Sets the token required to register the server. Generate one from your Brickadia account"
+      },
+      "type": "password"
+    },
+    {
+      "key": "ENVIRONMENT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Environment",
+        "en": "Environment"
+      },
+      "hint": {
+        "de": "Sets the environment (map) to start the server on, if the Start Mode is set to 'Load empty world'",
+        "en": "Sets the environment (map) to start the server on, if the Start Mode is set to 'Load empty world'"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "Plate",
+          "label": {
+            "de": "Plate (default)",
+            "en": "Plate (default)"
+          }
+        },
+        {
+          "value": "Peaks",
+          "label": {
+            "de": "Peaks",
+            "en": "Peaks"
+          }
+        },
+        {
+          "value": "Studio",
+          "label": {
+            "de": "Studio",
+            "en": "Studio"
+          }
+        },
+        {
+          "value": "Space",
+          "label": {
+            "de": "Space",
+            "en": "Space"
+          }
+        }
+      ],
+      "default": "Plate"
+    },
+    {
+      "key": "WORLD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World Save",
+        "en": "World Save"
+      },
+      "hint": {
+        "de": "Sets the name of the world save to load when starting the server, if the Start Mode is set to 'Load specified world'. The world save must exist in Data/Saved/Worlds. Don't include the .brdb extension",
+        "en": "Sets the name of the world save to load when starting the server, if the Start Mode is set to 'Load specified world'. The world save must exist in Data/Saved/Worlds. Don't include the .brdb extension"
+      },
+      "type": "text"
+    },
+    {
+      "key": "STARTMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Start Mode",
+        "en": "Server Start Mode"
+      },
+      "hint": {
+        "de": "Sets the server start mode: Start the server with an empty world created on the specified Environment; or Start the server with the specified existing World Save",
+        "en": "Sets the server start mode: Start the server with an empty world created on the specified Environment; or Start the server with the specified existing World Save"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Load empty world",
+            "en": "Load empty world"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Load specified world",
+            "en": "Load specified world"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may connect to the server at one time",
+        "en": "Sets the maximum number of players that may connect to the server at one time"
+      },
+      "type": "number",
+      "default": 20,
+      "min": 1,
+      "max": 30
+    },
+    {
+      "key": "SERVERDESCRIPTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Description",
+        "en": "Server Description"
+      },
+      "hint": {
+        "de": "Sets the server description shown in the server list",
+        "en": "Sets the server description shown in the server list"
+      },
+      "type": "text"
+    },
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password players must enter to join. Leave empty for no password",
+        "en": "Sets the password players must enter to join. Leave empty for no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "BPUBLICLYLISTED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Publicly Listed",
+        "en": "Publicly Listed"
+      },
+      "hint": {
+        "de": "If enabled, the server is shown in the public server list",
+        "en": "If enabled, the server is shown in the public server list"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "WELCOMEMESSAGE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Welcome Message",
+        "en": "Welcome Message"
+      },
+      "hint": {
+        "de": "Sets the chat message shown to players when they join. Supports rich text tags; {1} is the player name and {2} is the server name",
+        "en": "Sets the chat message shown to players when they join. Supports rich text tags; {1} is the player name and {2} is the server name"
+      },
+      "type": "text",
+      "default": "'<color=\\'0055ff\\'>Welcome to <b>{2}</>, {1}.</>'"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "Data/Saved/Config/WindowsServer/GameUserSettings.ini",
+      "format": "ini",
+      "values": {
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/ServerName": "{{NAME}}",
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/ServerDescription": "{{SET.SERVERDESCRIPTION}}",
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/ServerPassword": "{{SET.SERVERPASSWORD}}",
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/bPubliclyListed": "{{#if SET.BPUBLICLYLISTED}}True{{/if}}{{#if !SET.BPUBLICLYLISTED}}False{{/if}}",
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/WelcomeMessage": "{{SET.WELCOMEMESSAGE}}"
+      },
+      "docs": {
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/bGlobalRulesetSelfDamage": {
+          "group": {
+            "de": "Rules",
+            "en": "Rules"
+          },
+          "label": {
+            "de": "Self Damage",
+            "en": "Self Damage"
+          },
+          "desc": {
+            "de": "If enabled, players can damage themselves",
+            "en": "If enabled, players can damage themselves"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/bGlobalRulesetPhysicsDamage": {
+          "group": {
+            "de": "Rules",
+            "en": "Rules"
+          },
+          "label": {
+            "de": "Physics Damage",
+            "en": "Physics Damage"
+          },
+          "desc": {
+            "de": "If enabled, players take damage from physics objects",
+            "en": "If enabled, players take damage from physics objects"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/bGlobalRulesetEnableCameraBlockedEffects": {
+          "group": {
+            "de": "Rules",
+            "en": "Rules"
+          },
+          "label": {
+            "de": "Camera Blocked Effects",
+            "en": "Camera Blocked Effects"
+          },
+          "desc": {
+            "de": "If enabled, players see visual effects when their camera is blocked by bricks",
+            "en": "If enabled, players see visual effects when their camera is blocked by bricks"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/UploadTimeout": {
+          "group": {
+            "de": "Building Limits",
+            "en": "Building Limits"
+          },
+          "label": {
+            "de": "Upload Timeout",
+            "en": "Upload Timeout"
+          },
+          "desc": {
+            "de": "Sets the timeout for uploads from players to the server",
+            "en": "Sets the timeout for uploads from players to the server"
+          }
+        },
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/MaxPrefabBricks": {
+          "group": {
+            "de": "Building Limits",
+            "en": "Building Limits"
+          },
+          "label": {
+            "de": "Max Prefab Bricks",
+            "en": "Max Prefab Bricks"
+          },
+          "desc": {
+            "de": "Sets the maximum number of bricks in a single prefab",
+            "en": "Sets the maximum number of bricks in a single prefab"
+          }
+        },
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/MaxPrefabComponents": {
+          "group": {
+            "de": "Building Limits",
+            "en": "Building Limits"
+          },
+          "label": {
+            "de": "Max Prefab Components",
+            "en": "Max Prefab Components"
+          },
+          "desc": {
+            "de": "Sets the maximum number of components in a single prefab",
+            "en": "Sets the maximum number of components in a single prefab"
+          }
+        },
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/MaxPhysicsObjects": {
+          "group": {
+            "de": "Building Limits",
+            "en": "Building Limits"
+          },
+          "label": {
+            "de": "Max Physics Objects",
+            "en": "Max Physics Objects"
+          },
+          "desc": {
+            "de": "Sets the maximum number of physics objects in the world",
+            "en": "Sets the maximum number of physics objects in the world"
+          }
+        },
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/MaxPlacementBricks": {
+          "group": {
+            "de": "Building Limits",
+            "en": "Building Limits"
+          },
+          "label": {
+            "de": "Max Placement Bricks",
+            "en": "Max Placement Bricks"
+          },
+          "desc": {
+            "de": "Sets the maximum number of bricks a player can place at once",
+            "en": "Sets the maximum number of bricks a player can place at once"
+          }
+        },
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/MaxPlacementEntities": {
+          "group": {
+            "de": "Building Limits",
+            "en": "Building Limits"
+          },
+          "label": {
+            "de": "Max Placement Entities",
+            "en": "Max Placement Entities"
+          },
+          "desc": {
+            "de": "Sets the maximum number of entities a player can place at once",
+            "en": "Sets the maximum number of entities a player can place at once"
+          }
+        },
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/TemplatePlacementTimeout": {
+          "group": {
+            "de": "Building Limits",
+            "en": "Building Limits"
+          },
+          "label": {
+            "de": "Template Placement Timeout",
+            "en": "Template Placement Timeout"
+          },
+          "desc": {
+            "de": "Sets the timeout for placing templates",
+            "en": "Sets the timeout for placing templates"
+          }
+        },
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/MaxSelectedBricks": {
+          "group": {
+            "de": "Building Limits",
+            "en": "Building Limits"
+          },
+          "label": {
+            "de": "Max Selected Bricks",
+            "en": "Max Selected Bricks"
+          },
+          "desc": {
+            "de": "Sets the maximum number of bricks a player can select at once",
+            "en": "Sets the maximum number of bricks a player can select at once"
+          }
+        },
+        "Server__BP_ServerSettings_General_C BP_ServerSettings_General_C/SelectionTimeout": {
+          "group": {
+            "de": "Building Limits",
+            "en": "Building Limits"
+          },
+          "label": {
+            "de": "Selection Timeout",
+            "en": "Selection Timeout"
+          },
+          "desc": {
+            "de": "Sets the timeout for brick selections",
+            "en": "Sets the timeout for brick selections"
+          }
+        }
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogBrickadia: Finished preloading primary assets$",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogChat: (?<name>.+?) joined the game\\.\\s*$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogChat: (?<name>.+?) left the game\\.\\s*$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 2199420
+  }
+}

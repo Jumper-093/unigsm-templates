@@ -1,0 +1,658 @@
+{
+  "id": "blackwake",
+  "name": "Blackwake",
+  "folder": "Blackwake",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 423410
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "BlackwakeServer.exe"
+    },
+    "args": [
+      {
+        "line": "-batchmode -nographics -logfile -"
+      }
+    ],
+    "env": {
+      "SteamAppId": "420290"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 25001
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "HIDEFROMLIST",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Hide Server",
+        "en": "Hide Server"
+      },
+      "hint": {
+        "de": "If enabled, the server will be hidden from the Steam server list",
+        "en": "If enabled, the server will be hidden from the Steam server list"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password to join the server. Must be longer than three characters. Default is no password",
+        "en": "Sets the password to join the server. Must be longer than three characters. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "DISCORDLINK",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Discord Link",
+        "en": "Discord Link"
+      },
+      "hint": {
+        "de": "Sets the discord link to show in the server list browser. A server name that is too long may cause the link not to display",
+        "en": "Sets the discord link to show in the server list browser. A server name that is too long may cause the link not to display"
+      },
+      "type": "text"
+    },
+    {
+      "key": "RESTARTHOUR",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Restart Time",
+        "en": "Restart Time"
+      },
+      "hint": {
+        "de": "Sets the local hour to automatically restart the game server. -1 = disabled",
+        "en": "Sets the local hour to automatically restart the game server. -1 = disabled"
+      },
+      "type": "number",
+      "default": -1,
+      "min": -1,
+      "max": 23
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "Server.cfg",
+      "format": "properties",
+      "values": {
+        "port": "{{PORT.gameport}}",
+        "sport": "{{PORT.queryport}}",
+        "useIp": "0.0.0.0",
+        "serverName": "{{NAME}}",
+        "hideFromList": "{{#if SET.HIDEFROMLIST}}1{{/if}}{{#if !SET.HIDEFROMLIST}}0{{/if}}",
+        "password": "{{SET.PASSWORD}}",
+        "discordLink": "{{SET.DISCORDLINK}}",
+        "restartHour": "{{SET.RESTARTHOUR}}"
+      },
+      "docs": {
+        "useBots": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Bots",
+            "en": "Enable Bots"
+          },
+          "desc": {
+            "de": "If enabled, bots will be allowed on the server. Disabling bots requires a server password to be set",
+            "en": "If enabled, bots will be allowed on the server. Disabling bots requires a server password to be set"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "compCTB": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Disable Time Limit",
+            "en": "Disable Time Limit"
+          },
+          "desc": {
+            "de": "If enabled, the time limit for tournaments will be disabled",
+            "en": "If enabled, the time limit for tournaments will be disabled"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "teamCount": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Total Team Count",
+            "en": "Total Team Count"
+          },
+          "desc": {
+            "de": "Sets the total team count, with the number of teams dividend evenly between each faction",
+            "en": "Sets the total team count, with the number of teams dividend evenly between each faction"
+          },
+          "options": [
+            {
+              "value": "2",
+              "label": {
+                "de": "Two (1 vs 1)",
+                "en": "Two (1 vs 1)"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "de": "Four (2 vs 2)",
+                "en": "Four (2 vs 2)"
+              }
+            },
+            {
+              "value": "6",
+              "label": {
+                "de": "Six (3 vs 3)",
+                "en": "Six (3 vs 3)"
+              }
+            }
+          ]
+        },
+        "captureSpeedMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Capture Speed Multiplier",
+            "en": "Capture Speed Multiplier"
+          },
+          "desc": {
+            "de": "Sets the capture speed multiplier (0.5 = 50%, 1 = 100%, 2 = 200% and so on)",
+            "en": "Sets the capture speed multiplier (0.5 = 50%, 1 = 100%, 2 = 200% and so on)"
+          }
+        },
+        "resourceGainMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Resource Gain Multiplier",
+            "en": "Resource Gain Multiplier"
+          },
+          "desc": {
+            "de": "Sets the resource gain multiplier (0.5 = 50%, 1 = 100%, 2 = 200% and so on)",
+            "en": "Sets the resource gain multiplier (0.5 = 50%, 1 = 100%, 2 = 200% and so on)"
+          }
+        },
+        "useAndWinByTickets": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Use Tickets",
+            "en": "Use Tickets"
+          },
+          "desc": {
+            "de": "If enabled, tickets will be used",
+            "en": "If enabled, tickets will be used"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "ticketAmount": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Ticket Amount",
+            "en": "Ticket Amount"
+          },
+          "desc": {
+            "de": "Sets the number of tickets. Requires Use Tickets to be enabled",
+            "en": "Sets the number of tickets. Requires Use Tickets to be enabled"
+          }
+        },
+        "useTicketScaling": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Ticket Scaling",
+            "en": "Enable Ticket Scaling"
+          },
+          "desc": {
+            "de": "If enabled, tickets will be scaled",
+            "en": "If enabled, tickets will be scaled"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "friendlyFireCanToggle": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Friendly Fire Toggle",
+            "en": "Enable Friendly Fire Toggle"
+          },
+          "desc": {
+            "de": "If enabled, friendly fire can be toggled",
+            "en": "If enabled, friendly fire can be toggled"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "allowFortModes": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Fort Modes",
+            "en": "Enable Fort Modes"
+          },
+          "desc": {
+            "de": "If enabled, fort modes will be enabled",
+            "en": "If enabled, fort modes will be enabled"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "shipSpeedFactor": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Ship Speed Multiplier",
+            "en": "Ship Speed Multiplier"
+          },
+          "desc": {
+            "de": "Sets the ship speed multiplier (0.5 = 50%, 1 = 100%, 2 = 200% and so on)",
+            "en": "Sets the ship speed multiplier (0.5 = 50%, 1 = 100%, 2 = 200% and so on)"
+          }
+        },
+        "gateExplosiveAmount": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Gate Explosive Amount",
+            "en": "Gate Explosive Amount"
+          },
+          "desc": {
+            "de": "Sets the gate explosive amount",
+            "en": "Sets the gate explosive amount"
+          }
+        },
+        "towerHealthHits": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Tower Health Hits",
+            "en": "Tower Health Hits"
+          },
+          "desc": {
+            "de": "Sets the tower health hits",
+            "en": "Sets the tower health hits"
+          }
+        },
+        "friendlyPlayerCollision": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Player Collison",
+            "en": "Enable Player Collison"
+          },
+          "desc": {
+            "de": "If enabled, collision of friendly players will be possible",
+            "en": "If enabled, collision of friendly players will be possible"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "friendlySpreadFires": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Fire Spread",
+            "en": "Enable Fire Spread"
+          },
+          "desc": {
+            "de": "If enabled, fires will spread fires when friendly players collide. Requires Player Collision to be enabled",
+            "en": "If enabled, fires will spread fires when friendly players collide. Requires Player Collision to be enabled"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "friendlyFire": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Hand Weapon Damage",
+            "en": "Enable Hand Weapon Damage"
+          },
+          "desc": {
+            "de": "If enabled, hand weapons can cause damage to friendly players",
+            "en": "If enabled, hand weapons can cause damage to friendly players"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "friendlyShipDamage": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Ship Weapon Damage",
+            "en": "Enable Ship Weapon Damage"
+          },
+          "desc": {
+            "de": "If enabled, ship weapons can cause damage to friendly players",
+            "en": "If enabled, ship weapons can cause damage to friendly players"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "forceEqualFactions": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Auto Team Balance",
+            "en": "Enable Auto Team Balance"
+          },
+          "desc": {
+            "de": "If enabled, teams will be automatically balanced",
+            "en": "If enabled, teams will be automatically balanced"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "playerUpdateRate": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Position Update Rate",
+            "en": "Position Update Rate"
+          },
+          "desc": {
+            "de": "Sets the times per second a player's position is updated. Higher values cause more network usage but will reduce sliding/delay during melee fighting",
+            "en": "Sets the times per second a player's position is updated. Higher values cause more network usage but will reduce sliding/delay during melee fighting"
+          }
+        },
+        "allowGlobalVoice": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Global Voice",
+            "en": "Enable Global Voice"
+          },
+          "desc": {
+            "de": "If enabled, global voice will be allowed during the round. Otherwise it only be allowed during voting and the win screen",
+            "en": "If enabled, global voice will be allowed during the round. Otherwise it only be allowed during voting and the win screen"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      },
+      "create": ""
+    }
+  ],
+  "image": {
+    "steam": 420290
+  }
+}

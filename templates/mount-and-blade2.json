@@ -1,0 +1,154 @@
+{
+  "id": "mount-and-blade2",
+  "name": "Mount & Blade II: Bannerlord",
+  "folder": "Mount & Blade II Bannerlord",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1863440
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "bin/Win64_Shipping_Server/DedicatedCustomServer.Starter.exe"
+    },
+    "args": [
+      {
+        "line": "{{#if SET.DEDICATEDCUSTOMSERVERAUTHTOKEN}}/dedicatedcustomserverauthtoken {{SET.DEDICATEDCUSTOMSERVERAUTHTOKEN}}{{/if}} {{#if SET.DEDICATEDCUSTOMSERVERCONFIGFILE}}/dedicatedcustomserverconfigfile {{SET.DEDICATEDCUSTOMSERVERCONFIGFILE}}{{/if}} /tickrate {{SET.TICKRATE}} /LogOutputPath \"{{DIR}}/\" {{SET.CUSTOMARGS}} -log _MODULES_*{{SET.MODULES}}*_MODULES_ /port {{PORT.serverport}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "261550",
+      "DOTNET_ROOT": "{{DIR}}/Dotnet"
+    },
+    "cwd": "bin/Win64_Shipping_Server"
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Game and Web Admin Port",
+        "en": "Game and Web Admin Port"
+      },
+      "protocol": "both",
+      "default": 7210
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "DEDICATEDCUSTOMSERVERAUTHTOKEN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Auth Token",
+        "en": "Auth Token"
+      },
+      "hint": {
+        "de": "Sets the auth token required to run the server",
+        "en": "Sets the auth token required to run the server"
+      },
+      "type": "password"
+    },
+    {
+      "key": "DEDICATEDCUSTOMSERVERCONFIGFILE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Configuration File",
+        "en": "Configuration File"
+      },
+      "hint": {
+        "de": "Sets the name of the server configuration file to load from the 'Modules/Native' directory",
+        "en": "Sets the name of the server configuration file to load from the 'Modules/Native' directory"
+      },
+      "type": "text",
+      "default": "ds_config_sample_duel.txt"
+    },
+    {
+      "key": "TICKRATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Tick Rate",
+        "en": "Tick Rate"
+      },
+      "hint": {
+        "de": "Sets the server tick rate",
+        "en": "Sets the server tick rate"
+      },
+      "type": "number",
+      "default": 240,
+      "min": 1,
+      "max": 240
+    },
+    {
+      "key": "CUSTOMARGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Launch Arguments",
+        "en": "Additional Launch Arguments"
+      },
+      "hint": {
+        "de": "Specifies additional command line launch arguments (anything that begins with a /) that are not otherwise set by AMP",
+        "en": "Specifies additional command line launch arguments (anything that begins with a /) that are not otherwise set by AMP"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MODULES",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Modules",
+        "en": "Modules"
+      },
+      "hint": {
+        "de": "Sets a list - separated by * - of modules to load. Include at least 'Native*Multiplayer'",
+        "en": "Sets a list - separated by * - of modules to load. Include at least 'Native*Multiplayer'"
+      },
+      "type": "text",
+      "default": "Native*Multiplayer"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "image": {
+    "steam": 261550
+  }
+}

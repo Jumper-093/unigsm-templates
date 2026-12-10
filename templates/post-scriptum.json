@@ -1,0 +1,489 @@
+{
+  "id": "post-scriptum",
+  "name": "Squad 44",
+  "folder": "Squad 44",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 746200
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "PostScriptum/Binaries/Win64/PostScriptumServer.exe"
+    },
+    "args": [
+      {
+        "line": "MULTIHOME=0.0.0.0 Port={{PORT.gameport}} QueryPort={{PORT.queryport}} RCONPORT={{PORT.rconport}} RCONPASSWORD={{CONSOLE}} FIXEDMAXTICKRATE={{SET.MAXTPS}} RANDOM={{SET.MAPRANDOM}} -log -fullcrashdump"
+      }
+    ],
+    "env": {
+      "SteamAppId": "736220"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27025
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 25575,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAXTPS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max TPS",
+        "en": "Max TPS"
+      },
+      "hint": {
+        "de": "Set the maximum tickrate for the server (Set below 45 for best stability)",
+        "en": "Set the maximum tickrate for the server (Set below 45 for best stability)"
+      },
+      "type": "number",
+      "default": 40,
+      "min": 10
+    },
+    {
+      "key": "MAPRANDOM",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Map Randomisation",
+        "en": "Server Map Randomisation"
+      },
+      "hint": {
+        "de": "Set whether the server map rotation is randomised when the server starts. ALWAYS randomises all the maps in MapRotation.cfg, FIRST will select a first map at random from the list and proceed through the list in order.",
+        "en": "Set whether the server map rotation is randomised when the server starts. ALWAYS randomises all the maps in MapRotation.cfg, FIRST will select a first map at random from the list and proceed through the list in order."
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "ALWAYS",
+          "label": {
+            "de": "Always",
+            "en": "Always"
+          }
+        },
+        {
+          "value": "FIRST",
+          "label": {
+            "de": "First",
+            "en": "First"
+          }
+        },
+        {
+          "value": "NONE",
+          "label": {
+            "de": "None",
+            "en": "None"
+          }
+        }
+      ],
+      "default": "ALWAYS"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max Players",
+        "en": "Max Players"
+      },
+      "hint": {
+        "de": "Set the max players allowed on the server (minus reserved slots)",
+        "en": "Set the max players allowed on the server (minus reserved slots)"
+      },
+      "type": "number",
+      "default": 80,
+      "min": 1
+    },
+    {
+      "key": "ISLANMATCH",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "LAN Mode",
+        "en": "LAN Mode"
+      },
+      "hint": {
+        "de": "Set the server to LAN mode",
+        "en": "Set the server to LAN mode"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SHOULDADVERTISE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Should Advertise",
+        "en": "Should Advertise"
+      },
+      "hint": {
+        "de": "Control visibility in the server browser - disabling removes the server from the Server Browser",
+        "en": "Control visibility in the server browser - disabling removes the server from the Server Browser"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "NUMRESERVEDSLOTS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Number of Reserved Slots",
+        "en": "Number of Reserved Slots"
+      },
+      "hint": {
+        "de": "Number of reserved slots for admins within the Admins.cfg file with the 'reserved' group permission",
+        "en": "Number of reserved slots for admins within the Admins.cfg file with the 'reserved' group permission"
+      },
+      "type": "number",
+      "default": 0
+    },
+    {
+      "key": "RANDOMIZEATSTART",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Randomize At Start",
+        "en": "Randomize At Start"
+      },
+      "hint": {
+        "de": "Should the Map/Layer rotations list be randomized at start?",
+        "en": "Should the Map/Layer rotations list be randomized at start?"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "ENFORCETEAMBALANCE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enforce Team Balance",
+        "en": "Enforce Team Balance"
+      },
+      "hint": {
+        "de": "Enable to force joining players to the side with less players, or randomly if teams are balanced",
+        "en": "Enable to force joining players to the side with less players, or randomly if teams are balanced"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "ALLOWTEAMCHANGES",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Allow Team Change",
+        "en": "Allow Team Change"
+      },
+      "hint": {
+        "de": "Completly Allow or Disallow Team change to all players. Only users with 'balance' permission within Admins.cfg can bypass this flag",
+        "en": "Completly Allow or Disallow Team change to all players. Only users with 'balance' permission within Admins.cfg can bypass this flag"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "PREVENTTEAMCHANGEIFUNBALANCED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Prevent Team Change If Unbalanced",
+        "en": "Prevent Team Change If Unbalanced"
+      },
+      "hint": {
+        "de": "If set to false, players can change teams regardless of team balance. Otherwise, the NumPlayersDiffForTeamChanges Value is used",
+        "en": "If set to false, players can change teams regardless of team balance. Otherwise, the NumPlayersDiffForTeamChanges Value is used"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "NUMPLAYERSDIFFFORTEAMCHANGES",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max Allowed Difference in player count",
+        "en": "Max Allowed Difference in player count"
+      },
+      "hint": {
+        "de": "Maximum Allowed difference in player count between teams. This takes into account the team the player leaves and the team the player joins",
+        "en": "Maximum Allowed difference in player count between teams. This takes into account the team the player leaves and the team the player joins"
+      },
+      "type": "number",
+      "default": 3
+    },
+    {
+      "key": "REJOINSQUADDELAYAFTERKICK",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Rejoin Squad Delay After Kick",
+        "en": "Rejoin Squad Delay After Kick"
+      },
+      "hint": {
+        "de": "Sets the delay after which a player is allowed to rejoin a squad after being kicked.",
+        "en": "Sets the delay after which a player is allowed to rejoin a squad after being kicked."
+      },
+      "type": "number",
+      "default": 180
+    },
+    {
+      "key": "MAPVOTING",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Map Voting",
+        "en": "Map Voting"
+      },
+      "hint": {
+        "de": "Enable Map Voting at the end of a round",
+        "en": "Enable Map Voting at the end of a round"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SERVERMESSAGEINTERVAL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Message Interval",
+        "en": "Server Message Interval"
+      },
+      "hint": {
+        "de": "Frequency in which the server displays the information inside the ServerMessages.cfg file as a broadcast to all players",
+        "en": "Frequency in which the server displays the information inside the ServerMessages.cfg file as a broadcast to all players"
+      },
+      "type": "number",
+      "default": 300
+    },
+    {
+      "key": "TKAUTOKICKENABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Team Kill Auto Kick Enabled",
+        "en": "Team Kill Auto Kick Enabled"
+      },
+      "hint": {
+        "de": "Enable Auto Kick for teamkilling",
+        "en": "Enable Auto Kick for teamkilling"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "VEHICLEKITREQUIREMENTDISABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Vehicle Kit Requirement Disabled",
+        "en": "Vehicle Kit Requirement Disabled"
+      },
+      "hint": {
+        "de": "Toggle to disable vehicle kit requirement",
+        "en": "Toggle to disable vehicle kit requirement"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ALLOWCOMMUNITYADMINACCESS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Allow Community Admin Access",
+        "en": "Allow Community Admin Access"
+      },
+      "hint": {
+        "de": "Enable QA Admin Access",
+        "en": "Enable QA Admin Access"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "ALLOWDEVPROFILING",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Offworld Developers only Admin",
+        "en": "Offworld Developers only Admin"
+      },
+      "hint": {
+        "de": "Allow Offworld Industries QA Dev Profiling",
+        "en": "Allow Offworld Industries QA Dev Profiling"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "ALLOWQA",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Allow QA",
+        "en": "Allow QA"
+      },
+      "hint": {
+        "de": "Allow Offworld Industries QA",
+        "en": "Allow Offworld Industries QA"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "VEHICLECLAIMINGDISABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Vehicle Claiming Disabled",
+        "en": "Vehicle Claiming Disabled"
+      },
+      "hint": {
+        "de": "Disable Vehicle Claiming",
+        "en": "Disable Vehicle Claiming"
+      },
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "ServerConfig/Server.cfg",
+      "format": "properties",
+      "values": {
+        "ServerName": "{{NAME}}",
+        "MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "IsLANMatch": "{{#if SET.ISLANMATCH}}true{{/if}}{{#if !SET.ISLANMATCH}}false{{/if}}",
+        "ShouldAdvertise": "{{#if SET.SHOULDADVERTISE}}true{{/if}}{{#if !SET.SHOULDADVERTISE}}false{{/if}}",
+        "NumReservedSlots": "{{SET.NUMRESERVEDSLOTS}}",
+        "RandomizeAtStart": "{{#if SET.RANDOMIZEATSTART}}true{{/if}}{{#if !SET.RANDOMIZEATSTART}}false{{/if}}",
+        "EnforceTeamBalance": "{{#if SET.ENFORCETEAMBALANCE}}true{{/if}}{{#if !SET.ENFORCETEAMBALANCE}}false{{/if}}",
+        "AllowTeamChanges": "{{#if SET.ALLOWTEAMCHANGES}}true{{/if}}{{#if !SET.ALLOWTEAMCHANGES}}false{{/if}}",
+        "PreventTeamChangeIfUnbalanced": "{{#if SET.PREVENTTEAMCHANGEIFUNBALANCED}}true{{/if}}{{#if !SET.PREVENTTEAMCHANGEIFUNBALANCED}}false{{/if}}",
+        "NumPlayersDiffForTeamChanges": "{{SET.NUMPLAYERSDIFFFORTEAMCHANGES}}",
+        "RejoinSquadDelayAfterKick": "{{SET.REJOINSQUADDELAYAFTERKICK}}",
+        "MapVoting": "{{#if SET.MAPVOTING}}true{{/if}}{{#if !SET.MAPVOTING}}false{{/if}}",
+        "ServerMessageInterval": "{{SET.SERVERMESSAGEINTERVAL}}",
+        "TKAutoKickEnabled": "{{#if SET.TKAUTOKICKENABLED}}true{{/if}}{{#if !SET.TKAUTOKICKENABLED}}false{{/if}}",
+        "VehicleKitRequirementDisabled": "{{#if SET.VEHICLEKITREQUIREMENTDISABLED}}true{{/if}}{{#if !SET.VEHICLEKITREQUIREMENTDISABLED}}false{{/if}}",
+        "AllowCommunityAdminAccess": "{{#if SET.ALLOWCOMMUNITYADMINACCESS}}true{{/if}}{{#if !SET.ALLOWCOMMUNITYADMINACCESS}}false{{/if}}",
+        "AllowDevProfiling": "{{#if SET.ALLOWDEVPROFILING}}true{{/if}}{{#if !SET.ALLOWDEVPROFILING}}false{{/if}}",
+        "AllowQA": "{{#if SET.ALLOWQA}}true{{/if}}{{#if !SET.ALLOWQA}}false{{/if}}",
+        "VehicleClaimingDisabled": "{{#if SET.VEHICLECLAIMINGDISABLED}}true{{/if}}{{#if !SET.VEHICLECLAIMINGDISABLED}}false{{/if}}"
+      },
+      "create": ""
+    }
+  ],
+  "console": {
+    "rcon": {
+      "port": "rconport",
+      "password": "{{CONSOLE}}"
+    }
+  },
+  "ready": "^(LogInit: Display: Starting Game\\.)|(LogOnline: GotoState: NewState: Playing)$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 736220
+  }
+}

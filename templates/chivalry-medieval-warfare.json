@@ -1,0 +1,1209 @@
+{
+  "id": "chivalry-medieval-warfare",
+  "name": "Chivalry: Medieval Warfare",
+  "folder": "Chivalry Medieval Warfare",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 220070
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Binaries/Win64/UDK.exe"
+    },
+    "args": [
+      {
+        "line": "{{#if SET.MAP=o0}}AOCFFA-Arena3_p{{/if}}{{#if SET.MAP=o1}}AOCFFA-Bridge_p{{/if}}{{#if SET.MAP=o2}}AOCFFA-CastleAssault_P{{/if}}{{#if SET.MAP=o3}}AOCFFA-Cistern_p{{/if}}{{#if SET.MAP=o4}}AOCFFA-ColosseumClassicDuel-CM_p{{/if}}{{#if SET.MAP=o5}}AOCFFA-Colosseum-CM_p{{/if}}{{#if SET.MAP=o6}}AOCFFA-Courtyard_p{{/if}}{{#if SET.MAP=o7}}AOCFFA-Cove-CM_p{{/if}}{{#if SET.MAP=o8}}AOCFFA-Darkforest_Cistern_p{{/if}}{{#if SET.MAP=o9}}AOCFFA-Darkforest_Valley_p{{/if}}{{#if SET.MAP=o10}}AOCFFA-Dining Hall_p{{/if}}{{#if SET.MAP=o11}}AOCFFA-Forest-CM_p{{/if}}{{#if SET.MAP=o12}}AOCFFA-FrostPeak_p{{/if}}{{#if SET.MAP=o13}}AOCFFA-Hillside_P{{/if}}{{#if SET.MAP=o14}}AOCFFA-HillsidePyre_P{{/if}}{{#if SET.MAP=o15}}AOCFFA-Mines_p{{/if}}{{#if SET.MAP=o16}}AOCFFA-Moor_p{{/if}}{{#if SET.MAP=o17}}AOCFFA-Ruins_P{{/if}}{{#if SET.MAP=o18}}AOCFFA-Shipyard_p{{/if}}{{#if SET.MAP=o19}}AOCFFA-StoneshillVillage_P{{/if}}{{#if SET.MAP=o20}}AOCFFA-Tavern_p{{/if}}{{#if SET.MAP=o21}}AOCFFA-ThroneRoomXL_P{{/if}}{{#if SET.MAP=o22}}AOCDuel-Arena_Flat_p{{/if}}{{#if SET.MAP=o23}}AOCDuel-Arena_p{{/if}}{{#if SET.MAP=o24}}AOCDuel-Bridge_p{{/if}}{{#if SET.MAP=o25}}AOCDuel-CastleAssault-CM_P{{/if}}{{#if SET.MAP=o26}}AOCDuel-Cistern_p{{/if}}{{#if SET.MAP=o27}}AOCDuel-Colosseum-CM_p{{/if}}{{#if SET.MAP=o28}}AOCDuel-Courtyard_p{{/if}}{{#if SET.MAP=o29}}AOCDuel-Dininghall_p{{/if}}{{#if SET.MAP=o30}}AOCDuel-FrostPeak_p{{/if}}{{#if SET.MAP=o31}}AOCDuel-Mines_p{{/if}}{{#if SET.MAP=o32}}AOCDuel-Moor_p{{/if}}{{#if SET.MAP=o33}}AOCDuel-Shaft_p{{/if}}{{#if SET.MAP=o34}}AOCDuel-Shipyard_p{{/if}}{{#if SET.MAP=o35}}AOCDuel-ThroneRoom_p{{/if}}{{#if SET.MAP=o36}}AOCDuel-Tower_p{{/if}}{{#if SET.MAP=o37}}AOCCTF-Colosseum-CM_p{{/if}}{{#if SET.MAP=o38}}AOCCTF-Frigid_p{{/if}}{{#if SET.MAP=o39}}AOCCTF-Moor_p{{/if}}{{#if SET.MAP=o40}}AOCCTF-Ruins_Large_P{{/if}}{{#if SET.MAP=o41}}AOCCTF-Ruins_P{{/if}}{{#if SET.MAP=o42}}AOCKOTH-Arena3_p{{/if}}{{#if SET.MAP=o43}}AOCKOTH-Colosseum-CM_p{{/if}}{{#if SET.MAP=o44}}AOCKOTH-DarkForest_Valley_p{{/if}}{{#if SET.MAP=o45}}AOCKOTH-Hillside_P{{/if}}{{#if SET.MAP=o46}}AOCKOTH-Impasse-CM_p{{/if}}{{#if SET.MAP=o47}}AOCKOTH-Moor_p{{/if}}{{#if SET.MAP=o48}}AOCLTS-Arena3_p{{/if}}{{#if SET.MAP=o49}}AOCLTS-ArgonsWall_p{{/if}}{{#if SET.MAP=o50}}AOCLTS-Battlegrounds_Farm_p{{/if}}{{#if SET.MAP=o51}}AOCLTS-Battlegrounds_p{{/if}}{{#if SET.MAP=o52}}AOCLTS-Belmez-CM_p{{/if}}{{#if SET.MAP=o53}}AOCLTS-Bridge_p{{/if}}{{#if SET.MAP=o54}}AOCLTS-CastleAssault_P{{/if}}{{#if SET.MAP=o55}}AOCLTS-Cistern_p{{/if}}{{#if SET.MAP=o56}}AOCLTS-Colosseum-CM_p{{/if}}{{#if SET.MAP=o57}}AOCLTS-Courtyard_p{{/if}}{{#if SET.MAP=o58}}AOCLTS-DarkForest_Valley_p{{/if}}{{#if SET.MAP=o59}}AOCLTS-DarkForest_XL_p{{/if}}{{#if SET.MAP=o60}}AOCLTS-Dininghall_p{{/if}}{{#if SET.MAP=o61}}AOCLTS-Forest-CM_p{{/if}}{{#if SET.MAP=o62}}AOCLTS-Frigid_p{{/if}}{{#if SET.MAP=o63}}AOCLTS-Frostpeak_p{{/if}}{{#if SET.MAP=o64}}AOCLTS-Hillside_P{{/if}}{{#if SET.MAP=o65}}AOCLTS-HillsidePyre_P{{/if}}{{#if SET.MAP=o66}}AOCLTS-Impasse-CM_p{{/if}}{{#if SET.MAP=o67}}AOCLTS-Mines_p{{/if}}{{#if SET.MAP=o68}}AOCLTS-Moor_p{{/if}}{{#if SET.MAP=o69}}AOCLTS-No_Mercy_p{{/if}}{{#if SET.MAP=o70}}AOCLTS-Ruins_Large_P{{/if}}{{#if SET.MAP=o71}}AOCLTS-Ruins_P{{/if}}{{#if SET.MAP=o72}}AOCLTS-Shipyard_p{{/if}}{{#if SET.MAP=o73}}AOCLTS-StoneshillVillage_P{{/if}}{{#if SET.MAP=o74}}AOCLTS-ThroneRoom_P{{/if}}{{#if SET.MAP=o75}}AOCTD-ArgonsWall_p{{/if}}{{#if SET.MAP=o76}}AOCTD-Battlegrounds_Farm_p{{/if}}{{#if SET.MAP=o77}}AOCTD-Battlegrounds_p{{/if}}{{#if SET.MAP=o78}}AOCTD-Bridge_p{{/if}}{{#if SET.MAP=o79}}AOCTD-CastleAssault-CM_P{{/if}}{{#if SET.MAP=o80}}AOCTD-Cistern_p{{/if}}{{#if SET.MAP=o81}}AOCTD-Colosseum-CM_p{{/if}}{{#if SET.MAP=o82}}AOCTD-ColosseumPendulum-CM_p{{/if}}{{#if SET.MAP=o83}}AOCTD-Courtyard_p{{/if}}{{#if SET.MAP=o84}}AOCTD-Cove-CM_p{{/if}}{{#if SET.MAP=o85}}AOCTD-Darkforest_Valley_p{{/if}}{{#if SET.MAP=o86}}AOCTD-Darkforest_XL_p{{/if}}{{#if SET.MAP=o87}}AOCTD-Dininghall_p{{/if}}{{#if SET.MAP=o88}}AOCTD-Forest-CM_P{{/if}}{{#if SET.MAP=o89}}AOCTD-Frigid_p{{/if}}{{#if SET.MAP=o90}}AOCTD-FrostPeak_p{{/if}}{{#if SET.MAP=o91}}AOCTD-Hillside_P{{/if}}{{#if SET.MAP=o92}}AOCTD-HillsidePyre_P{{/if}}{{#if SET.MAP=o93}}AOCTD-Impasse-CM_p{{/if}}{{#if SET.MAP=o94}}AOCTD-Mines_p{{/if}}{{#if SET.MAP=o95}}AOCTD-Moor_p{{/if}}{{#if SET.MAP=o96}}AOCTD-Ruins_Large_P{{/if}}{{#if SET.MAP=o97}}AOCTD-Ruins_P{{/if}}{{#if SET.MAP=o98}}AOCTD-Shipyard_p{{/if}}{{#if SET.MAP=o99}}AOCTD-StoneshillVillage_P{{/if}}{{#if SET.MAP=o100}}AOCTD-ThroneRoom_P{{/if}}{{#if SET.MAP=o101}}AOCTO-Battlegrounds_v3_P{{/if}}{{#if SET.MAP=o102}}AOCTO-Belmez-CM_p{{/if}}{{#if SET.MAP=o103}}AOCTO-CastleAssault-CM_P{{/if}}{{#if SET.MAP=o104}}AOCTO-Citadel_p{{/if}}{{#if SET.MAP=o105}}AOCTO-Coldfront_p{{/if}}{{#if SET.MAP=o106}}AOCTO-Cove-CM_p{{/if}}{{#if SET.MAP=o107}}AOCTO-Darkforest_p{{/if}}{{#if SET.MAP=o108}}AOCTO-DrunkenBazaar-CM_p{{/if}}{{#if SET.MAP=o109}}AOCTO-Hideout-CM_p{{/if}}{{#if SET.MAP=o110}}AOCTO-Hillside_P{{/if}}{{#if SET.MAP=o111}}AOCTO-Irilla-CM_P{{/if}}{{#if SET.MAP=o112}}AOCTO-KingsGarden-CM_p{{/if}}{{#if SET.MAP=o113}}AOCTO-Outpost_p{{/if}}{{#if SET.MAP=o114}}AOCTO-Shore-CM_p{{/if}}{{#if SET.MAP=o115}}AOCTO-Stoneshill_P{{/if}}{{#if SET.MAP=o116}}TO2-Crypts{{/if}}{{#if SET.MAP=o117}}TO2-Hordetown{{/if}}{{#if SET.MAP=o118}}{{SET.CUSTOMMAP}}{{/if}}?steamsockets{{#if SET.MODNAME}}?modname={{SET.CUSTOMGAMEMODE}}{{/if}}{{SET.CUSTOMOPTIONS}} -Port={{PORT.gameport}} -AuthPort={{PORT.authport}} -QueryPort={{PORT.queryport}} -MultiHome=0.0.0.0 -MaxPlayers={{SET.MAXPLAYERS}} {{SET.SDKFILEID}} -log=gameservers.log -seekfreeloadingserver"
+      }
+    ],
+    "env": {
+      "SteamAppId": "219640"
+    },
+    "cwd": "Binaries/Win64"
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "authport",
+      "label": {
+        "de": "Auth Port",
+        "en": "Auth Port"
+      },
+      "protocol": "udp",
+      "default": 7778
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Initial Map",
+        "en": "Custom Initial Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected. Use Workshop Items to install the custom map",
+        "en": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected. Use Workshop Items to install the custom map"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified",
+        "en": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "AOCFFA-Arena3_p",
+            "en": "AOCFFA-Arena3_p"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "AOCFFA-Bridge_p",
+            "en": "AOCFFA-Bridge_p"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "AOCFFA-CastleAssault_P",
+            "en": "AOCFFA-CastleAssault_P"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "AOCFFA-Cistern_p",
+            "en": "AOCFFA-Cistern_p"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "AOCFFA-ColosseumClassicDuel-CM_p",
+            "en": "AOCFFA-ColosseumClassicDuel-CM_p"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "AOCFFA-Colosseum-CM_p",
+            "en": "AOCFFA-Colosseum-CM_p"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "AOCFFA-Courtyard_p",
+            "en": "AOCFFA-Courtyard_p"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "AOCFFA-Cove-CM_p",
+            "en": "AOCFFA-Cove-CM_p"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "AOCFFA-Darkforest_Cistern_p",
+            "en": "AOCFFA-Darkforest_Cistern_p"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "AOCFFA-Darkforest_Valley_p",
+            "en": "AOCFFA-Darkforest_Valley_p"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "AOCFFA-Dining Hall_p",
+            "en": "AOCFFA-Dining Hall_p"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "AOCFFA-Forest-CM_p",
+            "en": "AOCFFA-Forest-CM_p"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "AOCFFA-FrostPeak_p",
+            "en": "AOCFFA-FrostPeak_p"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "AOCFFA-Hillside_P",
+            "en": "AOCFFA-Hillside_P"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "AOCFFA-HillsidePyre_P",
+            "en": "AOCFFA-HillsidePyre_P"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "AOCFFA-Mines_p",
+            "en": "AOCFFA-Mines_p"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "AOCFFA-Moor_p",
+            "en": "AOCFFA-Moor_p"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "AOCFFA-Ruins_P",
+            "en": "AOCFFA-Ruins_P"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "AOCFFA-Shipyard_p",
+            "en": "AOCFFA-Shipyard_p"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "AOCFFA-StoneshillVillage_P",
+            "en": "AOCFFA-StoneshillVillage_P"
+          }
+        },
+        {
+          "value": "o20",
+          "label": {
+            "de": "AOCFFA-Tavern_p",
+            "en": "AOCFFA-Tavern_p"
+          }
+        },
+        {
+          "value": "o21",
+          "label": {
+            "de": "AOCFFA-ThroneRoomXL_P",
+            "en": "AOCFFA-ThroneRoomXL_P"
+          }
+        },
+        {
+          "value": "o22",
+          "label": {
+            "de": "AOCDuel-Arena_Flat_p",
+            "en": "AOCDuel-Arena_Flat_p"
+          }
+        },
+        {
+          "value": "o23",
+          "label": {
+            "de": "AOCDuel-Arena_p",
+            "en": "AOCDuel-Arena_p"
+          }
+        },
+        {
+          "value": "o24",
+          "label": {
+            "de": "AOCDuel-Bridge_p",
+            "en": "AOCDuel-Bridge_p"
+          }
+        },
+        {
+          "value": "o25",
+          "label": {
+            "de": "AOCDuel-CastleAssault-CM_P",
+            "en": "AOCDuel-CastleAssault-CM_P"
+          }
+        },
+        {
+          "value": "o26",
+          "label": {
+            "de": "AOCDuel-Cistern_p",
+            "en": "AOCDuel-Cistern_p"
+          }
+        },
+        {
+          "value": "o27",
+          "label": {
+            "de": "AOCDuel-Colosseum-CM_p",
+            "en": "AOCDuel-Colosseum-CM_p"
+          }
+        },
+        {
+          "value": "o28",
+          "label": {
+            "de": "AOCDuel-Courtyard_p",
+            "en": "AOCDuel-Courtyard_p"
+          }
+        },
+        {
+          "value": "o29",
+          "label": {
+            "de": "AOCDuel-Dininghall_p",
+            "en": "AOCDuel-Dininghall_p"
+          }
+        },
+        {
+          "value": "o30",
+          "label": {
+            "de": "AOCDuel-FrostPeak_p",
+            "en": "AOCDuel-FrostPeak_p"
+          }
+        },
+        {
+          "value": "o31",
+          "label": {
+            "de": "AOCDuel-Mines_p",
+            "en": "AOCDuel-Mines_p"
+          }
+        },
+        {
+          "value": "o32",
+          "label": {
+            "de": "AOCDuel-Moor_p",
+            "en": "AOCDuel-Moor_p"
+          }
+        },
+        {
+          "value": "o33",
+          "label": {
+            "de": "AOCDuel-Shaft_p",
+            "en": "AOCDuel-Shaft_p"
+          }
+        },
+        {
+          "value": "o34",
+          "label": {
+            "de": "AOCDuel-Shipyard_p",
+            "en": "AOCDuel-Shipyard_p"
+          }
+        },
+        {
+          "value": "o35",
+          "label": {
+            "de": "AOCDuel-ThroneRoom_p",
+            "en": "AOCDuel-ThroneRoom_p"
+          }
+        },
+        {
+          "value": "o36",
+          "label": {
+            "de": "AOCDuel-Tower_p",
+            "en": "AOCDuel-Tower_p"
+          }
+        },
+        {
+          "value": "o37",
+          "label": {
+            "de": "AOCCTF-Colosseum-CM_p",
+            "en": "AOCCTF-Colosseum-CM_p"
+          }
+        },
+        {
+          "value": "o38",
+          "label": {
+            "de": "AOCCTF-Frigid_p",
+            "en": "AOCCTF-Frigid_p"
+          }
+        },
+        {
+          "value": "o39",
+          "label": {
+            "de": "AOCCTF-Moor_p",
+            "en": "AOCCTF-Moor_p"
+          }
+        },
+        {
+          "value": "o40",
+          "label": {
+            "de": "AOCCTF-Ruins_Large_P",
+            "en": "AOCCTF-Ruins_Large_P"
+          }
+        },
+        {
+          "value": "o41",
+          "label": {
+            "de": "AOCCTF-Ruins_P",
+            "en": "AOCCTF-Ruins_P"
+          }
+        },
+        {
+          "value": "o42",
+          "label": {
+            "de": "AOCKOTH-Arena3_p",
+            "en": "AOCKOTH-Arena3_p"
+          }
+        },
+        {
+          "value": "o43",
+          "label": {
+            "de": "AOCKOTH-Colosseum-CM_p",
+            "en": "AOCKOTH-Colosseum-CM_p"
+          }
+        },
+        {
+          "value": "o44",
+          "label": {
+            "de": "AOCKOTH-DarkForest_Valley_p",
+            "en": "AOCKOTH-DarkForest_Valley_p"
+          }
+        },
+        {
+          "value": "o45",
+          "label": {
+            "de": "AOCKOTH-Hillside_P",
+            "en": "AOCKOTH-Hillside_P"
+          }
+        },
+        {
+          "value": "o46",
+          "label": {
+            "de": "AOCKOTH-Impasse-CM_p",
+            "en": "AOCKOTH-Impasse-CM_p"
+          }
+        },
+        {
+          "value": "o47",
+          "label": {
+            "de": "AOCKOTH-Moor_p",
+            "en": "AOCKOTH-Moor_p"
+          }
+        },
+        {
+          "value": "o48",
+          "label": {
+            "de": "AOCLTS-Arena3_p",
+            "en": "AOCLTS-Arena3_p"
+          }
+        },
+        {
+          "value": "o49",
+          "label": {
+            "de": "AOCLTS-ArgonsWall_p",
+            "en": "AOCLTS-ArgonsWall_p"
+          }
+        },
+        {
+          "value": "o50",
+          "label": {
+            "de": "AOCLTS-Battlegrounds_Farm_p",
+            "en": "AOCLTS-Battlegrounds_Farm_p"
+          }
+        },
+        {
+          "value": "o51",
+          "label": {
+            "de": "AOCLTS-Battlegrounds_p",
+            "en": "AOCLTS-Battlegrounds_p"
+          }
+        },
+        {
+          "value": "o52",
+          "label": {
+            "de": "AOCLTS-Belmez-CM_p",
+            "en": "AOCLTS-Belmez-CM_p"
+          }
+        },
+        {
+          "value": "o53",
+          "label": {
+            "de": "AOCLTS-Bridge_p",
+            "en": "AOCLTS-Bridge_p"
+          }
+        },
+        {
+          "value": "o54",
+          "label": {
+            "de": "AOCLTS-CastleAssault_P",
+            "en": "AOCLTS-CastleAssault_P"
+          }
+        },
+        {
+          "value": "o55",
+          "label": {
+            "de": "AOCLTS-Cistern_p",
+            "en": "AOCLTS-Cistern_p"
+          }
+        },
+        {
+          "value": "o56",
+          "label": {
+            "de": "AOCLTS-Colosseum-CM_p",
+            "en": "AOCLTS-Colosseum-CM_p"
+          }
+        },
+        {
+          "value": "o57",
+          "label": {
+            "de": "AOCLTS-Courtyard_p",
+            "en": "AOCLTS-Courtyard_p"
+          }
+        },
+        {
+          "value": "o58",
+          "label": {
+            "de": "AOCLTS-DarkForest_Valley_p",
+            "en": "AOCLTS-DarkForest_Valley_p"
+          }
+        },
+        {
+          "value": "o59",
+          "label": {
+            "de": "AOCLTS-DarkForest_XL_p",
+            "en": "AOCLTS-DarkForest_XL_p"
+          }
+        },
+        {
+          "value": "o60",
+          "label": {
+            "de": "AOCLTS-Dininghall_p",
+            "en": "AOCLTS-Dininghall_p"
+          }
+        },
+        {
+          "value": "o61",
+          "label": {
+            "de": "AOCLTS-Forest-CM_p",
+            "en": "AOCLTS-Forest-CM_p"
+          }
+        },
+        {
+          "value": "o62",
+          "label": {
+            "de": "AOCLTS-Frigid_p",
+            "en": "AOCLTS-Frigid_p"
+          }
+        },
+        {
+          "value": "o63",
+          "label": {
+            "de": "AOCLTS-Frostpeak_p",
+            "en": "AOCLTS-Frostpeak_p"
+          }
+        },
+        {
+          "value": "o64",
+          "label": {
+            "de": "AOCLTS-Hillside_P",
+            "en": "AOCLTS-Hillside_P"
+          }
+        },
+        {
+          "value": "o65",
+          "label": {
+            "de": "AOCLTS-HillsidePyre_P",
+            "en": "AOCLTS-HillsidePyre_P"
+          }
+        },
+        {
+          "value": "o66",
+          "label": {
+            "de": "AOCLTS-Impasse-CM_p",
+            "en": "AOCLTS-Impasse-CM_p"
+          }
+        },
+        {
+          "value": "o67",
+          "label": {
+            "de": "AOCLTS-Mines_p",
+            "en": "AOCLTS-Mines_p"
+          }
+        },
+        {
+          "value": "o68",
+          "label": {
+            "de": "AOCLTS-Moor_p",
+            "en": "AOCLTS-Moor_p"
+          }
+        },
+        {
+          "value": "o69",
+          "label": {
+            "de": "AOCLTS-No_Mercy_p",
+            "en": "AOCLTS-No_Mercy_p"
+          }
+        },
+        {
+          "value": "o70",
+          "label": {
+            "de": "AOCLTS-Ruins_Large_P",
+            "en": "AOCLTS-Ruins_Large_P"
+          }
+        },
+        {
+          "value": "o71",
+          "label": {
+            "de": "AOCLTS-Ruins_P",
+            "en": "AOCLTS-Ruins_P"
+          }
+        },
+        {
+          "value": "o72",
+          "label": {
+            "de": "AOCLTS-Shipyard_p",
+            "en": "AOCLTS-Shipyard_p"
+          }
+        },
+        {
+          "value": "o73",
+          "label": {
+            "de": "AOCLTS-StoneshillVillage_P",
+            "en": "AOCLTS-StoneshillVillage_P"
+          }
+        },
+        {
+          "value": "o74",
+          "label": {
+            "de": "AOCLTS-ThroneRoom_P",
+            "en": "AOCLTS-ThroneRoom_P"
+          }
+        },
+        {
+          "value": "o75",
+          "label": {
+            "de": "AOCTD-ArgonsWall_p",
+            "en": "AOCTD-ArgonsWall_p"
+          }
+        },
+        {
+          "value": "o76",
+          "label": {
+            "de": "AOCTD-Battlegrounds_Farm_p",
+            "en": "AOCTD-Battlegrounds_Farm_p"
+          }
+        },
+        {
+          "value": "o77",
+          "label": {
+            "de": "AOCTD-Battlegrounds_p",
+            "en": "AOCTD-Battlegrounds_p"
+          }
+        },
+        {
+          "value": "o78",
+          "label": {
+            "de": "AOCTD-Bridge_p",
+            "en": "AOCTD-Bridge_p"
+          }
+        },
+        {
+          "value": "o79",
+          "label": {
+            "de": "AOCTD-CastleAssault-CM_P",
+            "en": "AOCTD-CastleAssault-CM_P"
+          }
+        },
+        {
+          "value": "o80",
+          "label": {
+            "de": "AOCTD-Cistern_p",
+            "en": "AOCTD-Cistern_p"
+          }
+        },
+        {
+          "value": "o81",
+          "label": {
+            "de": "AOCTD-Colosseum-CM_p",
+            "en": "AOCTD-Colosseum-CM_p"
+          }
+        },
+        {
+          "value": "o82",
+          "label": {
+            "de": "AOCTD-ColosseumPendulum-CM_p",
+            "en": "AOCTD-ColosseumPendulum-CM_p"
+          }
+        },
+        {
+          "value": "o83",
+          "label": {
+            "de": "AOCTD-Courtyard_p",
+            "en": "AOCTD-Courtyard_p"
+          }
+        },
+        {
+          "value": "o84",
+          "label": {
+            "de": "AOCTD-Cove-CM_p",
+            "en": "AOCTD-Cove-CM_p"
+          }
+        },
+        {
+          "value": "o85",
+          "label": {
+            "de": "AOCTD-Darkforest_Valley_p",
+            "en": "AOCTD-Darkforest_Valley_p"
+          }
+        },
+        {
+          "value": "o86",
+          "label": {
+            "de": "AOCTD-Darkforest_XL_p",
+            "en": "AOCTD-Darkforest_XL_p"
+          }
+        },
+        {
+          "value": "o87",
+          "label": {
+            "de": "AOCTD-Dininghall_p",
+            "en": "AOCTD-Dininghall_p"
+          }
+        },
+        {
+          "value": "o88",
+          "label": {
+            "de": "AOCTD-Forest-CM_P",
+            "en": "AOCTD-Forest-CM_P"
+          }
+        },
+        {
+          "value": "o89",
+          "label": {
+            "de": "AOCTD-Frigid_p",
+            "en": "AOCTD-Frigid_p"
+          }
+        },
+        {
+          "value": "o90",
+          "label": {
+            "de": "AOCTD-FrostPeak_p",
+            "en": "AOCTD-FrostPeak_p"
+          }
+        },
+        {
+          "value": "o91",
+          "label": {
+            "de": "AOCTD-Hillside_P",
+            "en": "AOCTD-Hillside_P"
+          }
+        },
+        {
+          "value": "o92",
+          "label": {
+            "de": "AOCTD-HillsidePyre_P",
+            "en": "AOCTD-HillsidePyre_P"
+          }
+        },
+        {
+          "value": "o93",
+          "label": {
+            "de": "AOCTD-Impasse-CM_p",
+            "en": "AOCTD-Impasse-CM_p"
+          }
+        },
+        {
+          "value": "o94",
+          "label": {
+            "de": "AOCTD-Mines_p",
+            "en": "AOCTD-Mines_p"
+          }
+        },
+        {
+          "value": "o95",
+          "label": {
+            "de": "AOCTD-Moor_p",
+            "en": "AOCTD-Moor_p"
+          }
+        },
+        {
+          "value": "o96",
+          "label": {
+            "de": "AOCTD-Ruins_Large_P",
+            "en": "AOCTD-Ruins_Large_P"
+          }
+        },
+        {
+          "value": "o97",
+          "label": {
+            "de": "AOCTD-Ruins_P",
+            "en": "AOCTD-Ruins_P"
+          }
+        },
+        {
+          "value": "o98",
+          "label": {
+            "de": "AOCTD-Shipyard_p",
+            "en": "AOCTD-Shipyard_p"
+          }
+        },
+        {
+          "value": "o99",
+          "label": {
+            "de": "AOCTD-StoneshillVillage_P",
+            "en": "AOCTD-StoneshillVillage_P"
+          }
+        },
+        {
+          "value": "o100",
+          "label": {
+            "de": "AOCTD-ThroneRoom_P",
+            "en": "AOCTD-ThroneRoom_P"
+          }
+        },
+        {
+          "value": "o101",
+          "label": {
+            "de": "AOCTO-Battlegrounds_v3_P",
+            "en": "AOCTO-Battlegrounds_v3_P"
+          }
+        },
+        {
+          "value": "o102",
+          "label": {
+            "de": "AOCTO-Belmez-CM_p",
+            "en": "AOCTO-Belmez-CM_p"
+          }
+        },
+        {
+          "value": "o103",
+          "label": {
+            "de": "AOCTO-CastleAssault-CM_P",
+            "en": "AOCTO-CastleAssault-CM_P"
+          }
+        },
+        {
+          "value": "o104",
+          "label": {
+            "de": "AOCTO-Citadel_p",
+            "en": "AOCTO-Citadel_p"
+          }
+        },
+        {
+          "value": "o105",
+          "label": {
+            "de": "AOCTO-Coldfront_p",
+            "en": "AOCTO-Coldfront_p"
+          }
+        },
+        {
+          "value": "o106",
+          "label": {
+            "de": "AOCTO-Cove-CM_p",
+            "en": "AOCTO-Cove-CM_p"
+          }
+        },
+        {
+          "value": "o107",
+          "label": {
+            "de": "AOCTO-Darkforest_p",
+            "en": "AOCTO-Darkforest_p"
+          }
+        },
+        {
+          "value": "o108",
+          "label": {
+            "de": "AOCTO-DrunkenBazaar-CM_p",
+            "en": "AOCTO-DrunkenBazaar-CM_p"
+          }
+        },
+        {
+          "value": "o109",
+          "label": {
+            "de": "AOCTO-Hideout-CM_p",
+            "en": "AOCTO-Hideout-CM_p"
+          }
+        },
+        {
+          "value": "o110",
+          "label": {
+            "de": "AOCTO-Hillside_P",
+            "en": "AOCTO-Hillside_P"
+          }
+        },
+        {
+          "value": "o111",
+          "label": {
+            "de": "AOCTO-Irilla-CM_P",
+            "en": "AOCTO-Irilla-CM_P"
+          }
+        },
+        {
+          "value": "o112",
+          "label": {
+            "de": "AOCTO-KingsGarden-CM_p",
+            "en": "AOCTO-KingsGarden-CM_p"
+          }
+        },
+        {
+          "value": "o113",
+          "label": {
+            "de": "AOCTO-Outpost_p",
+            "en": "AOCTO-Outpost_p"
+          }
+        },
+        {
+          "value": "o114",
+          "label": {
+            "de": "AOCTO-Shore-CM_p",
+            "en": "AOCTO-Shore-CM_p"
+          }
+        },
+        {
+          "value": "o115",
+          "label": {
+            "de": "AOCTO-Stoneshill_P",
+            "en": "AOCTO-Stoneshill_P"
+          }
+        },
+        {
+          "value": "o116",
+          "label": {
+            "de": "TO2-Crypts",
+            "en": "TO2-Crypts"
+          }
+        },
+        {
+          "value": "o117",
+          "label": {
+            "de": "TO2-Hordetown",
+            "en": "TO2-Hordetown"
+          }
+        },
+        {
+          "value": "o118",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "CUSTOMGAMEMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Gamemode",
+        "en": "Custom Gamemode"
+      },
+      "hint": {
+        "de": "Sets a custom gamemode to use, if Use Custom Gamemode is enabled. Use Workshop Items to install the custom gamemode",
+        "en": "Sets a custom gamemode to use, if Use Custom Gamemode is enabled. Use Workshop Items to install the custom gamemode"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MODNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Use Custom Gamemode",
+        "en": "Use Custom Gamemode"
+      },
+      "hint": {
+        "de": "If enabled, the server will start with a custom gamemode. Requires the custom gamemode to be set under Custom Gamemode",
+        "en": "If enabled, the server will start with a custom gamemode. Requires the custom gamemode to be set under Custom Gamemode"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CUSTOMOPTIONS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Command Line Options",
+        "en": "Custom Command Line Options"
+      },
+      "hint": {
+        "de": "Sets custom command line options for the server (those that start with a ? (question mark)). Useful for mods. Include the question mark but do not separate with a space. Don't use options already in AMP's settings!",
+        "en": "Sets custom command line options for the server (those that start with a ? (question mark)). Useful for mods. Include the question mark but do not separate with a space. Don't use options already in AMP's settings!"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 32,
+      "min": 1,
+      "max": 64
+    },
+    {
+      "key": "SDKFILEID",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Workshop Items",
+        "en": "Workshop Items"
+      },
+      "hint": {
+        "de": "Space-separated list of switches to install and update workshop items. Format: -sdkfileid=<workshop_id>",
+        "en": "Space-separated list of switches to install and update workshop items. Format: -sdkfileid=<workshop_id>"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MESSAGEOFTHEDAY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server MOTD",
+        "en": "Server MOTD"
+      },
+      "hint": {
+        "de": "Sets the welcome message (MOTD) displayed when players join the server",
+        "en": "Sets the welcome message (MOTD) displayed when players join the server"
+      },
+      "type": "text",
+      "default": "Welcome to my server!"
+    },
+    {
+      "key": "BAUTHENTICATESERVER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Authenticate Server",
+        "en": "Authenticate Server"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "GAMEPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required for players to join the server. Default is no password",
+        "en": "Sets the password required for players to join the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "ADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Password",
+        "en": "Admin Password"
+      },
+      "hint": {
+        "de": "Leer = UniGSM erzeugt ein zufälliges Passwort. Sets the password for server admin login. Default is a strong, random password",
+        "en": "Empty = UniGSM generates a random password. Sets the password for server admin login. Default is a strong, random password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "BADMINCANPAUSE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admins Can Pause Server",
+        "en": "Admins Can Pause Server"
+      },
+      "hint": {
+        "de": "If set, admins can pause the server",
+        "en": "If set, admins can pause the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "BDONTADDSDKMAPSTOLIST",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Automatically Adding Custom Maps To List",
+        "en": "Disable Automatically Adding Custom Maps To List"
+      },
+      "hint": {
+        "de": "If set, downloaded custom maps will not be added to the maplist, unless they are specifically listed in 'PCServer-UDKGame.ini'",
+        "en": "If set, downloaded custom maps will not be added to the maplist, unless they are specifically listed in 'PCServer-UDKGame.ini'"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "GAMEDIFFICULTY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Difficulty Level",
+        "en": "Difficulty Level"
+      },
+      "hint": {
+        "de": "Sets the difficulty level of the server",
+        "en": "Sets the difficulty level of the server"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0
+    },
+    {
+      "key": "BCHANGELEVELS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Change Levels",
+        "en": "Change Levels"
+      },
+      "hint": {
+        "de": "If set, the level of the server can be changed",
+        "en": "If set, the level of the server can be changed"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "MAXSPECTATORS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Spectator Limit",
+        "en": "Spectator Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of spectators allowed on the server at one time",
+        "en": "Sets the maximum number of spectators allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "UDKGame/Config/PCServer-UDKGame.ini",
+      "format": "ini",
+      "values": {
+        "Engine.GameReplicationInfo/ServerName": "{{NAME}}",
+        "Engine.GameReplicationInfo/MessageOfTheDay": "{{SET.MESSAGEOFTHEDAY}}",
+        "Engine.AccessControl/bAuthenticateServer": "{{#if SET.BAUTHENTICATESERVER}}True{{/if}}{{#if !SET.BAUTHENTICATESERVER}}False{{/if}}",
+        "Engine.AccessControl/GamePassword": "{{SET.GAMEPASSWORD}}",
+        "Engine.AccessControl/AdminPassword": "{{#if SET.ADMINPASSWORD}}{{SET.ADMINPASSWORD}}{{/if}}{{#if !SET.ADMINPASSWORD}}{{CONSOLE}}{{/if}}",
+        "Engine.GameInfo/bAdminCanPause": "{{#if SET.BADMINCANPAUSE}}true{{/if}}{{#if !SET.BADMINCANPAUSE}}false{{/if}}",
+        "AOC.AOCGame/bDontAddSdkMapsToList": "{{#if SET.BDONTADDSDKMAPSTOLIST}}true{{/if}}{{#if !SET.BDONTADDSDKMAPSTOLIST}}false{{/if}}",
+        "Engine.GameInfo/GameDifficulty": "{{SET.GAMEDIFFICULTY}}",
+        "Engine.GameInfo/bChangeLevels": "{{#if SET.BCHANGELEVELS}}True{{/if}}{{#if !SET.BCHANGELEVELS}}False{{/if}}",
+        "Engine.GameInfo/MaxSpectators": "{{SET.MAXSPECTATORS}}"
+      },
+      "create": ""
+    }
+  ],
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 219640
+  }
+}

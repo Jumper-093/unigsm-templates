@@ -1,0 +1,92 @@
+{
+  "id": "everlast-undying-tale",
+  "name": "Everlast: Undying Tale",
+  "folder": "Everlast Undying Tale",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 4268160
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Raptor.Game.exe"
+    },
+    "args": [
+      {
+        "line": "--environment standalone \"--LaunchConfig:DataRoot={{DIR}}/save-data\" \"--LaunchConfig:WorldName={{SET.WORLDNAME}}\" --LaunchConfig:SinglePlayerMode=false"
+      }
+    ],
+    "env": {
+      "DOTNET_ENVIRONMENT": "standalone",
+      "SteamAppId": "3818450"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 9003
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27019
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "WORLDNAME",
+      "group": {
+        "de": "World & Gameplay",
+        "en": "World & Gameplay"
+      },
+      "label": {
+        "de": "World Folder Name",
+        "en": "World Folder Name"
+      },
+      "hint": {
+        "de": "Sets the folder name of the world to load or create under save-data/Worlds/ (1 to 32 letters, numbers, hyphens, or underscores)",
+        "en": "Sets the folder name of the world to load or create under save-data/Worlds/ (1 to 32 letters, numbers, hyphens, or underscores)"
+      },
+      "type": "text",
+      "default": "Dedicated"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 185
+  },
+  "ready": "^\\[\\d{2}:\\d{2}:\\d{2}\\s+INF\\]\\s+\\[SERVER_READY\\]$"
+}

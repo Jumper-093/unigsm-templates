@@ -1,0 +1,528 @@
+{
+  "id": "desynced",
+  "name": "Desynced",
+  "folder": "Desynced",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2943070
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Desynced/Binaries/Win64/DesyncedServer.exe"
+    },
+    "args": [
+      {
+        "line": "{{SET.SAVENAME}}.desynced -stdout -Port={{PORT.maingameport}} -QueryPort={{PORT.steamqueryport}} -SessionSettings=\"{'name': '{{NAME}}', 'players': {{SET.SESSIONPLAYERS}}, 'password': '{{SET.SESSIONPASSWORD}}', 'visibility': '{{SET.SESSIONVISIBILITY}}', 'mode': '{{#if SET.SESSIONMODE=o0}}Separate/Versus{{/if}}{{#if SET.SESSIONMODE=o1}}Shared/Coop{{/if}}', 'allow_faction_switch': {{#if SET.SESSIONALLOWFACTIONSWITCH}}true{{/if}}{{#if !SET.SESSIONALLOWFACTIONSWITCH}}false{{/if}}, 'block_unlocked_behaviors': {{#if SET.SESSIONBLOCKUNLOCKEDBEHAVIORS}}true{{/if}}{{#if !SET.SESSIONBLOCKUNLOCKEDBEHAVIORS}}false{{/if}}, 'run_without_players': {{#if SET.SESSIONRUNWITHOUTPLAYERS}}true{{/if}}{{#if !SET.SESSIONRUNWITHOUTPLAYERS}}false{{/if}}, 'disable_client_save': {{#if SET.SESSIONDISABLECLIENTSAVE}}true{{/if}}{{#if !SET.SESSIONDISABLECLIENTSAVE}}false{{/if}}}\" -GameSettings=\"{'seed': {{SET.GAMESEED}}, 'elevation_params_freq': {{SET.GAMEELEVATIONPARAMSFREQ}}, 'elevation_params_scale': {{SET.GAMEELEVATIONPARAMSSCALE}}, 'blight_threshold': {{SET.GAMEBLIGHTTHRESHOLD}}, 'plateau_level': {{SET.GAMEPLATEAULEVEL}}, 'resource_amt': {{SET.GAMERESOURCEAMT}}, 'resource_inf': {{#if SET.GAMERESOURCEINF}}true{{/if}}{{#if !SET.GAMERESOURCEINF}}false{{/if}}, 'enable_day_night': {{#if SET.GAMEENABLEDAYNIGHT}}true{{/if}}{{#if !SET.GAMEENABLEDAYNIGHT}}false{{/if}}, 'day_period': {{SET.GAMEDAYPERIOD}}, 'year_period': {{SET.GAMEYEARPERIOD}}, 'peaceful': {{SET.GAMEPEACEFUL}}, 'difficulty': {{SET.GAMEDIFFICULTY}}, 'creep': {{#if SET.GAMECREEP}}true{{/if}}{{#if !SET.GAMECREEP}}false{{/if}}, 'disable_minigames': {{#if SET.GAMEDISABLEMINIGAMES}}true{{/if}}{{#if !SET.GAMEDISABLEMINIGAMES}}false{{/if}}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1450900"
+    }
+  },
+  "ports": [
+    {
+      "key": "steamqueryport",
+      "label": {
+        "de": "Steam Query Port",
+        "en": "Steam Query Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "maingameport",
+      "label": {
+        "de": "Main Game Port",
+        "en": "Main Game Port"
+      },
+      "protocol": "both",
+      "default": 10099
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "SAVENAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Save File Name",
+        "en": "Save File Name"
+      },
+      "hint": {
+        "de": "The name to use for the save file",
+        "en": "The name to use for the save file"
+      },
+      "type": "text",
+      "default": "savedata"
+    },
+    {
+      "key": "SESSIONPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max Players",
+        "en": "Max Players"
+      },
+      "hint": {
+        "de": "Max player limit on server",
+        "en": "Max player limit on server"
+      },
+      "type": "number",
+      "default": 8
+    },
+    {
+      "key": "SESSIONPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Password",
+        "en": "Password"
+      },
+      "hint": {
+        "de": "Password for server (empty = no password)",
+        "en": "Password for server (empty = no password)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "SESSIONVISIBILITY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Visibility",
+        "en": "Server Visibility"
+      },
+      "hint": {
+        "de": "Controls if the server is visible on the public list",
+        "en": "Controls if the server is visible on the public list"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "private",
+          "label": {
+            "de": "Private",
+            "en": "Private"
+          }
+        },
+        {
+          "value": "public",
+          "label": {
+            "de": "Public",
+            "en": "Public"
+          }
+        }
+      ],
+      "default": "private"
+    },
+    {
+      "key": "SESSIONMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Session Mode",
+        "en": "Session Mode"
+      },
+      "hint": {
+        "de": "Game mode for the session",
+        "en": "Game mode for the session"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Separate/Versus",
+            "en": "Separate/Versus"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Shared/Coop",
+            "en": "Shared/Coop"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "SESSIONALLOWFACTIONSWITCH",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Allow Faction Switching",
+        "en": "Allow Faction Switching"
+      },
+      "hint": {
+        "de": "Allow players to switch factions",
+        "en": "Allow players to switch factions"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SESSIONBLOCKUNLOCKEDBEHAVIORS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Block Unlocked Behaviors",
+        "en": "Block Unlocked Behaviors"
+      },
+      "hint": {
+        "de": "Prevents unlocked behaviors from being used",
+        "en": "Prevents unlocked behaviors from being used"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SESSIONRUNWITHOUTPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Run Without Players",
+        "en": "Run Without Players"
+      },
+      "hint": {
+        "de": "Continue simulation when no player is connected",
+        "en": "Continue simulation when no player is connected"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SESSIONDISABLECLIENTSAVE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Client Save",
+        "en": "Disable Client Save"
+      },
+      "hint": {
+        "de": "Disallow client-side saving",
+        "en": "Disallow client-side saving"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "GAMESEED",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Map Seed",
+        "en": "Map Seed"
+      },
+      "hint": {
+        "de": "Fixed seed used when creating a new map",
+        "en": "Fixed seed used when creating a new map"
+      },
+      "type": "number",
+      "default": 123
+    },
+    {
+      "key": "GAMEELEVATIONPARAMSFREQ",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Biome Density",
+        "en": "Biome Density"
+      },
+      "hint": {
+        "de": "Biome density (elevation_params_freq)",
+        "en": "Biome density (elevation_params_freq)"
+      },
+      "type": "number",
+      "default": 0.8
+    },
+    {
+      "key": "GAMEELEVATIONPARAMSSCALE",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Water/Plateau Density",
+        "en": "Water/Plateau Density"
+      },
+      "hint": {
+        "de": "Water and plateau density (elevation_params_scale)",
+        "en": "Water and plateau density (elevation_params_scale)"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "GAMEBLIGHTTHRESHOLD",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Blight Corruption",
+        "en": "Blight Corruption"
+      },
+      "hint": {
+        "de": "Blight corruption threshold (smaller is more)",
+        "en": "Blight corruption threshold (smaller is more)"
+      },
+      "type": "number",
+      "default": 0.2
+    },
+    {
+      "key": "GAMEPLATEAULEVEL",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Plateau Amounts",
+        "en": "Plateau Amounts"
+      },
+      "hint": {
+        "de": "Plateau level amount (smaller is more)",
+        "en": "Plateau level amount (smaller is more)"
+      },
+      "type": "number",
+      "default": 0.15
+    },
+    {
+      "key": "GAMERESOURCEAMT",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Resource Richness",
+        "en": "Resource Richness"
+      },
+      "hint": {
+        "de": "Resource richness multiplier",
+        "en": "Resource richness multiplier"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "GAMERESOURCEINF",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Infinite Resources",
+        "en": "Infinite Resources"
+      },
+      "hint": {
+        "de": "Enable infinite resources",
+        "en": "Enable infinite resources"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "GAMEENABLEDAYNIGHT",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable Day/Night",
+        "en": "Enable Day/Night"
+      },
+      "hint": {
+        "de": "Enable day/night cycle",
+        "en": "Enable day/night cycle"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "GAMEDAYPERIOD",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Day Length",
+        "en": "Day Length"
+      },
+      "hint": {
+        "de": "Length of a day",
+        "en": "Length of a day"
+      },
+      "type": "number",
+      "default": 1000
+    },
+    {
+      "key": "GAMEYEARPERIOD",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Year Length",
+        "en": "Year Length"
+      },
+      "hint": {
+        "de": "Length of a year",
+        "en": "Length of a year"
+      },
+      "type": "number",
+      "default": 20
+    },
+    {
+      "key": "GAMEPEACEFUL",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Hostility Level",
+        "en": "Hostility Level"
+      },
+      "hint": {
+        "de": "Enemy hostility preset",
+        "en": "Enemy hostility preset"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "None (Enemy bugs will not spawn)",
+            "en": "None (Enemy bugs will not spawn)"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Passive (Enemy will become hostile if attacked)",
+            "en": "Passive (Enemy will become hostile if attacked)"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Aggressive (Enemy will attack if you get close)",
+            "en": "Aggressive (Enemy will attack if you get close)"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Swarm (Enemy will spread and attack discovered players)",
+            "en": "Swarm (Enemy will spread and attack discovered players)"
+          }
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "key": "GAMEDIFFICULTY",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Difficulty",
+        "en": "Difficulty"
+      },
+      "hint": {
+        "de": "General difficulty scale",
+        "en": "General difficulty scale"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "GAMECREEP",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable Bug Hive Evolution",
+        "en": "Enable Bug Hive Evolution"
+      },
+      "hint": {
+        "de": "Enable bug hive evolution mechanics",
+        "en": "Enable bug hive evolution mechanics"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "GAMEDISABLEMINIGAMES",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Disable Minigames",
+        "en": "Disable Minigames"
+      },
+      "hint": {
+        "de": "Disables minigames",
+        "en": "Disables minigames"
+      },
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "image": {
+    "steam": 1450900
+  }
+}

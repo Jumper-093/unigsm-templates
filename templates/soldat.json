@@ -1,0 +1,230 @@
+{
+  "id": "soldat",
+  "name": "Soldat",
+  "folder": "Soldat",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 638500
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "soldatserver.exe"
+    },
+    "args": [
+      {
+        "line": "-p {{PORT.serverport}} -b \"0.0.0.0\" -l {{SET.MAXPLAYERS}} -k \"{{SET.GAME_PASSWORD}}\" -c soldat.ini {{#if SET.MAPSLIST_FILE}}-m {{SET.MAPSLIST_FILE}}{{/if}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "638490"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "both",
+      "default": 23073
+    },
+    {
+      "key": "filesport",
+      "label": {
+        "de": "Files Port",
+        "en": "Files Port"
+      },
+      "protocol": "tcp",
+      "default": 23083
+    }
+  ],
+  "portStep": 20,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 10,
+      "min": 1,
+      "max": 20
+    },
+    {
+      "key": "GAME_PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required for players to join the server. Default is no password",
+        "en": "Sets the password required for players to join the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAPSLIST_FILE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Mapslist File",
+        "en": "Mapslist File"
+      },
+      "hint": {
+        "de": "Sets the mapslist file to load",
+        "en": "Sets the mapslist file to load"
+      },
+      "type": "text",
+      "default": "mapslist.txt"
+    },
+    {
+      "key": "LOBBY_REGISTER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Show In Lobby",
+        "en": "Show In Lobby"
+      },
+      "hint": {
+        "de": "If set, the server will be visible in the lobby list",
+        "en": "If set, the server will be visible in the lobby list"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "ASE_REGISTER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Register With All Seeing Eye",
+        "en": "Register With All Seeing Eye"
+      },
+      "hint": {
+        "de": "If set, the server will be registered with the All Seeing Eye",
+        "en": "If set, the server will be registered with the All Seeing Eye"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CONNECTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Connection Mode",
+        "en": "Connection Mode"
+      },
+      "hint": {
+        "de": "Sets the connection mode. LAN enables bullets hitting kits",
+        "en": "Sets the connection mode. LAN enables bullets hitting kits"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "Internet",
+          "label": {
+            "de": "Internet (default)",
+            "en": "Internet (default)"
+          }
+        },
+        {
+          "value": "LAN",
+          "label": {
+            "de": "LAN",
+            "en": "LAN"
+          }
+        }
+      ],
+      "default": "Internet"
+    },
+    {
+      "key": "ADMIN_PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Password",
+        "en": "Admin Password"
+      },
+      "hint": {
+        "de": "Leer = UniGSM erzeugt ein zufälliges Passwort. Sets the admin password for remote and in-game administration. Default is a random password",
+        "en": "Empty = UniGSM generates a random password. Sets the admin password for remote and in-game administration. Default is a random password"
+      },
+      "type": "password"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "soldat.ini",
+      "format": "ini",
+      "values": {
+        "NETWORK/Port": "{{PORT.serverport}}",
+        "NETWORK/Server_Name": "{{NAME}}",
+        "NETWORK/Lobby_Register": "{{#if SET.LOBBY_REGISTER}}1{{/if}}{{#if !SET.LOBBY_REGISTER}}0{{/if}}",
+        "NETWORK/ASE_Register": "{{#if SET.ASE_REGISTER}}1{{/if}}{{#if !SET.ASE_REGISTER}}0{{/if}}",
+        "NETWORK/Connection": "{{SET.CONNECTION}}",
+        "NETWORK/Admin_Password": "{{#if SET.ADMIN_PASSWORD}}{{SET.ADMIN_PASSWORD}}{{/if}}{{#if !SET.ADMIN_PASSWORD}}{{CONSOLE}}{{/if}}"
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^\\s*\\[\\*\\] Done$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 638490
+  }
+}

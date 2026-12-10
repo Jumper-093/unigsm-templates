@@ -1,0 +1,223 @@
+{
+  "id": "ships-at-sea",
+  "name": "Ships At Sea",
+  "folder": "Ships At Sea",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 3951240,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "SAS/Binaries/Win64/"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "SAS/Binaries/Win64/SasServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "SAS -port={{PORT.gameport}} -beaconport={{PORT.beaconport}} -QueryPort={{PORT.queryport}} -multihome=0.0.0.0 -log -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1266540"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "both",
+      "default": 7777
+    },
+    {
+      "key": "beaconport",
+      "label": {
+        "de": "Beacon Port",
+        "en": "Beacon Port"
+      },
+      "protocol": "both",
+      "default": 15000
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "DEDICATEDSERVERNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Name",
+        "en": "Server Name"
+      },
+      "hint": {
+        "de": "Name shown in the server list",
+        "en": "Name shown in the server list"
+      },
+      "type": "text",
+      "default": "AMP Ships At Sea Server"
+    },
+    {
+      "key": "DEDICATEDSERVERDESCRIPTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Description",
+        "en": "Server Description"
+      },
+      "hint": {
+        "de": "Description shown in the server list",
+        "en": "Description shown in the server list"
+      },
+      "type": "text",
+      "default": "Hosted with AMP"
+    },
+    {
+      "key": "DEDICATEDSERVERWELCOME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Welcome Message",
+        "en": "Welcome Message"
+      },
+      "hint": {
+        "de": "Message shown to players when they join",
+        "en": "Message shown to players when they join"
+      },
+      "type": "text"
+    },
+    {
+      "key": "DEDICATEDSERVERREGION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Region",
+        "en": "Server Region"
+      },
+      "hint": {
+        "de": "Region code shown in the server list, e.g. de",
+        "en": "Region code shown in the server list, e.g. de"
+      },
+      "type": "text"
+    },
+    {
+      "key": "DEDICATEDSERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Password players need to join. Leave empty for a public server",
+        "en": "Password players need to join. Leave empty for a public server"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max players",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 16
+    },
+    {
+      "key": "SERVERADMINSLOTS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Slots",
+        "en": "Admin Slots"
+      },
+      "hint": {
+        "de": "Player slot index(es) with super admin rights, as shown in the lobby menu. Super admins can give and take admin rights and cannot be kicked, banned or stripped of their rights. If empty, nobody can grant admin rights in game.",
+        "en": "Player slot index(es) with super admin rights, as shown in the lobby menu. Super admins can give and take admin rights and cannot be kicked, banned or stripped of their rights. If empty, nobody can grant admin rights in game."
+      },
+      "type": "text",
+      "default": "1"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "SAS/Saved/Config/WindowsServer/DedicatedServerSettings.ini",
+      "format": "ini",
+      "values": {
+        "/Script/Sas.DedicatedServerSettings/DedicatedServerName": "{{SET.DEDICATEDSERVERNAME}}",
+        "/Script/Sas.DedicatedServerSettings/DedicatedServerDescription": "{{SET.DEDICATEDSERVERDESCRIPTION}}",
+        "/Script/Sas.DedicatedServerSettings/DedicatedServerWelcome": "{{SET.DEDICATEDSERVERWELCOME}}",
+        "/Script/Sas.DedicatedServerSettings/DedicatedServerRegion": "{{SET.DEDICATEDSERVERREGION}}",
+        "/Script/Sas.DedicatedServerSettings/DedicatedServerPassword": "{{SET.DEDICATEDSERVERPASSWORD}}",
+        "/Script/Sas.DedicatedServerSettings/MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "/Script/Sas.DedicatedServerSettings/ServerAdminSlots": "{{SET.SERVERADMINSLOTS}}"
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogGlobalStatus: (?:UEngine::)?LoadMap Load map complete (?!/Game/ShipsAtSea/DedicatedServer/).+$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1266540
+  }
+}

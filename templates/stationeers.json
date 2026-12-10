@@ -1,0 +1,889 @@
+{
+  "id": "stationeers",
+  "name": "Stationeers",
+  "folder": "Stationeers",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 600760
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "rocketstation_DedicatedServer.exe"
+    },
+    "args": [
+      {
+        "line": "{{#if SET.LOADINGMODE=o0}}-file start \"{{SET.SAVENAME}}\" {{#if SET.WORLDTYPE=o0}}Lunar{{/if}}{{#if SET.WORLDTYPE=o1}}Mars2{{/if}}{{#if SET.WORLDTYPE=o2}}Europa3{{/if}}{{#if SET.WORLDTYPE=o3}}MimasHerschel{{/if}}{{#if SET.WORLDTYPE=o4}}Vulcan{{/if}}{{#if SET.WORLDTYPE=o5}}Venus{{/if}}{{#if SET.WORLDTYPE=o6}}Tutorial1{{/if}}{{#if SET.WORLDTYPE=o7}}Tutorial2{{/if}}{{#if SET.WORLDTYPE=o8}}Tutorial3{{/if}}{{#if SET.WORLDTYPE=o9}}Airlock{{/if}}{{#if SET.WORLDTYPE=o10}}FurnaceBasics{{/if}}{{#if SET.WORLDTYPE=o11}}Manufacturing{{/if}}{{#if SET.WORLDTYPE=o12}}{{SET.CUSTOMMAP}}{{/if}}{{#if SET.DIFFICULTY=o0}}{{/if}}{{#if SET.DIFFICULTY=o1}} Creative{{/if}}{{#if SET.DIFFICULTY=o2}} Easy{{/if}}{{#if SET.DIFFICULTY=o3}} Normal{{/if}}{{#if SET.DIFFICULTY=o4}} Stationeer{{/if}}{{#if SET.STARTCONDITION=o0}}{{/if}}{{#if SET.STARTCONDITION=o1}} DefaultStart{{/if}}{{#if SET.STARTCONDITION=o2}} DefaultStartCommunity{{/if}}{{#if SET.STARTCONDITION=o3}} Brutal{{/if}}{{#if SET.STARTCONDITION=o4}} BrutalCommunity{{/if}}{{#if SET.STARTCONDITION=o5}} EuropaDefault{{/if}}{{#if SET.STARTCONDITION=o6}} EuropaDefaultCommunity{{/if}}{{#if SET.STARTCONDITION=o7}} EuropaBrutal{{/if}}{{#if SET.STARTCONDITION=o8}} EuropaBrutalCommunity{{/if}}{{#if SET.STARTCONDITION=o9}} MimasDefault{{/if}}{{#if SET.STARTCONDITION=o10}} MimasDefaultCommunity{{/if}}{{#if SET.STARTCONDITION=o11}} MimasBrutal{{/if}}{{#if SET.STARTCONDITION=o12}} MimasBrutalCommunity{{/if}}{{#if SET.STARTCONDITION=o13}} VulcanDefault{{/if}}{{#if SET.STARTCONDITION=o14}} VulcanDefaultCommunity{{/if}}{{#if SET.STARTCONDITION=o15}} VenusDefault{{/if}}{{#if SET.STARTCONDITION=o16}} VenusDefaultCommunity{{/if}}{{#if SET.STARTCONDITION=o17}} VulcanBrutal{{/if}}{{#if SET.STARTCONDITION=o18}} VulcanBrutalCommunity{{/if}}{{#if SET.STARTLOCATION=o0}}{{/if}}{{#if SET.STARTLOCATION=o1}} LunarSpawnCraterVesper{{/if}}{{#if SET.STARTLOCATION=o2}} LunarSpawnMontesUmbrarum{{/if}}{{#if SET.STARTLOCATION=o3}} LunarSpawnCraterNox{{/if}}{{#if SET.STARTLOCATION=o4}} LunarSpawnMonsArcanus{{/if}}{{#if SET.STARTLOCATION=o5}} LunarSpawnRoundRobin{{/if}}{{#if SET.STARTLOCATION=o6}} MarsSpawnCanyonOverlook{{/if}}{{#if SET.STARTLOCATION=o7}} MarsSpawnButchersFlat{{/if}}{{#if SET.STARTLOCATION=o8}} MarsSpawnFindersCanyon{{/if}}{{#if SET.STARTLOCATION=o9}} MarsSpawnHellasCrags{{/if}}{{#if SET.STARTLOCATION=o10}} MarsSpawnDonutFlats{{/if}}{{#if SET.STARTLOCATION=o11}} MarsSpawnRoundRobin{{/if}}{{#if SET.STARTLOCATION=o12}} EuropaSpawnIcyBasin{{/if}}{{#if SET.STARTLOCATION=o13}} EuropaSpawnGlacialChannel{{/if}}{{#if SET.STARTLOCATION=o14}} EuropaSpawnBalgatanPass{{/if}}{{#if SET.STARTLOCATION=o15}} EuropaSpawnFrigidHighlands{{/if}}{{#if SET.STARTLOCATION=o16}} EuropaSpawnTyreValley{{/if}}{{#if SET.STARTLOCATION=o17}} EuropaSpawnRoundRobin{{/if}}{{#if SET.STARTLOCATION=o18}} MimasSpawnCentralMesa{{/if}}{{#if SET.STARTLOCATION=o19}} MimasSpawnHarrietCrater{{/if}}{{#if SET.STARTLOCATION=o20}} MimasSpawnCraterField{{/if}}{{#if SET.STARTLOCATION=o21}} MimasSpawnDustBowl{{/if}}{{#if SET.STARTLOCATION=o22}} MimasSpawnRoundRobin{{/if}}{{#if SET.STARTLOCATION=o23}} VulcanSpawnVestaValley{{/if}}{{#if SET.STARTLOCATION=o24}} VulcanSpawnEtnasFury{{/if}}{{#if SET.STARTLOCATION=o25}} VulcanSpawnIxionsDemise{{/if}}{{#if SET.STARTLOCATION=o26}} VulcanSpawnTitusReach{{/if}}{{#if SET.STARTLOCATION=o27}} VulcanSpawnRoundRobin{{/if}}{{#if SET.STARTLOCATION=o28}} VenusSpawnGaiaValley{{/if}}{{#if SET.STARTLOCATION=o29}} VenusSpawnDaisyValley{{/if}}{{#if SET.STARTLOCATION=o30}} VenusSpawnFaithValley{{/if}}{{#if SET.STARTLOCATION=o31}} VenusSpawnDuskValley{{/if}}{{#if SET.STARTLOCATION=o32}} VenusSpawnRoundRobin{{/if}}{{/if}}{{#if SET.LOADINGMODE=o1}}-load \"{{SET.SAVENAME}}\" {{#if SET.WORLDTYPE=o0}}Lunar{{/if}}{{#if SET.WORLDTYPE=o1}}Mars2{{/if}}{{#if SET.WORLDTYPE=o2}}Europa3{{/if}}{{#if SET.WORLDTYPE=o3}}MimasHerschel{{/if}}{{#if SET.WORLDTYPE=o4}}Vulcan{{/if}}{{#if SET.WORLDTYPE=o5}}Venus{{/if}}{{#if SET.WORLDTYPE=o6}}Tutorial1{{/if}}{{#if SET.WORLDTYPE=o7}}Tutorial2{{/if}}{{#if SET.WORLDTYPE=o8}}Tutorial3{{/if}}{{#if SET.WORLDTYPE=o9}}Airlock{{/if}}{{#if SET.WORLDTYPE=o10}}FurnaceBasics{{/if}}{{#if SET.WORLDTYPE=o11}}Manufacturing{{/if}}{{#if SET.WORLDTYPE=o12}}{{SET.CUSTOMMAP}}{{/if}}{{/if}}{{#if SET.LOADINGMODE=o2}}-loadlatest \"{{SET.SAVENAME}}\" {{#if SET.WORLDTYPE=o0}}Lunar{{/if}}{{#if SET.WORLDTYPE=o1}}Mars2{{/if}}{{#if SET.WORLDTYPE=o2}}Europa3{{/if}}{{#if SET.WORLDTYPE=o3}}MimasHerschel{{/if}}{{#if SET.WORLDTYPE=o4}}Vulcan{{/if}}{{#if SET.WORLDTYPE=o5}}Venus{{/if}}{{#if SET.WORLDTYPE=o6}}Tutorial1{{/if}}{{#if SET.WORLDTYPE=o7}}Tutorial2{{/if}}{{#if SET.WORLDTYPE=o8}}Tutorial3{{/if}}{{#if SET.WORLDTYPE=o9}}Airlock{{/if}}{{#if SET.WORLDTYPE=o10}}FurnaceBasics{{/if}}{{#if SET.WORLDTYPE=o11}}Manufacturing{{/if}}{{#if SET.WORLDTYPE=o12}}{{SET.CUSTOMMAP}}{{/if}}{{/if}} -noclear -settings StartLocalHost true GamePort {{PORT.gameport}} UpdatePort {{PORT.updateport}} LocalIpAddress \"0.0.0.0\" SavePath \"{{DIR}}/600760\" ServerName \"{{NAME}}\" ServerVisible \"{{#if SET.SERVERVISIBLE}}true{{/if}}{{#if !SET.SERVERVISIBLE}}false{{/if}}\" {{#if SET.SERVERPASSWORD}}ServerPassword \"{{SET.SERVERPASSWORD}}\"{{/if}} {{#if SET.SERVERAUTHSECRET}}ServerAuthSecret \"{{SET.SERVERAUTHSECRET}}\"{{/if}} ServerMaxPlayers \"{{SET.MAXPLAYERS}}\" AutoSave \"{{#if SET.AUTOSAVE}}true{{/if}}{{#if !SET.AUTOSAVE}}false{{/if}}\" SaveInterval \"{{SET.SAVEINTERVAL}}\" MaxAutoSaves \"{{SET.MAXAUTOSAVES}}\" AutoPauseServer \"{{#if SET.AUTOPAUSESERVER}}true{{/if}}{{#if !SET.AUTOPAUSESERVER}}false{{/if}}\" UPNPEnabled \"{{#if SET.UPNPENABLED}}true{{/if}}{{#if !SET.UPNPENABLED}}false{{/if}}\" UseSteamP2P \"{{#if SET.USESTEAMP2P}}true{{/if}}{{#if !SET.USESTEAMP2P}}false{{/if}}\""
+      }
+    ],
+    "env": {
+      "DOORSTOP_ENABLED": "1",
+      "DOORSTOP_TARGET_ASSEMBLY": "{{DIR}}/BepInEx/core/BepInEx.Preloader.dll",
+      "LD_PRELOAD": "libdoorstop.so",
+      "SteamAppId": "544550"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 27016
+    },
+    {
+      "key": "updateport",
+      "label": {
+        "de": "Update Port",
+        "en": "Update Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "SAVENAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Save Name",
+        "en": "Save Name"
+      },
+      "hint": {
+        "de": "Sets the name of the world directory to load, or to create if it does not already exist",
+        "en": "Sets the name of the world directory to load, or to create if it does not already exist"
+      },
+      "type": "text",
+      "default": "world"
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Map",
+        "en": "Custom Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Map, if 'Custom' is selected. Useful for legacy server maps",
+        "en": "Sets a custom map to use for the Map, if 'Custom' is selected. Useful for legacy server maps"
+      },
+      "type": "text"
+    },
+    {
+      "key": "WORLDTYPE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Map",
+        "en": "Map"
+      },
+      "hint": {
+        "de": "Sets the type of world (map) to be created. If 'Custom' is selected, Custom Map must also be specified",
+        "en": "Sets the type of world (map) to be created. If 'Custom' is selected, Custom Map must also be specified"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Moon: Great Mare (Lunar) (default)",
+            "en": "Moon: Great Mare (Lunar) (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Mars: The Canyon (Mars2)",
+            "en": "Mars: The Canyon (Mars2)"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Europa: Colosseum (Europa3)",
+            "en": "Europa: Colosseum (Europa3)"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Mimas: Impact (MimasHerschel)",
+            "en": "Mimas: Impact (MimasHerschel)"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Vulcan: Foundry (Vulcan)",
+            "en": "Vulcan: Foundry (Vulcan)"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Venus: Miasma (Venus)",
+            "en": "Venus: Miasma (Venus)"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Tutorial 1: Inventory and Interactions (Tutorial1)",
+            "en": "Tutorial 1: Inventory and Interactions (Tutorial1)"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Tutorial 2: Connections (Tutorial2)",
+            "en": "Tutorial 2: Connections (Tutorial2)"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Tutorial 3: Atmospherics (Tutorial3)",
+            "en": "Tutorial 3: Atmospherics (Tutorial3)"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Airlocks Tutorial (Airlock)",
+            "en": "Airlocks Tutorial (Airlock)"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Furnace Tutorial (FurnaceBasics)",
+            "en": "Furnace Tutorial (FurnaceBasics)"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Manufacturing Tutorial (Manufacturing)",
+            "en": "Manufacturing Tutorial (Manufacturing)"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "DIFFICULTY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Difficulty Level",
+        "en": "Difficulty Level"
+      },
+      "hint": {
+        "de": "Sets the difficulty level for a new world. If not explicitly set, the level defaults to 'normal'. For legacy and tutorial maps, do not explicity set",
+        "en": "Sets the difficulty level for a new world. If not explicitly set, the level defaults to 'normal'. For legacy and tutorial maps, do not explicity set"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Not explicitly set (default)",
+            "en": "Not explicitly set (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Creative",
+            "en": "Creative"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Easy",
+            "en": "Easy"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Normal",
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Stationeer",
+            "en": "Stationeer"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "STARTCONDITION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Start Condition",
+        "en": "Start Condition"
+      },
+      "hint": {
+        "de": "Sets the starting condition for a new world. If not explicitly set, the level defaults to the default start condition for the map. If a specific level is set, Difficulty Level must also be explicitly set. For legacy and tutorial maps, do not explicity set",
+        "en": "Sets the starting condition for a new world. If not explicitly set, the level defaults to the default start condition for the map. If a specific level is set, Difficulty Level must also be explicitly set. For legacy and tutorial maps, do not explicity set"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Not explicitly set (default)",
+            "en": "Not explicitly set (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Moon/Mars: Default condition",
+            "en": "Moon/Mars: Default condition"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Moon/Mars: Default Community condition",
+            "en": "Moon/Mars: Default Community condition"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Moon/Mars: Brutal condition",
+            "en": "Moon/Mars: Brutal condition"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Moon/Mars: Brutal Community condition",
+            "en": "Moon/Mars: Brutal Community condition"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Europa: Default condition",
+            "en": "Europa: Default condition"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Europa: Default Community condition",
+            "en": "Europa: Default Community condition"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Europa: Brutal condition",
+            "en": "Europa: Brutal condition"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Europa: Brutal Community condition",
+            "en": "Europa: Brutal Community condition"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Mimas: Default condition",
+            "en": "Mimas: Default condition"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Mimas: Default Community condition",
+            "en": "Mimas: Default Community condition"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Mimas: Brutal condition",
+            "en": "Mimas: Brutal condition"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Mimas: Brutal Community condition",
+            "en": "Mimas: Brutal Community condition"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Vulcan: Default condition",
+            "en": "Vulcan: Default condition"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Vulcan: Default Community condition",
+            "en": "Vulcan: Default Community condition"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "Venus: Default condition",
+            "en": "Venus: Default condition"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "Venus: Default Community condition",
+            "en": "Venus: Default Community condition"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "Vulcan/Venus: Brutal condition",
+            "en": "Vulcan/Venus: Brutal condition"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "Vulcan/Venus: Brutal Community condition",
+            "en": "Vulcan/Venus: Brutal Community condition"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "STARTLOCATION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Start Location",
+        "en": "Start Location"
+      },
+      "hint": {
+        "de": "Sets the spawn location for a new world. If not explicitly set, the level defaults to the 'DefaultStartLocation' for the map. If a specific level is set, Difficulty Level and Start Condition must also be explicitly set. For legacy and tutorial maps, do not explicity set",
+        "en": "Sets the spawn location for a new world. If not explicitly set, the level defaults to the 'DefaultStartLocation' for the map. If a specific level is set, Difficulty Level and Start Condition must also be explicitly set. For legacy and tutorial maps, do not explicity set"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Not explicitly set (default)",
+            "en": "Not explicitly set (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Moon: Crater Vesper",
+            "en": "Moon: Crater Vesper"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Moon: Montes Umbrarum",
+            "en": "Moon: Montes Umbrarum"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Moon: Crater Nox",
+            "en": "Moon: Crater Nox"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Moon: Mons Arcanus",
+            "en": "Moon: Mons Arcanus"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Moon: Round Robin",
+            "en": "Moon: Round Robin"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Mars: Canyon Overlook",
+            "en": "Mars: Canyon Overlook"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Mars: Butcher's Flat",
+            "en": "Mars: Butcher's Flat"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Mars: Finder's Canyon",
+            "en": "Mars: Finder's Canyon"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Mars: Hellas Crags",
+            "en": "Mars: Hellas Crags"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Mars: Donut Flats",
+            "en": "Mars: Donut Flats"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Mars: Round Robin",
+            "en": "Mars: Round Robin"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Europa: Icy Basin",
+            "en": "Europa: Icy Basin"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Europa: Glacial Channel",
+            "en": "Europa: Glacial Channel"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Europa: Balgatan Pass",
+            "en": "Europa: Balgatan Pass"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "Europa: Frigid Highlands",
+            "en": "Europa: Frigid Highlands"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "Europa: Tyre Valley",
+            "en": "Europa: Tyre Valley"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "Europa: Round Robin",
+            "en": "Europa: Round Robin"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "Mimas: Central Mesa",
+            "en": "Mimas: Central Mesa"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "Mimas: Harriet Crater",
+            "en": "Mimas: Harriet Crater"
+          }
+        },
+        {
+          "value": "o20",
+          "label": {
+            "de": "Mimas: Crater Field",
+            "en": "Mimas: Crater Field"
+          }
+        },
+        {
+          "value": "o21",
+          "label": {
+            "de": "Mimas: Dust Bowl",
+            "en": "Mimas: Dust Bowl"
+          }
+        },
+        {
+          "value": "o22",
+          "label": {
+            "de": "Mimas: Round Robin",
+            "en": "Mimas: Round Robin"
+          }
+        },
+        {
+          "value": "o23",
+          "label": {
+            "de": "Vulcan: Vesta Valley",
+            "en": "Vulcan: Vesta Valley"
+          }
+        },
+        {
+          "value": "o24",
+          "label": {
+            "de": "Vulcan: Etna's Fury",
+            "en": "Vulcan: Etna's Fury"
+          }
+        },
+        {
+          "value": "o25",
+          "label": {
+            "de": "Vulcan: Ixion's Demise",
+            "en": "Vulcan: Ixion's Demise"
+          }
+        },
+        {
+          "value": "o26",
+          "label": {
+            "de": "Vulcan: Titus Reach",
+            "en": "Vulcan: Titus Reach"
+          }
+        },
+        {
+          "value": "o27",
+          "label": {
+            "de": "Vulcan: Round Robin",
+            "en": "Vulcan: Round Robin"
+          }
+        },
+        {
+          "value": "o28",
+          "label": {
+            "de": "Venus: Gaia Valley",
+            "en": "Venus: Gaia Valley"
+          }
+        },
+        {
+          "value": "o29",
+          "label": {
+            "de": "Venus: Daisy Valley",
+            "en": "Venus: Daisy Valley"
+          }
+        },
+        {
+          "value": "o30",
+          "label": {
+            "de": "Venus: Faith Valley",
+            "en": "Venus: Faith Valley"
+          }
+        },
+        {
+          "value": "o31",
+          "label": {
+            "de": "Venus: Dusk Valley",
+            "en": "Venus: Dusk Valley"
+          }
+        },
+        {
+          "value": "o32",
+          "label": {
+            "de": "Venus: Round Robin",
+            "en": "Venus: Round Robin"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "LOADINGMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Load Mode",
+        "en": "Load Mode"
+      },
+      "hint": {
+        "de": "Sets the mode for loading world saves based on the Save Name. 'Load latest save (new terrain)' should be used if running a new terrain server. 'Load manual save (legacy)' or 'Load latest save (legacy)' are for legacy servers only. In any case, if there is no save with the name specified, a new world is created",
+        "en": "Sets the mode for loading world saves based on the Save Name. 'Load latest save (new terrain)' should be used if running a new terrain server. 'Load manual save (legacy)' or 'Load latest save (legacy)' are for legacy servers only. In any case, if there is no save with the name specified, a new world is created"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Load latest save (new terrain) (default)",
+            "en": "Load latest save (new terrain) (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Load manual save (legacy)",
+            "en": "Load manual save (legacy)"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Load latest save (legacy)",
+            "en": "Load latest save (legacy)"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "SERVERVISIBLE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Make Server Public",
+        "en": "Make Server Public"
+      },
+      "hint": {
+        "de": "If enabled, the server will be visible in the in-game server list",
+        "en": "If enabled, the server will be visible in the in-game server list"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password to join the server",
+        "en": "Sets the password to join the server"
+      },
+      "type": "password"
+    },
+    {
+      "key": "SERVERAUTHSECRET",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Auth Secret",
+        "en": "Server Auth Secret"
+      },
+      "hint": {
+        "de": "Sets the authorisation secret to allow server commands to be run from a client. Requires the same \"ServerAuthSecret\" to be set on the client",
+        "en": "Sets the authorisation secret to allow server commands to be run from a client. Requires the same \"ServerAuthSecret\" to be set on the client"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "type": "number",
+      "default": 10
+    },
+    {
+      "key": "AUTOSAVE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Autosave",
+        "en": "Enable Autosave"
+      },
+      "hint": {
+        "de": "If enabled, the world will be autosaved at the interval set under \"Autosave Interval\"",
+        "en": "If enabled, the world will be autosaved at the interval set under \"Autosave Interval\""
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SAVEINTERVAL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Autosave Interval",
+        "en": "Autosave Interval"
+      },
+      "hint": {
+        "de": "Sets how frequently the server will save the world if autosave is enabled",
+        "en": "Sets how frequently the server will save the world if autosave is enabled"
+      },
+      "type": "number",
+      "default": 300
+    },
+    {
+      "key": "MAXAUTOSAVES",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max Autosaves",
+        "en": "Max Autosaves"
+      },
+      "hint": {
+        "de": "The maximum number of autosave slots to keep before overwriting the oldest file",
+        "en": "The maximum number of autosave slots to keep before overwriting the oldest file"
+      },
+      "type": "number",
+      "default": 5,
+      "min": 1
+    },
+    {
+      "key": "AUTOPAUSESERVER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Autopause",
+        "en": "Enable Autopause"
+      },
+      "hint": {
+        "de": "If enabled, the server will be paused when no player is connected",
+        "en": "If enabled, the server will be paused when no player is connected"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "UPNPENABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable UPnP",
+        "en": "Enable UPnP"
+      },
+      "hint": {
+        "de": "If enabled, the server will attempt to configure automatic port forwarding on a compatible router",
+        "en": "If enabled, the server will attempt to configure automatic port forwarding on a compatible router"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "USESTEAMP2P",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Allow SteamP2P Connections",
+        "en": "Allow SteamP2P Connections"
+      },
+      "hint": {
+        "de": "If enabled, the server will allow SteamP2P connections. Recommended to keep disabled",
+        "en": "If enabled, the server will allow SteamP2P connections. Recommended to keep disabled"
+      },
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 20
+  },
+  "ready": "^(?:> )*?[\\d:]+ RakNet successfully hosted with Address:.*$",
+  "players": {
+    "join": "^(?:> )*?[\\d:]+ Client (?<name>.+?) \\((?<id>.+?)\\) is ready(?:!)?$",
+    "leave": "^(?:> )*?[\\d:]+ Client disconnected: .* \\| (?<name>.+?)\\s+connectTime: \\d+.\\d+s, ClientId: (?<id>.+?)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 544550
+  }
+}

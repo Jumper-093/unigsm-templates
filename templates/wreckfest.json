@@ -1,0 +1,1076 @@
+{
+  "id": "wreckfest",
+  "name": "Wreckfest",
+  "folder": "Wreckfest",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 361580
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Wreckfest_x64.exe"
+    },
+    "args": [
+      {
+        "line": "-s server_config=server_config.cfg --save-dir={{DIR}}/saved -server_set game_port={{PORT.gameport}} steam_port={{PORT.steamport}} query_port={{PORT.queryport}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "228380"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 33540
+    },
+    {
+      "key": "steamport",
+      "label": {
+        "de": "Steam Port",
+        "en": "Steam Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27016
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Leer = UniGSM erzeugt ein zufälliges Passwort. Sets the password required to connect to the server (31 character limit). You should change this after first installing the server",
+        "en": "Empty = UniGSM generates a random password. Sets the password required to connect to the server (31 character limit). You should change this after first installing the server"
+      },
+      "type": "password"
+    },
+    {
+      "key": "WELCOME_MESSAGE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Welcome Message",
+        "en": "Welcome Message"
+      },
+      "hint": {
+        "de": "Sets the player welcome message or MOTD (254 character limit)",
+        "en": "Sets the player welcome message or MOTD (254 character limit)"
+      },
+      "type": "text",
+      "default": "Welcome to Wreckfest. Hosted using AMP by CubeCoders"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may connect to the server at one time",
+        "en": "Sets the maximum number of players that may connect to the server at one time"
+      },
+      "type": "number",
+      "default": 24,
+      "min": 1
+    },
+    {
+      "key": "EXCLUDE_FROM_QUICKPLAY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Exclude Quick Match Users",
+        "en": "Exclude Quick Match Users"
+      },
+      "hint": {
+        "de": "When enabled, users entering Quick Match cannot join the server",
+        "en": "When enabled, users entering Quick Match cannot join the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CLEAR_USERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Clear User Privileges On Launch",
+        "en": "Clear User Privileges On Launch"
+      },
+      "hint": {
+        "de": "When enabled, clears previous user privileges when launching the server",
+        "en": "When enabled, clears previous user privileges when launching the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "OWNER_DISABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "No Owner Privileges For First User",
+        "en": "No Owner Privileges For First User"
+      },
+      "hint": {
+        "de": "When set, owner privileges are not given to the first user who joins",
+        "en": "When set, owner privileges are not given to the first user who joins"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ADMIN_CONTROL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Controls Countdown",
+        "en": "Admin Controls Countdown"
+      },
+      "hint": {
+        "de": "When enabled, admin starts the countdown by setting themselves ready. Otherwise the countdown is automatic",
+        "en": "When enabled, admin starts the countdown by setting themselves ready. Otherwise the countdown is automatic"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "LOBBY_COUNTDOWN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Countdown Duration",
+        "en": "Countdown Duration"
+      },
+      "hint": {
+        "de": "Sets the duration of the countdown",
+        "en": "Sets the duration of the countdown"
+      },
+      "type": "number",
+      "default": 30,
+      "min": 30,
+      "max": 127
+    },
+    {
+      "key": "READY_PLAYERS_REQUIRED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Required Players for Automatic Countdown",
+        "en": "Required Players for Automatic Countdown"
+      },
+      "hint": {
+        "de": "Sets the percentage of players required to be ready to initiate automatic countdown, if enabled",
+        "en": "Sets the percentage of players required to be ready to initiate automatic countdown, if enabled"
+      },
+      "type": "number",
+      "default": 50,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "key": "ADMIN_STEAM_IDS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admins",
+        "en": "Admins"
+      },
+      "hint": {
+        "de": "Comma separated list of Steam64 IDs of players automatically granted admin privileges",
+        "en": "Comma separated list of Steam64 IDs of players automatically granted admin privileges"
+      },
+      "type": "text"
+    },
+    {
+      "key": "OP_STEAM_IDS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Moderators",
+        "en": "Moderators"
+      },
+      "hint": {
+        "de": "Comma separated list of Steam64 IDs of players automatically granted moderator privileges",
+        "en": "Comma separated list of Steam64 IDs of players automatically granted moderator privileges"
+      },
+      "type": "text"
+    },
+    {
+      "key": "SESSION_MODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Session Mode",
+        "en": "Session Mode"
+      },
+      "hint": {
+        "de": "Sets the session mode for server side point counting across multiple events",
+        "en": "Sets the session mode for server side point counting across multiple events"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "normal",
+          "label": {
+            "de": "Normal (single event, no cup mode) (default)",
+            "en": "Normal (single event, no cup mode) (default)"
+          }
+        },
+        {
+          "value": "qualify-sprint",
+          "label": {
+            "de": "Qualifying sprint (finishing positions determine - needs \"Qualifying session\" grid order)",
+            "en": "Qualifying sprint (finishing positions determine - needs \"Qualifying session\" grid order)"
+          }
+        },
+        {
+          "value": "qualify-lap",
+          "label": {
+            "de": "Qualifying lap (lap times determine - needs \"Qualifying session\" grid order)",
+            "en": "Qualifying lap (lap times determine - needs \"Qualifying session\" grid order)"
+          }
+        },
+        {
+          "value": "30p-aggr",
+          "label": {
+            "de": "Winner 30 (then 27, 25, 23, 20, followed by 1 point less per position)",
+            "en": "Winner 30 (then 27, 25, 23, 20, followed by 1 point less per position)"
+          }
+        },
+        {
+          "value": "25p-aggr",
+          "label": {
+            "de": "Winner 25 (then 18, 15, 12, 10, 8, 6, 4, 2, 1, followed by no points)",
+            "en": "Winner 25 (then 18, 15, 12, 10, 8, 6, 4, 2, 1, followed by no points)"
+          }
+        },
+        {
+          "value": "25p-mod",
+          "label": {
+            "de": "Winner 25 (then 20, 16, 11, followed by 1 point less per position up to position 15)",
+            "en": "Winner 25 (then 20, 16, 11, followed by 1 point less per position up to position 15)"
+          }
+        },
+        {
+          "value": "24p-lin",
+          "label": {
+            "de": "Winner 24 (then 1 point less per position)",
+            "en": "Winner 24 (then 1 point less per position)"
+          }
+        },
+        {
+          "value": "16p-lin",
+          "label": {
+            "de": "Winner 16 (then 1 point less per position for next 15 positions)",
+            "en": "Winner 16 (then 1 point less per position for next 15 positions)"
+          }
+        },
+        {
+          "value": "10p-double",
+          "label": {
+            "de": "Winner 20 (then 2 points less per position for next 10 positions)",
+            "en": "Winner 20 (then 2 points less per position for next 10 positions)"
+          }
+        },
+        {
+          "value": "10p-lin",
+          "label": {
+            "de": "Winner 10 (then 1 point less per position for next 9 positions)",
+            "en": "Winner 10 (then 1 point less per position for next 9 positions)"
+          }
+        },
+        {
+          "value": "35p-folk",
+          "label": {
+            "de": "Winner 35 (then 30, 25, 20, 18, 16, followed by one 1 point less per position up to position 21)",
+            "en": "Winner 35 (then 30, 25, 20, 18, 16, followed by one 1 point less per position up to position 21)"
+          }
+        },
+        {
+          "value": "f1-1991",
+          "label": {
+            "de": "Winner 10 (then 6, 4, 3, 2, 1, followed by no points)",
+            "en": "Winner 10 (then 6, 4, 3, 2, 1, followed by no points)"
+          }
+        },
+        {
+          "value": "f1-2003",
+          "label": {
+            "de": "Winner 10 (then 8, 6, 5, 4, 3, 2, 1, followed by no points)",
+            "en": "Winner 10 (then 8, 6, 5, 4, 3, 2, 1, followed by no points)"
+          }
+        },
+        {
+          "value": "f1-2010",
+          "label": {
+            "de": "Winner 25 (then 18, 15, 12, 10, 8, 6, 4, 2, 1, followed by no points)",
+            "en": "Winner 25 (then 18, 15, 12, 10, 8, 6, 4, 2, 1, followed by no points)"
+          }
+        },
+        {
+          "value": "player_count_1",
+          "label": {
+            "de": "Winner [player count] (then 1 less point per position)",
+            "en": "Winner [player count] (then 1 less point per position)"
+          }
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "key": "GRID_ORDER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Grid Order",
+        "en": "Grid Order"
+      },
+      "hint": {
+        "de": "Sets the method for sorting the grid order",
+        "en": "Sets the method for sorting the grid order"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "random",
+          "label": {
+            "de": "Random",
+            "en": "Random"
+          }
+        },
+        {
+          "value": "perf_normal",
+          "label": {
+            "de": "Performance points (fastest at front) (default)",
+            "en": "Performance points (fastest at front) (default)"
+          }
+        },
+        {
+          "value": "perf_reverse",
+          "label": {
+            "de": "Performance points (fastest at back)",
+            "en": "Performance points (fastest at back)"
+          }
+        },
+        {
+          "value": "qualifying",
+          "label": {
+            "de": "Qualifying session",
+            "en": "Qualifying session"
+          }
+        },
+        {
+          "value": "cup_normal",
+          "label": {
+            "de": "Cup points (highest at front)",
+            "en": "Cup points (highest at front)"
+          }
+        },
+        {
+          "value": "cup_reverse",
+          "label": {
+            "de": "Cup points (highest at back)",
+            "en": "Cup points (highest at back)"
+          }
+        }
+      ],
+      "default": "perf_normal"
+    },
+    {
+      "key": "ENABLE_TRACK_VOTE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Player Voting",
+        "en": "Enable Player Voting"
+      },
+      "hint": {
+        "de": "When enabled, players will vote for the next event after previous event has ended (event rotation needs to be configured and enabled). Can be triggered by command \"startvote\" when players in unlocked lobby",
+        "en": "When enabled, players will vote for the next event after previous event has ended (event rotation needs to be configured and enabled). Can be triggered by command \"startvote\" when players in unlocked lobby"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "DISABLE_IDLE_KICK",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Don't Kick Idling Players",
+        "en": "Don't Kick Idling Players"
+      },
+      "hint": {
+        "de": "When enabled, idling players will not be kicked while an event is in progress",
+        "en": "When enabled, idling players will not be kicked while an event is in progress"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "TRACK",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Track",
+        "en": "Track"
+      },
+      "hint": {
+        "de": "Sets the track. List available track names with the command \"tracks\"",
+        "en": "Sets the track. List available track names with the command \"tracks\""
+      },
+      "type": "text",
+      "default": "speedway2_demolition_arena"
+    },
+    {
+      "key": "GAMEMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Mode",
+        "en": "Game Mode"
+      },
+      "hint": {
+        "de": "Sets the game mode",
+        "en": "Sets the game mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Racing",
+            "en": "Racing"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Derby",
+            "en": "Derby"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Derby deathmatch (default)",
+            "en": "Derby deathmatch (default)"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Team derby",
+            "en": "Team derby"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Team race",
+            "en": "Team race"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Elimination race",
+            "en": "Elimination race"
+          }
+        }
+      ],
+      "default": "o2"
+    },
+    {
+      "key": "BOTS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Bot Quantity",
+        "en": "Bot Quantity"
+      },
+      "hint": {
+        "de": "Pre-populates the server with the set number of AI bots",
+        "en": "Pre-populates the server with the set number of AI bots"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 24
+    },
+    {
+      "key": "AI_DIFFICULTY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "AI Difficulty",
+        "en": "AI Difficulty"
+      },
+      "hint": {
+        "de": "Sets the  difficulty setting of AI bots",
+        "en": "Sets the  difficulty setting of AI bots"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "novice",
+          "label": {
+            "de": "Novice",
+            "en": "Novice"
+          }
+        },
+        {
+          "value": "amateur",
+          "label": {
+            "de": "Amateur (default)",
+            "en": "Amateur (default)"
+          }
+        },
+        {
+          "value": "expert",
+          "label": {
+            "de": "Expert",
+            "en": "Expert"
+          }
+        }
+      ],
+      "default": "amateur"
+    },
+    {
+      "key": "NUM_TEAMS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Team Number",
+        "en": "Team Number"
+      },
+      "hint": {
+        "de": "Sets the number of teams in team racing and team deathmatch game modes",
+        "en": "Sets the number of teams in team racing and team deathmatch game modes"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "2",
+          "label": {
+            "de": "2 (default)",
+            "en": "2 (default)"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "3",
+            "en": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "4",
+            "en": "4"
+          }
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "key": "LAPS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Lap Number",
+        "en": "Lap Number"
+      },
+      "hint": {
+        "de": "Sets the number of laps in race game modes",
+        "en": "Sets the number of laps in race game modes"
+      },
+      "type": "number",
+      "default": 3,
+      "min": 1,
+      "max": 60
+    },
+    {
+      "key": "TIME_LIMIT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Deathmatch Time Limit",
+        "en": "Deathmatch Time Limit"
+      },
+      "hint": {
+        "de": "Sets the deathmatch game mode time limit",
+        "en": "Sets the deathmatch game mode time limit"
+      },
+      "type": "number",
+      "default": 5,
+      "min": 0
+    },
+    {
+      "key": "ELIMINATION_INTERVAL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Elimination Interval Time",
+        "en": "Elimination Interval Time"
+      },
+      "hint": {
+        "de": "Sets the elimination interval time for elimination races",
+        "en": "Sets the elimination interval time for elimination races"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Each lap (default)",
+            "en": "Each lap (default)"
+          }
+        },
+        {
+          "value": "20",
+          "label": {
+            "de": "20",
+            "en": "20"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "de": "30",
+            "en": "30"
+          }
+        },
+        {
+          "value": "45",
+          "label": {
+            "de": "45",
+            "en": "45"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "de": "60",
+            "en": "60"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "de": "90",
+            "en": "90"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "de": "120",
+            "en": "120"
+          }
+        }
+      ],
+      "default": "0"
+    },
+    {
+      "key": "VEHICLE_DAMAGE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Vehicle Damage Level",
+        "en": "Vehicle Damage Level"
+      },
+      "hint": {
+        "de": "Sets the vehicle damage level",
+        "en": "Sets the vehicle damage level"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "normal",
+          "label": {
+            "de": "Normal (default)",
+            "en": "Normal (default)"
+          }
+        },
+        {
+          "value": "intense",
+          "label": {
+            "de": "Intense",
+            "en": "Intense"
+          }
+        },
+        {
+          "value": "realistic",
+          "label": {
+            "de": "Realistic",
+            "en": "Realistic"
+          }
+        },
+        {
+          "value": "extreme",
+          "label": {
+            "de": "Extreme",
+            "en": "Extreme"
+          }
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "key": "CAR_CLASS_RESTRICTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Maximum Vehicle Class",
+        "en": "Maximum Vehicle Class"
+      },
+      "hint": {
+        "de": "Allows only vehicles up to the class set",
+        "en": "Allows only vehicles up to the class set"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "No restriction (default)",
+            "en": "No restriction (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Class A",
+            "en": "Class A"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Class B",
+            "en": "Class B"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Class C",
+            "en": "Class C"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "CAR_RESTRICTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Specific Car Allowed",
+        "en": "Specific Car Allowed"
+      },
+      "hint": {
+        "de": "If enabled, allows only the specific car listed. Empty = no restriction. List available cars with the command \"cars\"",
+        "en": "If enabled, allows only the specific car listed. Empty = no restriction. List available cars with the command \"cars\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "SPECIAL_VEHICLES_DISABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disallow Special Vehicles",
+        "en": "Disallow Special Vehicles"
+      },
+      "hint": {
+        "de": "If set, disallows use of special vehicles",
+        "en": "If set, disallows use of special vehicles"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CAR_RESET_DISABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disallow Car Reset",
+        "en": "Disallow Car Reset"
+      },
+      "hint": {
+        "de": "If set, disallows car reset",
+        "en": "If set, disallows car reset"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CAR_RESET_DELAY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Car Reset Delay",
+        "en": "Car Reset Delay"
+      },
+      "hint": {
+        "de": "Sets the car reset delay",
+        "en": "Sets the car reset delay"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 20
+    },
+    {
+      "key": "WRONG_WAY_LIMITER_DISABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Speed Limiter",
+        "en": "Disable Speed Limiter"
+      },
+      "hint": {
+        "de": "If set, disables the speed limiter for players that drive the wrong way",
+        "en": "If set, disables the speed limiter for players that drive the wrong way"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "WEATHER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Weather",
+        "en": "Weather"
+      },
+      "hint": {
+        "de": "Sets the event weather. Empty = random weather. List available weather names with the command \"weathers\"",
+        "en": "Sets the event weather. Empty = random weather. List available weather names with the command \"weathers\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "FREQUENCY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Update Frequency",
+        "en": "Server Update Frequency"
+      },
+      "hint": {
+        "de": "Sets the frequency for the server updating clients. Low = reduced bandwidth used, but clients use more CPU for prediction. High = higher bandwidth, lower client CPU",
+        "en": "Sets the frequency for the server updating clients. Low = reduced bandwidth used, but clients use more CPU for prediction. High = higher bandwidth, lower client CPU"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "low",
+          "label": {
+            "de": "Low",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "de": "High",
+            "en": "High"
+          }
+        }
+      ],
+      "default": "high"
+    },
+    {
+      "key": "MODS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enabled Mods",
+        "en": "Enabled Mods"
+      },
+      "hint": {
+        "de": "Comma separated list of mod directories to enable on the server. Specify simply the mod ID for any mods downloaded under the Updates menu. All mod directories need to be in the server's \"mods\" folder",
+        "en": "Comma separated list of mod directories to enable on the server. Specify simply the mod ID for any mods downloaded under the Updates menu. All mod directories need to be in the server's \"mods\" folder"
+      },
+      "type": "text"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "server_config.cfg",
+      "format": "properties",
+      "values": {
+        "game_port": "{{PORT.gameport}}",
+        "steam_port": "{{PORT.steamport}}",
+        "query_port": "{{PORT.queryport}}",
+        "server_name": "{{NAME}}",
+        "password": "{{#if SET.PASSWORD}}{{SET.PASSWORD}}{{/if}}{{#if !SET.PASSWORD}}{{CONSOLE}}{{/if}}",
+        "welcome_message": "{{SET.WELCOME_MESSAGE}}",
+        "max_players": "{{SET.MAXPLAYERS}}",
+        "exclude_from_quickplay": "{{#if SET.EXCLUDE_FROM_QUICKPLAY}}1{{/if}}{{#if !SET.EXCLUDE_FROM_QUICKPLAY}}0{{/if}}",
+        "clear_users": "{{#if SET.CLEAR_USERS}}1{{/if}}{{#if !SET.CLEAR_USERS}}0{{/if}}",
+        "owner_disabled": "{{#if SET.OWNER_DISABLED}}1{{/if}}{{#if !SET.OWNER_DISABLED}}0{{/if}}",
+        "admin_control": "{{#if SET.ADMIN_CONTROL}}1{{/if}}{{#if !SET.ADMIN_CONTROL}}0{{/if}}",
+        "lobby_countdown": "{{SET.LOBBY_COUNTDOWN}}",
+        "ready_players_required": "{{SET.READY_PLAYERS_REQUIRED}}",
+        "admin_steam_ids": "{{SET.ADMIN_STEAM_IDS}}",
+        "op_steam_ids": "{{SET.OP_STEAM_IDS}}",
+        "session_mode": "{{SET.SESSION_MODE}}",
+        "grid_order": "{{SET.GRID_ORDER}}",
+        "enable_track_vote": "{{#if SET.ENABLE_TRACK_VOTE}}1{{/if}}{{#if !SET.ENABLE_TRACK_VOTE}}0{{/if}}",
+        "disable_idle_kick": "{{#if SET.DISABLE_IDLE_KICK}}1{{/if}}{{#if !SET.DISABLE_IDLE_KICK}}0{{/if}}",
+        "track": "{{SET.TRACK}}",
+        "gamemode": "{{#if SET.GAMEMODE=o0}}racing{{/if}}{{#if SET.GAMEMODE=o1}}derby{{/if}}{{#if SET.GAMEMODE=o2}}derby deathmatch{{/if}}{{#if SET.GAMEMODE=o3}}team derby{{/if}}{{#if SET.GAMEMODE=o4}}team race{{/if}}{{#if SET.GAMEMODE=o5}}elimination race{{/if}}",
+        "bots": "{{SET.BOTS}}",
+        "ai_difficulty": "{{SET.AI_DIFFICULTY}}",
+        "num_teams": "{{SET.NUM_TEAMS}}",
+        "laps": "{{SET.LAPS}}",
+        "time_limit": "{{SET.TIME_LIMIT}}",
+        "elimination_interval": "{{SET.ELIMINATION_INTERVAL}}",
+        "vehicle_damage": "{{SET.VEHICLE_DAMAGE}}",
+        "car_class_restriction": "{{#if SET.CAR_CLASS_RESTRICTION=o0}}{{/if}}{{#if SET.CAR_CLASS_RESTRICTION=o1}}a{{/if}}{{#if SET.CAR_CLASS_RESTRICTION=o2}}b{{/if}}{{#if SET.CAR_CLASS_RESTRICTION=o3}}c{{/if}}",
+        "car_restriction": "{{SET.CAR_RESTRICTION}}",
+        "special_vehicles_disabled": "{{#if SET.SPECIAL_VEHICLES_DISABLED}}1{{/if}}{{#if !SET.SPECIAL_VEHICLES_DISABLED}}0{{/if}}",
+        "car_reset_disabled": "{{#if SET.CAR_RESET_DISABLED}}1{{/if}}{{#if !SET.CAR_RESET_DISABLED}}0{{/if}}",
+        "car_reset_delay": "{{SET.CAR_RESET_DELAY}}",
+        "wrong_way_limiter_disabled": "{{#if SET.WRONG_WAY_LIMITER_DISABLED}}1{{/if}}{{#if !SET.WRONG_WAY_LIMITER_DISABLED}}0{{/if}}",
+        "weather": "{{SET.WEATHER}}",
+        "frequency": "{{SET.FREQUENCY}}",
+        "mods": "{{SET.MODS}}"
+      },
+      "create": ""
+    }
+  ],
+  "console": {
+    "logFile": "log.txt",
+    "ignoreStdout": true
+  },
+  "ready": "^[\\d:]+ Server connected\\.$",
+  "players": {
+    "join": "^[\\d:]+ Player (?<name>.+?) \\((?<id>.+?)\\) connected\\.$",
+    "leave": "^[\\d:]+ Player (?<name>.+?) \\((?<id>.+?)\\) disconnected\\.$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 228380
+  }
+}

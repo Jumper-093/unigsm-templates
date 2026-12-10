@@ -1,0 +1,3768 @@
+{
+  "id": "night-of-the-dead",
+  "name": "Night of the Dead",
+  "folder": "Night of the Dead",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1420710,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "LF/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "LF/Binaries/Win64/LFServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "?listen -Port={{PORT.gameport}} -QueryPort={{PORT.queryport}} -MultiHome=0.0.0.0 {{#if SET.DISABLEANTICHEAT}}-DisableAntiCheat {{/if}} -stdout -FullStdOutLogOutput -CRASHREPORTS"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1377380"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "DISABLEANTICHEAT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Anti-Cheat",
+        "en": "Disable Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, anti-cheat will be disabled on the server",
+        "en": "If set, anti-cheat will be disabled on the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "DEFAULTMESSAGEOFTHEDAY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Message Of The Day",
+        "en": "Message Of The Day"
+      },
+      "hint": {
+        "de": "Sets the message of the day (MOTD) displayed when players join",
+        "en": "Sets the message of the day (MOTD) displayed when players join"
+      },
+      "type": "text",
+      "default": "Welcome to NOTD!"
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password to join the server. Default is no password",
+        "en": "Sets the password to join the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "INGAMEADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Password",
+        "en": "Admin Password"
+      },
+      "hint": {
+        "de": "Sets the password for in-game admin commands. Default is no password",
+        "en": "Sets the password for in-game admin commands. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server",
+        "en": "Sets the maximum number of players allowed on the server"
+      },
+      "type": "number",
+      "default": 16,
+      "min": 1
+    },
+    {
+      "key": "SAVENAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Save Name",
+        "en": "Save Name"
+      },
+      "hint": {
+        "de": "Sets the name of the world directory to load, or to create if it does not already exist",
+        "en": "Sets the name of the world directory to load, or to create if it does not already exist"
+      },
+      "type": "text",
+      "default": "world"
+    },
+    {
+      "key": "SAVEINTERVALHOUR",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Save Interval",
+        "en": "Save Interval"
+      },
+      "hint": {
+        "de": "Sets the save interval for the server. 1 in-game hour = 5 minutes in real time",
+        "en": "Sets the save interval for the server. 1 in-game hour = 5 minutes in real time"
+      },
+      "type": "number",
+      "default": 1
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "LF/Saved/Config/ServerSettings.ini",
+      "format": "ini",
+      "values": {
+        "ServerSettings/ServerName": "{{NAME}}",
+        "SystemSettings/DefaultMessageOfTheDay": "{{SET.DEFAULTMESSAGEOFTHEDAY}}",
+        "ServerSettings/Password": "{{SET.PASSWORD}}",
+        "SystemSettings/IngameAdminPassword": "{{SET.INGAMEADMINPASSWORD}}",
+        "ServerSettings/MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "SystemSettings/SaveName": "{{SET.SAVENAME}}",
+        "SystemSettings/SaveIntervalHour": "{{SET.SAVEINTERVALHOUR}}"
+      },
+      "docs": {
+        "GameSettings/Difficulty": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Game Difficulty",
+            "en": "Game Difficulty"
+          },
+          "desc": {
+            "de": "Sets the game difficulty level. If Custom is selected, server parameters can be set under Custom Difficulty Settings",
+            "en": "Sets the game difficulty level. If Custom is selected, server parameters can be set under Custom Difficulty Settings"
+          },
+          "options": [
+            {
+              "value": "Peaceful",
+              "label": {
+                "de": "Peaceful",
+                "en": "Peaceful"
+              }
+            },
+            {
+              "value": "Easy",
+              "label": {
+                "de": "Easy",
+                "en": "Easy"
+              }
+            },
+            {
+              "value": "Normal",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "Hard",
+              "label": {
+                "de": "Hard",
+                "en": "Hard"
+              }
+            },
+            {
+              "value": "Survival",
+              "label": {
+                "de": "Survival",
+                "en": "Survival"
+              }
+            },
+            {
+              "value": "Challenge",
+              "label": {
+                "de": "Challenge",
+                "en": "Challenge"
+              }
+            },
+            {
+              "value": "Legend",
+              "label": {
+                "de": "Legend",
+                "en": "Legend"
+              }
+            },
+            {
+              "value": "Custom",
+              "label": {
+                "de": "Custom",
+                "en": "Custom"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/NoWave": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Disable Wave",
+            "en": "Disable Wave"
+          },
+          "desc": {
+            "de": "If set, there will be no wave",
+            "en": "If set, there will be no wave"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/NoSpawnBuildingBlocker": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Activate Building Forbidden Area",
+            "en": "Activate Building Forbidden Area"
+          },
+          "desc": {
+            "de": "If set, the building forbidden area will be activated",
+            "en": "If set, the building forbidden area will be activated"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/NoZombieRespawn": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Disable Zombie Respawn",
+            "en": "Disable Zombie Respawn"
+          },
+          "desc": {
+            "de": "If set, zombies will not respawn",
+            "en": "If set, zombies will not respawn"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/NaturalObjectRespawn": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Natural Objects Respawn",
+            "en": "Enable Natural Objects Respawn"
+          },
+          "desc": {
+            "de": "If enabled, natural objects will respawn",
+            "en": "If enabled, natural objects will respawn"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/SyntheticObjectRespawn": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Synthetic Objects Respawn",
+            "en": "Enable Synthetic Objects Respawn"
+          },
+          "desc": {
+            "de": "If enabled, synthetic objects will respawn",
+            "en": "If enabled, synthetic objects will respawn"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/NoGeneratorTrouble": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Disable Generator Breakdown",
+            "en": "Disable Generator Breakdown"
+          },
+          "desc": {
+            "de": "If set, generators will not break down",
+            "en": "If set, generators will not break down"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/NoDeathResearchDrop": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Disable Research Loss On Death",
+            "en": "Disable Research Loss On Death"
+          },
+          "desc": {
+            "de": "If set, research will not be lost on death",
+            "en": "If set, research will not be lost on death"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/DropItemsOnExit": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Item Drop On Exit",
+            "en": "Enable Item Drop On Exit"
+          },
+          "desc": {
+            "de": "If enabled, items will be dropped on exit",
+            "en": "If enabled, items will be dropped on exit"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/NoTeamKill": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Disable Team Kill",
+            "en": "Disable Team Kill"
+          },
+          "desc": {
+            "de": "If set, team kill will be disabled",
+            "en": "If set, team kill will be disabled"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/UsePlayerBuildingCorrode": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Building Decay",
+            "en": "Enable Building Decay"
+          },
+          "desc": {
+            "de": "If set, building decay will occur after 5 days of inactivity",
+            "en": "If set, building decay will occur after 5 days of inactivity"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/MaxWaveSpawnCount": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Wave Zombie Amount Limit",
+            "en": "Wave Zombie Amount Limit"
+          },
+          "desc": {
+            "de": "Sets the wave zombie amount limit",
+            "en": "Sets the wave zombie amount limit"
+          },
+          "options": [
+            {
+              "value": "50",
+              "label": {
+                "de": "50",
+                "en": "50"
+              }
+            },
+            {
+              "value": "100",
+              "label": {
+                "de": "100",
+                "en": "100"
+              }
+            },
+            {
+              "value": "200",
+              "label": {
+                "de": "200 (default)",
+                "en": "200 (default)"
+              }
+            },
+            {
+              "value": "400",
+              "label": {
+                "de": "400",
+                "en": "400"
+              }
+            },
+            {
+              "value": "800",
+              "label": {
+                "de": "800",
+                "en": "800"
+              }
+            },
+            {
+              "value": "2000",
+              "label": {
+                "de": "2000",
+                "en": "2000"
+              }
+            }
+          ]
+        },
+        "GameSettings/Basic/NormalZombieHealth": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Light Zombie HP",
+            "en": "Light Zombie HP"
+          },
+          "desc": {
+            "de": "Sets the light zombie HP",
+            "en": "Sets the light zombie HP"
+          }
+        },
+        "GameSettings/Basic/SpecialZombieHealth": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Heavy Zombie HP",
+            "en": "Heavy Zombie HP"
+          },
+          "desc": {
+            "de": "Sets the heavy zombie HP",
+            "en": "Sets the heavy zombie HP"
+          }
+        },
+        "GameSettings/Basic/GiantZombieHealth": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Giant Zombie HP",
+            "en": "Giant Zombie HP"
+          },
+          "desc": {
+            "de": "Sets the giant zombie HP",
+            "en": "Sets the giant zombie HP"
+          }
+        },
+        "GameSettings/Basic/BossZombieHealth": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Unique Zombie HP",
+            "en": "Unique Zombie HP"
+          },
+          "desc": {
+            "de": "Sets the unique zombie HP",
+            "en": "Sets the unique zombie HP"
+          }
+        },
+        "GameSettings/Basic/ZombieDamage": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Zombie Damage",
+            "en": "Zombie Damage"
+          },
+          "desc": {
+            "de": "Sets the zombie damage",
+            "en": "Sets the zombie damage"
+          }
+        },
+        "GameSettings/Basic/ZombieMovementSpeed": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Zombie Movement Speed",
+            "en": "Zombie Movement Speed"
+          },
+          "desc": {
+            "de": "Sets the zombie movement speed",
+            "en": "Sets the zombie movement speed"
+          }
+        },
+        "GameSettings/Basic/WorldZombieSpawn": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "World Zombie Spawn Amount",
+            "en": "World Zombie Spawn Amount"
+          },
+          "desc": {
+            "de": "Sets the world zombie spawn amount",
+            "en": "Sets the world zombie spawn amount"
+          }
+        },
+        "GameSettings/Basic/WaveZombieHealth": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Wave Zombie HP",
+            "en": "Wave Zombie HP"
+          },
+          "desc": {
+            "de": "Sets the wave zombie HP",
+            "en": "Sets the wave zombie HP"
+          }
+        },
+        "GameSettings/Basic/WaveNormalZombieAmount": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Light Zombie Amount",
+            "en": "Light Zombie Amount"
+          },
+          "desc": {
+            "de": "Sets the light zombie wave amount",
+            "en": "Sets the light zombie wave amount"
+          }
+        },
+        "GameSettings/Basic/WaveSpecialZombieAmount": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Heavy Zombie Amount",
+            "en": "Heavy Zombie Amount"
+          },
+          "desc": {
+            "de": "Sets the heavy zombie wave amount",
+            "en": "Sets the heavy zombie wave amount"
+          }
+        },
+        "GameSettings/Basic/WaveGiantZombieAmount": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Giant Zombie Amount",
+            "en": "Giant Zombie Amount"
+          },
+          "desc": {
+            "de": "Sets the giant zombie wave amount",
+            "en": "Sets the giant zombie wave amount"
+          }
+        },
+        "GameSettings/Basic/AnimalHealth": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Animal HP",
+            "en": "Animal HP"
+          },
+          "desc": {
+            "de": "Sets the animal HP",
+            "en": "Sets the animal HP"
+          }
+        },
+        "GameSettings/Basic/AnimalDamage": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Animal Attack Damage",
+            "en": "Animal Attack Damage"
+          },
+          "desc": {
+            "de": "Sets the animal attack damage",
+            "en": "Sets the animal attack damage"
+          }
+        },
+        "GameSettings/Basic/WorldNormalZombieRespawnTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Light Zombie Respawn Time",
+            "en": "Light Zombie Respawn Time"
+          },
+          "desc": {
+            "de": "Sets the light zombie respawn time",
+            "en": "Sets the light zombie respawn time"
+          },
+          "options": [
+            {
+              "value": "30",
+              "label": {
+                "de": "30",
+                "en": "30"
+              }
+            },
+            {
+              "value": "60",
+              "label": {
+                "de": "60",
+                "en": "60"
+              }
+            },
+            {
+              "value": "120",
+              "label": {
+                "de": "120 (default)",
+                "en": "120 (default)"
+              }
+            },
+            {
+              "value": "180",
+              "label": {
+                "de": "180",
+                "en": "180"
+              }
+            },
+            {
+              "value": "240",
+              "label": {
+                "de": "240",
+                "en": "240"
+              }
+            }
+          ]
+        },
+        "GameSettings/Basic/WorldSpecialZombieRespawnTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Heavy Zombie Respawn Time",
+            "en": "Heavy Zombie Respawn Time"
+          },
+          "desc": {
+            "de": "Sets the heavy zombie respawn time",
+            "en": "Sets the heavy zombie respawn time"
+          },
+          "options": [
+            {
+              "value": "120",
+              "label": {
+                "de": "120",
+                "en": "120"
+              }
+            },
+            {
+              "value": "300",
+              "label": {
+                "de": "300",
+                "en": "300"
+              }
+            },
+            {
+              "value": "600",
+              "label": {
+                "de": "600 (default)",
+                "en": "600 (default)"
+              }
+            },
+            {
+              "value": "900",
+              "label": {
+                "de": "900",
+                "en": "900"
+              }
+            },
+            {
+              "value": "1200",
+              "label": {
+                "de": "1200",
+                "en": "1200"
+              }
+            }
+          ]
+        },
+        "GameSettings/Basic/WorldGiantZombieRespawnTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Giant Zombie Respawn Time",
+            "en": "Giant Zombie Respawn Time"
+          },
+          "desc": {
+            "de": "Sets the giant zombie respawn time",
+            "en": "Sets the giant zombie respawn time"
+          },
+          "options": [
+            {
+              "value": "120",
+              "label": {
+                "de": "120",
+                "en": "120"
+              }
+            },
+            {
+              "value": "300",
+              "label": {
+                "de": "300",
+                "en": "300"
+              }
+            },
+            {
+              "value": "600",
+              "label": {
+                "de": "600 (default)",
+                "en": "600 (default)"
+              }
+            },
+            {
+              "value": "900",
+              "label": {
+                "de": "900",
+                "en": "900"
+              }
+            },
+            {
+              "value": "1200",
+              "label": {
+                "de": "1200",
+                "en": "1200"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/NoExperienceLoss": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Disable XP Loss On Death",
+            "en": "Disable XP Loss On Death"
+          },
+          "desc": {
+            "de": "If set, no experience will be lost on death",
+            "en": "If set, no experience will be lost on death"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/NoDeathItemDrop": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Disable Item Drop On Death",
+            "en": "Disable Item Drop On Death"
+          },
+          "desc": {
+            "de": "If set, no items will be dropped on death",
+            "en": "If set, no items will be dropped on death"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/NoDeathEquipmentItemDrop": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Disable Equipment Drop On Death",
+            "en": "Disable Equipment Drop On Death"
+          },
+          "desc": {
+            "de": "If set, no equipment will be dropped on death",
+            "en": "If set, no equipment will be dropped on death"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/ResearchDataConsumption": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Research Data Consumption",
+            "en": "Research Data Consumption"
+          },
+          "desc": {
+            "de": "Sets research data consumption",
+            "en": "Sets research data consumption"
+          }
+        },
+        "GameSettings/Advanced/FishSpeed": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Fish Speed",
+            "en": "Fish Speed"
+          },
+          "desc": {
+            "de": "Sets fish speed",
+            "en": "Sets fish speed"
+          }
+        },
+        "GameSettings/Advanced/FishingGaugeDecrease": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Fish Power",
+            "en": "Fish Power"
+          },
+          "desc": {
+            "de": "Sets fish power",
+            "en": "Sets fish power"
+          }
+        },
+        "GameSettings/Advanced/SuperiorOrHigherEquipmentGainMultiplier": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "High-Grade Equipment Drop Rate",
+            "en": "High-Grade Equipment Drop Rate"
+          },
+          "desc": {
+            "de": "Sets the high-grade equipment drop rate",
+            "en": "Sets the high-grade equipment drop rate"
+          }
+        },
+        "GameSettings/Advanced/BuildingHit": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Building HP",
+            "en": "Building HP"
+          },
+          "desc": {
+            "de": "Sets building HP",
+            "en": "Sets building HP"
+          }
+        },
+        "GameSettings/Advanced/TrapDamage": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Trap Attack Damage",
+            "en": "Trap Attack Damage"
+          },
+          "desc": {
+            "de": "Sets trap attack damage",
+            "en": "Sets trap attack damage"
+          }
+        },
+        "GameSettings/Advanced/ResourcesReturnedAfterBuildingDestroyed": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Materials Return Rate",
+            "en": "Materials Return Rate"
+          },
+          "desc": {
+            "de": "Sets the materials return rate after building destruction",
+            "en": "Sets the materials return rate after building destruction"
+          }
+        },
+        "GameSettings/Advanced/AmountOfExperienceGained": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Experience Gain Amount",
+            "en": "Experience Gain Amount"
+          },
+          "desc": {
+            "de": "Sets the amount of experience gained",
+            "en": "Sets the amount of experience gained"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "2",
+                "en": "2"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "3",
+                "en": "3"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "de": "4",
+                "en": "4"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "de": "5",
+                "en": "5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/ResourceAcquisition": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Resources Acquisition Amount",
+            "en": "Resources Acquisition Amount"
+          },
+          "desc": {
+            "de": "Sets the amount of resources acquired",
+            "en": "Sets the amount of resources acquired"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "2",
+                "en": "2"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "3",
+                "en": "3"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/InitialFoodAmount": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Initial Food Amount",
+            "en": "Initial Food Amount"
+          },
+          "desc": {
+            "de": "Sets the initial food amount",
+            "en": "Sets the initial food amount"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "0",
+                "en": "0"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1",
+                "en": "1"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "2",
+                "en": "2"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "de": "5",
+                "en": "5"
+              }
+            },
+            {
+              "value": "10",
+              "label": {
+                "de": "10 (default)",
+                "en": "10 (default)"
+              }
+            },
+            {
+              "value": "12",
+              "label": {
+                "de": "12",
+                "en": "12"
+              }
+            },
+            {
+              "value": "15",
+              "label": {
+                "de": "15",
+                "en": "15"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/NaturalObjectRespawnTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Natural Objects Respawn Time",
+            "en": "Natural Objects Respawn Time"
+          },
+          "desc": {
+            "de": "Sets the natural objects respawn time",
+            "en": "Sets the natural objects respawn time"
+          },
+          "options": [
+            {
+              "value": "240",
+              "label": {
+                "de": "240",
+                "en": "240"
+              }
+            },
+            {
+              "value": "360",
+              "label": {
+                "de": "360",
+                "en": "360"
+              }
+            },
+            {
+              "value": "480",
+              "label": {
+                "de": "480",
+                "en": "480"
+              }
+            },
+            {
+              "value": "600",
+              "label": {
+                "de": "600",
+                "en": "600"
+              }
+            },
+            {
+              "value": "720",
+              "label": {
+                "de": "720 (default)",
+                "en": "720 (default)"
+              }
+            },
+            {
+              "value": "840",
+              "label": {
+                "de": "840",
+                "en": "840"
+              }
+            },
+            {
+              "value": "960",
+              "label": {
+                "de": "960",
+                "en": "960"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/SyntheticObjectRespawnTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Synthetic Objects Respawn Time",
+            "en": "Synthetic Objects Respawn Time"
+          },
+          "desc": {
+            "de": "Sets the synthetic objects respawn time",
+            "en": "Sets the synthetic objects respawn time"
+          },
+          "options": [
+            {
+              "value": "240",
+              "label": {
+                "de": "240",
+                "en": "240"
+              }
+            },
+            {
+              "value": "360",
+              "label": {
+                "de": "360",
+                "en": "360"
+              }
+            },
+            {
+              "value": "480",
+              "label": {
+                "de": "480",
+                "en": "480"
+              }
+            },
+            {
+              "value": "600",
+              "label": {
+                "de": "600",
+                "en": "600"
+              }
+            },
+            {
+              "value": "720",
+              "label": {
+                "de": "720 (default)",
+                "en": "720 (default)"
+              }
+            },
+            {
+              "value": "840",
+              "label": {
+                "de": "840",
+                "en": "840"
+              }
+            },
+            {
+              "value": "960",
+              "label": {
+                "de": "960",
+                "en": "960"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/FarmResourceOutput": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Farm Resource Production Amount",
+            "en": "Farm Resource Production Amount"
+          },
+          "desc": {
+            "de": "Sets the farm resource production amount",
+            "en": "Sets the farm resource production amount"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "1",
+                "en": "1"
+              }
+            },
+            {
+              "value": "1.25",
+              "label": {
+                "de": "1.25 (default)",
+                "en": "1.25 (default)"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5",
+                "en": "1.5"
+              }
+            },
+            {
+              "value": "1.75",
+              "label": {
+                "de": "1.75",
+                "en": "1.75"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "2",
+                "en": "2"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/MachineResourceOutput": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Machine Resource Production Amount",
+            "en": "Machine Resource Production Amount"
+          },
+          "desc": {
+            "de": "Sets the machine resource production amount",
+            "en": "Sets the machine resource production amount"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "0.5",
+                "en": "0.5"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1",
+                "en": "1"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5 (default)",
+                "en": "1.5 (default)"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "2",
+                "en": "2"
+              }
+            },
+            {
+              "value": "2.5",
+              "label": {
+                "de": "2.5",
+                "en": "2.5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/AnimalTrapTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Animal Trap Time",
+            "en": "Animal Trap Time"
+          },
+          "desc": {
+            "de": "Sets the animal trap time",
+            "en": "Sets the animal trap time"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "0.5",
+                "en": "0.5"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5",
+                "en": "1.5"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "2",
+                "en": "2"
+              }
+            },
+            {
+              "value": "2.5",
+              "label": {
+                "de": "2.5",
+                "en": "2.5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/FarmResourceProductionTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Farm Resource Production Time",
+            "en": "Farm Resource Production Time"
+          },
+          "desc": {
+            "de": "Sets the farm resource production time",
+            "en": "Sets the farm resource production time"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "0.5",
+                "en": "0.5"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5",
+                "en": "1.5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/MachineResourceProductionTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Machine Resource Production Time",
+            "en": "Machine Resource Production Time"
+          },
+          "desc": {
+            "de": "Sets the machine resource production time",
+            "en": "Sets the machine resource production time"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "0.5",
+                "en": "0.5"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5",
+                "en": "1.5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/ElectricGeneration": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Power Generated",
+            "en": "Power Generated"
+          },
+          "desc": {
+            "de": "Sets the power generated",
+            "en": "Sets the power generated"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "0.5",
+                "en": "0.5"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5",
+                "en": "1.5"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "2",
+                "en": "2"
+              }
+            },
+            {
+              "value": "2.5",
+              "label": {
+                "de": "2.5",
+                "en": "2.5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/ElectricConsumption": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Power Consumption",
+            "en": "Power Consumption"
+          },
+          "desc": {
+            "de": "Sets the power consumption",
+            "en": "Sets the power consumption"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "0.5",
+                "en": "0.5"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5",
+                "en": "1.5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/ElectricOvercurrentLimit": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Power Limit",
+            "en": "Power Limit"
+          },
+          "desc": {
+            "de": "Sets the power limit",
+            "en": "Sets the power limit"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "0.5",
+                "en": "0.5"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5",
+                "en": "1.5"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "2",
+                "en": "2"
+              }
+            },
+            {
+              "value": "2.5",
+              "label": {
+                "de": "2.5",
+                "en": "2.5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/ElectricStandbyPower": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Standby Power",
+            "en": "Standby Power"
+          },
+          "desc": {
+            "de": "Sets the standby power",
+            "en": "Sets the standby power"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "0.5",
+                "en": "0.5"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5",
+                "en": "1.5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Detail/OneDayTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Times Per Day",
+            "en": "Times Per Day"
+          },
+          "desc": {
+            "de": "Sets the times per day",
+            "en": "Sets the times per day"
+          },
+          "options": [
+            {
+              "value": "60",
+              "label": {
+                "de": "60",
+                "en": "60"
+              }
+            },
+            {
+              "value": "120",
+              "label": {
+                "de": "120",
+                "en": "120"
+              }
+            },
+            {
+              "value": "180",
+              "label": {
+                "de": "180",
+                "en": "180"
+              }
+            },
+            {
+              "value": "240",
+              "label": {
+                "de": "240 (default)",
+                "en": "240 (default)"
+              }
+            },
+            {
+              "value": "300",
+              "label": {
+                "de": "300",
+                "en": "300"
+              }
+            },
+            {
+              "value": "360",
+              "label": {
+                "de": "360",
+                "en": "360"
+              }
+            },
+            {
+              "value": "420",
+              "label": {
+                "de": "420",
+                "en": "420"
+              }
+            }
+          ]
+        },
+        "GameSettings/Detail/UnlockAllBuilding": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Unlock All Buildings",
+            "en": "Unlock All Buildings"
+          },
+          "desc": {
+            "de": "If set, all buildings will be unlocked",
+            "en": "If set, all buildings will be unlocked"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "0",
+                "en": "0"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1",
+                "en": "1"
+              }
+            }
+          ]
+        },
+        "GameSettings/Detail/Hardcore": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Enable Hardcore",
+            "en": "Enable Hardcore"
+          },
+          "desc": {
+            "de": "If set, hardcore mode will be enabled",
+            "en": "If set, hardcore mode will be enabled"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      },
+      "create": ""
+    },
+    {
+      "path": "ServerSettings.ini",
+      "format": "ini",
+      "values": {
+        "ServerSettings/ServerName": "{{NAME}}",
+        "SystemSettings/DefaultMessageOfTheDay": "{{SET.DEFAULTMESSAGEOFTHEDAY}}",
+        "ServerSettings/Password": "{{SET.PASSWORD}}",
+        "SystemSettings/IngameAdminPassword": "{{SET.INGAMEADMINPASSWORD}}",
+        "ServerSettings/MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "SystemSettings/SaveName": "{{SET.SAVENAME}}",
+        "SystemSettings/SaveIntervalHour": "{{SET.SAVEINTERVALHOUR}}"
+      },
+      "docs": {
+        "GameSettings/Difficulty": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Game Difficulty",
+            "en": "Game Difficulty"
+          },
+          "desc": {
+            "de": "Sets the game difficulty level. If Custom is selected, server parameters can be set under Custom Difficulty Settings",
+            "en": "Sets the game difficulty level. If Custom is selected, server parameters can be set under Custom Difficulty Settings"
+          },
+          "options": [
+            {
+              "value": "Peaceful",
+              "label": {
+                "de": "Peaceful",
+                "en": "Peaceful"
+              }
+            },
+            {
+              "value": "Easy",
+              "label": {
+                "de": "Easy",
+                "en": "Easy"
+              }
+            },
+            {
+              "value": "Normal",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "Hard",
+              "label": {
+                "de": "Hard",
+                "en": "Hard"
+              }
+            },
+            {
+              "value": "Survival",
+              "label": {
+                "de": "Survival",
+                "en": "Survival"
+              }
+            },
+            {
+              "value": "Challenge",
+              "label": {
+                "de": "Challenge",
+                "en": "Challenge"
+              }
+            },
+            {
+              "value": "Legend",
+              "label": {
+                "de": "Legend",
+                "en": "Legend"
+              }
+            },
+            {
+              "value": "Custom",
+              "label": {
+                "de": "Custom",
+                "en": "Custom"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/NoWave": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Disable Wave",
+            "en": "Disable Wave"
+          },
+          "desc": {
+            "de": "If set, there will be no wave",
+            "en": "If set, there will be no wave"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/NoSpawnBuildingBlocker": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Activate Building Forbidden Area",
+            "en": "Activate Building Forbidden Area"
+          },
+          "desc": {
+            "de": "If set, the building forbidden area will be activated",
+            "en": "If set, the building forbidden area will be activated"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/NoZombieRespawn": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Disable Zombie Respawn",
+            "en": "Disable Zombie Respawn"
+          },
+          "desc": {
+            "de": "If set, zombies will not respawn",
+            "en": "If set, zombies will not respawn"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/NaturalObjectRespawn": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Natural Objects Respawn",
+            "en": "Enable Natural Objects Respawn"
+          },
+          "desc": {
+            "de": "If enabled, natural objects will respawn",
+            "en": "If enabled, natural objects will respawn"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/SyntheticObjectRespawn": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Synthetic Objects Respawn",
+            "en": "Enable Synthetic Objects Respawn"
+          },
+          "desc": {
+            "de": "If enabled, synthetic objects will respawn",
+            "en": "If enabled, synthetic objects will respawn"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/NoGeneratorTrouble": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Disable Generator Breakdown",
+            "en": "Disable Generator Breakdown"
+          },
+          "desc": {
+            "de": "If set, generators will not break down",
+            "en": "If set, generators will not break down"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/NoDeathResearchDrop": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Disable Research Loss On Death",
+            "en": "Disable Research Loss On Death"
+          },
+          "desc": {
+            "de": "If set, research will not be lost on death",
+            "en": "If set, research will not be lost on death"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/DropItemsOnExit": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Item Drop On Exit",
+            "en": "Enable Item Drop On Exit"
+          },
+          "desc": {
+            "de": "If enabled, items will be dropped on exit",
+            "en": "If enabled, items will be dropped on exit"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/NoTeamKill": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Disable Team Kill",
+            "en": "Disable Team Kill"
+          },
+          "desc": {
+            "de": "If set, team kill will be disabled",
+            "en": "If set, team kill will be disabled"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/UsePlayerBuildingCorrode": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Building Decay",
+            "en": "Enable Building Decay"
+          },
+          "desc": {
+            "de": "If set, building decay will occur after 5 days of inactivity",
+            "en": "If set, building decay will occur after 5 days of inactivity"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/General/MaxWaveSpawnCount": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Wave Zombie Amount Limit",
+            "en": "Wave Zombie Amount Limit"
+          },
+          "desc": {
+            "de": "Sets the wave zombie amount limit",
+            "en": "Sets the wave zombie amount limit"
+          },
+          "options": [
+            {
+              "value": "50",
+              "label": {
+                "de": "50",
+                "en": "50"
+              }
+            },
+            {
+              "value": "100",
+              "label": {
+                "de": "100",
+                "en": "100"
+              }
+            },
+            {
+              "value": "200",
+              "label": {
+                "de": "200 (default)",
+                "en": "200 (default)"
+              }
+            },
+            {
+              "value": "400",
+              "label": {
+                "de": "400",
+                "en": "400"
+              }
+            },
+            {
+              "value": "800",
+              "label": {
+                "de": "800",
+                "en": "800"
+              }
+            },
+            {
+              "value": "2000",
+              "label": {
+                "de": "2000",
+                "en": "2000"
+              }
+            }
+          ]
+        },
+        "GameSettings/Basic/NormalZombieHealth": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Light Zombie HP",
+            "en": "Light Zombie HP"
+          },
+          "desc": {
+            "de": "Sets the light zombie HP",
+            "en": "Sets the light zombie HP"
+          }
+        },
+        "GameSettings/Basic/SpecialZombieHealth": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Heavy Zombie HP",
+            "en": "Heavy Zombie HP"
+          },
+          "desc": {
+            "de": "Sets the heavy zombie HP",
+            "en": "Sets the heavy zombie HP"
+          }
+        },
+        "GameSettings/Basic/GiantZombieHealth": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Giant Zombie HP",
+            "en": "Giant Zombie HP"
+          },
+          "desc": {
+            "de": "Sets the giant zombie HP",
+            "en": "Sets the giant zombie HP"
+          }
+        },
+        "GameSettings/Basic/BossZombieHealth": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Unique Zombie HP",
+            "en": "Unique Zombie HP"
+          },
+          "desc": {
+            "de": "Sets the unique zombie HP",
+            "en": "Sets the unique zombie HP"
+          }
+        },
+        "GameSettings/Basic/ZombieDamage": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Zombie Damage",
+            "en": "Zombie Damage"
+          },
+          "desc": {
+            "de": "Sets the zombie damage",
+            "en": "Sets the zombie damage"
+          }
+        },
+        "GameSettings/Basic/ZombieMovementSpeed": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Zombie Movement Speed",
+            "en": "Zombie Movement Speed"
+          },
+          "desc": {
+            "de": "Sets the zombie movement speed",
+            "en": "Sets the zombie movement speed"
+          }
+        },
+        "GameSettings/Basic/WorldZombieSpawn": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "World Zombie Spawn Amount",
+            "en": "World Zombie Spawn Amount"
+          },
+          "desc": {
+            "de": "Sets the world zombie spawn amount",
+            "en": "Sets the world zombie spawn amount"
+          }
+        },
+        "GameSettings/Basic/WaveZombieHealth": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Wave Zombie HP",
+            "en": "Wave Zombie HP"
+          },
+          "desc": {
+            "de": "Sets the wave zombie HP",
+            "en": "Sets the wave zombie HP"
+          }
+        },
+        "GameSettings/Basic/WaveNormalZombieAmount": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Light Zombie Amount",
+            "en": "Light Zombie Amount"
+          },
+          "desc": {
+            "de": "Sets the light zombie wave amount",
+            "en": "Sets the light zombie wave amount"
+          }
+        },
+        "GameSettings/Basic/WaveSpecialZombieAmount": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Heavy Zombie Amount",
+            "en": "Heavy Zombie Amount"
+          },
+          "desc": {
+            "de": "Sets the heavy zombie wave amount",
+            "en": "Sets the heavy zombie wave amount"
+          }
+        },
+        "GameSettings/Basic/WaveGiantZombieAmount": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Giant Zombie Amount",
+            "en": "Giant Zombie Amount"
+          },
+          "desc": {
+            "de": "Sets the giant zombie wave amount",
+            "en": "Sets the giant zombie wave amount"
+          }
+        },
+        "GameSettings/Basic/AnimalHealth": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Animal HP",
+            "en": "Animal HP"
+          },
+          "desc": {
+            "de": "Sets the animal HP",
+            "en": "Sets the animal HP"
+          }
+        },
+        "GameSettings/Basic/AnimalDamage": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Animal Attack Damage",
+            "en": "Animal Attack Damage"
+          },
+          "desc": {
+            "de": "Sets the animal attack damage",
+            "en": "Sets the animal attack damage"
+          }
+        },
+        "GameSettings/Basic/WorldNormalZombieRespawnTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Light Zombie Respawn Time",
+            "en": "Light Zombie Respawn Time"
+          },
+          "desc": {
+            "de": "Sets the light zombie respawn time",
+            "en": "Sets the light zombie respawn time"
+          },
+          "options": [
+            {
+              "value": "30",
+              "label": {
+                "de": "30",
+                "en": "30"
+              }
+            },
+            {
+              "value": "60",
+              "label": {
+                "de": "60",
+                "en": "60"
+              }
+            },
+            {
+              "value": "120",
+              "label": {
+                "de": "120 (default)",
+                "en": "120 (default)"
+              }
+            },
+            {
+              "value": "180",
+              "label": {
+                "de": "180",
+                "en": "180"
+              }
+            },
+            {
+              "value": "240",
+              "label": {
+                "de": "240",
+                "en": "240"
+              }
+            }
+          ]
+        },
+        "GameSettings/Basic/WorldSpecialZombieRespawnTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Heavy Zombie Respawn Time",
+            "en": "Heavy Zombie Respawn Time"
+          },
+          "desc": {
+            "de": "Sets the heavy zombie respawn time",
+            "en": "Sets the heavy zombie respawn time"
+          },
+          "options": [
+            {
+              "value": "120",
+              "label": {
+                "de": "120",
+                "en": "120"
+              }
+            },
+            {
+              "value": "300",
+              "label": {
+                "de": "300",
+                "en": "300"
+              }
+            },
+            {
+              "value": "600",
+              "label": {
+                "de": "600 (default)",
+                "en": "600 (default)"
+              }
+            },
+            {
+              "value": "900",
+              "label": {
+                "de": "900",
+                "en": "900"
+              }
+            },
+            {
+              "value": "1200",
+              "label": {
+                "de": "1200",
+                "en": "1200"
+              }
+            }
+          ]
+        },
+        "GameSettings/Basic/WorldGiantZombieRespawnTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Giant Zombie Respawn Time",
+            "en": "Giant Zombie Respawn Time"
+          },
+          "desc": {
+            "de": "Sets the giant zombie respawn time",
+            "en": "Sets the giant zombie respawn time"
+          },
+          "options": [
+            {
+              "value": "120",
+              "label": {
+                "de": "120",
+                "en": "120"
+              }
+            },
+            {
+              "value": "300",
+              "label": {
+                "de": "300",
+                "en": "300"
+              }
+            },
+            {
+              "value": "600",
+              "label": {
+                "de": "600 (default)",
+                "en": "600 (default)"
+              }
+            },
+            {
+              "value": "900",
+              "label": {
+                "de": "900",
+                "en": "900"
+              }
+            },
+            {
+              "value": "1200",
+              "label": {
+                "de": "1200",
+                "en": "1200"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/NoExperienceLoss": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Disable XP Loss On Death",
+            "en": "Disable XP Loss On Death"
+          },
+          "desc": {
+            "de": "If set, no experience will be lost on death",
+            "en": "If set, no experience will be lost on death"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/NoDeathItemDrop": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Disable Item Drop On Death",
+            "en": "Disable Item Drop On Death"
+          },
+          "desc": {
+            "de": "If set, no items will be dropped on death",
+            "en": "If set, no items will be dropped on death"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/NoDeathEquipmentItemDrop": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Disable Equipment Drop On Death",
+            "en": "Disable Equipment Drop On Death"
+          },
+          "desc": {
+            "de": "If set, no equipment will be dropped on death",
+            "en": "If set, no equipment will be dropped on death"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/ResearchDataConsumption": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Research Data Consumption",
+            "en": "Research Data Consumption"
+          },
+          "desc": {
+            "de": "Sets research data consumption",
+            "en": "Sets research data consumption"
+          }
+        },
+        "GameSettings/Advanced/FishSpeed": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Fish Speed",
+            "en": "Fish Speed"
+          },
+          "desc": {
+            "de": "Sets fish speed",
+            "en": "Sets fish speed"
+          }
+        },
+        "GameSettings/Advanced/FishingGaugeDecrease": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Fish Power",
+            "en": "Fish Power"
+          },
+          "desc": {
+            "de": "Sets fish power",
+            "en": "Sets fish power"
+          }
+        },
+        "GameSettings/Advanced/SuperiorOrHigherEquipmentGainMultiplier": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "High-Grade Equipment Drop Rate",
+            "en": "High-Grade Equipment Drop Rate"
+          },
+          "desc": {
+            "de": "Sets the high-grade equipment drop rate",
+            "en": "Sets the high-grade equipment drop rate"
+          }
+        },
+        "GameSettings/Advanced/BuildingHit": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Building HP",
+            "en": "Building HP"
+          },
+          "desc": {
+            "de": "Sets building HP",
+            "en": "Sets building HP"
+          }
+        },
+        "GameSettings/Advanced/TrapDamage": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Trap Attack Damage",
+            "en": "Trap Attack Damage"
+          },
+          "desc": {
+            "de": "Sets trap attack damage",
+            "en": "Sets trap attack damage"
+          }
+        },
+        "GameSettings/Advanced/ResourcesReturnedAfterBuildingDestroyed": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Materials Return Rate",
+            "en": "Materials Return Rate"
+          },
+          "desc": {
+            "de": "Sets the materials return rate after building destruction",
+            "en": "Sets the materials return rate after building destruction"
+          }
+        },
+        "GameSettings/Advanced/AmountOfExperienceGained": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Experience Gain Amount",
+            "en": "Experience Gain Amount"
+          },
+          "desc": {
+            "de": "Sets the amount of experience gained",
+            "en": "Sets the amount of experience gained"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "2",
+                "en": "2"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "3",
+                "en": "3"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "de": "4",
+                "en": "4"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "de": "5",
+                "en": "5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/ResourceAcquisition": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Resources Acquisition Amount",
+            "en": "Resources Acquisition Amount"
+          },
+          "desc": {
+            "de": "Sets the amount of resources acquired",
+            "en": "Sets the amount of resources acquired"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "2",
+                "en": "2"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "3",
+                "en": "3"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/InitialFoodAmount": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Initial Food Amount",
+            "en": "Initial Food Amount"
+          },
+          "desc": {
+            "de": "Sets the initial food amount",
+            "en": "Sets the initial food amount"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "0",
+                "en": "0"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1",
+                "en": "1"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "2",
+                "en": "2"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "de": "5",
+                "en": "5"
+              }
+            },
+            {
+              "value": "10",
+              "label": {
+                "de": "10 (default)",
+                "en": "10 (default)"
+              }
+            },
+            {
+              "value": "12",
+              "label": {
+                "de": "12",
+                "en": "12"
+              }
+            },
+            {
+              "value": "15",
+              "label": {
+                "de": "15",
+                "en": "15"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/NaturalObjectRespawnTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Natural Objects Respawn Time",
+            "en": "Natural Objects Respawn Time"
+          },
+          "desc": {
+            "de": "Sets the natural objects respawn time",
+            "en": "Sets the natural objects respawn time"
+          },
+          "options": [
+            {
+              "value": "240",
+              "label": {
+                "de": "240",
+                "en": "240"
+              }
+            },
+            {
+              "value": "360",
+              "label": {
+                "de": "360",
+                "en": "360"
+              }
+            },
+            {
+              "value": "480",
+              "label": {
+                "de": "480",
+                "en": "480"
+              }
+            },
+            {
+              "value": "600",
+              "label": {
+                "de": "600",
+                "en": "600"
+              }
+            },
+            {
+              "value": "720",
+              "label": {
+                "de": "720 (default)",
+                "en": "720 (default)"
+              }
+            },
+            {
+              "value": "840",
+              "label": {
+                "de": "840",
+                "en": "840"
+              }
+            },
+            {
+              "value": "960",
+              "label": {
+                "de": "960",
+                "en": "960"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/SyntheticObjectRespawnTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Synthetic Objects Respawn Time",
+            "en": "Synthetic Objects Respawn Time"
+          },
+          "desc": {
+            "de": "Sets the synthetic objects respawn time",
+            "en": "Sets the synthetic objects respawn time"
+          },
+          "options": [
+            {
+              "value": "240",
+              "label": {
+                "de": "240",
+                "en": "240"
+              }
+            },
+            {
+              "value": "360",
+              "label": {
+                "de": "360",
+                "en": "360"
+              }
+            },
+            {
+              "value": "480",
+              "label": {
+                "de": "480",
+                "en": "480"
+              }
+            },
+            {
+              "value": "600",
+              "label": {
+                "de": "600",
+                "en": "600"
+              }
+            },
+            {
+              "value": "720",
+              "label": {
+                "de": "720 (default)",
+                "en": "720 (default)"
+              }
+            },
+            {
+              "value": "840",
+              "label": {
+                "de": "840",
+                "en": "840"
+              }
+            },
+            {
+              "value": "960",
+              "label": {
+                "de": "960",
+                "en": "960"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/FarmResourceOutput": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Farm Resource Production Amount",
+            "en": "Farm Resource Production Amount"
+          },
+          "desc": {
+            "de": "Sets the farm resource production amount",
+            "en": "Sets the farm resource production amount"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "1",
+                "en": "1"
+              }
+            },
+            {
+              "value": "1.25",
+              "label": {
+                "de": "1.25 (default)",
+                "en": "1.25 (default)"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5",
+                "en": "1.5"
+              }
+            },
+            {
+              "value": "1.75",
+              "label": {
+                "de": "1.75",
+                "en": "1.75"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "2",
+                "en": "2"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/MachineResourceOutput": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Machine Resource Production Amount",
+            "en": "Machine Resource Production Amount"
+          },
+          "desc": {
+            "de": "Sets the machine resource production amount",
+            "en": "Sets the machine resource production amount"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "0.5",
+                "en": "0.5"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1",
+                "en": "1"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5 (default)",
+                "en": "1.5 (default)"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "2",
+                "en": "2"
+              }
+            },
+            {
+              "value": "2.5",
+              "label": {
+                "de": "2.5",
+                "en": "2.5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/AnimalTrapTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Animal Trap Time",
+            "en": "Animal Trap Time"
+          },
+          "desc": {
+            "de": "Sets the animal trap time",
+            "en": "Sets the animal trap time"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "0.5",
+                "en": "0.5"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5",
+                "en": "1.5"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "2",
+                "en": "2"
+              }
+            },
+            {
+              "value": "2.5",
+              "label": {
+                "de": "2.5",
+                "en": "2.5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/FarmResourceProductionTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Farm Resource Production Time",
+            "en": "Farm Resource Production Time"
+          },
+          "desc": {
+            "de": "Sets the farm resource production time",
+            "en": "Sets the farm resource production time"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "0.5",
+                "en": "0.5"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5",
+                "en": "1.5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/MachineResourceProductionTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Machine Resource Production Time",
+            "en": "Machine Resource Production Time"
+          },
+          "desc": {
+            "de": "Sets the machine resource production time",
+            "en": "Sets the machine resource production time"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "0.5",
+                "en": "0.5"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5",
+                "en": "1.5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/ElectricGeneration": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Power Generated",
+            "en": "Power Generated"
+          },
+          "desc": {
+            "de": "Sets the power generated",
+            "en": "Sets the power generated"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "0.5",
+                "en": "0.5"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5",
+                "en": "1.5"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "2",
+                "en": "2"
+              }
+            },
+            {
+              "value": "2.5",
+              "label": {
+                "de": "2.5",
+                "en": "2.5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/ElectricConsumption": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Power Consumption",
+            "en": "Power Consumption"
+          },
+          "desc": {
+            "de": "Sets the power consumption",
+            "en": "Sets the power consumption"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "0.5",
+                "en": "0.5"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5",
+                "en": "1.5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/ElectricOvercurrentLimit": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Power Limit",
+            "en": "Power Limit"
+          },
+          "desc": {
+            "de": "Sets the power limit",
+            "en": "Sets the power limit"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "0.5",
+                "en": "0.5"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5",
+                "en": "1.5"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "2",
+                "en": "2"
+              }
+            },
+            {
+              "value": "2.5",
+              "label": {
+                "de": "2.5",
+                "en": "2.5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Advanced/ElectricStandbyPower": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Standby Power",
+            "en": "Standby Power"
+          },
+          "desc": {
+            "de": "Sets the standby power",
+            "en": "Sets the standby power"
+          },
+          "options": [
+            {
+              "value": "0.5",
+              "label": {
+                "de": "0.5",
+                "en": "0.5"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1 (default)",
+                "en": "1 (default)"
+              }
+            },
+            {
+              "value": "1.5",
+              "label": {
+                "de": "1.5",
+                "en": "1.5"
+              }
+            }
+          ]
+        },
+        "GameSettings/Detail/OneDayTime": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Times Per Day",
+            "en": "Times Per Day"
+          },
+          "desc": {
+            "de": "Sets the times per day",
+            "en": "Sets the times per day"
+          },
+          "options": [
+            {
+              "value": "60",
+              "label": {
+                "de": "60",
+                "en": "60"
+              }
+            },
+            {
+              "value": "120",
+              "label": {
+                "de": "120",
+                "en": "120"
+              }
+            },
+            {
+              "value": "180",
+              "label": {
+                "de": "180",
+                "en": "180"
+              }
+            },
+            {
+              "value": "240",
+              "label": {
+                "de": "240 (default)",
+                "en": "240 (default)"
+              }
+            },
+            {
+              "value": "300",
+              "label": {
+                "de": "300",
+                "en": "300"
+              }
+            },
+            {
+              "value": "360",
+              "label": {
+                "de": "360",
+                "en": "360"
+              }
+            },
+            {
+              "value": "420",
+              "label": {
+                "de": "420",
+                "en": "420"
+              }
+            }
+          ]
+        },
+        "GameSettings/Detail/UnlockAllBuilding": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Unlock All Buildings",
+            "en": "Unlock All Buildings"
+          },
+          "desc": {
+            "de": "If set, all buildings will be unlocked",
+            "en": "If set, all buildings will be unlocked"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "0",
+                "en": "0"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "1",
+                "en": "1"
+              }
+            }
+          ]
+        },
+        "GameSettings/Detail/Hardcore": {
+          "group": {
+            "de": "Custom Difficulty",
+            "en": "Custom Difficulty"
+          },
+          "label": {
+            "de": "Enable Hardcore",
+            "en": "Enable Hardcore"
+          },
+          "desc": {
+            "de": "If set, hardcore mode will be enabled",
+            "en": "If set, hardcore mode will be enabled"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogBlueprintUserMessages: \\[BP_LFGameMode_C_\\d+\\] Session Update success$",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogOnline: STEAM: Adding user (?<id>.+?):\\d+ from RegisterConnection$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogOnline: STEAM: (?<id>.+?) has been removed\\.$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1377380
+  }
+}

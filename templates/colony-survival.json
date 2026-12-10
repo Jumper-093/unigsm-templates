@@ -1,0 +1,341 @@
+{
+  "id": "colony-survival",
+  "name": "Colony Survival",
+  "folder": "Colony Survival",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 748090
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "colonyserver.exe"
+    },
+    "args": [
+      {
+        "line": "-batchmode -nographics +server.gameport {{PORT.serverport}} +server.steamport {{PORT.steamport}} +server.ip 0.0.0.0 {{#if SET.SERVER_WORLD}}+server.world \"{{SET.SERVER_WORLD}}\"{{/if}} {{#if SET.SERVER_NAME}}+server.name \"{{SET.SERVER_NAME}}\"{{/if}} {{#if SET.SERVER_NETWORKTYPE}}+server.networktype \"{{SET.SERVER_NETWORKTYPE}}\"{{/if}} {{#if SET.SERVER_PASSWORD}}+server.password \"{{SET.SERVER_PASSWORD}}\"{{/if}} {{#if SET.SERVER_RCONPASSWORD}}+server.rconpassword \"{{SET.SERVER_RCONPASSWORD}}\"{{/if}} +server.maxplayers \"{{SET.MAXPLAYERS}}\" +server.usevac \"{{#if SET.SERVER_USEVAC}}true{{/if}}{{#if !SET.SERVER_USEVAC}}false{{/if}}\" +server.seed \"{{SET.SERVER_SEED}}\" {{#if SET.SERVER_DAYDIFFICULTY}}+server.daydifficulty \"{{SET.SERVER_DAYDIFFICULTY}}\"{{/if}} {{#if SET.SERVER_NIGHTDIFFICULTY}}+server.nightdifficulty \"{{SET.SERVER_NIGHTDIFFICULTY}}\"{{/if}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "366090"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "both",
+      "default": 27004
+    },
+    {
+      "key": "steamport",
+      "label": {
+        "de": "Steam Port",
+        "en": "Steam Port"
+      },
+      "protocol": "tcp",
+      "default": 27005
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "SERVER_WORLD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World Name",
+        "en": "World Name"
+      },
+      "hint": {
+        "de": "Sets the name of the world to load or create",
+        "en": "Sets the name of the world to load or create"
+      },
+      "type": "text",
+      "default": "World"
+    },
+    {
+      "key": "SERVER_NAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Name",
+        "en": "Server Name"
+      },
+      "hint": {
+        "de": "Sets the name of the server that will appear in the server browser",
+        "en": "Sets the name of the server that will appear in the server browser"
+      },
+      "type": "text",
+      "default": "UniGSM Colony Survival Server"
+    },
+    {
+      "key": "SERVER_NETWORKTYPE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Connection Mode",
+        "en": "Connection Mode"
+      },
+      "hint": {
+        "de": "Sets the connection mode for the server",
+        "en": "Sets the connection mode for the server"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "SteamNonPublic",
+          "label": {
+            "de": "Non-public server",
+            "en": "Non-public server"
+          }
+        },
+        {
+          "value": "SteamOnline",
+          "label": {
+            "de": "Online server (default)",
+            "en": "Online server (default)"
+          }
+        }
+      ],
+      "default": "SteamOnline"
+    },
+    {
+      "key": "SERVER_PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required for players to join the server. Default is no password",
+        "en": "Sets the password required for players to join the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "SERVER_RCONPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "RCON Password",
+        "en": "RCON Password"
+      },
+      "hint": {
+        "de": "Sets the password required to connect to the server's RCON. Default is no password (RCON not enabled)",
+        "en": "Sets the password required to connect to the server's RCON. Default is no password (RCON not enabled)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may connect to the server at one time",
+        "en": "Sets the maximum number of players that may connect to the server at one time"
+      },
+      "type": "number",
+      "default": 10,
+      "min": 1
+    },
+    {
+      "key": "SERVER_USEVAC",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable VAC",
+        "en": "Enable VAC"
+      },
+      "hint": {
+        "de": "If set, Valve Anti-Cheat (VAC) will be enabled on the server",
+        "en": "If set, Valve Anti-Cheat (VAC) will be enabled on the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SERVER_SEED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World Seed",
+        "en": "World Seed"
+      },
+      "hint": {
+        "de": "Sets the seed for generating a new world. Default is a random seed",
+        "en": "Sets the seed for generating a new world. Default is a random seed"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 2147483648
+    },
+    {
+      "key": "SERVER_DAYDIFFICULTY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Monsters Day Difficulty Level",
+        "en": "Monsters Day Difficulty Level"
+      },
+      "hint": {
+        "de": "Sets the day difficulty level for monsters when generating a new world",
+        "en": "Sets the day difficulty level for monsters when generating a new world"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "None (default)",
+            "en": "None (default)"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Minimum",
+            "en": "Minimum"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Low",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "High",
+            "en": "High"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "Maximum",
+            "en": "Maximum"
+          }
+        }
+      ],
+      "default": "0"
+    },
+    {
+      "key": "SERVER_NIGHTDIFFICULTY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Monsters Night Difficulty Level",
+        "en": "Monsters Night Difficulty Level"
+      },
+      "hint": {
+        "de": "Sets the night difficulty level for monsters when generating a new world",
+        "en": "Sets the night difficulty level for monsters when generating a new world"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "None",
+            "en": "None"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Minimum",
+            "en": "Minimum"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Low (default)",
+            "en": "Low (default)"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "High",
+            "en": "High"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "Maximum",
+            "en": "Maximum"
+          }
+        }
+      ],
+      "default": "2"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "ready": "^\\[[\\d-]+_[\\d-]+\\]\\[Log\\]:Hosting on [\\d\\.]+:\\d+$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 366090
+  }
+}

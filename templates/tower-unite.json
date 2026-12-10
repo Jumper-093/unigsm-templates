@@ -1,0 +1,302 @@
+{
+  "id": "tower-unite",
+  "name": "Tower Unite",
+  "folder": "Tower Unite",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 439660,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "Tower/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Tower/Binaries/Win64/TowerServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "Tower {{#if SET.MAP=o0}}/Game/Maps/C_Condo{{/if}}{{#if SET.MAP=o1}}/Game/Maps/C_House{{/if}}{{#if SET.MAP=o2}}/Game/Maps/C_SmoothDirt{{/if}}{{#if SET.MAP=o3}}/Game/Maps/C_lobbyOne{{/if}}{{#if SET.MAP=o4}}/Game/Maps/C_Lobby1{{/if}}{{#if SET.MAP=o5}}/Game/Maps/C_SmoothAutumn{{/if}}{{#if SET.MAP=o6}}/Game/Maps/C_Underwater{{/if}}{{#if SET.MAP=o7}}/Game/Maps/C_Highrise{{/if}}{{#if SET.MAP=o8}}/Game/Maps/C_Studio{{/if}}{{#if SET.MAP=o9}}/Game/Maps/C_Theatre{{/if}}{{#if SET.MAP=o10}}/Game/Maps/C_Courtyard{{/if}}{{#if SET.MAP=o11}}/Game/Maps/C_IcePlanet{{/if}} -Port={{PORT.gameport}} -QueryPort={{PORT.queryport}} -MultiHome=0.0.0.0 -nosteamclient -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "394690"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "both",
+      "default": 27016
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Condo Map",
+        "en": "Condo Map"
+      },
+      "hint": {
+        "de": "Sets the condo map to start the server with. By default the server loads the condo file matching the condo map title (such as 'C_Condo/C_Condo.map'), unless a custom condo file is specified in TowerServer.ini in the relevant subdirectory in 'Tower/Saved/Config'. The condo file must be exported from the client to the server",
+        "en": "Sets the condo map to start the server with. By default the server loads the condo file matching the condo map title (such as 'C_Condo/C_Condo.map'), unless a custom condo file is specified in TowerServer.ini in the relevant subdirectory in 'Tower/Saved/Config'. The condo file must be exported from the client to the server"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Condo (C_Condo)",
+            "en": "Condo (C_Condo)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "House (C_House)",
+            "en": "House (C_House)"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Smooth Dirt (C_SmoothDirt)",
+            "en": "Smooth Dirt (C_SmoothDirt)"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Suite (C_lobbyOne)",
+            "en": "Suite (C_lobbyOne)"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Resort (C_Lobby1)",
+            "en": "Resort (C_Lobby1)"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Smooth Autumn (C_SmoothAutumn)",
+            "en": "Smooth Autumn (C_SmoothAutumn)"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Underwater (C_Underwater)",
+            "en": "Underwater (C_Underwater)"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Highrise (C_Highrise)",
+            "en": "Highrise (C_Highrise)"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Art Studio (C_Studio)",
+            "en": "Art Studio (C_Studio)"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Theatre (C_Theatre)",
+            "en": "Theatre (C_Theatre)"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Courtyard (C_Courtyard)",
+            "en": "Courtyard (C_Courtyard)"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Ice Moon (C_IcePlanet)",
+            "en": "Ice Moon (C_IcePlanet)"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "STEAMLOGINTOKEN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Steam Game Server Login Token (GSLT)",
+        "en": "Steam Game Server Login Token (GSLT)"
+      },
+      "hint": {
+        "de": "Sets a Steam Game Server Login Token for the server, to register the server to your Steam account and allow it to appear in the Tower Unite Condo list",
+        "en": "Sets a Steam Game Server Login Token for the server, to register the server to your Steam account and allow it to appear in the Tower Unite Condo list"
+      },
+      "type": "password"
+    },
+    {
+      "key": "TOWERLOGINTOKEN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Tower Login Token",
+        "en": "Tower Login Token"
+      },
+      "hint": {
+        "de": "Sets a Tower Login Token for the server, to allow the server to connect to the Tower Unite Condo list. The server must comply with the Condo Rules",
+        "en": "Sets a Tower Login Token for the server, to allow the server to connect to the Tower Unite Condo list. The server must comply with the Condo Rules"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 32,
+      "min": 2,
+      "max": 64
+    },
+    {
+      "key": "CONDOAUTOSAVE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Auto Save",
+        "en": "Enable Auto Save"
+      },
+      "hint": {
+        "de": "If set, enables the auto save system, which periodically saves the condo data after changes have been made",
+        "en": "If set, enables the auto save system, which periodically saves the condo data after changes have been made"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "CONDOBACKUPSENABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Backups",
+        "en": "Enable Backups"
+      },
+      "hint": {
+        "de": "If set, enables the backup save system, which creates a backup every time the condo is saved",
+        "en": "If set, enables the backup save system, which creates a backup every time the condo is saved"
+      },
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "Tower/Saved/Config/WindowsServer/TowerServer.ini",
+      "format": "ini",
+      "values": {
+        "/Script/TowerNetworking.DedicatedServerOptions/ServerTitle": "{{NAME}}",
+        "/Script/TowerNetworking.DedicatedServerOptions/SteamLoginToken": "{{SET.STEAMLOGINTOKEN}}",
+        "/Script/TowerNetworking.DedicatedServerOptions/TowerLoginToken": "{{SET.TOWERLOGINTOKEN}}",
+        "/Script/TowerNetworking.DedicatedServerOptions/MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "/Script/TowerNetworking.DedicatedServerOptions/CondoAutoSave": "{{#if SET.CONDOAUTOSAVE}}True{{/if}}{{#if !SET.CONDOAUTOSAVE}}False{{/if}}",
+        "/Script/TowerNetworking.DedicatedServerOptions/CondoBackupsEnabled": "{{#if SET.CONDOBACKUPSENABLED}}True{{/if}}{{#if !SET.CONDOBACKUPSENABLED}}False{{/if}}"
+      },
+      "create": ""
+    },
+    {
+      "path": "Tower/Saved/Config/WindowsServer/TowerServer.ini",
+      "format": "ini",
+      "values": {
+        "/Script/TowerNetworking.DedicatedServerOptions/ServerTitle": "{{NAME}}",
+        "/Script/TowerNetworking.DedicatedServerOptions/SteamLoginToken": "{{SET.STEAMLOGINTOKEN}}",
+        "/Script/TowerNetworking.DedicatedServerOptions/TowerLoginToken": "{{SET.TOWERLOGINTOKEN}}",
+        "/Script/TowerNetworking.DedicatedServerOptions/MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "/Script/TowerNetworking.DedicatedServerOptions/CondoAutoSave": "{{#if SET.CONDOAUTOSAVE}}True{{/if}}{{#if !SET.CONDOAUTOSAVE}}False{{/if}}",
+        "/Script/TowerNetworking.DedicatedServerOptions/CondoBackupsEnabled": "{{#if SET.CONDOBACKUPSENABLED}}True{{/if}}{{#if !SET.CONDOBACKUPSENABLED}}False{{/if}}"
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogWorld: Bringing up level for play took: \\d+\\.\\d+$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 394690
+  }
+}

@@ -1,0 +1,2672 @@
+{
+  "id": "insurgencysandstorm",
+  "name": "Insurgency Sandstorm",
+  "folder": "Insurgency Sandstorm",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 581330
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Insurgency/Binaries/Win64/InsurgencyServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "{{#if SET.MAP=o0}}{{/if}}{{#if SET.MAP=o1}}Bab{{/if}}{{#if SET.MAP=o2}}Canyon{{/if}}{{#if SET.MAP=o3}}Citadel{{/if}}{{#if SET.MAP=o4}}Farmhouse{{/if}}{{#if SET.MAP=o5}}Gap{{/if}}{{#if SET.MAP=o6}}Town{{/if}}{{#if SET.MAP=o7}}Sinjar{{/if}}{{#if SET.MAP=o8}}Ministry{{/if}}{{#if SET.MAP=o9}}Compound{{/if}}{{#if SET.MAP=o10}}OilField{{/if}}{{#if SET.MAP=o11}}PowerPlant{{/if}}{{#if SET.MAP=o12}}Precinct{{/if}}{{#if SET.MAP=o13}}Mountain{{/if}}{{#if SET.MAP=o14}}Tell{{/if}}{{#if SET.MAP=o15}}Buhriz{{/if}}?Scenario=\"{{#if SET.SCENARIO=o0}}{{/if}}{{#if SET.SCENARIO=o1}}Scenario_Bab_Checkpoint_Insurgents{{/if}}{{#if SET.SCENARIO=o2}}Scenario_Bab_Checkpoint_Security{{/if}}{{#if SET.SCENARIO=o3}}Scenario_Bab_Domination{{/if}}{{#if SET.SCENARIO=o4}}Scenario_Bab_Firefight_East{{/if}}{{#if SET.SCENARIO=o5}}Scenario_Bab_Outpost{{/if}}{{#if SET.SCENARIO=o6}}Scenario_Bab_Push_Insurgents{{/if}}{{#if SET.SCENARIO=o7}}Scenario_Bab_Push_Security{{/if}}{{#if SET.SCENARIO=o8}}Scenario_Citadel_Ambush{{/if}}{{#if SET.SCENARIO=o9}}Scenario_Citadel_Checkpoint_Insurgents{{/if}}{{#if SET.SCENARIO=o10}}Scenario_Citadel_Checkpoint_Security{{/if}}{{#if SET.SCENARIO=o11}}Scenario_Citadel_Domination{{/if}}{{#if SET.SCENARIO=o12}}Scenario_Citadel_Firefight_East{{/if}}{{#if SET.SCENARIO=o13}}Scenario_Citadel_Outpost{{/if}}{{#if SET.SCENARIO=o14}}Scenario_Citadel_Push_Insurgents{{/if}}{{#if SET.SCENARIO=o15}}Scenario_Citadel_Push_Security{{/if}}{{#if SET.SCENARIO=o16}}Scenario_Citadel_Survival{{/if}}{{#if SET.SCENARIO=o17}}Scenario_Crossing_Ambush{{/if}}{{#if SET.SCENARIO=o18}}Scenario_Crossing_Checkpoint_Insurgents{{/if}}{{#if SET.SCENARIO=o19}}Scenario_Crossing_Checkpoint_Security{{/if}}{{#if SET.SCENARIO=o20}}Scenario_Crossing_Domination{{/if}}{{#if SET.SCENARIO=o21}}Scenario_Crossing_Firefight_West{{/if}}{{#if SET.SCENARIO=o22}}Scenario_Crossing_Frontline{{/if}}{{#if SET.SCENARIO=o23}}Scenario_Crossing_Push_Insurgents{{/if}}{{#if SET.SCENARIO=o24}}Scenario_Crossing_Push_Security{{/if}}{{#if SET.SCENARIO=o25}}Scenario_Crossing_Skirmish{{/if}}{{#if SET.SCENARIO=o26}}Scenario_Crossing_Team_Deathmatch{{/if}}{{#if SET.SCENARIO=o27}}Scenario_Farmhouse_Ambush{{/if}}{{#if SET.SCENARIO=o28}}Scenario_Farmhouse_Checkpoint_Insurgents{{/if}}{{#if SET.SCENARIO=o29}}Scenario_Farmhouse_Checkpoint_Security{{/if}}{{#if SET.SCENARIO=o30}}Scenario_Farmhouse_Domination{{/if}}{{#if SET.SCENARIO=o31}}Scenario_Farmhouse_Firefight_East{{/if}}{{#if SET.SCENARIO=o32}}Scenario_Farmhouse_Firefight_West{{/if}}{{#if SET.SCENARIO=o33}}Scenario_Farmhouse_Frontline{{/if}}{{#if SET.SCENARIO=o34}}Scenario_Farmhouse_Push_Insurgents{{/if}}{{#if SET.SCENARIO=o35}}Scenario_Farmhouse_Push_Security{{/if}}{{#if SET.SCENARIO=o36}}Scenario_Farmhouse_Skirmish{{/if}}{{#if SET.SCENARIO=o37}}Scenario_Farmhouse_Team_Deathmatch{{/if}}{{#if SET.SCENARIO=o38}}Scenario_Farmhouse_Survival{{/if}}{{#if SET.SCENARIO=o39}}Scenario_Gap_Ambush{{/if}}{{#if SET.SCENARIO=o40}}Scenario_Gap_Checkpoint_Insurgents{{/if}}{{#if SET.SCENARIO=o41}}Scenario_Gap_Checkpoint_Security{{/if}}{{#if SET.SCENARIO=o42}}Scenario_Gap_Domination{{/if}}{{#if SET.SCENARIO=o43}}Scenario_Gap_Firefight{{/if}}{{#if SET.SCENARIO=o44}}Scenario_Gap_Frontline{{/if}}{{#if SET.SCENARIO=o45}}Scenario_Gap_Outpost{{/if}}{{#if SET.SCENARIO=o46}}Scenario_Gap_Push_Insurgents{{/if}}{{#if SET.SCENARIO=o47}}Scenario_Gap_Push_Security{{/if}}{{#if SET.SCENARIO=o48}}Scenario_Gap_Survival{{/if}}{{#if SET.SCENARIO=o49}}Scenario_Hideout_Ambush{{/if}}{{#if SET.SCENARIO=o50}}Scenario_Hideout_Checkpoint_Insurgents{{/if}}{{#if SET.SCENARIO=o51}}Scenario_Hideout_Checkpoint_Security{{/if}}{{#if SET.SCENARIO=o52}}Scenario_Hideout_Domination{{/if}}{{#if SET.SCENARIO=o53}}Scenario_Hideout_Firefight_East{{/if}}{{#if SET.SCENARIO=o54}}Scenario_Hideout_Firefight_West{{/if}}{{#if SET.SCENARIO=o55}}Scenario_Hideout_Frontline{{/if}}{{#if SET.SCENARIO=o56}}Scenario_Hideout_Push_Insurgents{{/if}}{{#if SET.SCENARIO=o57}}Scenario_Hideout_Push_Security{{/if}}{{#if SET.SCENARIO=o58}}Scenario_Hideout_Skirmish{{/if}}{{#if SET.SCENARIO=o59}}Scenario_Hideout_Team_Deathmatch{{/if}}{{#if SET.SCENARIO=o60}}Scenario_Hideout_Survival{{/if}}{{#if SET.SCENARIO=o61}}Scenario_Hillside_Ambush{{/if}}{{#if SET.SCENARIO=o62}}Scenario_Hillside_Checkpoint_Insurgents{{/if}}{{#if SET.SCENARIO=o63}}Scenario_Hillside_Checkpoint_Security{{/if}}{{#if SET.SCENARIO=o64}}Scenario_Hillside_Domination{{/if}}{{#if SET.SCENARIO=o65}}Scenario_Hillside_Firefight_East{{/if}}{{#if SET.SCENARIO=o66}}Scenario_Hillside_Firefight_West{{/if}}{{#if SET.SCENARIO=o67}}Scenario_Hillside_Frontline{{/if}}{{#if SET.SCENARIO=o68}}Scenario_Hillside_Push_Insurgents{{/if}}{{#if SET.SCENARIO=o69}}Scenario_Hillside_Push_Security{{/if}}{{#if SET.SCENARIO=o70}}Scenario_Hillside_Skirmish{{/if}}{{#if SET.SCENARIO=o71}}Scenario_Hillside_Team_Deathmatch{{/if}}{{#if SET.SCENARIO=o72}}Scenario_Hillside_Survival{{/if}}{{#if SET.SCENARIO=o73}}Scenario_Ministry_Ambush{{/if}}{{#if SET.SCENARIO=o74}}Scenario_Ministry_Checkpoint_Insurgents{{/if}}{{#if SET.SCENARIO=o75}}Scenario_Ministry_Checkpoint_Security{{/if}}{{#if SET.SCENARIO=o76}}Scenario_Ministry_Domination{{/if}}{{#if SET.SCENARIO=o77}}Scenario_Ministry_Firefight_A{{/if}}{{#if SET.SCENARIO=o78}}Scenario_Ministry_Skirmish{{/if}}{{#if SET.SCENARIO=o79}}Scenario_Ministry_Team_Deathmatch{{/if}}{{#if SET.SCENARIO=o80}}Scenario_Outskirts_Checkpoint_Insurgents{{/if}}{{#if SET.SCENARIO=o81}}Scenario_Outskirts_Checkpoint_Security{{/if}}{{#if SET.SCENARIO=o82}}Scenario_Outskirts_Firefight_East{{/if}}{{#if SET.SCENARIO=o83}}Scenario_Outskirts_Firefight_West{{/if}}{{#if SET.SCENARIO=o84}}Scenario_Outskirts_Frontline{{/if}}{{#if SET.SCENARIO=o85}}Scenario_Outskirts_Push_Insurgents{{/if}}{{#if SET.SCENARIO=o86}}Scenario_Outskirts_Push_Security{{/if}}{{#if SET.SCENARIO=o87}}Scenario_Outskirts_Skirmish{{/if}}{{#if SET.SCENARIO=o88}}Scenario_Outskirts_Team_Deathmatch{{/if}}{{#if SET.SCENARIO=o89}}Scenario_Outskirts_Survival{{/if}}{{#if SET.SCENARIO=o90}}Scenario_Precinct_Ambush{{/if}}{{#if SET.SCENARIO=o91}}Scenario_Precinct_Checkpoint_Insurgents{{/if}}{{#if SET.SCENARIO=o92}}Scenario_Precinct_Checkpoint_Security{{/if}}{{#if SET.SCENARIO=o93}}Scenario_Precinct_Firefight_East{{/if}}{{#if SET.SCENARIO=o94}}Scenario_Precinct_Firefight_West{{/if}}{{#if SET.SCENARIO=o95}}Scenario_Precinct_Frontline{{/if}}{{#if SET.SCENARIO=o96}}Scenario_Precinct_Push_Insurgents{{/if}}{{#if SET.SCENARIO=o97}}Scenario_Precinct_Push_Security{{/if}}{{#if SET.SCENARIO=o98}}Scenario_Precinct_Skirmish{{/if}}{{#if SET.SCENARIO=o99}}Scenario_Precinct_Team_Deathmatch{{/if}}{{#if SET.SCENARIO=o100}}Scenario_Precinct_Survival{{/if}}{{#if SET.SCENARIO=o101}}Scenario_Refinery_Ambush{{/if}}{{#if SET.SCENARIO=o102}}Scenario_Refinery_Checkpoint_Insurgents{{/if}}{{#if SET.SCENARIO=o103}}Scenario_Refinery_Checkpoint_Security{{/if}}{{#if SET.SCENARIO=o104}}Scenario_Refinery_Firefight_West{{/if}}{{#if SET.SCENARIO=o105}}Scenario_Refinery_Frontline{{/if}}{{#if SET.SCENARIO=o106}}Scenario_Refinery_Push_Insurgents{{/if}}{{#if SET.SCENARIO=o107}}Scenario_Refinery_Push_Security{{/if}}{{#if SET.SCENARIO=o108}}Scenario_Refinery_Skirmish{{/if}}{{#if SET.SCENARIO=o109}}Scenario_Refinery_Team_Deathmatch{{/if}}{{#if SET.SCENARIO=o110}}Scenario_Summit_Ambush{{/if}}{{#if SET.SCENARIO=o111}}Scenario_Summit_Checkpoint_Insurgents{{/if}}{{#if SET.SCENARIO=o112}}Scenario_Summit_Checkpoint_Security{{/if}}{{#if SET.SCENARIO=o113}}Scenario_Summit_Firefight_East{{/if}}{{#if SET.SCENARIO=o114}}Scenario_Summit_Firefight_West{{/if}}{{#if SET.SCENARIO=o115}}Scenario_Summit_Frontline{{/if}}{{#if SET.SCENARIO=o116}}Scenario_Summit_Push_Insurgents{{/if}}{{#if SET.SCENARIO=o117}}Scenario_Summit_Push_Security{{/if}}{{#if SET.SCENARIO=o118}}Scenario_Summit_Skirmish{{/if}}{{#if SET.SCENARIO=o119}}Scenario_Summit_Team_Deathmatch{{/if}}{{#if SET.SCENARIO=o120}}Scenario_Summit_Survival{{/if}}{{#if SET.SCENARIO=o121}}Scenario_Powerplant_Ambush{{/if}}{{#if SET.SCENARIO=o122}}Scenario_PowerPlant_Checkpoint_Insurgents{{/if}}{{#if SET.SCENARIO=o123}}Scenario_PowerPlant_Checkpoint_Security{{/if}}{{#if SET.SCENARIO=o124}}Scenario_PowerPlant_Domination{{/if}}{{#if SET.SCENARIO=o125}}Scenario_PowerPlant_Firefight_East{{/if}}{{#if SET.SCENARIO=o126}}Scenario_PowerPlant_Firefight_West{{/if}}{{#if SET.SCENARIO=o127}}Scenario_PowerPlant_Push_Insurgents{{/if}}{{#if SET.SCENARIO=o128}}Scenario_PowerPlant_Push_Security{{/if}}{{#if SET.SCENARIO=o129}}Scenario_PowerPlant_Survival{{/if}}{{#if SET.SCENARIO=o130}}Scenario_Tell_Ambush{{/if}}{{#if SET.SCENARIO=o131}}Scenario_Tell_Checkpoint_Insurgents{{/if}}{{#if SET.SCENARIO=o132}}Scenario_Tell_Checkpoint_Security{{/if}}{{#if SET.SCENARIO=o133}}Scenario_Tell_Domination{{/if}}{{#if SET.SCENARIO=o134}}Scenario_Tell_Firefight_East{{/if}}{{#if SET.SCENARIO=o135}}Scenario_Tell_Firefight_West{{/if}}{{#if SET.SCENARIO=o136}}Scenario_Tell_Outpost{{/if}}{{#if SET.SCENARIO=o137}}Scenario_Tell_Push_Insurgents{{/if}}{{#if SET.SCENARIO=o138}}Scenario_Tell_Push_Security{{/if}}{{#if SET.SCENARIO=o139}}Scenario_Tell_Survival{{/if}}{{#if SET.SCENARIO=o140}}Scenario_Tideway_Checkpoint_Insurgents{{/if}}{{#if SET.SCENARIO=o141}}Scenario_Tideway_Checkpoint_Security{{/if}}{{#if SET.SCENARIO=o142}}Scenario_Tideway_Domination{{/if}}{{#if SET.SCENARIO=o143}}Scenario_Tideway_Firefight_West{{/if}}{{#if SET.SCENARIO=o144}}Scenario_Tideway_Frontline{{/if}}{{#if SET.SCENARIO=o145}}Scenario_Tideway_Push_Insurgents{{/if}}{{#if SET.SCENARIO=o146}}Scenario_Tideway_Push_Security{{/if}}\"?Lighting=\"{{#if SET.LIGHTING=o0}}{{/if}}{{#if SET.LIGHTING=o1}}Night{{/if}}\"?Game=\"{{#if SET.GAME=o0}}{{/if}}{{#if SET.GAME=o1}}CaptureTheBase{{/if}}{{#if SET.GAME=o2}}Checkpoint{{/if}}{{#if SET.GAME=o3}}CheckpointHardcore{{/if}}{{#if SET.GAME=o4}}CheckpointTutorial{{/if}}{{#if SET.GAME=o5}}Domination{{/if}}{{#if SET.GAME=o6}}Filming{{/if}}{{#if SET.GAME=o7}}Firefight{{/if}}{{#if SET.GAME=o8}}Frontline{{/if}}{{#if SET.GAME=o9}}Mission{{/if}}{{#if SET.GAME=o10}}Occupy{{/if}}{{#if SET.GAME=o11}}Operations{{/if}}{{#if SET.GAME=o12}}Outpost{{/if}}{{#if SET.GAME=o13}}Skirmish{{/if}}{{#if SET.GAME=o14}}TeamDeathmatch{{/if}}\"?Hostname=\"{{NAME}}\"?MaxPlayers=\"{{SET.MAXPLAYERS}}\"?password=\"{{SET.PASSWORD}}\" -Port={{PORT.port1}} -QueryPort={{PORT.port2}} -Rcon -RconPassword={{CONSOLE}} -RconListenPort={{PORT.remoteadminport}} -log -GameStats -GameStatsToken={{SET.GAMESTATSTOKEN}} -GSLTToken={{SET.GSLTTOKEN}} {{#if SET.MODS_ENABLED}}-Mods -ModList=Mods{{/if}} {{#if SET.ENABLECHEATS}}-EnableCheats {{/if}}{{#if SET.MUTATORS}}-mutators=\"{{SET.MUTATORS}}\"{{/if}} {{#if SET.RULESET}}-ruleset=\"{{#if SET.RULESET=o0}}{{/if}}{{#if SET.RULESET=o1}}CheckpointFrenzy{{/if}}{{#if SET.RULESET=o2}}CompetitiveFirefight{{/if}}{{#if SET.RULESET=o3}}CompetitiveTheater{{/if}}{{#if SET.RULESET=o4}}MatchmakingCasual{{/if}}{{#if SET.RULESET=o5}}OfficialRules{{/if}}\"{{/if}} {{#if SET.MODDOWNLOADTRAVELTO}}-ModDownloadTravelTo=\"{{SET.MODDOWNLOADTRAVELTO}}\"{{/if}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "581320"
+    }
+  },
+  "ports": [
+    {
+      "key": "port1",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "udp",
+      "default": 27102
+    },
+    {
+      "key": "port2",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27131
+    },
+    {
+      "key": "remoteadminport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 27015,
+      "local": true
+    }
+  ],
+  "portStep": 120,
+  "settings": [
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Starting Map",
+        "en": "Starting Map"
+      },
+      "hint": {
+        "de": "Set the server's starting map. Not all scenarios work with all maps.",
+        "en": "Set the server's starting map. Not all scenarios work with all maps."
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "None/Random",
+            "en": "None/Random"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Bab",
+            "en": "Bab"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Crossing (Canyon)",
+            "en": "Crossing (Canyon)"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Citadel",
+            "en": "Citadel"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Farmhouse",
+            "en": "Farmhouse"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Gap",
+            "en": "Gap"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Hideout (Town)",
+            "en": "Hideout (Town)"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Hillside (Sinjar)",
+            "en": "Hillside (Sinjar)"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Ministry",
+            "en": "Ministry"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Outskirts (Compound)",
+            "en": "Outskirts (Compound)"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Refinery (Oilfield)",
+            "en": "Refinery (Oilfield)"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "PowerPlant",
+            "en": "PowerPlant"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Precinct",
+            "en": "Precinct"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Summit (Mountain)",
+            "en": "Summit (Mountain)"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Tell",
+            "en": "Tell"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "Tideway (Buhriz)",
+            "en": "Tideway (Buhriz)"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "SCENARIO",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Starting Scenario",
+        "en": "Starting Scenario"
+      },
+      "hint": {
+        "de": "Set the server's starting scenario. Not all scenarios work with all maps. Must be set to None/Random if no map is chosen.",
+        "en": "Set the server's starting scenario. Not all scenarios work with all maps. Must be set to None/Random if no map is chosen."
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "None/Random",
+            "en": "None/Random"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Scenario_Bab_Checkpoint_Insurgents",
+            "en": "Scenario_Bab_Checkpoint_Insurgents"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Scenario_Bab_Checkpoint_Security",
+            "en": "Scenario_Bab_Checkpoint_Security"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Scenario_Bab_Domination",
+            "en": "Scenario_Bab_Domination"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Scenario_Bab_Firefight_East",
+            "en": "Scenario_Bab_Firefight_East"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Scenario_Bab_Outpost",
+            "en": "Scenario_Bab_Outpost"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Scenario_Bab_Push_Insurgents",
+            "en": "Scenario_Bab_Push_Insurgents"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Scenario_Bab_Push_Security",
+            "en": "Scenario_Bab_Push_Security"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Scenario_Citadel_Ambush",
+            "en": "Scenario_Citadel_Ambush"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Scenario_Citadel_Checkpoint_Insurgents",
+            "en": "Scenario_Citadel_Checkpoint_Insurgents"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Scenario_Citadel_Checkpoint_Security",
+            "en": "Scenario_Citadel_Checkpoint_Security"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Scenario_Citadel_Domination",
+            "en": "Scenario_Citadel_Domination"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Scenario_Citadel_Firefight_East",
+            "en": "Scenario_Citadel_Firefight_East"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Scenario_Citadel_Outpost",
+            "en": "Scenario_Citadel_Outpost"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Scenario_Citadel_Push_Insurgents",
+            "en": "Scenario_Citadel_Push_Insurgents"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "Scenario_Citadel_Push_Security",
+            "en": "Scenario_Citadel_Push_Security"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "Scenario_Citadel_Survival",
+            "en": "Scenario_Citadel_Survival"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "Scenario_Crossing_Ambush",
+            "en": "Scenario_Crossing_Ambush"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "Scenario_Crossing_Checkpoint_Insurgents",
+            "en": "Scenario_Crossing_Checkpoint_Insurgents"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "Scenario_Crossing_Checkpoint_Security",
+            "en": "Scenario_Crossing_Checkpoint_Security"
+          }
+        },
+        {
+          "value": "o20",
+          "label": {
+            "de": "Scenario_Crossing_Domination",
+            "en": "Scenario_Crossing_Domination"
+          }
+        },
+        {
+          "value": "o21",
+          "label": {
+            "de": "Scenario_Crossing_Firefight_West",
+            "en": "Scenario_Crossing_Firefight_West"
+          }
+        },
+        {
+          "value": "o22",
+          "label": {
+            "de": "Scenario_Crossing_Frontline",
+            "en": "Scenario_Crossing_Frontline"
+          }
+        },
+        {
+          "value": "o23",
+          "label": {
+            "de": "Scenario_Crossing_Push_Insurgents",
+            "en": "Scenario_Crossing_Push_Insurgents"
+          }
+        },
+        {
+          "value": "o24",
+          "label": {
+            "de": "Scenario_Crossing_Push_Security",
+            "en": "Scenario_Crossing_Push_Security"
+          }
+        },
+        {
+          "value": "o25",
+          "label": {
+            "de": "Scenario_Crossing_Skirmish",
+            "en": "Scenario_Crossing_Skirmish"
+          }
+        },
+        {
+          "value": "o26",
+          "label": {
+            "de": "Scenario_Crossing_Team_Deathmatch",
+            "en": "Scenario_Crossing_Team_Deathmatch"
+          }
+        },
+        {
+          "value": "o27",
+          "label": {
+            "de": "Scenario_Farmhouse_Ambush",
+            "en": "Scenario_Farmhouse_Ambush"
+          }
+        },
+        {
+          "value": "o28",
+          "label": {
+            "de": "Scenario_Farmhouse_Checkpoint_Insurgents",
+            "en": "Scenario_Farmhouse_Checkpoint_Insurgents"
+          }
+        },
+        {
+          "value": "o29",
+          "label": {
+            "de": "Scenario_Farmhouse_Checkpoint_Security",
+            "en": "Scenario_Farmhouse_Checkpoint_Security"
+          }
+        },
+        {
+          "value": "o30",
+          "label": {
+            "de": "Scenario_Farmhouse_Domination",
+            "en": "Scenario_Farmhouse_Domination"
+          }
+        },
+        {
+          "value": "o31",
+          "label": {
+            "de": "Scenario_Farmhouse_Firefight_East",
+            "en": "Scenario_Farmhouse_Firefight_East"
+          }
+        },
+        {
+          "value": "o32",
+          "label": {
+            "de": "Scenario_Farmhouse_Firefight_West",
+            "en": "Scenario_Farmhouse_Firefight_West"
+          }
+        },
+        {
+          "value": "o33",
+          "label": {
+            "de": "Scenario_Farmhouse_Frontline",
+            "en": "Scenario_Farmhouse_Frontline"
+          }
+        },
+        {
+          "value": "o34",
+          "label": {
+            "de": "Scenario_Farmhouse_Push_Insurgents",
+            "en": "Scenario_Farmhouse_Push_Insurgents"
+          }
+        },
+        {
+          "value": "o35",
+          "label": {
+            "de": "Scenario_Farmhouse_Push_Security",
+            "en": "Scenario_Farmhouse_Push_Security"
+          }
+        },
+        {
+          "value": "o36",
+          "label": {
+            "de": "Scenario_Farmhouse_Skirmish",
+            "en": "Scenario_Farmhouse_Skirmish"
+          }
+        },
+        {
+          "value": "o37",
+          "label": {
+            "de": "Scenario_Farmhouse_Team_Deathmatch",
+            "en": "Scenario_Farmhouse_Team_Deathmatch"
+          }
+        },
+        {
+          "value": "o38",
+          "label": {
+            "de": "Scenario_Farmhouse_Survival",
+            "en": "Scenario_Farmhouse_Survival"
+          }
+        },
+        {
+          "value": "o39",
+          "label": {
+            "de": "Scenario_Gap_Ambush",
+            "en": "Scenario_Gap_Ambush"
+          }
+        },
+        {
+          "value": "o40",
+          "label": {
+            "de": "Scenario_Gap_Checkpoint_Insurgents",
+            "en": "Scenario_Gap_Checkpoint_Insurgents"
+          }
+        },
+        {
+          "value": "o41",
+          "label": {
+            "de": "Scenario_Gap_Checkpoint_Security",
+            "en": "Scenario_Gap_Checkpoint_Security"
+          }
+        },
+        {
+          "value": "o42",
+          "label": {
+            "de": "Scenario_Gap_Domination",
+            "en": "Scenario_Gap_Domination"
+          }
+        },
+        {
+          "value": "o43",
+          "label": {
+            "de": "Scenario_Gap_Firefight",
+            "en": "Scenario_Gap_Firefight"
+          }
+        },
+        {
+          "value": "o44",
+          "label": {
+            "de": "Scenario_Gap_Frontline",
+            "en": "Scenario_Gap_Frontline"
+          }
+        },
+        {
+          "value": "o45",
+          "label": {
+            "de": "Scenario_Gap_Outpost",
+            "en": "Scenario_Gap_Outpost"
+          }
+        },
+        {
+          "value": "o46",
+          "label": {
+            "de": "Scenario_Gap_Push_Insurgents",
+            "en": "Scenario_Gap_Push_Insurgents"
+          }
+        },
+        {
+          "value": "o47",
+          "label": {
+            "de": "Scenario_Gap_Push_Security",
+            "en": "Scenario_Gap_Push_Security"
+          }
+        },
+        {
+          "value": "o48",
+          "label": {
+            "de": "Scenario_Gap_Survival",
+            "en": "Scenario_Gap_Survival"
+          }
+        },
+        {
+          "value": "o49",
+          "label": {
+            "de": "Scenario_Hideout_Ambush",
+            "en": "Scenario_Hideout_Ambush"
+          }
+        },
+        {
+          "value": "o50",
+          "label": {
+            "de": "Scenario_Hideout_Checkpoint_Insurgents",
+            "en": "Scenario_Hideout_Checkpoint_Insurgents"
+          }
+        },
+        {
+          "value": "o51",
+          "label": {
+            "de": "Scenario_Hideout_Checkpoint_Security",
+            "en": "Scenario_Hideout_Checkpoint_Security"
+          }
+        },
+        {
+          "value": "o52",
+          "label": {
+            "de": "Scenario_Hideout_Domination",
+            "en": "Scenario_Hideout_Domination"
+          }
+        },
+        {
+          "value": "o53",
+          "label": {
+            "de": "Scenario_Hideout_Firefight_East",
+            "en": "Scenario_Hideout_Firefight_East"
+          }
+        },
+        {
+          "value": "o54",
+          "label": {
+            "de": "Scenario_Hideout_Firefight_West",
+            "en": "Scenario_Hideout_Firefight_West"
+          }
+        },
+        {
+          "value": "o55",
+          "label": {
+            "de": "Scenario_Hideout_Frontline",
+            "en": "Scenario_Hideout_Frontline"
+          }
+        },
+        {
+          "value": "o56",
+          "label": {
+            "de": "Scenario_Hideout_Push_Insurgents",
+            "en": "Scenario_Hideout_Push_Insurgents"
+          }
+        },
+        {
+          "value": "o57",
+          "label": {
+            "de": "Scenario_Hideout_Push_Security",
+            "en": "Scenario_Hideout_Push_Security"
+          }
+        },
+        {
+          "value": "o58",
+          "label": {
+            "de": "Scenario_Hideout_Skirmish",
+            "en": "Scenario_Hideout_Skirmish"
+          }
+        },
+        {
+          "value": "o59",
+          "label": {
+            "de": "Scenario_Hideout_Team_Deathmatch",
+            "en": "Scenario_Hideout_Team_Deathmatch"
+          }
+        },
+        {
+          "value": "o60",
+          "label": {
+            "de": "Scenario_Hideout_Survival",
+            "en": "Scenario_Hideout_Survival"
+          }
+        },
+        {
+          "value": "o61",
+          "label": {
+            "de": "Scenario_Hillside_Ambush",
+            "en": "Scenario_Hillside_Ambush"
+          }
+        },
+        {
+          "value": "o62",
+          "label": {
+            "de": "Scenario_Hillside_Checkpoint_Insurgents",
+            "en": "Scenario_Hillside_Checkpoint_Insurgents"
+          }
+        },
+        {
+          "value": "o63",
+          "label": {
+            "de": "Scenario_Hillside_Checkpoint_Security",
+            "en": "Scenario_Hillside_Checkpoint_Security"
+          }
+        },
+        {
+          "value": "o64",
+          "label": {
+            "de": "Scenario_Hillside_Domination",
+            "en": "Scenario_Hillside_Domination"
+          }
+        },
+        {
+          "value": "o65",
+          "label": {
+            "de": "Scenario_Hillside_Firefight_East",
+            "en": "Scenario_Hillside_Firefight_East"
+          }
+        },
+        {
+          "value": "o66",
+          "label": {
+            "de": "Scenario_Hillside_Firefight_West",
+            "en": "Scenario_Hillside_Firefight_West"
+          }
+        },
+        {
+          "value": "o67",
+          "label": {
+            "de": "Scenario_Hillside_Frontline",
+            "en": "Scenario_Hillside_Frontline"
+          }
+        },
+        {
+          "value": "o68",
+          "label": {
+            "de": "Scenario_Hillside_Push_Insurgents",
+            "en": "Scenario_Hillside_Push_Insurgents"
+          }
+        },
+        {
+          "value": "o69",
+          "label": {
+            "de": "Scenario_Hillside_Push_Security",
+            "en": "Scenario_Hillside_Push_Security"
+          }
+        },
+        {
+          "value": "o70",
+          "label": {
+            "de": "Scenario_Hillside_Skirmish",
+            "en": "Scenario_Hillside_Skirmish"
+          }
+        },
+        {
+          "value": "o71",
+          "label": {
+            "de": "Scenario_Hillside_Team_Deathmatch",
+            "en": "Scenario_Hillside_Team_Deathmatch"
+          }
+        },
+        {
+          "value": "o72",
+          "label": {
+            "de": "Scenario_Hillside_Survival",
+            "en": "Scenario_Hillside_Survival"
+          }
+        },
+        {
+          "value": "o73",
+          "label": {
+            "de": "Scenario_Ministry_Ambush",
+            "en": "Scenario_Ministry_Ambush"
+          }
+        },
+        {
+          "value": "o74",
+          "label": {
+            "de": "Scenario_Ministry_Checkpoint_Insurgents",
+            "en": "Scenario_Ministry_Checkpoint_Insurgents"
+          }
+        },
+        {
+          "value": "o75",
+          "label": {
+            "de": "Scenario_Ministry_Checkpoint_Security",
+            "en": "Scenario_Ministry_Checkpoint_Security"
+          }
+        },
+        {
+          "value": "o76",
+          "label": {
+            "de": "Scenario_Ministry_Domination",
+            "en": "Scenario_Ministry_Domination"
+          }
+        },
+        {
+          "value": "o77",
+          "label": {
+            "de": "Scenario_Ministry_Firefight_A",
+            "en": "Scenario_Ministry_Firefight_A"
+          }
+        },
+        {
+          "value": "o78",
+          "label": {
+            "de": "Scenario_Ministry_Skirmish",
+            "en": "Scenario_Ministry_Skirmish"
+          }
+        },
+        {
+          "value": "o79",
+          "label": {
+            "de": "Scenario_Ministry_Team_Deathmatch",
+            "en": "Scenario_Ministry_Team_Deathmatch"
+          }
+        },
+        {
+          "value": "o80",
+          "label": {
+            "de": "Scenario_Outskirts_Checkpoint_Insurgents",
+            "en": "Scenario_Outskirts_Checkpoint_Insurgents"
+          }
+        },
+        {
+          "value": "o81",
+          "label": {
+            "de": "Scenario_Outskirts_Checkpoint_Security",
+            "en": "Scenario_Outskirts_Checkpoint_Security"
+          }
+        },
+        {
+          "value": "o82",
+          "label": {
+            "de": "Scenario_Outskirts_Firefight_East",
+            "en": "Scenario_Outskirts_Firefight_East"
+          }
+        },
+        {
+          "value": "o83",
+          "label": {
+            "de": "Scenario_Outskirts_Firefight_West",
+            "en": "Scenario_Outskirts_Firefight_West"
+          }
+        },
+        {
+          "value": "o84",
+          "label": {
+            "de": "Scenario_Outskirts_Frontline",
+            "en": "Scenario_Outskirts_Frontline"
+          }
+        },
+        {
+          "value": "o85",
+          "label": {
+            "de": "Scenario_Outskirts_Push_Insurgents",
+            "en": "Scenario_Outskirts_Push_Insurgents"
+          }
+        },
+        {
+          "value": "o86",
+          "label": {
+            "de": "Scenario_Outskirts_Push_Security",
+            "en": "Scenario_Outskirts_Push_Security"
+          }
+        },
+        {
+          "value": "o87",
+          "label": {
+            "de": "Scenario_Outskirts_Skirmish",
+            "en": "Scenario_Outskirts_Skirmish"
+          }
+        },
+        {
+          "value": "o88",
+          "label": {
+            "de": "Scenario_Outskirts_Team_Deathmatch",
+            "en": "Scenario_Outskirts_Team_Deathmatch"
+          }
+        },
+        {
+          "value": "o89",
+          "label": {
+            "de": "Scenario_Outskirts_Survival",
+            "en": "Scenario_Outskirts_Survival"
+          }
+        },
+        {
+          "value": "o90",
+          "label": {
+            "de": "Scenario_Precinct_Ambush",
+            "en": "Scenario_Precinct_Ambush"
+          }
+        },
+        {
+          "value": "o91",
+          "label": {
+            "de": "Scenario_Precinct_Checkpoint_Insurgents",
+            "en": "Scenario_Precinct_Checkpoint_Insurgents"
+          }
+        },
+        {
+          "value": "o92",
+          "label": {
+            "de": "Scenario_Precinct_Checkpoint_Security",
+            "en": "Scenario_Precinct_Checkpoint_Security"
+          }
+        },
+        {
+          "value": "o93",
+          "label": {
+            "de": "Scenario_Precinct_Firefight_East",
+            "en": "Scenario_Precinct_Firefight_East"
+          }
+        },
+        {
+          "value": "o94",
+          "label": {
+            "de": "Scenario_Precinct_Firefight_West",
+            "en": "Scenario_Precinct_Firefight_West"
+          }
+        },
+        {
+          "value": "o95",
+          "label": {
+            "de": "Scenario_Precinct_Frontline",
+            "en": "Scenario_Precinct_Frontline"
+          }
+        },
+        {
+          "value": "o96",
+          "label": {
+            "de": "Scenario_Precinct_Push_Insurgents",
+            "en": "Scenario_Precinct_Push_Insurgents"
+          }
+        },
+        {
+          "value": "o97",
+          "label": {
+            "de": "Scenario_Precinct_Push_Security",
+            "en": "Scenario_Precinct_Push_Security"
+          }
+        },
+        {
+          "value": "o98",
+          "label": {
+            "de": "Scenario_Precinct_Skirmish",
+            "en": "Scenario_Precinct_Skirmish"
+          }
+        },
+        {
+          "value": "o99",
+          "label": {
+            "de": "Scenario_Precinct_Team_Deathmatch",
+            "en": "Scenario_Precinct_Team_Deathmatch"
+          }
+        },
+        {
+          "value": "o100",
+          "label": {
+            "de": "Scenario_Precinct_Survival",
+            "en": "Scenario_Precinct_Survival"
+          }
+        },
+        {
+          "value": "o101",
+          "label": {
+            "de": "Scenario_Refinery_Ambush",
+            "en": "Scenario_Refinery_Ambush"
+          }
+        },
+        {
+          "value": "o102",
+          "label": {
+            "de": "Scenario_Refinery_Checkpoint_Insurgents",
+            "en": "Scenario_Refinery_Checkpoint_Insurgents"
+          }
+        },
+        {
+          "value": "o103",
+          "label": {
+            "de": "Scenario_Refinery_Checkpoint_Security",
+            "en": "Scenario_Refinery_Checkpoint_Security"
+          }
+        },
+        {
+          "value": "o104",
+          "label": {
+            "de": "Scenario_Refinery_Firefight_West",
+            "en": "Scenario_Refinery_Firefight_West"
+          }
+        },
+        {
+          "value": "o105",
+          "label": {
+            "de": "Scenario_Refinery_Frontline",
+            "en": "Scenario_Refinery_Frontline"
+          }
+        },
+        {
+          "value": "o106",
+          "label": {
+            "de": "Scenario_Refinery_Push_Insurgents",
+            "en": "Scenario_Refinery_Push_Insurgents"
+          }
+        },
+        {
+          "value": "o107",
+          "label": {
+            "de": "Scenario_Refinery_Push_Security",
+            "en": "Scenario_Refinery_Push_Security"
+          }
+        },
+        {
+          "value": "o108",
+          "label": {
+            "de": "Scenario_Refinery_Skirmish",
+            "en": "Scenario_Refinery_Skirmish"
+          }
+        },
+        {
+          "value": "o109",
+          "label": {
+            "de": "Scenario_Refinery_Team_Deathmatch",
+            "en": "Scenario_Refinery_Team_Deathmatch"
+          }
+        },
+        {
+          "value": "o110",
+          "label": {
+            "de": "Scenario_Summit_Ambush",
+            "en": "Scenario_Summit_Ambush"
+          }
+        },
+        {
+          "value": "o111",
+          "label": {
+            "de": "Scenario_Summit_Checkpoint_Insurgents",
+            "en": "Scenario_Summit_Checkpoint_Insurgents"
+          }
+        },
+        {
+          "value": "o112",
+          "label": {
+            "de": "Scenario_Summit_Checkpoint_Security",
+            "en": "Scenario_Summit_Checkpoint_Security"
+          }
+        },
+        {
+          "value": "o113",
+          "label": {
+            "de": "Scenario_Summit_Firefight_East",
+            "en": "Scenario_Summit_Firefight_East"
+          }
+        },
+        {
+          "value": "o114",
+          "label": {
+            "de": "Scenario_Summit_Firefight_West",
+            "en": "Scenario_Summit_Firefight_West"
+          }
+        },
+        {
+          "value": "o115",
+          "label": {
+            "de": "Scenario_Summit_Frontline",
+            "en": "Scenario_Summit_Frontline"
+          }
+        },
+        {
+          "value": "o116",
+          "label": {
+            "de": "Scenario_Summit_Push_Insurgents",
+            "en": "Scenario_Summit_Push_Insurgents"
+          }
+        },
+        {
+          "value": "o117",
+          "label": {
+            "de": "Scenario_Summit_Push_Security",
+            "en": "Scenario_Summit_Push_Security"
+          }
+        },
+        {
+          "value": "o118",
+          "label": {
+            "de": "Scenario_Summit_Skirmish",
+            "en": "Scenario_Summit_Skirmish"
+          }
+        },
+        {
+          "value": "o119",
+          "label": {
+            "de": "Scenario_Summit_Team_Deathmatch",
+            "en": "Scenario_Summit_Team_Deathmatch"
+          }
+        },
+        {
+          "value": "o120",
+          "label": {
+            "de": "Scenario_Summit_Survival",
+            "en": "Scenario_Summit_Survival"
+          }
+        },
+        {
+          "value": "o121",
+          "label": {
+            "de": "Scenario_Powerplant_Ambush",
+            "en": "Scenario_Powerplant_Ambush"
+          }
+        },
+        {
+          "value": "o122",
+          "label": {
+            "de": "Scenario_PowerPlant_Checkpoint_Insurgents",
+            "en": "Scenario_PowerPlant_Checkpoint_Insurgents"
+          }
+        },
+        {
+          "value": "o123",
+          "label": {
+            "de": "Scenario_PowerPlant_Checkpoint_Security",
+            "en": "Scenario_PowerPlant_Checkpoint_Security"
+          }
+        },
+        {
+          "value": "o124",
+          "label": {
+            "de": "Scenario_PowerPlant_Domination",
+            "en": "Scenario_PowerPlant_Domination"
+          }
+        },
+        {
+          "value": "o125",
+          "label": {
+            "de": "Scenario_PowerPlant_Firefight_East",
+            "en": "Scenario_PowerPlant_Firefight_East"
+          }
+        },
+        {
+          "value": "o126",
+          "label": {
+            "de": "Scenario_PowerPlant_Firefight_West",
+            "en": "Scenario_PowerPlant_Firefight_West"
+          }
+        },
+        {
+          "value": "o127",
+          "label": {
+            "de": "Scenario_PowerPlant_Push_Insurgents",
+            "en": "Scenario_PowerPlant_Push_Insurgents"
+          }
+        },
+        {
+          "value": "o128",
+          "label": {
+            "de": "Scenario_PowerPlant_Push_Security",
+            "en": "Scenario_PowerPlant_Push_Security"
+          }
+        },
+        {
+          "value": "o129",
+          "label": {
+            "de": "Scenario_PowerPlant_Survival",
+            "en": "Scenario_PowerPlant_Survival"
+          }
+        },
+        {
+          "value": "o130",
+          "label": {
+            "de": "Scenario_Tell_Ambush",
+            "en": "Scenario_Tell_Ambush"
+          }
+        },
+        {
+          "value": "o131",
+          "label": {
+            "de": "Scenario_Tell_Checkpoint_Insurgents",
+            "en": "Scenario_Tell_Checkpoint_Insurgents"
+          }
+        },
+        {
+          "value": "o132",
+          "label": {
+            "de": "Scenario_Tell_Checkpoint_Security",
+            "en": "Scenario_Tell_Checkpoint_Security"
+          }
+        },
+        {
+          "value": "o133",
+          "label": {
+            "de": "Scenario_Tell_Domination",
+            "en": "Scenario_Tell_Domination"
+          }
+        },
+        {
+          "value": "o134",
+          "label": {
+            "de": "Scenario_Tell_Firefight_East",
+            "en": "Scenario_Tell_Firefight_East"
+          }
+        },
+        {
+          "value": "o135",
+          "label": {
+            "de": "Scenario_Tell_Firefight_West",
+            "en": "Scenario_Tell_Firefight_West"
+          }
+        },
+        {
+          "value": "o136",
+          "label": {
+            "de": "Scenario_Tell_Outpost",
+            "en": "Scenario_Tell_Outpost"
+          }
+        },
+        {
+          "value": "o137",
+          "label": {
+            "de": "Scenario_Tell_Push_Insurgents",
+            "en": "Scenario_Tell_Push_Insurgents"
+          }
+        },
+        {
+          "value": "o138",
+          "label": {
+            "de": "Scenario_Tell_Push_Security",
+            "en": "Scenario_Tell_Push_Security"
+          }
+        },
+        {
+          "value": "o139",
+          "label": {
+            "de": "Scenario_Tell_Survival",
+            "en": "Scenario_Tell_Survival"
+          }
+        },
+        {
+          "value": "o140",
+          "label": {
+            "de": "Scenario_Tideway_Checkpoint_Insurgents",
+            "en": "Scenario_Tideway_Checkpoint_Insurgents"
+          }
+        },
+        {
+          "value": "o141",
+          "label": {
+            "de": "Scenario_Tideway_Checkpoint_Security",
+            "en": "Scenario_Tideway_Checkpoint_Security"
+          }
+        },
+        {
+          "value": "o142",
+          "label": {
+            "de": "Scenario_Tideway_Domination",
+            "en": "Scenario_Tideway_Domination"
+          }
+        },
+        {
+          "value": "o143",
+          "label": {
+            "de": "Scenario_Tideway_Firefight_West",
+            "en": "Scenario_Tideway_Firefight_West"
+          }
+        },
+        {
+          "value": "o144",
+          "label": {
+            "de": "Scenario_Tideway_Frontline",
+            "en": "Scenario_Tideway_Frontline"
+          }
+        },
+        {
+          "value": "o145",
+          "label": {
+            "de": "Scenario_Tideway_Push_Insurgents",
+            "en": "Scenario_Tideway_Push_Insurgents"
+          }
+        },
+        {
+          "value": "o146",
+          "label": {
+            "de": "Scenario_Tideway_Push_Security",
+            "en": "Scenario_Tideway_Push_Security"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "LIGHTING",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Starting Lighting",
+        "en": "Starting Lighting"
+      },
+      "hint": {
+        "de": "Set the server's starting lighting. Must be set to Day if no map and Scenario are chosen.",
+        "en": "Set the server's starting lighting. Must be set to Day if no map and Scenario are chosen."
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Day",
+            "en": "Day"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Night",
+            "en": "Night"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "GAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Starting Game Mode",
+        "en": "Starting Game Mode"
+      },
+      "hint": {
+        "de": "Set the server's starting game mode. Must be set to None/Random if no map and Scenario are chosen.",
+        "en": "Set the server's starting game mode. Must be set to None/Random if no map and Scenario are chosen."
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "None/Random",
+            "en": "None/Random"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Capture The Base",
+            "en": "Capture The Base"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Checkpoint",
+            "en": "Checkpoint"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Checkpoint Hardcore",
+            "en": "Checkpoint Hardcore"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Checkpoint Tutorial",
+            "en": "Checkpoint Tutorial"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Domination",
+            "en": "Domination"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Filming",
+            "en": "Filming"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Firefight",
+            "en": "Firefight"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Frontline",
+            "en": "Frontline"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Mission",
+            "en": "Mission"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Occupy",
+            "en": "Occupy"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Operations",
+            "en": "Operations"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Outpost",
+            "en": "Outpost"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Skirmish",
+            "en": "Skirmish"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Team Deathmatch",
+            "en": "Team Deathmatch"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max Players",
+        "en": "Max Players"
+      },
+      "hint": {
+        "de": "Set server maximum amount of players",
+        "en": "Set server maximum amount of players"
+      },
+      "type": "number",
+      "default": 32,
+      "min": 1
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Password",
+        "en": "Password"
+      },
+      "hint": {
+        "de": "Sets a password for the server",
+        "en": "Sets a password for the server"
+      },
+      "type": "password"
+    },
+    {
+      "key": "GAMESTATSTOKEN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Stats Token",
+        "en": "Game Stats Token"
+      },
+      "hint": {
+        "de": "Set the game stats token for XP Gain Get A GameStats Token ID",
+        "en": "Set the game stats token for XP Gain Get A GameStats Token ID"
+      },
+      "type": "password"
+    },
+    {
+      "key": "GSLTTOKEN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Token",
+        "en": "Token"
+      },
+      "hint": {
+        "de": "Set the steam GSLTToken APPID 581320 Get A GSLToken ID",
+        "en": "Set the steam GSLTToken APPID 581320 Get A GSLToken ID"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MODS_ENABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Mods Enabled",
+        "en": "Mods Enabled"
+      },
+      "hint": {
+        "de": "Enables the server to use a Modlist",
+        "en": "Enables the server to use a Modlist"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ENABLECHEATS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Cheats Enabled",
+        "en": "Cheats Enabled"
+      },
+      "hint": {
+        "de": "Enables cheat commands on the server",
+        "en": "Enables cheat commands on the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MUTATORS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Mutator",
+        "en": "Mutator"
+      },
+      "hint": {
+        "de": "Set server mutators (comma separated)",
+        "en": "Set server mutators (comma separated)"
+      },
+      "type": "text"
+    },
+    {
+      "key": "RULESET",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Rule Set",
+        "en": "Rule Set"
+      },
+      "hint": {
+        "de": "Set the rules for the server",
+        "en": "Set the rules for the server"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "None",
+            "en": "None"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Checkpoint Frenzy",
+            "en": "Checkpoint Frenzy"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Competitive Firefight",
+            "en": "Competitive Firefight"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Competitive Theater",
+            "en": "Competitive Theater"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Matchmaking Casual",
+            "en": "Matchmaking Casual"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Official Rules",
+            "en": "Official Rules"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "MODDOWNLOADTRAVELTO",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Mod Travel To",
+        "en": "Mod Travel To"
+      },
+      "hint": {
+        "de": "Set the Mod Travel to",
+        "en": "Set the Mod Travel to"
+      },
+      "type": "text"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "Insurgency/Saved/Config/WindowsServer/Game.ini",
+      "format": "ini",
+      "values": {},
+      "docs": {
+        "/Script/Insurgency.INSGameMode/bKillFeed": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Kill Feed Enabled",
+            "en": "Kill Feed Enabled"
+          },
+          "desc": {
+            "de": "Is the kill feed enabled?",
+            "en": "Is the kill feed enabled?"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSGameMode/bKillFeedSpectator": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Kill Feed Spectator",
+            "en": "Kill Feed Spectator"
+          },
+          "desc": {
+            "de": "Is the kill feed enabled for dedicated spectators and replays?",
+            "en": "Is the kill feed enabled for dedicated spectators and replays?"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSGameMode/bKillerInfo": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Display Killer Info",
+            "en": "Display Killer Info"
+          },
+          "desc": {
+            "de": "Show information about a death (killer, weapon) to the victim?",
+            "en": "Show information about a death (killer, weapon) to the victim?"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSGameMode/bKillerInfoRevealDistance": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Kill Distance Reveal",
+            "en": "Kill Distance Reveal"
+          },
+          "desc": {
+            "de": "Reveal distance of kills?",
+            "en": "Reveal distance of kills?"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSGameMode/TeamKillLimit": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Team Kill Limit",
+            "en": "Team Kill Limit"
+          },
+          "desc": {
+            "de": "Limit for the number of team kills one player can perform before being kicked.",
+            "en": "Limit for the number of team kills one player can perform before being kicked."
+          }
+        },
+        "/Script/Insurgency.INSGameMode/TeamKillGrace": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Team Kill Grace Timer",
+            "en": "Team Kill Grace Timer"
+          },
+          "desc": {
+            "de": "Grace timer between team killing incidents.",
+            "en": "Grace timer between team killing incidents."
+          }
+        },
+        "/Script/Insurgency.INSGameMode/TeamKillReduceTime": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Team Kill Reduce Time",
+            "en": "Team Kill Reduce Time"
+          },
+          "desc": {
+            "de": "How long until a player’s TK count reduces by 1.",
+            "en": "How long until a player’s TK count reduces by 1."
+          }
+        },
+        "/Script/Insurgency.INSGameMode/bDeadSay": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Can the dead speak?",
+            "en": "Can the dead speak?"
+          },
+          "desc": {
+            "de": "Can alive players see messages from the dead?",
+            "en": "Can alive players see messages from the dead?"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSGameMode/bDeadSayTeam": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Can the dead speak to teammates?",
+            "en": "Can the dead speak to teammates?"
+          },
+          "desc": {
+            "de": "Can alive players see messages from dead teammates using team-only chat?",
+            "en": "Can alive players see messages from dead teammates using team-only chat?"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSGameMode/bVoiceAllowDeadChat": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Allow Dead Players Voice Chat?",
+            "en": "Allow Dead Players Voice Chat?"
+          },
+          "desc": {
+            "de": "Can alive players hear voice chat from dead players?",
+            "en": "Can alive players hear voice chat from dead players?"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSGameMode/bVoiceEnemyHearsLocal": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Allow enemies to hear proximity chat?",
+            "en": "Allow enemies to hear proximity chat?"
+          },
+          "desc": {
+            "de": "Can proximity voice chat be heard by enemies?",
+            "en": "Can proximity voice chat be heard by enemies?"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSGameMode/bVoiceRadioBroadcastLocal": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Allow radio chat to broadcast on local channel",
+            "en": "Allow radio chat to broadcast on local channel"
+          },
+          "desc": {
+            "de": "Can radio chat also broadcast on the local channel?",
+            "en": "Can radio chat also broadcast on the local channel?"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSGameMode/ObjectiveCaptureTime": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Objective Capture Time",
+            "en": "Objective Capture Time"
+          },
+          "desc": {
+            "de": "How long it takes to capture territorial objectives.",
+            "en": "How long it takes to capture territorial objectives."
+          }
+        },
+        "/Script/Insurgency.INSGameMode/ObjectiveResetTime": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Objective Reset Time",
+            "en": "Objective Reset Time"
+          },
+          "desc": {
+            "de": "How long objective progress decays with no one on the point. Negative value disables.",
+            "en": "How long objective progress decays with no one on the point. Negative value disables."
+          }
+        },
+        "/Script/Insurgency.INSGameMode/ObjectiveSpeedup": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Objective Speed Up Time",
+            "en": "Objective Speed Up Time"
+          },
+          "desc": {
+            "de": "Additional capture speed-up for each player on the point.",
+            "en": "Additional capture speed-up for each player on the point."
+          }
+        },
+        "/Script/Insurgency.INSGameMode/ObjectiveMaxSpeedupPlayers": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Objective Speed Up Players",
+            "en": "Objective Speed Up Players"
+          },
+          "desc": {
+            "de": "Maximum players taken into account for capture speed-up.",
+            "en": "Maximum players taken into account for capture speed-up."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/bKillFeedGameStartingIntermissionTime": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Kill Feed Game Starting Intermission time",
+            "en": "Kill Feed Game Starting Intermission time"
+          },
+          "desc": {
+            "de": "How long after a round starts before showing a kill feed",
+            "en": "How long after a round starts before showing a kill feed"
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/GameStartingIntermissionTime": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Game Start Intermission Timer",
+            "en": "Game Start Intermission Timer"
+          },
+          "desc": {
+            "de": "The additional time to wait for additional players during the starting intermission.",
+            "en": "The additional time to wait for additional players during the starting intermission."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/WinTime": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Win Time",
+            "en": "Win Time"
+          },
+          "desc": {
+            "de": "How long players are frozen before transitioning to the round intermission screen.",
+            "en": "How long players are frozen before transitioning to the round intermission screen."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/PostRoundTime": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Time Spent on Intermision Screen.",
+            "en": "Time Spent on Intermision Screen."
+          },
+          "desc": {
+            "de": "How long is spent on the intermission screen.",
+            "en": "How long is spent on the intermission screen."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/PostGameTime": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Time Spent inbetween rounds",
+            "en": "Time Spent inbetween rounds"
+          },
+          "desc": {
+            "de": "How much time is spent between last post round and game over.",
+            "en": "How much time is spent between last post round and game over."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/bAutoAssignTeams": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Auto Assign Teams?",
+            "en": "Auto Assign Teams?"
+          },
+          "desc": {
+            "de": "Should teams be assigned on connect?",
+            "en": "Should teams be assigned on connect?"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSMultiplayerMode/bAllowFriendlyFire": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Allow Friendly Fire?",
+            "en": "Allow Friendly Fire?"
+          },
+          "desc": {
+            "de": "Enables friendly fire.",
+            "en": "Enables friendly fire."
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSMultiplayerMode/FriendlyFireModifier": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Friendly Fire Damage Modifier",
+            "en": "Friendly Fire Damage Modifier"
+          },
+          "desc": {
+            "de": "Damage modifier for friendly fire",
+            "en": "Damage modifier for friendly fire"
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/FriendlyFireReflect": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Friendly Fire Reflect Damage",
+            "en": "Friendly Fire Reflect Damage"
+          },
+          "desc": {
+            "de": "Damage modifier for friendly fire that is mirrored back at the attacker.",
+            "en": "Damage modifier for friendly fire that is mirrored back at the attacker."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/bAutoBalanceTeams": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Auto Balance Teams",
+            "en": "Auto Balance Teams"
+          },
+          "desc": {
+            "de": "Enables auto team balancing.",
+            "en": "Enables auto team balancing."
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSMultiplayerMode/AutoBalanceDelay": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Auto Balance Delay",
+            "en": "Auto Balance Delay"
+          },
+          "desc": {
+            "de": "How long to wait after detecting unbalanced teams.",
+            "en": "How long to wait after detecting unbalanced teams."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/bMapVoting": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Map Voting",
+            "en": "Map Voting"
+          },
+          "desc": {
+            "de": "Enabled map voting at the end of each game.",
+            "en": "Enabled map voting at the end of each game."
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSMultiplayerMode/bUseMapCycle": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Enable Map Cycle",
+            "en": "Enable Map Cycle"
+          },
+          "desc": {
+            "de": "Enables the use of the map cycle. If disabled, the current map loops indefinitely.",
+            "en": "Enables the use of the map cycle. If disabled, the current map loops indefinitely."
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSMultiplayerMode/bVoiceIntermissionAllowAll": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Allow Voice During Intermission?",
+            "en": "Allow Voice During Intermission?"
+          },
+          "desc": {
+            "de": "Allow both teams to talk to each other between rounds.",
+            "en": "Allow both teams to talk to each other between rounds."
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSMultiplayerMode/IdleLimit": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Idle Kick Timer",
+            "en": "Idle Kick Timer"
+          },
+          "desc": {
+            "de": "How long a player can be idle for before being kicked.",
+            "en": "How long a player can be idle for before being kicked."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/IdleLimitLowReinforcements": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Low Reinforcements Idle Timer",
+            "en": "Low Reinforcements Idle Timer"
+          },
+          "desc": {
+            "de": "How long a player can idle for when there are low reinforcements.",
+            "en": "How long a player can idle for when there are low reinforcements."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/IdleCheckFrequency": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Check For Idle Players Timer",
+            "en": "Check For Idle Players Timer"
+          },
+          "desc": {
+            "de": "How frequently to check for idle players.",
+            "en": "How frequently to check for idle players."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/bAllowThirdPersonSpectate": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Allow 3rd Person Spectate?",
+            "en": "Allow 3rd Person Spectate?"
+          },
+          "desc": {
+            "de": "Can Players use 3rd person spectator mode?",
+            "en": "Can Players use 3rd person spectator mode?"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSMultiplayerMode/MinimumPlayers": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Minimum Players to start the game.",
+            "en": "Minimum Players to start the game."
+          },
+          "desc": {
+            "de": "Minimum players required on each team to start the game.",
+            "en": "Minimum players required on each team to start the game."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/RoundLimit": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Round Limit",
+            "en": "Round Limit"
+          },
+          "desc": {
+            "de": "Maximum number of rounds to play.",
+            "en": "Maximum number of rounds to play."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/WinLimit": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Win Limit",
+            "en": "Win Limit"
+          },
+          "desc": {
+            "de": "Number of rounds required for game victory.",
+            "en": "Number of rounds required for game victory."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/GameTimeLimit": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Game Time Limit",
+            "en": "Game Time Limit"
+          },
+          "desc": {
+            "de": "Number of rounds required for game victory.",
+            "en": "Number of rounds required for game victory."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/PreRoundLimit": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Pre Round Limit",
+            "en": "Pre Round Limit"
+          },
+          "desc": {
+            "de": "Amount of “freeze time” at the start of a round.",
+            "en": "Amount of “freeze time” at the start of a round."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/RoundTime": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Round Time",
+            "en": "Round Time"
+          },
+          "desc": {
+            "de": "Duration of the round.",
+            "en": "Duration of the round."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/OverTime": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Overtime",
+            "en": "Overtime"
+          },
+          "desc": {
+            "de": "Amount of overtime given when there is an objective being contested after the round timer expires.",
+            "en": "Amount of overtime given when there is an objective being contested after the round timer expires."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/TeamSwitchTime": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Team Switch Time",
+            "en": "Team Switch Time"
+          },
+          "desc": {
+            "de": "Minimum additional time spent between team switches.",
+            "en": "Minimum additional time spent between team switches."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/SwitchTeamsEveryRound": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Switch Team Every Round",
+            "en": "Switch Team Every Round"
+          },
+          "desc": {
+            "de": "How often to switch teams. 0 = never, 1 = every round, 2 = every other round, etc.",
+            "en": "How often to switch teams. 0 = never, 1 = every round, 2 = every other round, etc."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/bAllowPlayerTeamSelect": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Allow Players to Switch Teams",
+            "en": "Allow Players to Switch Teams"
+          },
+          "desc": {
+            "de": "Allow players to switch to the other team?",
+            "en": "Allow players to switch to the other team?"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSMultiplayerMode/bBots": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Enable Bots?",
+            "en": "Enable Bots?"
+          },
+          "desc": {
+            "de": "Enables Bots",
+            "en": "Enables Bots"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSMultiplayerMode/BotQuota": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Bot Quota Fill",
+            "en": "Bot Quota Fill"
+          },
+          "desc": {
+            "de": "Bot quota to fill.",
+            "en": "Bot quota to fill."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/InitialSupply": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Initial Supply Points",
+            "en": "Initial Supply Points"
+          },
+          "desc": {
+            "de": "Amount of starting supply points.",
+            "en": "Amount of starting supply points."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/MaximumSupply": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Maximum Supply Points",
+            "en": "Maximum Supply Points"
+          },
+          "desc": {
+            "de": "Maximum supply that can be earned.",
+            "en": "Maximum supply that can be earned."
+          }
+        },
+        "/Script/Insurgency.INSMultiplayerMode/bSupplyGainEnabled": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Enable Supply Gain",
+            "en": "Enable Supply Gain"
+          },
+          "desc": {
+            "de": "Enable supply gain throughout the round.",
+            "en": "Enable supply gain throughout the round."
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSMultiplayerMode/bAwardSupplyInstantly": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Instant Supply Gain",
+            "en": "Instant Supply Gain"
+          },
+          "desc": {
+            "de": "Should supply gain be awarded instantly?",
+            "en": "Should supply gain be awarded instantly?"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Script/Insurgency.INSMultiplayerMode/SupplyGainFrequency": {
+          "group": {
+            "de": "Multiplayer",
+            "en": "Multiplayer"
+          },
+          "label": {
+            "de": "Supply Gain Frequency",
+            "en": "Supply Gain Frequency"
+          },
+          "desc": {
+            "de": "Score threshold for earning supply.",
+            "en": "Score threshold for earning supply."
+          }
+        }
+      },
+      "create": ""
+    }
+  ],
+  "console": {
+    "rcon": {
+      "port": "remoteadminport",
+      "password": "{{CONSOLE}}"
+    }
+  },
+  "ready": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogSession: Display: OnCreateSessionComplete:.*Result: \\(1\\)$",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogNet: Login request: \\?Name=(?<name>.+?) userId: SteamNWI:(?<id>.+) platform: SteamNWI$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogNet: UChannel::Close: Sending CloseBunch\\. ChIndex == \\d+\\. Name: \\[UChannel\\] ChIndex: \\d+, Closing: \\d+ \\[UNetConnection\\] RemoteAddr: \\d+\\.\\d+\\.\\d+\\.\\d+\\:\\d+, Name: IpConnection_\\d+, Driver: GameNetDriver IpNetDriver_\\d+\\, IsServer: YES, PC: INSPlayerController_\\d+, Owner: INSPlayerController_\\d+, UniqueId: SteamNWI:(?<id>.+)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 581320
+  }
+}

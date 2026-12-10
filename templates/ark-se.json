@@ -1,0 +1,2563 @@
+{
+  "id": "ark-se",
+  "name": "ARK: Survival Evolved",
+  "folder": "ARK Survival Evolved",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 376030
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "ShooterGame/Binaries/Win64/ShooterGameServer.exe"
+    },
+    "args": [
+      {
+        "line": "{{#if SET.MAP=o0}}Aberration_P{{/if}}{{#if SET.MAP=o1}}CrystalIsles{{/if}}{{#if SET.MAP=o2}}Extinction{{/if}}{{#if SET.MAP=o3}}Fjordur{{/if}}{{#if SET.MAP=o4}}Genesis{{/if}}{{#if SET.MAP=o5}}Gen2{{/if}}{{#if SET.MAP=o6}}LostIsland{{/if}}{{#if SET.MAP=o7}}Ragnarok{{/if}}{{#if SET.MAP=o8}}ScorchedEarth_P{{/if}}{{#if SET.MAP=o9}}TheCenter{{/if}}{{#if SET.MAP=o10}}TheIsland{{/if}}{{#if SET.MAP=o11}}Valguero_P{{/if}}{{#if SET.MAP=o12}}Aquatica{{/if}}{{#if SET.MAP=o13}}{{SET.CUSTOMMAP}}{{/if}}?listen?Port={{PORT.gameport}}?QueryPort={{PORT.queryport}}?RCONEnabled=True?RCONServerGameLogBuffer=600?RCONPort={{PORT.rconport}}?ServerAdminPassword={{CONSOLE}}?SessionName=\"\"?MultiHome=0.0.0.0?{{#if SET.GAMEMODIDS}}GameModIds={{SET.GAMEMODIDS}}{{/if}} {{#if SET.SERVERPASSWORD}}ServerPassword={{SET.SERVERPASSWORD}}{{/if}} {{#if SET.SPECTATORPASSWORD}}SpectatorPassword={{SET.SPECTATORPASSWORD}}{{/if}} MaxPlayers={{SET.MAXPLAYERS}} AdminLogging={{#if SET.ADMINLOGGING}}True{{/if}}{{#if !SET.ADMINLOGGING}}False{{/if}} KickIdlePlayersPeriod={{SET.KICKIDLEPLAYERSPERIOD}} AutoSavePeriodMinutes={{SET.AUTOSAVEPERIODMINUTES}} serverPVE={{#if SET.SERVERPVE}}True{{/if}}{{#if !SET.SERVERPVE}}False{{/if}} PreventOfflinePvP={{#if SET.PREVENTOFFLINEPVP}}True{{/if}}{{#if !SET.PREVENTOFFLINEPVP}}False{{/if}} PreventOfflinePvPInterval={{SET.PREVENTOFFLINEPVPINTERVAL}} serverHardcore={{#if SET.SERVERHARDCORE}}True{{/if}}{{#if !SET.SERVERHARDCORE}}False{{/if}} DifficultyOffset={{SET.DIFFICULTYOFFSET}} ServerCrosshair={{#if SET.SERVERCROSSHAIR}}True{{/if}}{{#if !SET.SERVERCROSSHAIR}}False{{/if}} serverForceNoHud={{#if SET.SERVERFORCENOHUD}}True{{/if}}{{#if !SET.SERVERFORCENOHUD}}False{{/if}} ShowMapPlayerLocation={{#if SET.SHOWMAPPLAYERLOCATION}}True{{/if}}{{#if !SET.SHOWMAPPLAYERLOCATION}}False{{/if}} AllowThirdPersonPlayer={{#if SET.ALLOWTHIRDPERSONPLAYER}}True{{/if}}{{#if !SET.ALLOWTHIRDPERSONPLAYER}}False{{/if}} ShowFloatingDamageText={{#if SET.SHOWFLOATINGDAMAGETEXT}}True{{/if}}{{#if !SET.SHOWFLOATINGDAMAGETEXT}}False{{/if}} PreventSpawnAnimations={{#if SET.PREVENTSPAWNANIMATIONS}}True{{/if}}{{#if !SET.PREVENTSPAWNANIMATIONS}}False{{/if}} PreventMateBoost={{#if SET.PREVENTMATEBOOST}}True{{/if}}{{#if !SET.PREVENTMATEBOOST}}False{{/if}} AllowHitMarkers={{#if SET.ALLOWHITMARKERS}}True{{/if}}{{#if !SET.ALLOWHITMARKERS}}False{{/if}} MaxTamedDinos={{SET.MAXTAMEDDINOS}} MaxPersonalTamedDinos={{SET.MAXPERSONALTAMEDDINOS}} MaxTributeDinos={{SET.MAXTRIBUTEDINOS}} TheMaxStructuresInRange={{SET.THEMAXSTRUCTURESINRANGE}} MaxTributeItems={{SET.MAXTRIBUTEITEMS}} PreventTribeAlliances={{#if SET.PREVENTTRIBEALLIANCES}}True{{/if}}{{#if !SET.PREVENTTRIBEALLIANCES}}False{{/if}} EnablePVPGamma={{#if SET.ENABLEPVPGAMMA}}True{{/if}}{{#if !SET.ENABLEPVPGAMMA}}False{{/if}} DisablePVEGamma={{#if SET.DISABLEPVEGAMMA}}True{{/if}}{{#if !SET.DISABLEPVEGAMMA}}False{{/if}} AlwaysNotifyPlayerLeft={{#if SET.ALWAYSNOTIFYPLAYERLEFT}}True{{/if}}{{#if !SET.ALWAYSNOTIFYPLAYERLEFT}}False{{/if}} globalVoiceChat={{#if SET.GLOBALVOICECHAT}}True{{/if}}{{#if !SET.GLOBALVOICECHAT}}False{{/if}} ProximityChat={{#if SET.PROXIMITYCHAT}}True{{/if}}{{#if !SET.PROXIMITYCHAT}}False{{/if}} AllowFlyerCarryPvE={{#if SET.ALLOWFLYERCARRYPVE}}True{{/if}}{{#if !SET.ALLOWFLYERCARRYPVE}}False{{/if}} ServerAutoForceRespawnWildDinosInterval={{SET.SERVERAUTOFORCERESPAWNWILDDINOSINTERVA}} DisableDinoDecayPvE={{#if SET.DISABLEDINODECAYPVE}}True{{/if}}{{#if !SET.DISABLEDINODECAYPVE}}False{{/if}} PvPDinoDecay={{#if SET.PVPDINODECAY}}True{{/if}}{{#if !SET.PVPDINODECAY}}False{{/if}} PreventDiseases={{#if SET.PREVENTDISEASES}}True{{/if}}{{#if !SET.PREVENTDISEASES}}False{{/if}} NonPermanentDiseases={{#if SET.NONPERMANENTDISEASES}}True{{/if}}{{#if !SET.NONPERMANENTDISEASES}}False{{/if}} AllowAnyoneBabyImprintCuddle={{#if SET.ALLOWANYONEBABYIMPRINTCUDDLE}}True{{/if}}{{#if !SET.ALLOWANYONEBABYIMPRINTCUDDLE}}False{{/if}} DisableImprintDinoBuff={{#if SET.DISABLEIMPRINTDINOBUFF}}True{{/if}}{{#if !SET.DISABLEIMPRINTDINOBUFF}}False{{/if}} DestroyUnconnectedWaterPipes={{#if SET.DESTROYUNCONNECTEDWATERPIPES}}True{{/if}}{{#if !SET.DESTROYUNCONNECTEDWATERPIPES}}False{{/if}} MinimumDinoReuploadInterval={{SET.MINIMUMDINOREUPLOADINTERVAL}} AutoDestroyDecayedDinos={{#if SET.AUTODESTROYDECAYEDDINOS}}True{{/if}}{{#if !SET.AUTODESTROYDECAYEDDINOS}}False{{/if}} UseOptimizedHarvestingHealth={{#if SET.USEOPTIMIZEDHARVESTINGHEALTH}}True{{/if}}{{#if !SET.USEOPTIMIZEDHARVESTINGHEALTH}}False{{/if}} ForceFlyerExplosives={{#if SET.FORCEFLYEREXPLOSIVES}}True{{/if}}{{#if !SET.FORCEFLYEREXPLOSIVES}}False{{/if}} AllowMultipleAttachedC4={{#if SET.ALLOWMULTIPLEATTACHEDC4}}True{{/if}}{{#if !SET.ALLOWMULTIPLEATTACHEDC4}}False{{/if}} AllowFlyingStaminaRecovery={{#if SET.ALLOWFLYINGSTAMINARECOVERY}}True{{/if}}{{#if !SET.ALLOWFLYINGSTAMINARECOVERY}}False{{/if}} DisableWeatherFog={{#if SET.DISABLEWEATHERFOG}}True{{/if}}{{#if !SET.DISABLEWEATHERFOG}}False{{/if}} RandomSupplyCratePoints={{#if SET.RANDOMSUPPLYCRATEPOINTS}}True{{/if}}{{#if !SET.RANDOMSUPPLYCRATEPOINTS}}False{{/if}} CrossARKAllowForeignDinoDownloads={{#if SET.CROSSARKALLOWFOREIGNDINODOWNLOADS}}True{{/if}}{{#if !SET.CROSSARKALLOWFOREIGNDINODOWNLOADS}}False{{/if}} DayCycleSpeedScale={{SET.DAYCYCLESPEEDSCALE}} DayTimeSpeedScale={{SET.DAYTIMESPEEDSCALE}} NightTimeSpeedScale={{SET.NIGHTTIMESPEEDSCALE}} XPMultiplier={{SET.XPMULTIPLIER}} PlayerCharacterFoodDrainMultiplier={{SET.PLAYERCHARACTERFOODDRAINMULTIPLIER}} PlayerCharacterWaterDrainMultiplier={{SET.PLAYERCHARACTERWATERDRAINMULTIPLIER}} PlayerCharacterHealthRecoveryMultiplier={{SET.PLAYERCHARACTERHEALTHRECOVERYMULTIPLIE}} PlayerCharacterStaminaDrainMultiplier={{SET.PLAYERCHARACTERSTAMINADRAINMULTIPLIER}} PlayerDamageMultiplier={{SET.PLAYERDAMAGEMULTIPLIER}} PlayerResistanceMultiplier={{SET.PLAYERRESISTANCEMULTIPLIER}} DinoCharacterFoodDrainMultiplier={{SET.DINOCHARACTERFOODDRAINMULTIPLIER}} DinoCharacterHealthRecoveryMultiplier={{SET.DINOCHARACTERHEALTHRECOVERYMULTIPLIER}} DinoCharacterStaminaDrainMultiplier={{SET.DINOCHARACTERSTAMINADRAINMULTIPLIER}} DinoDamageMultiplier={{SET.DINODAMAGEMULTIPLIER}} DinoResistanceMultiplier={{SET.DINORESISTANCEMULTIPLIER}} DinoCountMultiplier={{SET.DINOCOUNTMULTIPLIER}} PvEDinoDecayPeriodMultiplier={{SET.PVEDINODECAYPERIODMULTIPLIER}} StructureDamageMultiplier={{SET.STRUCTUREDAMAGEMULTIPLIER}} StructureResistanceMultiplier={{SET.STRUCTURERESISTANCEMULTIPLIER}} PvEStructureDecayPeriodMultiplier={{SET.PVESTRUCTUREDECAYPERIODMULTIPLIER}} PerPlatformMaxStructuresMultiplier={{SET.PERPLATFORMMAXSTRUCTURESMULTIPLIER}} AutoDestroyOldStructuresMultiplier={{SET.AUTODESTROYOLDSTRUCTURESMULTIPLIER}} HarvestAmountMultiplier={{SET.HARVESTAMOUNTMULTIPLIER}} HarvestHealthMultiplier={{SET.HARVESTHEALTHMULTIPLIER}} ResourcesRespawnPeriodMultiplier={{SET.RESOURCESRESPAWNPERIODMULTIPLIER}} TamingSpeedMultiplier={{SET.TAMINGSPEEDMULTIPLIER}} OxygenSwimSpeedStatMultiplier={{SET.OXYGENSWIMSPEEDSTATMULTIPLIER}} OnlyAutoDestroyCoreStructures={{#if SET.ONLYAUTODESTROYCORESTRUCTURES}}True{{/if}}{{#if !SET.ONLYAUTODESTROYCORESTRUCTURES}}False{{/if}} OnlyDecayUnsnappedCoreStructures={{#if SET.ONLYDECAYUNSNAPPEDCORESTRUCTURES}}True{{/if}}{{#if !SET.ONLYDECAYUNSNAPPEDCORESTRUCTURES}}False{{/if}} DisableStructureDecayPvE={{#if SET.DISABLESTRUCTUREDECAYPVE}}True{{/if}}{{#if !SET.DISABLESTRUCTUREDECAYPVE}}False{{/if}} PvPStructureDecay={{#if SET.PVPSTRUCTUREDECAY}}True{{/if}}{{#if !SET.PVPSTRUCTUREDECAY}}False{{/if}} FastDecayUnsnappedCoreStructures={{#if SET.FASTDECAYUNSNAPPEDCORESTRUCTURES}}True{{/if}}{{#if !SET.FASTDECAYUNSNAPPEDCORESTRUCTURES}}False{{/if}} PersonalTamedDinosSaddleStructureCost={{SET.PERSONALTAMEDDINOSSADDLESTRUCTURECOST}} OverrideStructurePlatformPrevention={{#if SET.OVERRIDESTRUCTUREPLATFORMPREVENTION}}True{{/if}}{{#if !SET.OVERRIDESTRUCTUREPLATFORMPREVENTION}}False{{/if}} EnableExtraStructurePreventionVolumes={{#if SET.ENABLEEXTRASTRUCTUREPREVENTIONVOLUMES}}True{{/if}}{{#if !SET.ENABLEEXTRASTRUCTUREPREVENTIONVOLUMES}}False{{/if}} AllowCrateSpawnsOnTopOfStructures={{#if SET.ALLOWCRATESPAWNSONTOPOFSTRUCTURES}}True{{/if}}{{#if !SET.ALLOWCRATESPAWNSONTOPOFSTRUCTURES}}False{{/if}} PvEAllowStructuresAtSupplyDrops={{#if SET.PVEALLOWSTRUCTURESATSUPPLYDROPS}}True{{/if}}{{#if !SET.PVEALLOWSTRUCTURESATSUPPLYDROPS}}False{{/if}} noTributeDownloads={{#if SET.NOTRIBUTEDOWNLOADS}}True{{/if}}{{#if !SET.NOTRIBUTEDOWNLOADS}}False{{/if}} PreventDownloadSurvivors={{#if SET.PREVENTDOWNLOADSURVIVORS}}True{{/if}}{{#if !SET.PREVENTDOWNLOADSURVIVORS}}False{{/if}} PreventDownloadItems={{#if SET.PREVENTDOWNLOADITEMS}}True{{/if}}{{#if !SET.PREVENTDOWNLOADITEMS}}False{{/if}} PreventDownloadDinos={{#if SET.PREVENTDOWNLOADDINOS}}True{{/if}}{{#if !SET.PREVENTDOWNLOADDINOS}}False{{/if}} PreventUploadSurvivors={{#if SET.PREVENTUPLOADSURVIVORS}}True{{/if}}{{#if !SET.PREVENTUPLOADSURVIVORS}}False{{/if}} PreventUploadItems={{#if SET.PREVENTUPLOADITEMS}}True{{/if}}{{#if !SET.PREVENTUPLOADITEMS}}False{{/if}} PreventUploadDinos={{#if SET.PREVENTUPLOADDINOS}}True{{/if}}{{#if !SET.PREVENTUPLOADDINOS}}False{{/if}}{{#if SET.OVERRIDEOFFICIALDIFFICULTY}}?OverrideOfficialDifficulty={{SET.DIFFICULTYOVERRIDELEVEL}}{{/if}}{{SET.CUSTOMOPTIONS}} {{#if SET.AUTOMANAGEDMODS=o0}}{{/if}}{{#if SET.AUTOMANAGEDMODS=o1}} {{/if}}{{#if SET.AUTOMANAGEDMODS=o2}}-automanagedmods {{/if}}{{#if SET.EXCLUSIVEJOIN}}-exclusivejoin {{/if}}{{#if SET.BATTLEYE}}-NoBattlEye {{/if}}{{#if SET.CROSSPLAY}}-crossplay {{/if}}{{#if SET.EPICONLY}}-epiconly {{/if}}{{#if SET.USEVIVOX}}-UseVivox {{/if}}{{#if SET.INSECURE}}-insecure {{/if}}{{#if SET.ENABLEIDLEPLAYERKICK}}-EnableIdlePlayerKick {{/if}}{{#if SET.ALLOWFLYERSPEEDLEVELING}}-AllowFlyerSpeedLeveling {{/if}}{{#if SET.FORCEALLOWCAVEFLYERS}}-ForceAllowCaveFlyers {{/if}}{{#if SET.NODINOS}}-nodinos {{/if}}{{#if SET.PREVENTHIBERNATION}}-PreventHibernation {{/if}}{{#if SET.FORCERESPAWNDINOS}}-ForceRespawnDinos {{/if}}{{#if SET.DISABLERAILGUNPVP}}-DisableRailgunPVP {{/if}}{{#if SET.USESTRUCTURESTASISGRID}}-UseStructureStasisGrid {{/if}}{{#if SET.AUTODESTROYSTRUCTURES}}-AutoDestroyStructures {{/if}} -ActiveEvent={{#if SET.ACTIVEEVENT=o0}}None{{/if}}{{#if SET.ACTIVEEVENT=o1}}birthday{{/if}}{{#if SET.ACTIVEEVENT=o2}}ark7th{{/if}}{{#if SET.ACTIVEEVENT=o3}}FearEvolved{{/if}}{{#if SET.ACTIVEEVENT=o4}}TurkeyTrial{{/if}}{{#if SET.ACTIVEEVENT=o5}}Arkaeology{{/if}}{{#if SET.ACTIVEEVENT=o6}}Easter{{/if}}{{#if SET.ACTIVEEVENT=o7}}ExtinctionChronicles{{/if}}{{#if SET.ACTIVEEVENT=o8}}vday{{/if}}{{#if SET.ACTIVEEVENT=o9}}PAX{{/if}}{{#if SET.ACTIVEEVENT=o10}}Summer{{/if}}{{#if SET.ACTIVEEVENT=o11}}WinterWonderland{{/if}}{{#if SET.ACTIVEEVENT=o12}}{{SET.CUSTOMEVENT}}{{/if}} -PublicIPForEpic={{SET.PUBLICIPFOREPIC}} -culture={{SET.CULTURE}} {{#if SET.ENABLECLUSTER}}-ClusterDirOverride=\"{{SET.CLUSTERDIROVERRIDE}}\" -clusterid={{SET.CLUSTERID}} {{/if}}{{SET.CUSTOMFLAGS}} -servergamelog"
+      }
+    ],
+    "env": {
+      "SteamAppId": "346110"
+    },
+    "cwd": "ShooterGame/Binaries/Win64"
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "peerport",
+      "label": {
+        "de": "Peer Port",
+        "en": "Peer Port"
+      },
+      "protocol": "udp",
+      "default": 7778
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 27020,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Map Name",
+        "en": "Custom Map Name"
+      },
+      "hint": {
+        "de": "Sets a custom map for the server. \"Custom\" type must be selected under Map, and the map files included in ShooterGame/Content/Mods. Mod Management Mode can be used for this purpose",
+        "en": "Sets a custom map for the server. \"Custom\" type must be selected under Map, and the map files included in ShooterGame/Content/Mods. Mod Management Mode can be used for this purpose"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Map",
+        "en": "Map"
+      },
+      "hint": {
+        "de": "Sets the map for the server. If Custom is selected, Custom Map Name must also be set",
+        "en": "Sets the map for the server. If Custom is selected, Custom Map Name must also be set"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Aberration",
+            "en": "Aberration"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Crystal Isles",
+            "en": "Crystal Isles"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Extinction",
+            "en": "Extinction"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Fjordur",
+            "en": "Fjordur"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Genesis: Part 1",
+            "en": "Genesis: Part 1"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Genesis: Part 2",
+            "en": "Genesis: Part 2"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Lost Island",
+            "en": "Lost Island"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Ragnarok",
+            "en": "Ragnarok"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Scorched Earth",
+            "en": "Scorched Earth"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "The Center",
+            "en": "The Center"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "The Island (default)",
+            "en": "The Island (default)"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Valguero",
+            "en": "Valguero"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Aquatica",
+            "en": "Aquatica"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Custom",
+            "en": "Custom"
+          }
+        }
+      ],
+      "default": "o10"
+    },
+    {
+      "key": "GAMEMODIDS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Mods List",
+        "en": "Mods List"
+      },
+      "hint": {
+        "de": "Comma-separated and ordered list of IDs of mods to load (map mods will not load unless named as a \"Custom\" map under Custom Map Name). ONE LINE ONLY! Mod files must be in ShooterGame/Content/Mods (either manually or via Mod Management Mode)",
+        "en": "Comma-separated and ordered list of IDs of mods to load (map mods will not load unless named as a \"Custom\" map under Custom Map Name). ONE LINE ONLY! Mod files must be in ShooterGame/Content/Mods (either manually or via Mod Management Mode)"
+      },
+      "type": "text",
+      "maxLength": 2000
+    },
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password for players to join the server. Don't include a question mark",
+        "en": "Sets the password for players to join the server. Don't include a question mark"
+      },
+      "type": "password"
+    },
+    {
+      "key": "SPECTATORPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Spectator Password",
+        "en": "Spectator Password"
+      },
+      "hint": {
+        "de": "Sets the password for non-admin spectators on the server. Don't include a question mark",
+        "en": "Sets the password for non-admin spectators on the server. Don't include a question mark"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "type": "number",
+      "default": 70
+    },
+    {
+      "key": "ADMINLOGGING",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Admin Logging In Chat",
+        "en": "Enable Admin Logging In Chat"
+      },
+      "hint": {
+        "de": "If set, all admin commands used will be logged to in-game chat",
+        "en": "If set, all admin commands used will be logged to in-game chat"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "KICKIDLEPLAYERSPERIOD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Kick Idle Players Period",
+        "en": "Kick Idle Players Period"
+      },
+      "hint": {
+        "de": "Sets the time period after which characters that have not moved or interacted will be kicked (if Kick Idle Players is enabled)",
+        "en": "Sets the time period after which characters that have not moved or interacted will be kicked (if Kick Idle Players is enabled)"
+      },
+      "type": "number",
+      "default": 3600,
+      "min": 1
+    },
+    {
+      "key": "AUTOSAVEPERIODMINUTES",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Auto Save Period",
+        "en": "Auto Save Period"
+      },
+      "hint": {
+        "de": "Sets the interval for automatic saves. 0 = constant saving, 9000000 = effectively disabled",
+        "en": "Sets the interval for automatic saves. 0 = constant saving, 9000000 = effectively disabled"
+      },
+      "type": "number",
+      "default": 15,
+      "min": 0,
+      "max": 9000000
+    },
+    {
+      "key": "SERVERPVE",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable PvE / Disable PvP",
+        "en": "Enable PvE / Disable PvP"
+      },
+      "hint": {
+        "de": "If set, PvE will be enabled, and PvP disabled",
+        "en": "If set, PvE will be enabled, and PvP disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PREVENTOFFLINEPVP",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable Offline Raiding Prevention",
+        "en": "Enable Offline Raiding Prevention"
+      },
+      "hint": {
+        "de": "If set, the Offline Raiding Prevention option will be enabled in PvP mode, preventing damage to a player's structures and creatures while the player is offline. For tribe creatures and structures, all tribe members must be offline",
+        "en": "If set, the Offline Raiding Prevention option will be enabled in PvP mode, preventing damage to a player's structures and creatures while the player is offline. For tribe creatures and structures, all tribe members must be offline"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "PREVENTOFFLINEPVPINTERVAL",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Offline Raiding Prevention Interval",
+        "en": "Offline Raiding Prevention Interval"
+      },
+      "hint": {
+        "de": "Sets the time period after which an logged off player will be considered offline for the Offline Raiding Prevention option",
+        "en": "Sets the time period after which an logged off player will be considered offline for the Offline Raiding Prevention option"
+      },
+      "type": "number",
+      "default": 60
+    },
+    {
+      "key": "SERVERHARDCORE",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable Hardcore Mode",
+        "en": "Enable Hardcore Mode"
+      },
+      "hint": {
+        "de": "If set, enables hardcore mode, meaning player characters revert to level 1 upon death",
+        "en": "If set, enables hardcore mode, meaning player characters revert to level 1 upon death"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "DIFFICULTYOFFSET",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Difficulty Offset",
+        "en": "Difficulty Offset"
+      },
+      "hint": {
+        "de": "As an alternative to using \"Override Official Difficulty\", this setting sets the difficulty offset, which is used to calculate the difficulty level",
+        "en": "As an alternative to using \"Override Official Difficulty\", this setting sets the difficulty offset, which is used to calculate the difficulty level"
+      },
+      "type": "number",
+      "default": 0.2,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "key": "SERVERCROSSHAIR",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable Crosshair",
+        "en": "Enable Crosshair"
+      },
+      "hint": {
+        "de": "If set, each player will be shown a crosshair",
+        "en": "If set, each player will be shown a crosshair"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SERVERFORCENOHUD",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Disable HUD",
+        "en": "Disable HUD"
+      },
+      "hint": {
+        "de": "If set, the HUD (head-up display) will always be disabled",
+        "en": "If set, the HUD (head-up display) will always be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SHOWMAPPLAYERLOCATION",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Show Player On Map",
+        "en": "Show Player On Map"
+      },
+      "hint": {
+        "de": "If set, shows each player their own precise position when they view their map",
+        "en": "If set, shows each player their own precise position when they view their map"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ALLOWTHIRDPERSONPLAYER",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Allow Third Person View",
+        "en": "Allow Third Person View"
+      },
+      "hint": {
+        "de": "If set, third person view is enabled",
+        "en": "If set, third person view is enabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SHOWFLOATINGDAMAGETEXT",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Show Floating Damage Text",
+        "en": "Show Floating Damage Text"
+      },
+      "hint": {
+        "de": "If set, damage caused is shown in a RPG style pop-up text",
+        "en": "If set, damage caused is shown in a RPG style pop-up text"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PREVENTSPAWNANIMATIONS",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Prevent Spawn Animation",
+        "en": "Prevent Spawn Animation"
+      },
+      "hint": {
+        "de": "If set, player characters spawn and respawn without the wake-up animation",
+        "en": "If set, player characters spawn and respawn without the wake-up animation"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PREVENTMATEBOOST",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Disable Creature Mate Boost",
+        "en": "Disable Creature Mate Boost"
+      },
+      "hint": {
+        "de": "If set, disables creature mate boosting",
+        "en": "If set, disables creature mate boosting"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ALLOWHITMARKERS",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable Hit Markers",
+        "en": "Enable Hit Markers"
+      },
+      "hint": {
+        "de": "If set, enables optional hit markers for ranged attacks",
+        "en": "If set, enables optional hit markers for ranged attacks"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "MAXTAMEDDINOS",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Maximum Tamed Creatures",
+        "en": "Maximum Tamed Creatures"
+      },
+      "hint": {
+        "de": "Sets the maximum number of tamed creatures on the server. This is a global cap",
+        "en": "Sets the maximum number of tamed creatures on the server. This is a global cap"
+      },
+      "type": "number",
+      "default": 4000
+    },
+    {
+      "key": "MAXPERSONALTAMEDDINOS",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Maximum Personal Tamed Creatures",
+        "en": "Maximum Personal Tamed Creatures"
+      },
+      "hint": {
+        "de": "Sets the maximum number of tamed creatures that a tribe is allowed to have",
+        "en": "Sets the maximum number of tamed creatures that a tribe is allowed to have"
+      },
+      "type": "number",
+      "default": 500
+    },
+    {
+      "key": "MAXTRIBUTEDINOS",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Maximum Tribute Creatures",
+        "en": "Maximum Tribute Creatures"
+      },
+      "hint": {
+        "de": "Sets the maximum number of slots for uploaded creatures",
+        "en": "Sets the maximum number of slots for uploaded creatures"
+      },
+      "type": "number",
+      "default": 20
+    },
+    {
+      "key": "THEMAXSTRUCTURESINRANGE",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Maximum Structures",
+        "en": "Maximum Structures"
+      },
+      "hint": {
+        "de": "Sets the maximum number of structures that can be constructed within a certain range",
+        "en": "Sets the maximum number of structures that can be constructed within a certain range"
+      },
+      "type": "number",
+      "default": 10500
+    },
+    {
+      "key": "MAXTRIBUTEITEMS",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Maximum Tribute Items",
+        "en": "Maximum Tribute Items"
+      },
+      "hint": {
+        "de": "Sets the maximum number of slots for uploaded items and resources",
+        "en": "Sets the maximum number of slots for uploaded items and resources"
+      },
+      "type": "number",
+      "default": 50
+    },
+    {
+      "key": "PREVENTTRIBEALLIANCES",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Prevent Tribe Alliances",
+        "en": "Prevent Tribe Alliances"
+      },
+      "hint": {
+        "de": "If set, tribes will be prevented from creating alliances",
+        "en": "If set, tribes will be prevented from creating alliances"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ENABLEPVPGAMMA",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable PvP Gamma",
+        "en": "Enable PvP Gamma"
+      },
+      "hint": {
+        "de": "If set, allows gamma changes in PvP mode",
+        "en": "If set, allows gamma changes in PvP mode"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "DISABLEPVEGAMMA",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Disable PvE Gamma",
+        "en": "Disable PvE Gamma"
+      },
+      "hint": {
+        "de": "If set, prevents gamma changes in PvE mode",
+        "en": "If set, prevents gamma changes in PvE mode"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ALWAYSNOTIFYPLAYERLEFT",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Notify Player Leave",
+        "en": "Notify Player Leave"
+      },
+      "hint": {
+        "de": "If set, players will always be notified if someone leaves the server",
+        "en": "If set, players will always be notified if someone leaves the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "GLOBALVOICECHAT",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable Global Voice Chat",
+        "en": "Enable Global Voice Chat"
+      },
+      "hint": {
+        "de": "If set, voice chat will be enabled globally",
+        "en": "If set, voice chat will be enabled globally"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PROXIMITYCHAT",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable Proximity Chat",
+        "en": "Enable Proximity Chat"
+      },
+      "hint": {
+        "de": "If set, only players near each other can see each other's chat messages",
+        "en": "If set, only players near each other can see each other's chat messages"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ALLOWFLYERCARRYPVE",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Allow PvE Flyer Carry",
+        "en": "Allow PvE Flyer Carry"
+      },
+      "hint": {
+        "de": "If set, flyers will be permitted to pick up other creatures and players when mounted by a player in PvE mode",
+        "en": "If set, flyers will be permitted to pick up other creatures and players when mounted by a player in PvE mode"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SERVERAUTOFORCERESPAWNWILDDINOSINTERVA",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Force Wild Creature Respawn At Interval",
+        "en": "Force Wild Creature Respawn At Interval"
+      },
+      "hint": {
+        "de": "Sets the period to force respawns of wild creatures to prevent certain types (like the Basilo and Spino) from becoming depopulated on long running servers, as well as removing any lingering event creatures. 0 = disabled",
+        "en": "Sets the period to force respawns of wild creatures to prevent certain types (like the Basilo and Spino) from becoming depopulated on long running servers, as well as removing any lingering event creatures. 0 = disabled"
+      },
+      "type": "number",
+      "default": 604800,
+      "min": 0
+    },
+    {
+      "key": "DISABLEDINODECAYPVE",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Disable PvE Creature Decay",
+        "en": "Disable PvE Creature Decay"
+      },
+      "hint": {
+        "de": "If set, the gradual (7 days) decay (or unclaiming) of creature ownership will be disabled in PvE mode. Otherwise, every creature can be claimed by any player",
+        "en": "If set, the gradual (7 days) decay (or unclaiming) of creature ownership will be disabled in PvE mode. Otherwise, every creature can be claimed by any player"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PVPDINODECAY",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable PvP Creature Decay",
+        "en": "Enable PvP Creature Decay"
+      },
+      "hint": {
+        "de": "If set, the gradual decay (or unclaiming) of creature ownership will be enabled in PvP mode",
+        "en": "If set, the gradual decay (or unclaiming) of creature ownership will be enabled in PvP mode"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "PREVENTDISEASES",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Prevent Diseases",
+        "en": "Prevent Diseases"
+      },
+      "hint": {
+        "de": "If set, diseases will be completely disabled on the server",
+        "en": "If set, diseases will be completely disabled on the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NONPERMANENTDISEASES",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Disable Permanent Diseases",
+        "en": "Disable Permanent Diseases"
+      },
+      "hint": {
+        "de": "If set, diseases will not be permanent (they will be lost on respawn)",
+        "en": "If set, diseases will not be permanent (they will be lost on respawn)"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ALLOWANYONEBABYIMPRINTCUDDLE",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Allow Care By Anyone",
+        "en": "Allow Care By Anyone"
+      },
+      "hint": {
+        "de": "If set, enables anyone to \"take care\" of baby creatures (cuddle etc), not just whomever imprinted on it",
+        "en": "If set, enables anyone to \"take care\" of baby creatures (cuddle etc), not just whomever imprinted on it"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "DISABLEIMPRINTDINOBUFF",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Disable Imprint Creature Buff",
+        "en": "Disable Imprint Creature Buff"
+      },
+      "hint": {
+        "de": "If set, disables the creature imprinting player Stat Bonus (where whomever specifically imprinted on the creature, and raised it to have an imprinting quality, gets extra damage/resistance buff)",
+        "en": "If set, disables the creature imprinting player Stat Bonus (where whomever specifically imprinted on the creature, and raised it to have an imprinting quality, gets extra damage/resistance buff)"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "DESTROYUNCONNECTEDWATERPIPES",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Destroy Unconnected Water Pipes",
+        "en": "Destroy Unconnected Water Pipes"
+      },
+      "hint": {
+        "de": "If set, water pipes will be destroyed automatically after two real-time days, if unconnected to any non-pipe (directly or indirectly) and no allied player is nearby",
+        "en": "If set, water pipes will be destroyed automatically after two real-time days, if unconnected to any non-pipe (directly or indirectly) and no allied player is nearby"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MINIMUMDINOREUPLOADINTERVAL",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Minimum Creature Re-upload Interval",
+        "en": "Minimum Creature Re-upload Interval"
+      },
+      "hint": {
+        "de": "Sets the cooldown period between allowed creature re-uploads",
+        "en": "Sets the cooldown period between allowed creature re-uploads"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0
+    },
+    {
+      "key": "AUTODESTROYDECAYEDDINOS",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Auto Destroy Decayed Creatures",
+        "en": "Auto Destroy Decayed Creatures"
+      },
+      "hint": {
+        "de": "If set, claimable decayed creatures will be auto-destroyed on load, rather than remaining around as claimable",
+        "en": "If set, claimable decayed creatures will be auto-destroyed on load, rather than remaining around as claimable"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "USEOPTIMIZEDHARVESTINGHEALTH",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Optimize Harvest Amount Multiplier",
+        "en": "Optimize Harvest Amount Multiplier"
+      },
+      "hint": {
+        "de": "If set, optimizes the server performance when using a higher Harvest Amount Multiplier, by reducing the bias towards yielding rarer items",
+        "en": "If set, optimizes the server performance when using a higher Harvest Amount Multiplier, by reducing the bias towards yielding rarer items"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "FORCEFLYEREXPLOSIVES",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Force Flyer Explosives",
+        "en": "Force Flyer Explosives"
+      },
+      "hint": {
+        "de": "If set, allows flyers to fly with C4 attached to them. Otherwise, except for Quetzal and Wyvern, they can't fly",
+        "en": "If set, allows flyers to fly with C4 attached to them. Otherwise, except for Quetzal and Wyvern, they can't fly"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ALLOWMULTIPLEATTACHEDC4",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Allow Multiple Attached C4",
+        "en": "Allow Multiple Attached C4"
+      },
+      "hint": {
+        "de": "If enabled, more than one C4 can be attached per creature",
+        "en": "If enabled, more than one C4 can be attached per creature"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ALLOWFLYINGSTAMINARECOVERY",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Allow Flying Stamina Recovery",
+        "en": "Allow Flying Stamina Recovery"
+      },
+      "hint": {
+        "de": "If set, flyers can recover stamina when a player is standing on them instead of riding",
+        "en": "If set, flyers can recover stamina when a player is standing on them instead of riding"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "DISABLEWEATHERFOG",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Disable Weather Fog",
+        "en": "Disable Weather Fog"
+      },
+      "hint": {
+        "de": "If set, fog is disabled",
+        "en": "If set, fog is disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "RANDOMSUPPLYCRATEPOINTS",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable Random Supply Crate Points",
+        "en": "Enable Random Supply Crate Points"
+      },
+      "hint": {
+        "de": "If enabled, supply drops will be in random locations. NOTE: This setting is known to cause artifacts to become inaccessible on the Ragnarok map",
+        "en": "If enabled, supply drops will be in random locations. NOTE: This setting is known to cause artifacts to become inaccessible on the Ragnarok map"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CROSSARKALLOWFOREIGNDINODOWNLOADS",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Allow Foreign Creature Downloads on Aberration",
+        "en": "Allow Foreign Creature Downloads on Aberration"
+      },
+      "hint": {
+        "de": "If set, enables tribute download of non-native creatures on the Aberration map",
+        "en": "If set, enables tribute download of non-native creatures on the Aberration map"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "DAYCYCLESPEEDSCALE",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Day/Night Cycle Speed Multiplier",
+        "en": "Day/Night Cycle Speed Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for the server day/night cycle. The default value 1 sets the same speed as a singleplayer game, ie 1 minute real time = approx 28 minutes server time. A scale of 0.035 would set a day/night cycle of approx 24 hours real time",
+        "en": "Sets the scaling factor for the server day/night cycle. The default value 1 sets the same speed as a singleplayer game, ie 1 minute real time = approx 28 minutes server time. A scale of 0.035 would set a day/night cycle of approx 24 hours real time"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "DAYTIMESPEEDSCALE",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Day Time Speed Multiplier",
+        "en": "Day Time Speed Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for the length of each server day, relative to the length of each night. Lowering this value increases the day length",
+        "en": "Sets the scaling factor for the length of each server day, relative to the length of each night. Lowering this value increases the day length"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "NIGHTTIMESPEEDSCALE",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Night Time Speed Multiplier",
+        "en": "Night Time Speed Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for the length of each server night, relative to the length of each day. Lowering this value increases the night length",
+        "en": "Sets the scaling factor for the length of each server night, relative to the length of each day. Lowering this value increases the night length"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "XPMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "XP Multiplier",
+        "en": "XP Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for experience (XP) received by players, tribes and creatures for various actions. The default value 1 provides the same experience as a singleplayer game. Higher values increase XP amounts awarded, lower values decrease it",
+        "en": "Sets the scaling factor for experience (XP) received by players, tribes and creatures for various actions. The default value 1 provides the same experience as a singleplayer game. Higher values increase XP amounts awarded, lower values decrease it"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "PLAYERCHARACTERFOODDRAINMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Player Food Drain Multiplier",
+        "en": "Player Food Drain Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for player characters' food consumption. Higher values increase food consumption (player characters get hungry faster)",
+        "en": "Sets the scaling factor for player characters' food consumption. Higher values increase food consumption (player characters get hungry faster)"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "PLAYERCHARACTERWATERDRAINMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Player Water Drain Multiplier",
+        "en": "Player Water Drain Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for player characters' water consumption. Higher values increase water consumption (player characters get thirsty faster)",
+        "en": "Sets the scaling factor for player characters' water consumption. Higher values increase water consumption (player characters get thirsty faster)"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "PLAYERCHARACTERHEALTHRECOVERYMULTIPLIE",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Player Health Recovery Multiplier",
+        "en": "Player Health Recovery Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for player characters' health recovery. Higher values increase the recovery rate (player characters heal faster)",
+        "en": "Sets the scaling factor for player characters' health recovery. Higher values increase the recovery rate (player characters heal faster)"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "PLAYERCHARACTERSTAMINADRAINMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Player Stamina Drain Multiplier",
+        "en": "Player Stamina Drain Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for player characters' stamina consumption. Higher values increase stamina consumption (player characters get tired faster)",
+        "en": "Sets the scaling factor for player characters' stamina consumption. Higher values increase stamina consumption (player characters get tired faster)"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "PLAYERDAMAGEMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Player Damage Multiplier",
+        "en": "Player Damage Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for the damage that players cause with their attacks. The default value 1 causes normal damage. Higher values increase damage, lower values decrease it",
+        "en": "Sets the scaling factor for the damage that players cause with their attacks. The default value 1 causes normal damage. Higher values increase damage, lower values decrease it"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "PLAYERRESISTANCEMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Player Resistance Multiplier",
+        "en": "Player Resistance Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for players' damage resistance when attacked. The default value 1 causes normal damage. Higher values decrease resistance, increasing damage per attack. Lower values increase it, reducing damage per attack",
+        "en": "Sets the scaling factor for players' damage resistance when attacked. The default value 1 causes normal damage. Higher values decrease resistance, increasing damage per attack. Lower values increase it, reducing damage per attack"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "DINOCHARACTERFOODDRAINMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Creature Food Drain Multiplier",
+        "en": "Creature Food Drain Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for creatures' food consumption. Higher values increase food consumption (creatures get hungry faster)",
+        "en": "Sets the scaling factor for creatures' food consumption. Higher values increase food consumption (creatures get hungry faster)"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "DINOCHARACTERHEALTHRECOVERYMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Creature Health Recovery Multiplier",
+        "en": "Creature Health Recovery Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for creatures' health recovery. Higher values increase the recovery rate (creatures heal faster)",
+        "en": "Sets the scaling factor for creatures' health recovery. Higher values increase the recovery rate (creatures heal faster)"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "DINOCHARACTERSTAMINADRAINMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Creature Stamina Drain Multiplier",
+        "en": "Creature Stamina Drain Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for creatures' stamina consumption. Higher values increase stamina consumption (creatures get tired faster)",
+        "en": "Sets the scaling factor for creatures' stamina consumption. Higher values increase stamina consumption (creatures get tired faster)"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "DINODAMAGEMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Creature Damage Multiplier",
+        "en": "Creature Damage Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for the damage that wild creatures cause with their attacks. The default value 1 causes normal damage. Higher values increase damage, lower values decrease it",
+        "en": "Sets the scaling factor for the damage that wild creatures cause with their attacks. The default value 1 causes normal damage. Higher values increase damage, lower values decrease it"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "DINORESISTANCEMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Creature Resistance Multiplier",
+        "en": "Creature Resistance Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for wild creatures' damage resistance when attacked. The default value 1 causes normal damage. Higher values decrease resistance, increasing damage per attack. Lower values increase it, reducing damage per attack",
+        "en": "Sets the scaling factor for wild creatures' damage resistance when attacked. The default value 1 causes normal damage. Higher values decrease resistance, increasing damage per attack. Lower values increase it, reducing damage per attack"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "DINOCOUNTMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Creature Spawn Multiplier",
+        "en": "Creature Spawn Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for creature spawns. Higher values increase the number of creatures spawned throughout the server",
+        "en": "Sets the scaling factor for creature spawns. Higher values increase the number of creatures spawned throughout the server"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "PVEDINODECAYPERIODMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "PvE Creature Decay Period Multiplier",
+        "en": "PvE Creature Decay Period Multiplier"
+      },
+      "hint": {
+        "de": "Set the scaling factor for the unclaiming speed of creatures in PvE mode",
+        "en": "Set the scaling factor for the unclaiming speed of creatures in PvE mode"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "STRUCTUREDAMAGEMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Structure Damage Multiplier",
+        "en": "Structure Damage Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for the damage that structures (spikewalls) cause with their attacks. The default value 1 causes normal damage. Higher values increase damage, lower values decrease it",
+        "en": "Sets the scaling factor for the damage that structures (spikewalls) cause with their attacks. The default value 1 causes normal damage. Higher values increase damage, lower values decrease it"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "STRUCTURERESISTANCEMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Structure Resistance Multiplier",
+        "en": "Structure Resistance Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for structures' damage resistance when attacked. The default value 1 causes normal damage. Higher values decrease resistance, increasing damage per attack. Lower values increase it, reducing damage per attack",
+        "en": "Sets the scaling factor for structures' damage resistance when attacked. The default value 1 causes normal damage. Higher values decrease resistance, increasing damage per attack. Lower values increase it, reducing damage per attack"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "PVESTRUCTUREDECAYPERIODMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "PvE Structure Decay Period Multiplier",
+        "en": "PvE Structure Decay Period Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for the decay rate of player structures in PvE mode",
+        "en": "Sets the scaling factor for the decay rate of player structures in PvE mode"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "PERPLATFORMMAXSTRUCTURESMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Maximum Platform Structures Multiplier",
+        "en": "Maximum Platform Structures Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for the maximum number of structures placeable on platform saddles and rafts. NOTE: high values may lead to lag",
+        "en": "Sets the scaling factor for the maximum number of structures placeable on platform saddles and rafts. NOTE: high values may lead to lag"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "AUTODESTROYOLDSTRUCTURESMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Auto Structure Destruction Multiplier",
+        "en": "Auto Structure Destruction Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor, relative to the period for allowing claims, to automatically destroy structures if there has been no near tribe player during that time",
+        "en": "Sets the scaling factor, relative to the period for allowing claims, to automatically destroy structures if there has been no near tribe player during that time"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "HARVESTAMOUNTMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Harvest Amount Multiplier",
+        "en": "Harvest Amount Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for yields from all harvesting activities (chopping down trees, picking berries, carving carcasses, mining rocks, etc). Higher values increase the amount harvested with each strike",
+        "en": "Sets the scaling factor for yields from all harvesting activities (chopping down trees, picking berries, carving carcasses, mining rocks, etc). Higher values increase the amount harvested with each strike"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "HARVESTHEALTHMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Harvest Health Multiplier",
+        "en": "Harvest Health Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for the \"health\" of harvestable items (trees, rocks, carcasses, etc). Higher values increase the number of strikes needed to destroy them, increasing harvest yields",
+        "en": "Sets the scaling factor for the \"health\" of harvestable items (trees, rocks, carcasses, etc). Higher values increase the number of strikes needed to destroy them, increasing harvest yields"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "RESOURCESRESPAWNPERIODMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Resources Respawn Period Multiplier",
+        "en": "Resources Respawn Period Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for the resource node respawn rate (trees, rocks, bushes, etc). Lower values cause nodes to respawn more frequently",
+        "en": "Sets the scaling factor for the resource node respawn rate (trees, rocks, bushes, etc). Lower values cause nodes to respawn more frequently"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "TAMINGSPEEDMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Creature Taming Speed Multiplier",
+        "en": "Creature Taming Speed Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for creature taming speed. Higher values make taming faster",
+        "en": "Sets the scaling factor for creature taming speed. Higher values make taming faster"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "OXYGENSWIMSPEEDSTATMULTIPLIER",
+      "group": {
+        "de": "Multipliers",
+        "en": "Multipliers"
+      },
+      "label": {
+        "de": "Oxygen Swim Speed Multiplier",
+        "en": "Oxygen Swim Speed Multiplier"
+      },
+      "hint": {
+        "de": "Sets the scaling factor for swim speed, relative to the level spent in oxygen",
+        "en": "Sets the scaling factor for swim speed, relative to the level spent in oxygen"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "ONLYAUTODESTROYCORESTRUCTURES",
+      "group": {
+        "de": "Structures",
+        "en": "Structures"
+      },
+      "label": {
+        "de": "Auto Destroy Core Structures Only",
+        "en": "Auto Destroy Core Structures Only"
+      },
+      "hint": {
+        "de": "If set, any non-core/non-foundation structures will not be auto destroyed (assuming Auto Destroy Structures is enabled), except if a floor they are on is auto destroyed",
+        "en": "If set, any non-core/non-foundation structures will not be auto destroyed (assuming Auto Destroy Structures is enabled), except if a floor they are on is auto destroyed"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ONLYDECAYUNSNAPPEDCORESTRUCTURES",
+      "group": {
+        "de": "Structures",
+        "en": "Structures"
+      },
+      "label": {
+        "de": "Only Auto Destroy Unsnapped Core Structures",
+        "en": "Only Auto Destroy Unsnapped Core Structures"
+      },
+      "hint": {
+        "de": "If set, only unsnapped core structures will decay (be auto destroyed). Useful for eliminating lone pillar/foundation spam on servers in PvP mode",
+        "en": "If set, only unsnapped core structures will decay (be auto destroyed). Useful for eliminating lone pillar/foundation spam on servers in PvP mode"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "DISABLESTRUCTUREDECAYPVE",
+      "group": {
+        "de": "Structures",
+        "en": "Structures"
+      },
+      "label": {
+        "de": "Disable PvE Structure Decay",
+        "en": "Disable PvE Structure Decay"
+      },
+      "hint": {
+        "de": "If set, the gradual (7 days) decay of player structures will be disabled in PvE mode",
+        "en": "If set, the gradual (7 days) decay of player structures will be disabled in PvE mode"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PVPSTRUCTUREDECAY",
+      "group": {
+        "de": "Structures",
+        "en": "Structures"
+      },
+      "label": {
+        "de": "Enable PvP Structure Decay",
+        "en": "Enable PvP Structure Decay"
+      },
+      "hint": {
+        "de": "If set, the gradual decay of structures will be enabled in PvP mode",
+        "en": "If set, the gradual decay of structures will be enabled in PvP mode"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "FASTDECAYUNSNAPPEDCORESTRUCTURES",
+      "group": {
+        "de": "Structures",
+        "en": "Structures"
+      },
+      "label": {
+        "de": "Fast Decay Unsnapped Core Structures",
+        "en": "Fast Decay Unsnapped Core Structures"
+      },
+      "hint": {
+        "de": "If set, unsnapped foundations/pillars will decay at 5x speed",
+        "en": "If set, unsnapped foundations/pillars will decay at 5x speed"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PERSONALTAMEDDINOSSADDLESTRUCTURECOST",
+      "group": {
+        "de": "Structures",
+        "en": "Structures"
+      },
+      "label": {
+        "de": "Platform Saddle Cost",
+        "en": "Platform Saddle Cost"
+      },
+      "hint": {
+        "de": "Sets the number of \"tamed creature slots\" a platform saddle will use",
+        "en": "Sets the number of \"tamed creature slots\" a platform saddle will use"
+      },
+      "type": "number",
+      "default": 19
+    },
+    {
+      "key": "OVERRIDESTRUCTUREPLATFORMPREVENTION",
+      "group": {
+        "de": "Structures",
+        "en": "Structures"
+      },
+      "label": {
+        "de": "Override Structure Platform Prevention",
+        "en": "Override Structure Platform Prevention"
+      },
+      "hint": {
+        "de": "If set, turret and spike structures will be buildable and functional on platform saddles",
+        "en": "If set, turret and spike structures will be buildable and functional on platform saddles"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ENABLEEXTRASTRUCTUREPREVENTIONVOLUMES",
+      "group": {
+        "de": "Structures",
+        "en": "Structures"
+      },
+      "label": {
+        "de": "Disable Building In Rich Resource Areas",
+        "en": "Disable Building In Rich Resource Areas"
+      },
+      "hint": {
+        "de": "If set, completely disables building in specific resource-rich areas, in particular setup on The Island around the major mountains",
+        "en": "If set, completely disables building in specific resource-rich areas, in particular setup on The Island around the major mountains"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ALLOWCRATESPAWNSONTOPOFSTRUCTURES",
+      "group": {
+        "de": "Structures",
+        "en": "Structures"
+      },
+      "label": {
+        "de": "Allow Crate Spawns On Structures",
+        "en": "Allow Crate Spawns On Structures"
+      },
+      "hint": {
+        "de": "If set, from-the-air supply crates can appear on top of structures, rather than being prevented by structures",
+        "en": "If set, from-the-air supply crates can appear on top of structures, rather than being prevented by structures"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "PVEALLOWSTRUCTURESATSUPPLYDROPS",
+      "group": {
+        "de": "Structures",
+        "en": "Structures"
+      },
+      "label": {
+        "de": "Allow PvE Structures At Supply Drops",
+        "en": "Allow PvE Structures At Supply Drops"
+      },
+      "hint": {
+        "de": "If set, building near supply drop points will be allowed in PvE mode",
+        "en": "If set, building near supply drop points will be allowed in PvE mode"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NOTRIBUTEDOWNLOADS",
+      "group": {
+        "de": "Clusters",
+        "en": "Clusters"
+      },
+      "label": {
+        "de": "Prevent Character Download",
+        "en": "Prevent Character Download"
+      },
+      "hint": {
+        "de": "If set, prevents the download of characters from a cluster to the server",
+        "en": "If set, prevents the download of characters from a cluster to the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PREVENTDOWNLOADSURVIVORS",
+      "group": {
+        "de": "Clusters",
+        "en": "Clusters"
+      },
+      "label": {
+        "de": "Prevent Survivor Download",
+        "en": "Prevent Survivor Download"
+      },
+      "hint": {
+        "de": "If set, prevents the download of survivors from a cluster to the server",
+        "en": "If set, prevents the download of survivors from a cluster to the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PREVENTDOWNLOADITEMS",
+      "group": {
+        "de": "Clusters",
+        "en": "Clusters"
+      },
+      "label": {
+        "de": "Prevent Item Download",
+        "en": "Prevent Item Download"
+      },
+      "hint": {
+        "de": "If set, prevents the download of items from a cluster to the server",
+        "en": "If set, prevents the download of items from a cluster to the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PREVENTDOWNLOADDINOS",
+      "group": {
+        "de": "Clusters",
+        "en": "Clusters"
+      },
+      "label": {
+        "de": "Prevent Creature Download",
+        "en": "Prevent Creature Download"
+      },
+      "hint": {
+        "de": "If set, prevents the download of tamed creatures from a cluster to the server",
+        "en": "If set, prevents the download of tamed creatures from a cluster to the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PREVENTUPLOADSURVIVORS",
+      "group": {
+        "de": "Clusters",
+        "en": "Clusters"
+      },
+      "label": {
+        "de": "Prevent Survivor Upload",
+        "en": "Prevent Survivor Upload"
+      },
+      "hint": {
+        "de": "If set, prevents the upload of survivors from the server to a cluster",
+        "en": "If set, prevents the upload of survivors from the server to a cluster"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PREVENTUPLOADITEMS",
+      "group": {
+        "de": "Clusters",
+        "en": "Clusters"
+      },
+      "label": {
+        "de": "Prevent Item Upload",
+        "en": "Prevent Item Upload"
+      },
+      "hint": {
+        "de": "If set, prevents the upload of items from the server to a cluster",
+        "en": "If set, prevents the upload of items from the server to a cluster"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PREVENTUPLOADDINOS",
+      "group": {
+        "de": "Clusters",
+        "en": "Clusters"
+      },
+      "label": {
+        "de": "Prevent Creature Upload",
+        "en": "Prevent Creature Upload"
+      },
+      "hint": {
+        "de": "If set, prevents the upload of tamed creatures from the server to a cluster",
+        "en": "If set, prevents the upload of tamed creatures from the server to a cluster"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "DIFFICULTYOVERRIDELEVEL",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Difficulty Override Level",
+        "en": "Difficulty Override Level"
+      },
+      "hint": {
+        "de": "Sets the value of the difficulty level to be applied if \"Override Official Difficulty\" is enabled, allowing the level to go above the default 4.0. Be careful not to go too high!",
+        "en": "Sets the value of the difficulty level to be applied if \"Override Official Difficulty\" is enabled, allowing the level to go above the default 4.0. Be careful not to go too high!"
+      },
+      "type": "number",
+      "default": 4,
+      "min": 0
+    },
+    {
+      "key": "OVERRIDEOFFICIALDIFFICULTY",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Override Official Difficulty",
+        "en": "Override Official Difficulty"
+      },
+      "hint": {
+        "de": "If enabled, sets the server difficulty level to the value set under \"Difficulty Override Level\". This is generally the recommended way to set the difficulty level",
+        "en": "If enabled, sets the server difficulty level to the value set under \"Difficulty Override Level\". This is generally the recommended way to set the difficulty level"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CUSTOMOPTIONS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Command Line Options",
+        "en": "Custom Command Line Options"
+      },
+      "hint": {
+        "de": "Sets custom command line options for the server (those that start with a ? (question mark)). Include the question mark but do not separate with a space. Don't use options already in AMP's settings!",
+        "en": "Sets custom command line options for the server (those that start with a ? (question mark)). Include the question mark but do not separate with a space. Don't use options already in AMP's settings!"
+      },
+      "type": "text"
+    },
+    {
+      "key": "AUTOMANAGEDMODS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Mod Management Mode",
+        "en": "Mod Management Mode"
+      },
+      "hint": {
+        "de": "Sets whether and how mods specifed under Mods List are downloaded, updated and installed. AMP manages = AMP manages mods when the server is updated (can overcome failures with ARK's system, especially on Windows, but may be slower). ARK manages = the ARK server manages mods when the server is started",
+        "en": "Sets whether and how mods specifed under Mods List are downloaded, updated and installed. AMP manages = AMP manages mods when the server is updated (can overcome failures with ARK's system, especially on Windows, but may be slower). ARK manages = the ARK server manages mods when the server is started"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Manual",
+            "en": "Manual"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "AMP manages",
+            "en": "AMP manages"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "ARK manages",
+            "en": "ARK manages"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "EXCLUSIVEJOIN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Player Whitelist",
+        "en": "Enable Player Whitelist"
+      },
+      "hint": {
+        "de": "If set, only players with Steam64 IDs listed under Whitelisted Players can join the server",
+        "en": "If set, only players with Steam64 IDs listed under Whitelisted Players can join the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "BATTLEYE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable BattlEye",
+        "en": "Disable BattlEye"
+      },
+      "hint": {
+        "de": "If set, BattlEye will be disabled on the server",
+        "en": "If set, BattlEye will be disabled on the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CROSSPLAY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Crossplay",
+        "en": "Enable Crossplay"
+      },
+      "hint": {
+        "de": "If set, enables crossplay between Epic Game Store players and Steam players. Do not enable Epic Only at the same time",
+        "en": "If set, enables crossplay between Epic Game Store players and Steam players. Do not enable Epic Only at the same time"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "EPICONLY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Epic Only",
+        "en": "Enable Epic Only"
+      },
+      "hint": {
+        "de": "If set, only Epic Game Store players will be able to connect to the server. Do not enable Crossplay at the same time",
+        "en": "If set, only Epic Game Store players will be able to connect to the server. Do not enable Crossplay at the same time"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "USEVIVOX",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Vivox",
+        "en": "Enable Vivox"
+      },
+      "hint": {
+        "de": "If set, enables Vivox on Steam only servers (Vivox is the default for Epic Game Store enabled servers)",
+        "en": "If set, enables Vivox on Steam only servers (Vivox is the default for Epic Game Store enabled servers)"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "INSECURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Valve Anti-Cheat",
+        "en": "Disable Valve Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, disables Valve Anti-Cheat (VAC). Only works on PC",
+        "en": "If set, disables Valve Anti-Cheat (VAC). Only works on PC"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ENABLEIDLEPLAYERKICK",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Kick Idle Players",
+        "en": "Kick Idle Players"
+      },
+      "hint": {
+        "de": "If set, characters that have not moved or interacted within the Kick Idle Players Period will be kicked from the server",
+        "en": "If set, characters that have not moved or interacted within the Kick Idle Players Period will be kicked from the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ALLOWFLYERSPEEDLEVELING",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Allow Flyer Speed Levelling",
+        "en": "Allow Flyer Speed Levelling"
+      },
+      "hint": {
+        "de": "If set, flyers can have their movement speed levelled up",
+        "en": "If set, flyers can have their movement speed levelled up"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "FORCEALLOWCAVEFLYERS",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Allow Cave Flyers",
+        "en": "Allow Cave Flyers"
+      },
+      "hint": {
+        "de": "If set, flyers will always be allowed into caves",
+        "en": "If set, flyers will always be allowed into caves"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NODINOS",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Disable Wild Creature Spawn",
+        "en": "Disable Wild Creature Spawn"
+      },
+      "hint": {
+        "de": "If set, wild creatures will not be spawned in the server. For an existing server, existing creatures need to be wiped with the admin command \"destroywilddinos\"",
+        "en": "If set, wild creatures will not be spawned in the server. For an existing server, existing creatures need to be wiped with the admin command \"destroywilddinos\""
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PREVENTHIBERNATION",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Prevent Hibernation",
+        "en": "Prevent Hibernation"
+      },
+      "hint": {
+        "de": "If set, creatures in inactive zones will not hibernate, at the cost of performance and memory usage",
+        "en": "If set, creatures in inactive zones will not hibernate, at the cost of performance and memory usage"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "FORCERESPAWNDINOS",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Force Wild Creature Respawn On Start",
+        "en": "Force Wild Creature Respawn On Start"
+      },
+      "hint": {
+        "de": "If set, all wild creatures that are not currently being tamed will be destroyed on server start",
+        "en": "If set, all wild creatures that are not currently being tamed will be destroyed on server start"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "DISABLERAILGUNPVP",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Disable Tek Railgun",
+        "en": "Disable Tek Railgun"
+      },
+      "hint": {
+        "de": "If set, the Tek Railgun will be disabled in PvP mode",
+        "en": "If set, the Tek Railgun will be disabled in PvP mode"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "USESTRUCTURESTASISGRID",
+      "group": {
+        "de": "Structures",
+        "en": "Structures"
+      },
+      "label": {
+        "de": "Enable Structure Stasis Grid",
+        "en": "Enable Structure Stasis Grid"
+      },
+      "hint": {
+        "de": "If set, enables the structure stasis grid to improve server performance on large bases with lots of players. Structures are loaded based on grids with players. Not recommended for modded servers",
+        "en": "If set, enables the structure stasis grid to improve server performance on large bases with lots of players. Structures are loaded based on grids with players. Not recommended for modded servers"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "AUTODESTROYSTRUCTURES",
+      "group": {
+        "de": "Structures",
+        "en": "Structures"
+      },
+      "label": {
+        "de": "Auto Destroy Structures",
+        "en": "Auto Destroy Structures"
+      },
+      "hint": {
+        "de": "If set, auto destruction of old structures will be enabled. The destruction timer can be adjusted with Auto Structure Destruction Multiplier",
+        "en": "If set, auto destruction of old structures will be enabled. The destruction timer can be adjusted with Auto Structure Destruction Multiplier"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "CUSTOMEVENT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Event Name",
+        "en": "Custom Event Name"
+      },
+      "hint": {
+        "de": "Sets a custom active event name for the server. \"Custom\" type must be selected under Active Event",
+        "en": "Sets a custom active event name for the server. \"Custom\" type must be selected under Active Event"
+      },
+      "type": "text"
+    },
+    {
+      "key": "ACTIVEEVENT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Active Event",
+        "en": "Active Event"
+      },
+      "hint": {
+        "de": "Sets the server's active event, if any. Some events may only work partially or not at all. Most special event assets are removed after the event. Use Custom and set Custom Event Name for an event not listed",
+        "en": "Sets the server's active event, if any. Some events may only work partially or not at all. Most special event assets are removed after the event. Use Custom and set Custom Event Name for an event not listed"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "None",
+            "en": "None"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "ARK: 5th Anniversary",
+            "en": "ARK: 5th Anniversary"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "ARK: 7th Anniversary",
+            "en": "ARK: 7th Anniversary"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "ARK: Fear Evolved",
+            "en": "ARK: Fear Evolved"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "ARK: Turkey Trial",
+            "en": "ARK: Turkey Trial"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "ARK: ARKaeology",
+            "en": "ARK: ARKaeology"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "ARK: Eggcellent Adventure (Easter)",
+            "en": "ARK: Eggcellent Adventure (Easter)"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Extinction Chronicles",
+            "en": "Extinction Chronicles"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "ARK: Love Evolved (vday)",
+            "en": "ARK: Love Evolved (vday)"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "ARK: PAX Party",
+            "en": "ARK: PAX Party"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "ARK: Summer Bash (Summer)",
+            "en": "ARK: Summer Bash (Summer)"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "ARK: Winter Wonderland",
+            "en": "ARK: Winter Wonderland"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Custom",
+            "en": "Custom"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "PUBLICIPFOREPIC",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Public IP For Epic",
+        "en": "Public IP For Epic"
+      },
+      "hint": {
+        "de": "Sets the public IP for Epic Game Store players to connect to. If not set, and MultiHome IP Binding is specified but is not a public IP, then Epic Game Store players will not be able to connect",
+        "en": "Sets the public IP for Epic Game Store players to connect to. If not set, and MultiHome IP Binding is specified but is not a public IP, then Epic Game Store players will not be able to connect"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CULTURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Language",
+        "en": "Language"
+      },
+      "hint": {
+        "de": "Sets the language of the server",
+        "en": "Sets the language of the server"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "ca",
+          "label": {
+            "de": "Català",
+            "en": "Català"
+          }
+        },
+        {
+          "value": "cs",
+          "label": {
+            "de": "čeština",
+            "en": "čeština"
+          }
+        },
+        {
+          "value": "da",
+          "label": {
+            "de": "dansk",
+            "en": "dansk"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "de": "Deutsch",
+            "en": "Deutsch"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "de": "English (default)",
+            "en": "English (default)"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "de": "Español",
+            "en": "Español"
+          }
+        },
+        {
+          "value": "eu",
+          "label": {
+            "de": "euskara",
+            "en": "euskara"
+          }
+        },
+        {
+          "value": "fi",
+          "label": {
+            "de": "suomi",
+            "en": "suomi"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "de": "Français",
+            "en": "Français"
+          }
+        },
+        {
+          "value": "hu",
+          "label": {
+            "de": "magyar",
+            "en": "magyar"
+          }
+        },
+        {
+          "value": "it",
+          "label": {
+            "de": "Italiano",
+            "en": "Italiano"
+          }
+        },
+        {
+          "value": "ja",
+          "label": {
+            "de": "日本語",
+            "en": "日本語"
+          }
+        },
+        {
+          "value": "ka",
+          "label": {
+            "de": "ქართული",
+            "en": "ქართული"
+          }
+        },
+        {
+          "value": "ko",
+          "label": {
+            "de": "한국어",
+            "en": "한국어"
+          }
+        },
+        {
+          "value": "nl",
+          "label": {
+            "de": "Nederlands",
+            "en": "Nederlands"
+          }
+        },
+        {
+          "value": "pl",
+          "label": {
+            "de": "Polski",
+            "en": "Polski"
+          }
+        },
+        {
+          "value": "pt_BR",
+          "label": {
+            "de": "Português brasileiro",
+            "en": "Português brasileiro"
+          }
+        },
+        {
+          "value": "ru",
+          "label": {
+            "de": "Русский",
+            "en": "Русский"
+          }
+        },
+        {
+          "value": "sv",
+          "label": {
+            "de": "Svenska",
+            "en": "Svenska"
+          }
+        },
+        {
+          "value": "th",
+          "label": {
+            "de": "ไทย",
+            "en": "ไทย"
+          }
+        },
+        {
+          "value": "tr",
+          "label": {
+            "de": "Türkçe",
+            "en": "Türkçe"
+          }
+        },
+        {
+          "value": "zh",
+          "label": {
+            "de": "中文",
+            "en": "中文"
+          }
+        },
+        {
+          "value": "zh-Hans-CN",
+          "label": {
+            "de": "使用者",
+            "en": "使用者"
+          }
+        },
+        {
+          "value": "zh-TW",
+          "label": {
+            "de": "国语",
+            "en": "国语"
+          }
+        }
+      ],
+      "default": "en"
+    },
+    {
+      "key": "CLUSTERDIROVERRIDE",
+      "group": {
+        "de": "Clusters",
+        "en": "Clusters"
+      },
+      "label": {
+        "de": "Cluster Directory Override",
+        "en": "Cluster Directory Override"
+      },
+      "hint": {
+        "de": "Sets the path to a shared cluster directory for a server cluster. The cluster directory must be accessible to all cluster servers. If the server is in Docker, the directory must be mounted in the container. Requires Enable Cluster to be set",
+        "en": "Sets the path to a shared cluster directory for a server cluster. The cluster directory must be accessible to all cluster servers. If the server is in Docker, the directory must be mounted in the container. Requires Enable Cluster to be set"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CLUSTERID",
+      "group": {
+        "de": "Clusters",
+        "en": "Clusters"
+      },
+      "label": {
+        "de": "Cluster ID",
+        "en": "Cluster ID"
+      },
+      "hint": {
+        "de": "Sets the cluster ID for a server cluster. The cluster ID must be the same on all servers in the cluster. Requires Enable Cluster to be set",
+        "en": "Sets the cluster ID for a server cluster. The cluster ID must be the same on all servers in the cluster. Requires Enable Cluster to be set"
+      },
+      "type": "text"
+    },
+    {
+      "key": "ENABLECLUSTER",
+      "group": {
+        "de": "Clusters",
+        "en": "Clusters"
+      },
+      "label": {
+        "de": "Enable Cluster",
+        "en": "Enable Cluster"
+      },
+      "hint": {
+        "de": "If set, the use of a server cluster will be enabled. Requires Cluster Directory Override and Cluster ID to be set",
+        "en": "If set, the use of a server cluster will be enabled. Requires Cluster Directory Override and Cluster ID to be set"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CUSTOMFLAGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Command Line Flags",
+        "en": "Custom Command Line Flags"
+      },
+      "hint": {
+        "de": "Sets custom command line flags for the server (those that start with a - (dash)). Include the dash and separate with a space. Don't use flags already in AMP's settings!",
+        "en": "Sets custom command line flags for the server (those that start with a - (dash)). Include the dash and separate with a space. Don't use flags already in AMP's settings!"
+      },
+      "type": "text"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "DoExit",
+    "timeoutSec": 30
+  },
+  "console": {
+    "rcon": {
+      "port": "rconport",
+      "password": "{{CONSOLE}}"
+    }
+  },
+  "players": {
+    "join": "^[\\d\\.]+_[\\d\\.]+: (?<name>.+?) (?:joined this ARK!|a rejoint le serveur)\\n \\n $",
+    "leave": "^[\\d\\.]+_[\\d\\.]+: (?<name>.+?) (?:left this ARK!|a quitt. le serveur)\\n \\n $",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 346110
+  }
+}

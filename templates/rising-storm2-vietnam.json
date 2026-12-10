@@ -1,0 +1,522 @@
+{
+  "id": "rising-storm2-vietnam",
+  "name": "Rising Storm 2: Vietnam",
+  "folder": "Rising Storm 2 Vietnam",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 418480
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Binaries/win64/VNGame.exe"
+    },
+    "args": [
+      {
+        "line": "{{#if SET.SERVERMAP=o0}}VNTE-AnlaoValley{{/if}}{{#if SET.SERVERMAP=o1}}VNTE-ApacheSnow{{/if}}{{#if SET.SERVERMAP=o2}}VNTE-ASau{{/if}}{{#if SET.SERVERMAP=o3}}VNTE-BorderWatch{{/if}}{{#if SET.SERVERMAP=o4}}VNTE-Compound{{/if}}{{#if SET.SERVERMAP=o5}}VNTE-CuaViet{{/if}}{{#if SET.SERVERMAP=o6}}VNTE-CuChi{{/if}}{{#if SET.SERVERMAP=o7}}VNTE-DaNangAirBase{{/if}}{{#if SET.SERVERMAP=o8}}VNTE-DemilitarizedZone{{/if}}{{#if SET.SERVERMAP=o9}}VNTE-DongHa{{/if}}{{#if SET.SERVERMAP=o10}}VNTE-Firebase{{/if}}{{#if SET.SERVERMAP=o11}}VNTE-FirebaseGeorgina{{/if}}{{#if SET.SERVERMAP=o12}}VNTE-Highway14{{/if}}{{#if SET.SERVERMAP=o13}}VNTE-Hill937{{/if}}{{#if SET.SERVERMAP=o14}}VNTE-HueCity{{/if}}{{#if SET.SERVERMAP=o15}}VNTE-KheSanh{{/if}}{{#if SET.SERVERMAP=o16}}VNTE-LongTan{{/if}}{{#if SET.SERVERMAP=o17}}VNTE-Mekong{{/if}}{{#if SET.SERVERMAP=o18}}VNTE-NinhPhu{{/if}}{{#if SET.SERVERMAP=o19}}VNTE-OperationForrest{{/if}}{{#if SET.SERVERMAP=o20}}VNTE-QuangTri{{/if}}{{#if SET.SERVERMAP=o21}}VNTE-Resort{{/if}}{{#if SET.SERVERMAP=o22}}VNTE-RungSac{{/if}}{{#if SET.SERVERMAP=o23}}VNTE-Saigon{{/if}}{{#if SET.SERVERMAP=o24}}VNTE-SongBe{{/if}}{{#if SET.SERVERMAP=o25}}VNSU-AnlaoValley{{/if}}{{#if SET.SERVERMAP=o26}}VNSU-HueCity{{/if}}{{#if SET.SERVERMAP=o27}}VNSU-OperationForrest{{/if}}{{#if SET.SERVERMAP=o28}}VNSU-QuangTri{{/if}}{{#if SET.SERVERMAP=o29}}VNSU-SongBe{{/if}}{{#if SET.SERVERMAP=o30}}VNSK-Compound{{/if}}{{#if SET.SERVERMAP=o31}}VNSK-Firebase{{/if}}{{#if SET.SERVERMAP=o32}}VNSK-JungleCamp{{/if}}{{#if SET.SERVERMAP=o33}}VNSK-Riverbed{{/if}}{{#if SET.SERVERMAP=o34}}VNSK-Temple{{/if}}{{#if SET.SERVERMAP=o35}}VNSP-HelicopterRange{{/if}}{{#if SET.SERVERMAP=o36}}VNSP-ShootingRange{{/if}}{{#if SET.SERVERMAP=o37}}{{SET.CUSTOMMAP}}{{/if}}?AdminName={{SET.ADMINNAME}}?AdminPassword={{#if SET.ADMINPASSWORD}}{{SET.ADMINPASSWORD}}{{/if}}{{#if !SET.ADMINPASSWORD}}{{CONSOLE}}{{/if}}?MaxPlayers={{SET.MAXPLAYERS}}?Difficulty={{SET.DIFFICULTY}}?{{SET.CUSTOMSERVEROPTIONS}} -Port={{PORT.gameport}} -QueryPort={{PORT.queryport}} -WebAdminPort={{PORT.webadminport}} -MultiHome=0.0.0.0 {{SET.CUSTOMSERVERSWITCHES}} -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "418460"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "both",
+      "default": 7787
+    },
+    {
+      "key": "webadminport",
+      "label": {
+        "de": "Web Admin Port",
+        "en": "Web Admin Port"
+      },
+      "protocol": "tcp",
+      "default": 8190
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Map Name",
+        "en": "Custom Map Name"
+      },
+      "hint": {
+        "de": "Sets a custom map for the server. Custom type must be selected under \"Server Map\"",
+        "en": "Sets a custom map for the server. Custom type must be selected under \"Server Map\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "SERVERMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Server Map",
+        "en": "Initial Server Map"
+      },
+      "hint": {
+        "de": "Sets the initial map for the server. To use a map not listed in the dropdown, select Custom and set the \"Custom Map Name\"",
+        "en": "Sets the initial map for the server. To use a map not listed in the dropdown, select Custom and set the \"Custom Map Name\""
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Territories - Anlao Valley",
+            "en": "Territories - Anlao Valley"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Territories - Apache Snow",
+            "en": "Territories - Apache Snow"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Territories - A Sau",
+            "en": "Territories - A Sau"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Territories - Border Watch",
+            "en": "Territories - Border Watch"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Territories - Compound",
+            "en": "Territories - Compound"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Territories - Cua Viet",
+            "en": "Territories - Cua Viet"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Territories - Cu Chi",
+            "en": "Territories - Cu Chi"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Territories - Da Nang Air Base",
+            "en": "Territories - Da Nang Air Base"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Territories - Demilitarized Zone",
+            "en": "Territories - Demilitarized Zone"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Territories - Dong Ha",
+            "en": "Territories - Dong Ha"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Territories - Firebase",
+            "en": "Territories - Firebase"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Territories - Firebase Georgina",
+            "en": "Territories - Firebase Georgina"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Territories - Highway 14",
+            "en": "Territories - Highway 14"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Territories - Hill 937",
+            "en": "Territories - Hill 937"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Territories - Hue City",
+            "en": "Territories - Hue City"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "Territories - Khe Sanh",
+            "en": "Territories - Khe Sanh"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "Territories - Long Tan",
+            "en": "Territories - Long Tan"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "Territories - Mekong",
+            "en": "Territories - Mekong"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "Territories - Ninh Phu",
+            "en": "Territories - Ninh Phu"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "Territories - Operation Forrest",
+            "en": "Territories - Operation Forrest"
+          }
+        },
+        {
+          "value": "o20",
+          "label": {
+            "de": "Territories - Quang Tri",
+            "en": "Territories - Quang Tri"
+          }
+        },
+        {
+          "value": "o21",
+          "label": {
+            "de": "Territories - Resort",
+            "en": "Territories - Resort"
+          }
+        },
+        {
+          "value": "o22",
+          "label": {
+            "de": "Territories - Rung Sac",
+            "en": "Territories - Rung Sac"
+          }
+        },
+        {
+          "value": "o23",
+          "label": {
+            "de": "Territories - Saigon",
+            "en": "Territories - Saigon"
+          }
+        },
+        {
+          "value": "o24",
+          "label": {
+            "de": "Territories - Song Be",
+            "en": "Territories - Song Be"
+          }
+        },
+        {
+          "value": "o25",
+          "label": {
+            "de": "Supremacy - Anlao Valley",
+            "en": "Supremacy - Anlao Valley"
+          }
+        },
+        {
+          "value": "o26",
+          "label": {
+            "de": "Supremacy - Hue City",
+            "en": "Supremacy - Hue City"
+          }
+        },
+        {
+          "value": "o27",
+          "label": {
+            "de": "Supremacy - Operation Forrest",
+            "en": "Supremacy - Operation Forrest"
+          }
+        },
+        {
+          "value": "o28",
+          "label": {
+            "de": "Supremacy - Quang Tri",
+            "en": "Supremacy - Quang Tri"
+          }
+        },
+        {
+          "value": "o29",
+          "label": {
+            "de": "Supremacy - Song Be (default)",
+            "en": "Supremacy - Song Be (default)"
+          }
+        },
+        {
+          "value": "o30",
+          "label": {
+            "de": "Skirmish - Compound",
+            "en": "Skirmish - Compound"
+          }
+        },
+        {
+          "value": "o31",
+          "label": {
+            "de": "Skirmish - Firebase",
+            "en": "Skirmish - Firebase"
+          }
+        },
+        {
+          "value": "o32",
+          "label": {
+            "de": "Skirmish - Jungle Camp",
+            "en": "Skirmish - Jungle Camp"
+          }
+        },
+        {
+          "value": "o33",
+          "label": {
+            "de": "Skirmish - Riverbed",
+            "en": "Skirmish - Riverbed"
+          }
+        },
+        {
+          "value": "o34",
+          "label": {
+            "de": "Skirmish - Temple",
+            "en": "Skirmish - Temple"
+          }
+        },
+        {
+          "value": "o35",
+          "label": {
+            "de": "Training - Helicopter Range",
+            "en": "Training - Helicopter Range"
+          }
+        },
+        {
+          "value": "o36",
+          "label": {
+            "de": "Training - Shooting Range",
+            "en": "Training - Shooting Range"
+          }
+        },
+        {
+          "value": "o37",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o29"
+    },
+    {
+      "key": "ADMINNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Web Admin Panel Username",
+        "en": "Web Admin Panel Username"
+      },
+      "hint": {
+        "de": "Sets the admin username for the web admin panel",
+        "en": "Sets the admin username for the web admin panel"
+      },
+      "type": "text",
+      "default": "Admin"
+    },
+    {
+      "key": "ADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Password",
+        "en": "Admin Password"
+      },
+      "hint": {
+        "de": "Leer = UniGSM erzeugt ein zufälliges Passwort. Sets the master server administrator password. Alpha-numeric characters only. Default is a strong random password",
+        "en": "Empty = UniGSM generates a random password. Sets the master server administrator password. Alpha-numeric characters only. Default is a strong random password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may connect to the server at one time",
+        "en": "Sets the maximum number of players that may connect to the server at one time"
+      },
+      "type": "number",
+      "default": 32,
+      "min": 1,
+      "max": 64
+    },
+    {
+      "key": "DIFFICULTY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Difficulty Level",
+        "en": "Difficulty Level"
+      },
+      "hint": {
+        "de": "Sets the server difficulty level",
+        "en": "Sets the server difficulty level"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Normal (default)",
+            "en": "Normal (default)"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Hard",
+            "en": "Hard"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Suicidal",
+            "en": "Suicidal"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Hell on Earth",
+            "en": "Hell on Earth"
+          }
+        }
+      ],
+      "default": "0"
+    },
+    {
+      "key": "CUSTOMSERVEROPTIONS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Options",
+        "en": "Additional Command Line Options"
+      },
+      "hint": {
+        "de": "Specifies additional command line options (URL arguments) that are not otherwise set by AMP. ONE LINE ONLY! Format: ?<setting>=<value> (with no spaces between settings). Use with care",
+        "en": "Specifies additional command line options (URL arguments) that are not otherwise set by AMP. ONE LINE ONLY! Format: ?<setting>=<value> (with no spaces between settings). Use with care"
+      },
+      "type": "text",
+      "maxLength": 2000
+    },
+    {
+      "key": "CUSTOMSERVERSWITCHES",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Switches",
+        "en": "Additional Command Line Switches"
+      },
+      "hint": {
+        "de": "Specifies additional command line switches that are not otherwise set by AMP. ONE LINE ONLY! Format: -<setting>=<value> (with spaces between settings). Use with care",
+        "en": "Specifies additional command line switches that are not otherwise set by AMP. ONE LINE ONLY! Format: -<setting>=<value> (with spaces between settings). Use with care"
+      },
+      "type": "text",
+      "maxLength": 2000
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 418460
+  }
+}

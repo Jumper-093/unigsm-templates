@@ -1,0 +1,253 @@
+{
+  "id": "nuclear-option",
+  "name": "Nuclear Option",
+  "folder": "Nuclear Option",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 3930080
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "NuclearOptionServer.exe"
+    },
+    "args": [
+      {
+        "line": "-logFile - {{#if SET.LIMITFRAMERATE}}-limitframerate {{SET.LIMITFRAMERATE}}{{/if}}"
+      }
+    ],
+    "env": {
+      "DOORSTOP_ENABLED": "1",
+      "DOORSTOP_TARGET_ASSEMBLY": "{{DIR}}/BepInEx/core/BepInEx.Preloader.dll",
+      "LD_PRELOAD": "libdoorstop.so",
+      "SteamAppId": "2168680"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 7778
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "LIMITFRAMERATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Frame Rate Limit",
+        "en": "Frame Rate Limit"
+      },
+      "hint": {
+        "de": "Sets the server frame rate limit (FPS)",
+        "en": "Sets the server frame rate limit (FPS)"
+      },
+      "type": "number",
+      "default": 30,
+      "min": 0
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required to join the server",
+        "en": "Sets the password required to join the server"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MODDEDSERVER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Modded Server",
+        "en": "Modded Server"
+      },
+      "hint": {
+        "de": "If set, the server will be specified as a modded server",
+        "en": "If set, the server will be specified as a modded server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 16,
+      "min": 1
+    },
+    {
+      "key": "NOPLAYERSTOPTIME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "No Player Stop Time",
+        "en": "No Player Stop Time"
+      },
+      "hint": {
+        "de": "Sets the time before the server stops when no players are connected",
+        "en": "Sets the time before the server stops when no players are connected"
+      },
+      "type": "number",
+      "default": 30,
+      "min": 0
+    },
+    {
+      "key": "ROTATIONTYPE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Mission Rotation Mode",
+        "en": "Mission Rotation Mode"
+      },
+      "hint": {
+        "de": "Sets the mission rotation mode. Missions can be configured in 'DedicatedServerConfig.json'",
+        "en": "Sets the mission rotation mode. Missions can be configured in 'DedicatedServerConfig.json'"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Sequential (default)",
+            "en": "Sequential (default)"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Random",
+            "en": "Random"
+          }
+        }
+      ],
+      "default": "0"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "DedicatedServerConfig.json",
+      "format": "json",
+      "values": {
+        "$.Port.Value": "{{PORT.gameport|int}}",
+        "$.QueryPort.Value": "{{PORT.queryport|int}}",
+        "$.ServerName": "{{NAME}}",
+        "$.Password": "{{SET.PASSWORD}}",
+        "$.ModdedServer": "{{#if SET.MODDEDSERVER}}true{{/if}}{{#if !SET.MODDEDSERVER}}false{{/if}}",
+        "$.MaxPlayers": "{{SET.MAXPLAYERS|int}}",
+        "$.NoPlayerStopTime": "{{SET.NOPLAYERSTOPTIME|int}}",
+        "$.RotationType": "{{SET.ROTATIONTYPE}}"
+      },
+      "docs": {
+        "InstallBepInEx": {
+          "group": {
+            "de": "Runtime Configuration",
+            "en": "Runtime Configuration"
+          },
+          "label": {
+            "de": "Install BepInEx",
+            "en": "Install BepInEx"
+          },
+          "desc": {
+            "de": "If set, the latest BepInEx release will be installed when the server is updated",
+            "en": "If set, the latest BepInEx release will be installed when the server is updated"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "ready": "^\\d+\\.\\d+: \\[NetworkManagerNuclearOption\\] Server finished loading$",
+  "players": {
+    "join": "^\\d+\\.\\d+: \\[NetworkManagerNuclearOption\\] Player connected: connection\\(SteamConnection\\((?<id>.+)\\)\\)$",
+    "leave": "^\\d+\\.\\d+: \\[NetworkManagerNuclearOption\\] Player disconnected: connection\\(SteamConnection\\((?<id>.+)\\)\\)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 2168680
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "reign-of-kings",
+  "name": "Reign Of Kings",
+  "folder": "Reign Of Kings",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 381690
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "ROK.exe"
+    },
+    "args": [
+      {
+        "line": "-batchmode -nographics -silent-crashes"
+      }
+    ],
+    "env": {
+      "SteamAppId": "344760"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Game and Ping Port",
+        "en": "Game and Ping Port"
+      },
+      "protocol": "both",
+      "default": 7350
+    },
+    {
+      "key": "authport",
+      "label": {
+        "de": "Auth and RCON Port",
+        "en": "Auth and RCON Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "ready": "^Initialize engine version:.*$",
+  "players": {
+    "join": "^Authentication verified for (?<name>.+?) \\((?<id>\\d+?)\\)\\.$",
+    "leave": "^(?<name>.+?) has disconnected\\.$"
+  },
+  "image": {
+    "steam": 344760
+  }
+}

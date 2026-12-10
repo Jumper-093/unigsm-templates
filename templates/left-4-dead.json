@@ -1,0 +1,579 @@
+{
+  "id": "left-4-dead",
+  "name": "Left 4 Dead",
+  "folder": "Left 4 Dead",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 222840
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "srcds.exe"
+    },
+    "args": [
+      {
+        "line": "-game left4dead -console -usercon -nobreakpad -port {{PORT.serverport}} -ip 0.0.0.0 -maxplayers {{SET.MAXPLAYERS}} {{#if SET.INSECURE}}-insecure {{/if}}{{#if SET.NOHLTV}}-nohltv {{/if}}{{SET.CUSTOMPARAMETERS}} {{SET.CUSTOMCONVARS}} +tv_port {{PORT.sourcetvport}} +sv_logfile 1 {{#if SET.SV_SETSTEAMACCOUNT}}+sv_setsteamaccount {{SET.SV_SETSTEAMACCOUNT}}{{/if}} {{#if SET.SV_PURE}}+sv_pure {{SET.SV_PURE}}{{/if}} +exec server.cfg +map {{#if SET.MAP=o0}}credits{{/if}}{{#if SET.MAP=o1}}l4d_airport01_greenhouse{{/if}}{{#if SET.MAP=o2}}l4d_airport02_offices{{/if}}{{#if SET.MAP=o3}}l4d_airport03_garage{{/if}}{{#if SET.MAP=o4}}l4d_airport04_terminal{{/if}}{{#if SET.MAP=o5}}l4d_airport05_runway{{/if}}{{#if SET.MAP=o6}}l4d_farm01_hilltop{{/if}}{{#if SET.MAP=o7}}l4d_farm02_traintunnel{{/if}}{{#if SET.MAP=o8}}l4d_farm03_bridge{{/if}}{{#if SET.MAP=o9}}l4d_farm04_barn{{/if}}{{#if SET.MAP=o10}}l4d_farm05_cornfield{{/if}}{{#if SET.MAP=o11}}l4d_garage01_alleys{{/if}}{{#if SET.MAP=o12}}l4d_garage02_lots{{/if}}{{#if SET.MAP=o13}}l4d_hospital01_apartment{{/if}}{{#if SET.MAP=o14}}l4d_hospital02_subway{{/if}}{{#if SET.MAP=o15}}l4d_hospital03_sewers{{/if}}{{#if SET.MAP=o16}}l4d_hospital04_interior{{/if}}{{#if SET.MAP=o17}}l4d_hospital05_rooftop{{/if}}{{#if SET.MAP=o18}}l4d_smalltown01_caves{{/if}}{{#if SET.MAP=o19}}l4d_smalltown02_drainage{{/if}}{{#if SET.MAP=o20}}l4d_smalltown03_ranchhouse{{/if}}{{#if SET.MAP=o21}}l4d_smalltown04_mainstreet{{/if}}{{#if SET.MAP=o22}}l4d_smalltown05_houseboat{{/if}}{{#if SET.MAP=o23}}l4d_sv_lighthouse{{/if}}{{#if SET.MAP=o24}}l4d_vs_airport01_greenhouse{{/if}}{{#if SET.MAP=o25}}l4d_vs_airport02_offices{{/if}}{{#if SET.MAP=o26}}l4d_vs_airport03_garage{{/if}}{{#if SET.MAP=o27}}l4d_vs_airport04_terminal{{/if}}{{#if SET.MAP=o28}}l4d_vs_airport05_runway{{/if}}{{#if SET.MAP=o29}}l4d_vs_farm01_hilltop{{/if}}{{#if SET.MAP=o30}}l4d_vs_farm02_traintunnel{{/if}}{{#if SET.MAP=o31}}l4d_vs_farm03_bridge{{/if}}{{#if SET.MAP=o32}}l4d_vs_farm04_barn{{/if}}{{#if SET.MAP=o33}}l4d_vs_farm05_cornfield{{/if}}{{#if SET.MAP=o34}}l4d_vs_hospital01_apartment{{/if}}{{#if SET.MAP=o35}}l4d_vs_hospital02_subway{{/if}}{{#if SET.MAP=o36}}l4d_vs_hospital03_sewers{{/if}}{{#if SET.MAP=o37}}l4d_vs_hospital04_interior{{/if}}{{#if SET.MAP=o38}}l4d_vs_hospital05_rooftop{{/if}}{{#if SET.MAP=o39}}l4d_vs_smalltown01_caves{{/if}}{{#if SET.MAP=o40}}l4d_vs_smalltown02_drainage{{/if}}{{#if SET.MAP=o41}}l4d_vs_smalltown03_ranchhouse{{/if}}{{#if SET.MAP=o42}}l4d_vs_smalltown04_mainstreet{{/if}}{{#if SET.MAP=o43}}l4d_vs_smalltown05_houseboat{{/if}}{{#if SET.MAP=o44}}tutorial_standards{{/if}}{{#if SET.MAP=o45}}{{SET.CUSTOMMAP}}{{/if}} +log on"
+      }
+    ],
+    "env": {
+      "SteamAppId": "500"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "sourcetvport",
+      "label": {
+        "de": "SourceTV Port",
+        "en": "SourceTV Port"
+      },
+      "protocol": "udp",
+      "default": 27020
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time. For more than 18 players, a suitable SourceMod plugin is required",
+        "en": "Sets the maximum number of players allowed on the server at one time. For more than 18 players, a suitable SourceMod plugin is required"
+      },
+      "type": "number",
+      "default": 4,
+      "min": 1
+    },
+    {
+      "key": "INSECURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Valve Anti-Cheat",
+        "en": "Disable Valve Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, Valve Anti-Cheat (VAC) will be disabled",
+        "en": "If set, Valve Anti-Cheat (VAC) will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NOHLTV",
+      "group": {
+        "de": "SourceTV",
+        "en": "SourceTV"
+      },
+      "label": {
+        "de": "Disable SourceTV",
+        "en": "Disable SourceTV"
+      },
+      "hint": {
+        "de": "If set, SourceTV will be disabled on the server",
+        "en": "If set, SourceTV will be disabled on the server"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "CUSTOMPARAMETERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMCONVARS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Console Variables",
+        "en": "Additional Console Variables"
+      },
+      "hint": {
+        "de": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\"",
+        "en": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "SV_SETSTEAMACCOUNT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Server Login Token (GSLT)",
+        "en": "Game Server Login Token (GSLT)"
+      },
+      "hint": {
+        "de": "Sets the Steam Game Server Login Token for the server, to allow it to be listed in the server browser. Use app ID 500 when generating the token",
+        "en": "Sets the Steam Game Server Login Token for the server, to allow it to be listed in the server browser. Use app ID 500 when generating the token"
+      },
+      "type": "password"
+    },
+    {
+      "key": "SV_PURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Pure Server Mode",
+        "en": "Pure Server Mode"
+      },
+      "hint": {
+        "de": "Sets whether clients are only allowed to use certain files",
+        "en": "Sets whether clients are only allowed to use certain files"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Client files not restricted",
+            "en": "Client files not restricted"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "All client files except those listed in pure_server_whitelist.txt must match the server",
+            "en": "All client files except those listed in pure_server_whitelist.txt must match the server"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "All client files must come from Steam",
+            "en": "All client files must come from Steam"
+          }
+        }
+      ],
+      "default": "0"
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Initial Map",
+        "en": "Custom Initial Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected",
+        "en": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified",
+        "en": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "credits",
+            "en": "credits"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "l4d_airport01_greenhouse",
+            "en": "l4d_airport01_greenhouse"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "l4d_airport02_offices",
+            "en": "l4d_airport02_offices"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "l4d_airport03_garage",
+            "en": "l4d_airport03_garage"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "l4d_airport04_terminal",
+            "en": "l4d_airport04_terminal"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "l4d_airport05_runway",
+            "en": "l4d_airport05_runway"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "l4d_farm01_hilltop",
+            "en": "l4d_farm01_hilltop"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "l4d_farm02_traintunnel",
+            "en": "l4d_farm02_traintunnel"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "l4d_farm03_bridge",
+            "en": "l4d_farm03_bridge"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "l4d_farm04_barn",
+            "en": "l4d_farm04_barn"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "l4d_farm05_cornfield",
+            "en": "l4d_farm05_cornfield"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "l4d_garage01_alleys",
+            "en": "l4d_garage01_alleys"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "l4d_garage02_lots",
+            "en": "l4d_garage02_lots"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "l4d_hospital01_apartment",
+            "en": "l4d_hospital01_apartment"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "l4d_hospital02_subway",
+            "en": "l4d_hospital02_subway"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "l4d_hospital03_sewers",
+            "en": "l4d_hospital03_sewers"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "l4d_hospital04_interior",
+            "en": "l4d_hospital04_interior"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "l4d_hospital05_rooftop",
+            "en": "l4d_hospital05_rooftop"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "l4d_smalltown01_caves",
+            "en": "l4d_smalltown01_caves"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "l4d_smalltown02_drainage",
+            "en": "l4d_smalltown02_drainage"
+          }
+        },
+        {
+          "value": "o20",
+          "label": {
+            "de": "l4d_smalltown03_ranchhouse",
+            "en": "l4d_smalltown03_ranchhouse"
+          }
+        },
+        {
+          "value": "o21",
+          "label": {
+            "de": "l4d_smalltown04_mainstreet",
+            "en": "l4d_smalltown04_mainstreet"
+          }
+        },
+        {
+          "value": "o22",
+          "label": {
+            "de": "l4d_smalltown05_houseboat",
+            "en": "l4d_smalltown05_houseboat"
+          }
+        },
+        {
+          "value": "o23",
+          "label": {
+            "de": "l4d_sv_lighthouse",
+            "en": "l4d_sv_lighthouse"
+          }
+        },
+        {
+          "value": "o24",
+          "label": {
+            "de": "l4d_vs_airport01_greenhouse",
+            "en": "l4d_vs_airport01_greenhouse"
+          }
+        },
+        {
+          "value": "o25",
+          "label": {
+            "de": "l4d_vs_airport02_offices",
+            "en": "l4d_vs_airport02_offices"
+          }
+        },
+        {
+          "value": "o26",
+          "label": {
+            "de": "l4d_vs_airport03_garage",
+            "en": "l4d_vs_airport03_garage"
+          }
+        },
+        {
+          "value": "o27",
+          "label": {
+            "de": "l4d_vs_airport04_terminal",
+            "en": "l4d_vs_airport04_terminal"
+          }
+        },
+        {
+          "value": "o28",
+          "label": {
+            "de": "l4d_vs_airport05_runway",
+            "en": "l4d_vs_airport05_runway"
+          }
+        },
+        {
+          "value": "o29",
+          "label": {
+            "de": "l4d_vs_farm01_hilltop",
+            "en": "l4d_vs_farm01_hilltop"
+          }
+        },
+        {
+          "value": "o30",
+          "label": {
+            "de": "l4d_vs_farm02_traintunnel",
+            "en": "l4d_vs_farm02_traintunnel"
+          }
+        },
+        {
+          "value": "o31",
+          "label": {
+            "de": "l4d_vs_farm03_bridge",
+            "en": "l4d_vs_farm03_bridge"
+          }
+        },
+        {
+          "value": "o32",
+          "label": {
+            "de": "l4d_vs_farm04_barn",
+            "en": "l4d_vs_farm04_barn"
+          }
+        },
+        {
+          "value": "o33",
+          "label": {
+            "de": "l4d_vs_farm05_cornfield",
+            "en": "l4d_vs_farm05_cornfield"
+          }
+        },
+        {
+          "value": "o34",
+          "label": {
+            "de": "l4d_vs_hospital01_apartment",
+            "en": "l4d_vs_hospital01_apartment"
+          }
+        },
+        {
+          "value": "o35",
+          "label": {
+            "de": "l4d_vs_hospital02_subway",
+            "en": "l4d_vs_hospital02_subway"
+          }
+        },
+        {
+          "value": "o36",
+          "label": {
+            "de": "l4d_vs_hospital03_sewers",
+            "en": "l4d_vs_hospital03_sewers"
+          }
+        },
+        {
+          "value": "o37",
+          "label": {
+            "de": "l4d_vs_hospital04_interior",
+            "en": "l4d_vs_hospital04_interior"
+          }
+        },
+        {
+          "value": "o38",
+          "label": {
+            "de": "l4d_vs_hospital05_rooftop",
+            "en": "l4d_vs_hospital05_rooftop"
+          }
+        },
+        {
+          "value": "o39",
+          "label": {
+            "de": "l4d_vs_smalltown01_caves",
+            "en": "l4d_vs_smalltown01_caves"
+          }
+        },
+        {
+          "value": "o40",
+          "label": {
+            "de": "l4d_vs_smalltown02_drainage",
+            "en": "l4d_vs_smalltown02_drainage"
+          }
+        },
+        {
+          "value": "o41",
+          "label": {
+            "de": "l4d_vs_smalltown03_ranchhouse",
+            "en": "l4d_vs_smalltown03_ranchhouse"
+          }
+        },
+        {
+          "value": "o42",
+          "label": {
+            "de": "l4d_vs_smalltown04_mainstreet",
+            "en": "l4d_vs_smalltown04_mainstreet"
+          }
+        },
+        {
+          "value": "o43",
+          "label": {
+            "de": "l4d_vs_smalltown05_houseboat",
+            "en": "l4d_vs_smalltown05_houseboat"
+          }
+        },
+        {
+          "value": "o44",
+          "label": {
+            "de": "tutorial_standards",
+            "en": "tutorial_standards"
+          }
+        },
+        {
+          "value": "o45",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o1"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "players": {
+    "join": "^[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><{{UserIDRegex}}><>\" entered the game$",
+    "leave": "^[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><{{UserIDRegex}}><.*>\" disconnected \\(reason \".*\"\\)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 500
+  }
+}

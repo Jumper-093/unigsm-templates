@@ -1,0 +1,385 @@
+{
+  "id": "beasts-of-bermuda",
+  "name": "Beasts of Bermuda",
+  "folder": "Beasts of Bermuda",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 882430
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "WindowsServer/BeastsOfBermuda/Binaries/Win64/BeastsOfBermudaServer.exe"
+    },
+    "args": [
+      {
+        "line": "BeastsOfBermuda -Port={{PORT.gameport}} -QueryPort={{PORT.steamqueryport}} -MultiHome=0.0.0.0 -SessionName {{NAME}} {{#if SET.MAPNAME}}-MapName {{#if SET.MAPNAME=o0}}{{SET.MAPNAMEOVERRIDE}}{{/if}}{{#if SET.MAPNAME=o1}}{{SET.CUSTOMMAPNAME}}{{/if}}{{/if}} {{#if SET.GAMEMODE}}-GameMode {{SET.GAMEMODE}}{{/if}} {{#if SET.SERVERPASSWORD}}-ServerPassword {{SET.SERVERPASSWORD}}{{/if}} {{#if SET.ADMINPASSWORD}}-AdminPassword {{#if SET.ADMINPASSWORD}}{{SET.ADMINPASSWORD}}{{/if}}{{#if !SET.ADMINPASSWORD}}{{CONSOLE}}{{/if}}{{/if}} -NumPlayers {{SET.MAXPLAYERS}} -FullStdOutLogOutput -stdout"
+      }
+    ],
+    "env": {
+      "SteamAppId": "719890"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "steamqueryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAPNAMEOVERRIDE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Map Name",
+        "en": "Map Name"
+      },
+      "hint": {
+        "de": "Sets the initial map to load on the server",
+        "en": "Sets the initial map to load on the server"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "Ancestral_Plains",
+          "label": {
+            "de": "Ancestral Plains",
+            "en": "Ancestral Plains"
+          }
+        },
+        {
+          "value": "Ancestral_Plains_Canvas",
+          "label": {
+            "de": "Ancestral Plains Canvas",
+            "en": "Ancestral Plains Canvas"
+          }
+        },
+        {
+          "value": "Bloodbath",
+          "label": {
+            "de": "Bloodbath (Unoptimized)",
+            "en": "Bloodbath (Unoptimized)"
+          }
+        },
+        {
+          "value": "Bloodbath_Canvas",
+          "label": {
+            "de": "Bloodbath Canvas (Unoptimized)",
+            "en": "Bloodbath Canvas (Unoptimized)"
+          }
+        },
+        {
+          "value": "DM_Caldera",
+          "label": {
+            "de": "Caldera",
+            "en": "Caldera"
+          }
+        },
+        {
+          "value": "DM_Caldera_Canvas",
+          "label": {
+            "de": "Caldera Canvas",
+            "en": "Caldera Canvas"
+          }
+        },
+        {
+          "value": "Forest_Island",
+          "label": {
+            "de": "Forest Island (default)",
+            "en": "Forest Island (default)"
+          }
+        },
+        {
+          "value": "Forest_Island_Canvas",
+          "label": {
+            "de": "Forest Island Canvas",
+            "en": "Forest Island Canvas"
+          }
+        },
+        {
+          "value": "Islatitania",
+          "label": {
+            "de": "Islatitania",
+            "en": "Islatitania"
+          }
+        },
+        {
+          "value": "Rival_Shores",
+          "label": {
+            "de": "Rival Shores",
+            "en": "Rival Shores"
+          }
+        },
+        {
+          "value": "Rival_Shores_Canvas",
+          "label": {
+            "de": "Rival Shores Canvas",
+            "en": "Rival Shores Canvas"
+          }
+        },
+        {
+          "value": "Scorched_Valley",
+          "label": {
+            "de": "Scorched Valley",
+            "en": "Scorched Valley"
+          }
+        },
+        {
+          "value": "Temporal_Drift",
+          "label": {
+            "de": "Temporal Drift",
+            "en": "Temporal Drift"
+          }
+        },
+        {
+          "value": "Test_Performance",
+          "label": {
+            "de": "Test Performance",
+            "en": "Test Performance"
+          }
+        },
+        {
+          "value": "BB_Test_Map",
+          "label": {
+            "de": "Test Map (Debug)",
+            "en": "Test Map (Debug)"
+          }
+        },
+        {
+          "value": "Volcano_Bay",
+          "label": {
+            "de": "Volcano Bay",
+            "en": "Volcano Bay"
+          }
+        }
+      ],
+      "default": "Forest_Island"
+    },
+    {
+      "key": "CUSTOMMAPNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Display Map Name",
+        "en": "Custom Display Map Name"
+      },
+      "hint": {
+        "de": "Sets a custom map name to display in the server browser, if 'Use Custom Map Display Map Name' is selected under Display Map Name Mode",
+        "en": "Sets a custom map name to display in the server browser, if 'Use Custom Map Display Map Name' is selected under Display Map Name Mode"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAPNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Display Map Name Mode",
+        "en": "Display Map Name Mode"
+      },
+      "hint": {
+        "de": "Sets whether to display the actual Map Name in the server browser, or instead the Custom Display Map Name. This doesn't affect the actual map loaded on the server",
+        "en": "Sets whether to display the actual Map Name in the server browser, or instead the Custom Display Map Name. This doesn't affect the actual map loaded on the server"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Use Map Name (default)",
+            "en": "Use Map Name (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Use Custom Display Map Name",
+            "en": "Use Custom Display Map Name"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "GAMEMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Mode",
+        "en": "Game Mode"
+      },
+      "hint": {
+        "de": "Sets the game mode for the server",
+        "en": "Sets the game mode for the server"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "Free_Roam",
+          "label": {
+            "de": "Free Roam (default)",
+            "en": "Free Roam (default)"
+          }
+        },
+        {
+          "value": "Life_Cycle",
+          "label": {
+            "de": "Life Cycle",
+            "en": "Life Cycle"
+          }
+        },
+        {
+          "value": "Combat",
+          "label": {
+            "de": "Combat",
+            "en": "Combat"
+          }
+        }
+      ],
+      "default": "Free_Roam"
+    },
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required for players to join the server",
+        "en": "Sets the password required for players to join the server"
+      },
+      "type": "password"
+    },
+    {
+      "key": "ADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Password",
+        "en": "Admin Password"
+      },
+      "hint": {
+        "de": "Leer = UniGSM erzeugt ein zufälliges Passwort. Sets the admin password. Default is a strong random password",
+        "en": "Empty = UniGSM generates a random password. Sets the admin password. Default is a strong random password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that can connect to the server at one time",
+        "en": "Sets the maximum number of players that can connect to the server at one time"
+      },
+      "type": "number",
+      "default": 32
+    },
+    {
+      "key": "DISCORDLINK",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Discord Link",
+        "en": "Discord Link"
+      },
+      "hint": {
+        "de": "Sets a link for players to click in-game to join a Discord server. Only include the invite code, not the full URL",
+        "en": "Sets a link for players to click in-game to join a Discord server. Only include the invite code, not the full URL"
+      },
+      "type": "text"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "WindowsServer/BeastsOfBermuda/Saved/Config/WindowsServer/Game.ini",
+      "format": "ini",
+      "values": {
+        "/Script/BeastsOfBermuda.ServerGameInstance/DiscordLink": "{{SET.DISCORDLINK}}"
+      },
+      "create": ""
+    },
+    {
+      "path": "WindowsServer/BeastsOfBermuda/Saved/Config/WindowsServer/Game.ini",
+      "format": "ini",
+      "values": {
+        "/Script/BeastsOfBermuda.ServerGameInstance/DiscordLink": "{{SET.DISCORDLINK}}"
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogServerSave: (?:Display: )?Finished loading server data, game is now broadcasting online\\. Your server ID is: \\d+\\.$",
+  "players": {
+    "join": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogBeastsOfBermuda: (?:Display: )?Finished Post login loading process for player (?<name>.+?) with ID (?<id>\\d+?)$",
+    "leave": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogServerSave: (?:Display: )?HandlePlayableSaveOnDestroy for Character:.+, SteamID:(?<id>\\d+?)\\..+$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 719890
+  }
+}

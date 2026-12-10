@@ -1,0 +1,759 @@
+{
+  "id": "operation-harsh-doorstop",
+  "name": "Operation: Harsh Doorstop",
+  "folder": "Operation Harsh Doorstop",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 950900
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "HarshDoorstop/Binaries/Win64/HarshDoorstopServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "HarshDoorstop {{#if SET.MAP=o0}}AAS-TestMap{{/if}}{{#if SET.MAP=o1}}Argonne{{/if}}{{#if SET.MAP=o2}}SaintQuentin{{/if}}{{#if SET.MAP=o3}}Carentan{{/if}}{{#if SET.MAP=o4}}Montecassino{{/if}}{{#if SET.MAP=o5}}OmahaBeach{{/if}}{{#if SET.MAP=o6}}LamDong{{/if}}{{#if SET.MAP=o7}}Tan_Binh{{/if}}{{#if SET.MAP=o8}}Khafji_P{{/if}}{{#if SET.MAP=o9}}Risala{{/if}}{{#if SET.MAP=o10}}{{SET.CUSTOMMAP}}{{/if}}?{{#if SET.GAME}}game={{SET.GAME}}{{/if}} {{#if SET.PASSWORD}}Password={{SET.PASSWORD}}{{/if}} MaxPlayers={{SET.MAXPLAYERS}} MinPlayers={{SET.MINPLAYERS}} {{#if SET.AUTOASSIGNHUMAN}}AutoAssignHuman={{SET.AUTOASSIGNHUMAN}}{{/if}} {{#if SET.BLUFORFACTION}}BluforFaction={{#if SET.BLUFORFACTION=o0}}{{/if}}{{#if SET.BLUFORFACTION=o1}}BP_OMFactionInfo_UnitedStates{{/if}}{{#if SET.BLUFORFACTION=o2}}BP_OMFactionInfo_Germany{{/if}}{{#if SET.BLUFORFACTION=o3}}BP_OOFactionInfo_USA{{/if}}{{#if SET.BLUFORFACTION=o4}}BP_OOFactionInfo_USRangers{{/if}}{{#if SET.BLUFORFACTION=o5}}BP_OOFactionInfo_Germany{{/if}}{{#if SET.BLUFORFACTION=o6}}BP_OOFactionInfo_Wehrmact{{/if}}{{#if SET.BLUFORFACTION=o7}}BP_RSFactionInfo_USArmy{{/if}}{{#if SET.BLUFORFACTION=o8}}BP_RSFactionInfo_NVA{{/if}}{{#if SET.BLUFORFACTION=o9}}BP_HDFactionInfo_UnitedStates{{/if}}{{#if SET.BLUFORFACTION=o10}}BP_HDFactionInfo_Russians{{/if}}{{#if SET.BLUFORFACTION=o11}}BP_HDFactionInfo_PMC{{/if}}{{#if SET.BLUFORFACTION=o12}}BP_HDFactionInfo_Insurgents{{/if}}{{#if SET.BLUFORFACTION=o13}}BP_HDFactionInfo_TG_BluFor{{/if}}{{#if SET.BLUFORFACTION=o14}}BP_HDFactionInfo_TG_OpFor{{/if}}{{#if SET.BLUFORFACTION=o15}}{{SET.CUSTOMBLUFORFACTION}}{{/if}}{{/if}} BluforNumTickets={{SET.BLUFORNUMTICKETS}} BluforNumBots={{SET.BLUFORNUMBOTS}} {{#if SET.OPFORFACTION}}OpforFaction={{#if SET.OPFORFACTION=o0}}{{/if}}{{#if SET.OPFORFACTION=o1}}BP_OMFactionInfo_UnitedStates{{/if}}{{#if SET.OPFORFACTION=o2}}BP_OMFactionInfo_Germany{{/if}}{{#if SET.OPFORFACTION=o3}}BP_OOFactionInfo_USA{{/if}}{{#if SET.OPFORFACTION=o4}}BP_OOFactionInfo_USRangers{{/if}}{{#if SET.OPFORFACTION=o5}}BP_OOFactionInfo_Germany{{/if}}{{#if SET.OPFORFACTION=o6}}BP_OOFactionInfo_Wehrmact{{/if}}{{#if SET.OPFORFACTION=o7}}BP_RSFactionInfo_USArmy{{/if}}{{#if SET.OPFORFACTION=o8}}BP_RSFactionInfo_NVA{{/if}}{{#if SET.OPFORFACTION=o9}}BP_HDFactionInfo_UnitedStates{{/if}}{{#if SET.OPFORFACTION=o10}}BP_HDFactionInfo_Russians{{/if}}{{#if SET.OPFORFACTION=o11}}BP_HDFactionInfo_PMC{{/if}}{{#if SET.OPFORFACTION=o12}}BP_HDFactionInfo_Insurgents{{/if}}{{#if SET.OPFORFACTION=o13}}BP_HDFactionInfo_TG_OpFor{{/if}}{{#if SET.OPFORFACTION=o14}}BP_HDFactionInfo_TG_BluFor{{/if}}{{#if SET.OPFORFACTION=o15}}{{SET.CUSTOMBLUFORFACTION}}{{/if}}{{/if}} OpforNumTickets={{SET.OPFORNUMTICKETS}} OpforNumBots={{SET.OPFORNUMBOTS}}{{#if SET.BDISABLEKITRESTRICTIONS}}?bDisableKitRestrictions{{/if}}{{#if SET.BBOTAUTOFILL}}?bBotAutofill{{/if}}{{SET.CUSTOMOPTIONS}} -QueryPort={{PORT.queryport}} -RCONPort={{PORT.rconport}} -EnableRCON -MultiHome=0.0.0.0 -RCONIP=0.0.0.0 -RCONPassword={{CONSOLE}} -SteamServerName=\"{{NAME}}\" {{SET.CUSTOMFLAGS}} -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "{{SET.SERVERBUILD}}"
+    }
+  },
+  "ports": [
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27005
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 7779,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Map Name",
+        "en": "Custom Map Name"
+      },
+      "hint": {
+        "de": "Sets a custom map for the server. \"Custom\" type must be selected under Map, and the map files included in HarshDoorstop/Mods",
+        "en": "Sets a custom map for the server. \"Custom\" type must be selected under Map, and the map files included in HarshDoorstop/Mods"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map for the server. If \"Custom\" is selected, Custom Map Name must also be set",
+        "en": "Sets the map for the server. If \"Custom\" is selected, Custom Map Name must also be set"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "AAS Test Map (default)",
+            "en": "AAS Test Map (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "WWI: Argonne",
+            "en": "WWI: Argonne"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "WWI: Saint Quentin (expansion)",
+            "en": "WWI: Saint Quentin (expansion)"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "WWII: Carentan (expansion)",
+            "en": "WWII: Carentan (expansion)"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "WWII: Monte Cassino",
+            "en": "WWII: Monte Cassino"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "WWII: Omaha Beach (expansion)",
+            "en": "WWII: Omaha Beach (expansion)"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Vietnam: Lam Dong",
+            "en": "Vietnam: Lam Dong"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Vietnam: Tan Binh (expansion)",
+            "en": "Vietnam: Tan Binh (expansion)"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Gulf War: Khafji",
+            "en": "Gulf War: Khafji"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Modern Era: Risala",
+            "en": "Modern Era: Risala"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "GAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Gamemode",
+        "en": "Custom Gamemode"
+      },
+      "hint": {
+        "de": "Sets the path to a modded gamemode for the server to run",
+        "en": "Sets the path to a modded gamemode for the server to run"
+      },
+      "type": "text"
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password for players to join the server. Don't include a question mark",
+        "en": "Sets the password for players to join the server. Don't include a question mark"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players able to join the server at one time",
+        "en": "Sets the maximum number of players able to join the server at one time"
+      },
+      "type": "number",
+      "default": 16,
+      "min": 1
+    },
+    {
+      "key": "MINPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Minimum Players To Start",
+        "en": "Minimum Players To Start"
+      },
+      "hint": {
+        "de": "Sets the minimum number of players required to start a match",
+        "en": "Sets the minimum number of players required to start a match"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0
+    },
+    {
+      "key": "AUTOASSIGNHUMAN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Auto Assign Human Team",
+        "en": "Auto Assign Human Team"
+      },
+      "hint": {
+        "de": "Sets the team (if any) that human-controlled players will be forcibly assigned and locked into (cannot switch teams). This is useful for co-op servers",
+        "en": "Sets the team (if any) that human-controlled players will be forcibly assigned and locked into (cannot switch teams). This is useful for co-op servers"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "OpFor",
+            "en": "OpFor"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "BluFor",
+            "en": "BluFor"
+          }
+        },
+        {
+          "value": "255",
+          "label": {
+            "de": "Disabled (default)",
+            "en": "Disabled (default)"
+          }
+        }
+      ],
+      "default": "255"
+    },
+    {
+      "key": "CUSTOMBLUFORFACTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom BluFor Faction",
+        "en": "Custom BluFor Faction"
+      },
+      "hint": {
+        "de": "Sets a custom BluFor team faction. \"Custom\" type must be selected under BluFor Faction, and the faction files included in HarshDoorstop/Mods",
+        "en": "Sets a custom BluFor team faction. \"Custom\" type must be selected under BluFor Faction, and the faction files included in HarshDoorstop/Mods"
+      },
+      "type": "text"
+    },
+    {
+      "key": "BLUFORFACTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "BluFor Faction",
+        "en": "BluFor Faction"
+      },
+      "hint": {
+        "de": "Sets the BluFor team faction. Select \"Map Default\" to use the default faction for the loaded map. If \"Custom\" is selected, Custom BluFor Faction must also be set",
+        "en": "Sets the BluFor team faction. Select \"Map Default\" to use the default faction for the loaded map. If \"Custom\" is selected, Custom BluFor Faction must also be set"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "--Map Default--",
+            "en": "--Map Default--"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "WWI: USA",
+            "en": "WWI: USA"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "WWI: Germany",
+            "en": "WWI: Germany"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "WWII: US Army",
+            "en": "WWII: US Army"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "WWII: US Rangers",
+            "en": "WWII: US Rangers"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "WWII: Fallschirmjäger (German Paratroopers)",
+            "en": "WWII: Fallschirmjäger (German Paratroopers)"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "WWII: Wehrmacht (German Army)",
+            "en": "WWII: Wehrmacht (German Army)"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Vietnam: USA",
+            "en": "Vietnam: USA"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Vietnam: NVA",
+            "en": "Vietnam: NVA"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Cold War: USA",
+            "en": "Cold War: USA"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Cold War: Soviet Union",
+            "en": "Cold War: Soviet Union"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Modern Era: PMC",
+            "en": "Modern Era: PMC"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Modern Era: Insurgents",
+            "en": "Modern Era: Insurgents"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Debug: BluFor (All Kits/Eras)",
+            "en": "Debug: BluFor (All Kits/Eras)"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Debug: OpFor (All Kits/Eras)",
+            "en": "Debug: OpFor (All Kits/Eras)"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "BLUFORNUMTICKETS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "BluFor Tickets",
+        "en": "BluFor Tickets"
+      },
+      "hint": {
+        "de": "Sets the starting number of BluFor team tickets",
+        "en": "Sets the starting number of BluFor team tickets"
+      },
+      "type": "number",
+      "default": 500,
+      "min": 0
+    },
+    {
+      "key": "BLUFORNUMBOTS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "BluFor Bots",
+        "en": "BluFor Bots"
+      },
+      "hint": {
+        "de": "Sets the number of BluFor team bots",
+        "en": "Sets the number of BluFor team bots"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0
+    },
+    {
+      "key": "OPFORFACTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "OpFor Faction",
+        "en": "OpFor Faction"
+      },
+      "hint": {
+        "de": "Sets the OpFor team faction. Select \"Map Default\" to use the default faction for the loaded map. If \"Custom\" is selected, Custom OpFor Faction must also be set",
+        "en": "Sets the OpFor team faction. Select \"Map Default\" to use the default faction for the loaded map. If \"Custom\" is selected, Custom OpFor Faction must also be set"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "--Map Default--",
+            "en": "--Map Default--"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "WWI: USA",
+            "en": "WWI: USA"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "WWI: Germany",
+            "en": "WWI: Germany"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "WWII: US Army",
+            "en": "WWII: US Army"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "WWII: US Rangers",
+            "en": "WWII: US Rangers"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "WWII: Fallschirmjäger (German Paratroopers)",
+            "en": "WWII: Fallschirmjäger (German Paratroopers)"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "WWII: Wehrmacht (German Army)",
+            "en": "WWII: Wehrmacht (German Army)"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Vietnam: USA",
+            "en": "Vietnam: USA"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Vietnam: NVA",
+            "en": "Vietnam: NVA"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Cold War: USA",
+            "en": "Cold War: USA"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Cold War: Soviet Union",
+            "en": "Cold War: Soviet Union"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Modern Era: PMC",
+            "en": "Modern Era: PMC"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Modern Era: Insurgents",
+            "en": "Modern Era: Insurgents"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Debug: OpFor (All Kits/Eras)",
+            "en": "Debug: OpFor (All Kits/Eras)"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Debug: BluFor (All Kits/Eras)",
+            "en": "Debug: BluFor (All Kits/Eras)"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "OPFORNUMTICKETS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "OpFor Tickets",
+        "en": "OpFor Tickets"
+      },
+      "hint": {
+        "de": "Sets the starting number of OpFor team tickets",
+        "en": "Sets the starting number of OpFor team tickets"
+      },
+      "type": "number",
+      "default": 500,
+      "min": 0
+    },
+    {
+      "key": "OPFORNUMBOTS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "OpFor Bots",
+        "en": "OpFor Bots"
+      },
+      "hint": {
+        "de": "Sets the number of OpFor team bots",
+        "en": "Sets the number of OpFor team bots"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0
+    },
+    {
+      "key": "BDISABLEKITRESTRICTIONS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Kit Restrictions",
+        "en": "Disable Kit Restrictions"
+      },
+      "hint": {
+        "de": "If set, player kit restrictions will be disabled",
+        "en": "If set, player kit restrictions will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "BBOTAUTOFILL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Autofill Bots",
+        "en": "Autofill Bots"
+      },
+      "hint": {
+        "de": "If enabled, the server will fill empty slots with bots to satisfy the Minimum Players To Start number, and remove them if human players join to take their place",
+        "en": "If enabled, the server will fill empty slots with bots to satisfy the Minimum Players To Start number, and remove them if human players join to take their place"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CUSTOMOPTIONS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Command Line Options",
+        "en": "Custom Command Line Options"
+      },
+      "hint": {
+        "de": "Sets custom command line options for the server (those that start with a ? (question mark)). Include the question mark but do not separate with a space. Don't use options already in AMP's settings!",
+        "en": "Sets custom command line options for the server (those that start with a ? (question mark)). Include the question mark but do not separate with a space. Don't use options already in AMP's settings!"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMFLAGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Command Line Flags",
+        "en": "Custom Command Line Flags"
+      },
+      "hint": {
+        "de": "Sets custom command line flags for the server (those that start with a - (dash)). Include the dash and separate with a space. Don't use flags already in AMP's settings!",
+        "en": "Sets custom command line flags for the server (those that start with a - (dash)). Include the dash and separate with a space. Don't use flags already in AMP's settings!"
+      },
+      "type": "text"
+    },
+    {
+      "key": "SERVERBUILD",
+      "group": {
+        "de": "Steam Downloads",
+        "en": "Steam Downloads"
+      },
+      "label": {
+        "de": "Server Build",
+        "en": "Server Build"
+      },
+      "hint": {
+        "de": "Sets the server build to install. The client build must match. Update the server after changing this setting",
+        "en": "Sets the server build to install. The client build must match. Update the server after changing this setting"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "736590",
+          "label": {
+            "de": "Release build (default)",
+            "en": "Release build (default)"
+          }
+        },
+        {
+          "value": "1307180",
+          "label": {
+            "de": "Development build",
+            "en": "Development build"
+          }
+        }
+      ],
+      "default": "736590"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "EXIT",
+    "timeoutSec": 30
+  },
+  "console": {
+    "rcon": {
+      "port": "rconport",
+      "password": "{{CONSOLE}}"
+    }
+  },
+  "ready": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogWorld: Bringing up level for play took: \\d+\\.\\d+$",
+  "players": {
+    "join": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogOnline: STEAM: AUTH HANDLER: Sending auth result to user (?<id>\\d+?) with flag success\\? 1$",
+    "leave": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogOnline: STEAM: (?<id>\\d+?) has been removed\\.$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 736590
+  }
+}

@@ -1,0 +1,404 @@
+{
+  "id": "archean",
+  "name": "Archean",
+  "folder": "Archean",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 3557220
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Archean-game/Archean_server.exe"
+    },
+    "args": [
+      {
+        "line": "-port {{PORT.maingameport}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "2941660"
+    },
+    "cwd": "Archean-game"
+  },
+  "ports": [
+    {
+      "key": "maingameport",
+      "label": {
+        "de": "Main Game Port",
+        "en": "Main Game Port"
+      },
+      "protocol": "both",
+      "default": 8881
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "SERVER_ONLINE",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "Server Online",
+        "en": "Server Online"
+      },
+      "hint": {
+        "de": "Whether the server should appear in the public server list.",
+        "en": "Whether the server should appear in the public server list."
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SERVER_PUBLIC_NAME",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "Server Name",
+        "en": "Server Name"
+      },
+      "hint": {
+        "de": "The public name of the server shown in the server list.",
+        "en": "The public name of the server shown in the server list."
+      },
+      "type": "text",
+      "default": "UniGSM Archean Server"
+    },
+    {
+      "key": "ACCEPT_REMOTE_CONNECTIONS",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "Accept Remote Connections",
+        "en": "Accept Remote Connections"
+      },
+      "hint": {
+        "de": "Allow external players to connect to the server.",
+        "en": "Allow external players to connect to the server."
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "Max Players",
+        "en": "Max Players"
+      },
+      "hint": {
+        "de": "Maximum number of players that can be connected at the same time.",
+        "en": "Maximum number of players that can be connected at the same time."
+      },
+      "type": "number",
+      "default": 16
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "Password",
+        "en": "Password"
+      },
+      "hint": {
+        "de": "Leave empty for no password protection.",
+        "en": "Leave empty for no password protection."
+      },
+      "type": "password"
+    },
+    {
+      "key": "EXTERNAL_MODS_DIR",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "External Mods Dir",
+        "en": "External Mods Dir"
+      },
+      "hint": {
+        "de": "Optional path to an external mods directory.",
+        "en": "Optional path to an external mods directory."
+      },
+      "type": "text"
+    },
+    {
+      "key": "GAME_MODE",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "Game Mode",
+        "en": "Game Mode"
+      },
+      "hint": {
+        "de": "The game mode for the server.",
+        "en": "The game mode for the server."
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Creative",
+            "en": "Creative"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Adventure",
+            "en": "Adventure"
+          }
+        }
+      ],
+      "default": "0"
+    },
+    {
+      "key": "WORLD",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "World",
+        "en": "World"
+      },
+      "hint": {
+        "de": "Name of the world to load. Optional, leave empty for default.",
+        "en": "Name of the world to load. Optional, leave empty for default."
+      },
+      "type": "text"
+    },
+    {
+      "key": "SPAWN",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "Spawn",
+        "en": "Spawn"
+      },
+      "hint": {
+        "de": "Spawn location for new players (e.g. 'earth').",
+        "en": "Spawn location for new players (e.g. 'earth')."
+      },
+      "type": "text",
+      "default": "earth"
+    },
+    {
+      "key": "MEGALODON",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "Spawn Megalodon",
+        "en": "Spawn Megalodon"
+      },
+      "hint": {
+        "de": "Allow the April Fool's Megalodon spawn at all time",
+        "en": "Allow the April Fool's Megalodon spawn at all time"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "LISTEN_NEW_CONNECTION_TIMEOUT_MS",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "Listen New Connection Timeout",
+        "en": "Listen New Connection Timeout"
+      },
+      "hint": {
+        "de": "Connection timeout in milliseconds.",
+        "en": "Connection timeout in milliseconds."
+      },
+      "type": "number",
+      "default": 500
+    },
+    {
+      "key": "AUTOMATIC_BLACKLIST",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "Automatic Blacklist",
+        "en": "Automatic Blacklist"
+      },
+      "hint": {
+        "de": "Automatically blacklist players with bad behavior.",
+        "en": "Automatically blacklist players with bad behavior."
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "UPDATES_PER_SECOND",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "Updates Per Second",
+        "en": "Updates Per Second"
+      },
+      "hint": {
+        "de": "Number of server ticks per second.",
+        "en": "Number of server ticks per second."
+      },
+      "type": "number",
+      "default": 25
+    },
+    {
+      "key": "PHYSICS_STEPS_PER_UPDATE",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "Physics Steps Per Update",
+        "en": "Physics Steps Per Update"
+      },
+      "hint": {
+        "de": "Number of physics simulation steps per server tick.",
+        "en": "Number of physics simulation steps per server tick."
+      },
+      "type": "number",
+      "default": 8
+    },
+    {
+      "key": "AUTO_SAVE_INTERVAL_SECONDS",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "Auto Save Interval",
+        "en": "Auto Save Interval"
+      },
+      "hint": {
+        "de": "How often the world is automatically saved.",
+        "en": "How often the world is automatically saved."
+      },
+      "type": "number",
+      "default": 30
+    },
+    {
+      "key": "SCREENS_COMPRESSION_LEVEL",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "Screens Compression Level",
+        "en": "Screens Compression Level"
+      },
+      "hint": {
+        "de": "Compression level for screen streaming (0 = off).",
+        "en": "Compression level for screen streaming (0 = off)."
+      },
+      "type": "number",
+      "default": 2
+    },
+    {
+      "key": "SERVER_LOOP_THREAD_CPU_AFFINITY",
+      "group": {
+        "de": "Archean",
+        "en": "Archean"
+      },
+      "label": {
+        "de": "Server Loop Thread CPU Affinity",
+        "en": "Server Loop Thread CPU Affinity"
+      },
+      "hint": {
+        "de": "CPU core affinity for the server loop thread (-1 = automatic).",
+        "en": "CPU core affinity for the server loop thread (-1 = automatic)."
+      },
+      "type": "number",
+      "default": -1
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "kill",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "server/server.ini",
+      "format": "ini",
+      "values": {
+        "server/server_online": "{{#if SET.SERVER_ONLINE}}yes{{/if}}{{#if !SET.SERVER_ONLINE}}no{{/if}}",
+        "server/server_public_name": "{{SET.SERVER_PUBLIC_NAME}}",
+        "server/accept_remote_connections": "{{#if SET.ACCEPT_REMOTE_CONNECTIONS}}yes{{/if}}{{#if !SET.ACCEPT_REMOTE_CONNECTIONS}}no{{/if}}",
+        "server/max_simultaneous_players": "{{SET.MAXPLAYERS}}",
+        "server/password": "{{SET.PASSWORD}}",
+        "server/external_mods_dir": "{{SET.EXTERNAL_MODS_DIR}}",
+        "server/game_mode": "{{SET.GAME_MODE}}",
+        "game/world": "{{SET.WORLD}}",
+        "game/spawn": "{{SET.SPAWN}}",
+        "game/megalodon": "{{#if SET.MEGALODON}}yes{{/if}}{{#if !SET.MEGALODON}}no{{/if}}",
+        "networking/listen_port": "{{PORT.maingameport}}",
+        "networking/listen_new_connection_timeout_ms": "{{SET.LISTEN_NEW_CONNECTION_TIMEOUT_MS}}",
+        "networking/automatic_blacklist": "{{#if SET.AUTOMATIC_BLACKLIST}}yes{{/if}}{{#if !SET.AUTOMATIC_BLACKLIST}}no{{/if}}",
+        "performance/updates_per_second": "{{SET.UPDATES_PER_SECOND}}",
+        "performance/physics_steps_per_update": "{{SET.PHYSICS_STEPS_PER_UPDATE}}",
+        "performance/auto_save_interval_seconds": "{{SET.AUTO_SAVE_INTERVAL_SECONDS}}",
+        "performance/screens_compression_level": "{{SET.SCREENS_COMPRESSION_LEVEL}}",
+        "performance/server_loop_thread_cpu_affinity": "{{SET.SERVER_LOOP_THREAD_CPU_AFFINITY}}"
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^Server Info \\[.+\\] Server started$",
+  "players": {
+    "join": "^Server Info \\[.+\\] Player (?<id>\\d+) \\[ (?<name>.+?) \\] connected from (?:.+)$",
+    "leave": "^Server Info \\[.+\\] Player (?<id>\\d+) disconnected$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 2941660
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "id": "star-rupture",
+  "name": "StarRupture",
+  "folder": "StarRupture",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 3809400
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "StarRupture/Binaries/Win64/StarRuptureServerEOS-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "StarRupture -port={{PORT.serverport}} {{#if SET.MULTIHOME}}-multihome=0.0.0.0 {{/if}}-stdout -FullStdOutLogOutput -RCWebControlDisable -RCWebInterfaceDisable"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1631270",
+      "EOS_OVERRIDE_HOST_IP": "{{#if SET.EOS_OVERRIDE_HOST_IP=o0}}{{/if}}{{#if SET.EOS_OVERRIDE_HOST_IP=o1}}{{/if}}{{#if SET.EOS_OVERRIDE_HOST_IP=o2}}{{SET.MANUALPUBLICIP}}{{/if}}"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MULTIHOME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable MultiHome (Windows)",
+        "en": "Enable MultiHome (Windows)"
+      },
+      "hint": {
+        "de": "If set, the '-multihome' command line argument will be set to the instance's Application IP Binding. More information. Windows only; on Linux the Application IP Binding must be 0.0.0.0",
+        "en": "If set, the '-multihome' command line argument will be set to the instance's Application IP Binding. More information. Windows only; on Linux the Application IP Binding must be 0.0.0.0"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MANUALPUBLICIP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Public IP",
+        "en": "Server Public IP"
+      },
+      "hint": {
+        "de": "Sets the public IP advertised for the server, if \"Manual selection\" is selected as the Public IP Selection Mode. Useful if the host network has multiple public IPs, or the server is behind a public proxy or VPN",
+        "en": "Sets the public IP advertised for the server, if \"Manual selection\" is selected as the Public IP Selection Mode. Useful if the host network has multiple public IPs, or the server is behind a public proxy or VPN"
+      },
+      "type": "text"
+    },
+    {
+      "key": "EOS_OVERRIDE_HOST_IP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Public IP Selection Mode",
+        "en": "Public IP Selection Mode"
+      },
+      "hint": {
+        "de": "Sets whether the server or AMP should automatically select the public IP advertised for the server, or whether it should use the IP set under Server Public IP. Experimental",
+        "en": "Sets whether the server or AMP should automatically select the public IP advertised for the server, or whether it should use the IP set under Server Public IP. Experimental"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Server automatically selects (default)",
+            "en": "Server automatically selects (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "AMP automatically selects",
+            "en": "AMP automatically selects"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Manual selection",
+            "en": "Manual selection"
+          }
+        }
+      ],
+      "default": "o0"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "ready": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogGlobalStatus: UEngine::LoadMap Load map complete /Game/.*/Maps/DedicatedServerStart$",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.]+:\\d+\\]\\[[\\d ]+\\]LogNet: Login request: \\?IdToken=.*\\?Name=(?<name>.+?) userId: EOS:\\|(?<id>.+?) platform: EOSPlus$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.]+:\\d+\\]\\[[\\d ]+\\]LogNet: UChannel::Close: Sending CloseBunch\\.(?:.+?) UniqueId: EOS:\\|(?<id>.+?)$"
+  },
+  "image": {
+    "steam": 1631270
+  }
+}

@@ -1,0 +1,1073 @@
+{
+  "id": "sniper-elite-4",
+  "name": "Sniper Elite 4",
+  "folder": "Sniper Elite 4",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 568880
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "bin/SniperElite4_Dedicated.exe"
+    },
+    "args": [
+      {
+        "line": "-exec amp_server.cfg {{#if SET.RCONENABLED}}-exec amp_rcon.cfg{{/if}}"
+      }
+    ]
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "lobbyport",
+      "label": {
+        "de": "Lobby Port",
+        "en": "Lobby Port"
+      },
+      "protocol": "tcp",
+      "default": 27010
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Steam Query Port",
+        "en": "Steam Query Port"
+      },
+      "protocol": "udp",
+      "default": 27016
+    },
+    {
+      "key": "authport",
+      "label": {
+        "de": "Steam Auth Port",
+        "en": "Steam Auth Port"
+      },
+      "protocol": "udp",
+      "default": 8766
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "Remote Admin Port",
+        "en": "Remote Admin Port"
+      },
+      "protocol": "tcp",
+      "default": 27080,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "RCONENABLED",
+      "group": {
+        "de": "Remote Admin",
+        "en": "Remote Admin"
+      },
+      "label": {
+        "de": "Enable Remote Admin",
+        "en": "Enable Remote Admin"
+      },
+      "hint": {
+        "de": "Starts Rebellion's remote admin web console listener (rcon.sniperelite4.com or Docs/RemoteAdmin in the server folder). AMP cannot send commands to this server, so this is the only way to kick, ban or change maps while it runs",
+        "en": "Starts Rebellion's remote admin web console listener (rcon.sniperelite4.com or Docs/RemoteAdmin in the server folder). AMP cannot send commands to this server, so this is the only way to kick, ban or change maps while it runs"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MOTD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Message of the Day",
+        "en": "Message of the Day"
+      },
+      "hint": {
+        "de": "Message shown to players when they join",
+        "en": "Message shown to players when they join"
+      },
+      "type": "text",
+      "default": "Welcome to Sniper Elite 4"
+    },
+    {
+      "key": "LOBBYPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Password players need to join. Leave empty for a public server",
+        "en": "Password players need to join. Leave empty for a public server"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max players",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 12
+    },
+    {
+      "key": "MAXLATENCY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max Latency",
+        "en": "Max Latency"
+      },
+      "hint": {
+        "de": "Players whose ping stays above this are kicked. Keep it lenient",
+        "en": "Players whose ping stays above this are kicked. Keep it lenient"
+      },
+      "type": "number",
+      "default": 999,
+      "min": 0
+    },
+    {
+      "key": "STARTTIMER",
+      "group": {
+        "de": "Lobby",
+        "en": "Lobby"
+      },
+      "label": {
+        "de": "Lobby Start Timer",
+        "en": "Lobby Start Timer"
+      },
+      "hint": {
+        "de": "Countdown in the lobby before a match starts. 0 disables the automatic countdown",
+        "en": "Countdown in the lobby before a match starts. 0 disables the automatic countdown"
+      },
+      "type": "number",
+      "default": 90,
+      "min": 0,
+      "max": 99
+    },
+    {
+      "key": "AUTOTRIGGERMAPVOTE",
+      "group": {
+        "de": "Lobby",
+        "en": "Lobby"
+      },
+      "label": {
+        "de": "Map Vote",
+        "en": "Map Vote"
+      },
+      "hint": {
+        "de": "Players vote on the next map when they return to the lobby. The first map still comes from the map rotation file (amp_maprotation.cfg)",
+        "en": "Players vote on the next map when they return to the lobby. The first map still comes from the map rotation file (amp_maprotation.cfg)"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "DEFAULTTIMELIMIT",
+      "group": {
+        "de": "Lobby",
+        "en": "Lobby"
+      },
+      "label": {
+        "de": "Default Time Limit",
+        "en": "Default Time Limit"
+      },
+      "hint": {
+        "de": "Match time limit. A tl= value on a map rotation line overrides it. 0 means no limit",
+        "en": "Match time limit. A tl= value on a map rotation line overrides it. 0 means no limit"
+      },
+      "type": "number",
+      "default": 20,
+      "min": 0,
+      "max": 999
+    },
+    {
+      "key": "DEFAULTSCORELIMIT",
+      "group": {
+        "de": "Lobby",
+        "en": "Lobby"
+      },
+      "label": {
+        "de": "Default Score Limit",
+        "en": "Default Score Limit"
+      },
+      "hint": {
+        "de": "Match score limit. An sl= value on a map rotation line overrides it. 0 means no limit",
+        "en": "Match score limit. An sl= value on a map rotation line overrides it. 0 means no limit"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 99999
+    },
+    {
+      "key": "RESPAWNTIME",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Respawn Time",
+        "en": "Respawn Time"
+      },
+      "hint": {
+        "de": "Seconds between dying and being allowed to respawn",
+        "en": "Seconds between dying and being allowed to respawn"
+      },
+      "type": "number",
+      "default": 5,
+      "min": 0,
+      "max": 120
+    },
+    {
+      "key": "SPAWNPROTECTIONTIME",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Spawn Protection Time",
+        "en": "Spawn Protection Time"
+      },
+      "hint": {
+        "de": "Seconds of protection after spawning",
+        "en": "Seconds of protection after spawning"
+      },
+      "type": "number",
+      "default": 5,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "key": "PLAYERHEALTH",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Player Health",
+        "en": "Player Health"
+      },
+      "hint": {
+        "de": "Player starting health",
+        "en": "Player starting health"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "50%",
+            "en": "50%"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "100%",
+            "en": "100%"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "150%",
+            "en": "150%"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "200%",
+            "en": "200%"
+          }
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "key": "AMMOCOUNT",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Ammo Count",
+        "en": "Ammo Count"
+      },
+      "hint": {
+        "de": "Player starting ammunition",
+        "en": "Player starting ammunition"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "50%",
+            "en": "50%"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "100%",
+            "en": "100%"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "150%",
+            "en": "150%"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "200%",
+            "en": "200%"
+          }
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "key": "WINDSTRENGTH",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Wind Strength",
+        "en": "Wind Strength"
+      },
+      "hint": {
+        "de": "Wind affecting bullets",
+        "en": "Wind affecting bullets"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "No wind",
+            "en": "No wind"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Light wind",
+            "en": "Light wind"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Medium wind",
+            "en": "Medium wind"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Heavy wind",
+            "en": "Heavy wind"
+          }
+        }
+      ],
+      "default": "0"
+    },
+    {
+      "key": "SECONDARYWEAPONS",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Secondary Weapons",
+        "en": "Secondary Weapons"
+      },
+      "hint": {
+        "de": "Allow secondary weapons",
+        "en": "Allow secondary weapons"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "PISTOLS",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Pistols",
+        "en": "Pistols"
+      },
+      "hint": {
+        "de": "Allow pistols",
+        "en": "Allow pistols"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "GRENADES",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Grenades",
+        "en": "Grenades"
+      },
+      "hint": {
+        "de": "Allow grenades",
+        "en": "Allow grenades"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "LANDMINES",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Land Mines",
+        "en": "Land Mines"
+      },
+      "hint": {
+        "de": "Allow land mines",
+        "en": "Allow land mines"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "TRIPMINES",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Trip Mines",
+        "en": "Trip Mines"
+      },
+      "hint": {
+        "de": "Allow trip mines",
+        "en": "Allow trip mines"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SMINES",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "S-Mines",
+        "en": "S-Mines"
+      },
+      "hint": {
+        "de": "Allow S-mines",
+        "en": "Allow S-mines"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "TNT",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "TNT",
+        "en": "TNT"
+      },
+      "hint": {
+        "de": "Allow TNT",
+        "en": "Allow TNT"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "PANZERFAUSTS",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Panzerfausts",
+        "en": "Panzerfausts"
+      },
+      "hint": {
+        "de": "Allow panzerfausts",
+        "en": "Allow panzerfausts"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "HEALTHITEMS",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Health Items",
+        "en": "Health Items"
+      },
+      "hint": {
+        "de": "Allow health items",
+        "en": "Allow health items"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "BULLETTRAILS",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Bullet Trails",
+        "en": "Bullet Trails"
+      },
+      "hint": {
+        "de": "Show bullet trails",
+        "en": "Show bullet trails"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "AIMASSIST",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Aim Assist",
+        "en": "Aim Assist"
+      },
+      "hint": {
+        "de": "Enable aim assistance",
+        "en": "Enable aim assistance"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "EMPTYLUNGZOOM",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Empty Lung Zoom",
+        "en": "Empty Lung Zoom"
+      },
+      "hint": {
+        "de": "Zoom in when holding breath (empty lung)",
+        "en": "Zoom in when holding breath (empty lung)"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SNIPERSCOPEGLINT",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Sniper Scope Glint",
+        "en": "Sniper Scope Glint"
+      },
+      "hint": {
+        "de": "Show glint from enemy sniper scopes",
+        "en": "Show glint from enemy sniper scopes"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "RADARTHREATS",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Radar Threats",
+        "en": "Radar Threats"
+      },
+      "hint": {
+        "de": "Show threats on the minimap",
+        "en": "Show threats on the minimap"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "DAMAGEINDICATORS",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Damage Indicators",
+        "en": "Damage Indicators"
+      },
+      "hint": {
+        "de": "Show damage indicators",
+        "en": "Show damage indicators"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SHOTTAGGING",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Shot Tagging",
+        "en": "Shot Tagging"
+      },
+      "hint": {
+        "de": "Tag players who fire a shot",
+        "en": "Tag players who fire a shot"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "BINOTAGGING",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Binocular Tagging",
+        "en": "Binocular Tagging"
+      },
+      "hint": {
+        "de": "Allow tagging players with binoculars",
+        "en": "Allow tagging players with binoculars"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SHOWPLAYERSKILLER",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Show Player's Killer",
+        "en": "Show Player's Killer"
+      },
+      "hint": {
+        "de": "Kill camera for short range kills",
+        "en": "Kill camera for short range kills"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SPECTATOROVERVIEW",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Spectator Overview",
+        "en": "Spectator Overview"
+      },
+      "hint": {
+        "de": "Enable the spectator overview",
+        "en": "Enable the spectator overview"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "BULLETCAM",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Bullet Cam",
+        "en": "Bullet Cam"
+      },
+      "hint": {
+        "de": "Kill camera for long range kills",
+        "en": "Kill camera for long range kills"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SPRINT",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Sprint",
+        "en": "Sprint"
+      },
+      "hint": {
+        "de": "Allow sprinting",
+        "en": "Allow sprinting"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "MELEEKILLS",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Melee Kills",
+        "en": "Melee Kills"
+      },
+      "hint": {
+        "de": "Allow melee kills",
+        "en": "Allow melee kills"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "BULLETDROP",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Bullet Drop",
+        "en": "Bullet Drop"
+      },
+      "hint": {
+        "de": "Enable bullet ballistics",
+        "en": "Enable bullet ballistics"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "FRIENDLYFIRE",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Friendly Fire",
+        "en": "Friendly Fire"
+      },
+      "hint": {
+        "de": "Players can damage teammates",
+        "en": "Players can damage teammates"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ONESHOTKILLS",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "One Shot Kills",
+        "en": "One Shot Kills"
+      },
+      "hint": {
+        "de": "Any hit kills",
+        "en": "Any hit kills"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "HEADSHOTSONLY",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Headshots Only",
+        "en": "Headshots Only"
+      },
+      "hint": {
+        "de": "Only headshots do damage",
+        "en": "Only headshots do damage"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SINGLEBULLETRELOAD",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Single Bullet Reload",
+        "en": "Single Bullet Reload"
+      },
+      "hint": {
+        "de": "Sniper rifles reload after each shot",
+        "en": "Sniper rifles reload after each shot"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "FORCERESPAWN",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Force Respawn",
+        "en": "Force Respawn"
+      },
+      "hint": {
+        "de": "Players respawn automatically",
+        "en": "Players respawn automatically"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SIDESWAPPING",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Side Swapping",
+        "en": "Side Swapping"
+      },
+      "hint": {
+        "de": "Players can swap teams",
+        "en": "Players can swap teams"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "AUTOBALANCE",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Autobalance",
+        "en": "Autobalance"
+      },
+      "hint": {
+        "de": "Balance teams automatically in team games",
+        "en": "Balance teams automatically in team games"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SUDDENDEATH",
+      "group": {
+        "de": "Game Rules",
+        "en": "Game Rules"
+      },
+      "label": {
+        "de": "Sudden Death",
+        "en": "Sudden Death"
+      },
+      "hint": {
+        "de": "Team games continue until one team takes the lead",
+        "en": "Team games continue until one team takes the lead"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "RCONIP",
+      "group": {
+        "de": "Remote Admin",
+        "en": "Remote Admin"
+      },
+      "label": {
+        "de": "Remote Admin IP",
+        "en": "Remote Admin IP"
+      },
+      "hint": {
+        "de": "Address the remote admin listener binds to. 127.0.0.1 only accepts connections from this machine; 0.0.0.0 accepts them from anywhere. The protocol is not encrypted",
+        "en": "Address the remote admin listener binds to. 127.0.0.1 only accepts connections from this machine; 0.0.0.0 accepts them from anywhere. The protocol is not encrypted"
+      },
+      "type": "text",
+      "default": "127.0.0.1"
+    },
+    {
+      "key": "RCONPASSWORD",
+      "group": {
+        "de": "Remote Admin",
+        "en": "Remote Admin"
+      },
+      "label": {
+        "de": "Remote Admin Password",
+        "en": "Remote Admin Password"
+      },
+      "hint": {
+        "de": "Leer = UniGSM erzeugt ein zufälliges Passwort. Password for the remote admin web console. At most 31 characters; longer passwords are cut short by the server",
+        "en": "Empty = UniGSM generates a random password. Password for the remote admin web console. At most 31 characters; longer passwords are cut short by the server"
+      },
+      "type": "password"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "amp_server.cfg",
+      "format": "spaced",
+      "values": {
+        "Server.Name": "{{NAME}}",
+        "Server.MoTD": "{{SET.MOTD}}",
+        "Lobby.Password": "{{SET.LOBBYPASSWORD}}",
+        "Server.GamePort": "{{PORT.gameport}}",
+        "Server.LobbyPort": "{{PORT.lobbyport}}",
+        "Server.UpdatePort": "{{PORT.queryport}}",
+        "Server.AuthPort": "{{PORT.authport}}",
+        "Settings.MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "Settings.MaxLatency": "{{SET.MAXLATENCY}}",
+        "Lobby.StartTimer": "{{SET.STARTTIMER}}",
+        "Lobby.AutoTriggerMapVote": "{{#if SET.AUTOTRIGGERMAPVOTE}}1{{/if}}{{#if !SET.AUTOTRIGGERMAPVOTE}}0{{/if}}",
+        "Settings.DefaultTimeLimit": "{{SET.DEFAULTTIMELIMIT}}",
+        "Settings.DefaultScoreLimit": "{{SET.DEFAULTSCORELIMIT}}",
+        "Settings.RespawnTime": "{{SET.RESPAWNTIME}}",
+        "Settings.SpawnProtectionTime": "{{SET.SPAWNPROTECTIONTIME}}",
+        "Settings.PlayerHealth": "{{SET.PLAYERHEALTH}}",
+        "Settings.AmmoCount": "{{SET.AMMOCOUNT}}",
+        "Settings.WindStrength": "{{SET.WINDSTRENGTH}}",
+        "Settings.SecondaryWeapons": "{{#if SET.SECONDARYWEAPONS}}1{{/if}}{{#if !SET.SECONDARYWEAPONS}}0{{/if}}",
+        "Settings.Pistols": "{{#if SET.PISTOLS}}1{{/if}}{{#if !SET.PISTOLS}}0{{/if}}",
+        "Settings.Grenades": "{{#if SET.GRENADES}}1{{/if}}{{#if !SET.GRENADES}}0{{/if}}",
+        "Settings.LandMines": "{{#if SET.LANDMINES}}1{{/if}}{{#if !SET.LANDMINES}}0{{/if}}",
+        "Settings.TripMines": "{{#if SET.TRIPMINES}}1{{/if}}{{#if !SET.TRIPMINES}}0{{/if}}",
+        "Settings.S-Mines": "{{#if SET.SMINES}}1{{/if}}{{#if !SET.SMINES}}0{{/if}}",
+        "Settings.TNT": "{{#if SET.TNT}}1{{/if}}{{#if !SET.TNT}}0{{/if}}",
+        "Settings.Panzerfausts": "{{#if SET.PANZERFAUSTS}}1{{/if}}{{#if !SET.PANZERFAUSTS}}0{{/if}}",
+        "Settings.HealthItems": "{{#if SET.HEALTHITEMS}}1{{/if}}{{#if !SET.HEALTHITEMS}}0{{/if}}",
+        "Settings.BulletTrails": "{{#if SET.BULLETTRAILS}}1{{/if}}{{#if !SET.BULLETTRAILS}}0{{/if}}",
+        "Settings.AimAssist": "{{#if SET.AIMASSIST}}1{{/if}}{{#if !SET.AIMASSIST}}0{{/if}}",
+        "Settings.EmptyLungZoom": "{{#if SET.EMPTYLUNGZOOM}}1{{/if}}{{#if !SET.EMPTYLUNGZOOM}}0{{/if}}",
+        "Settings.SniperScopeGlint": "{{#if SET.SNIPERSCOPEGLINT}}1{{/if}}{{#if !SET.SNIPERSCOPEGLINT}}0{{/if}}",
+        "Settings.RadarThreats": "{{#if SET.RADARTHREATS}}1{{/if}}{{#if !SET.RADARTHREATS}}0{{/if}}",
+        "Settings.DamageIndicators": "{{#if SET.DAMAGEINDICATORS}}1{{/if}}{{#if !SET.DAMAGEINDICATORS}}0{{/if}}",
+        "Settings.ShotTagging": "{{#if SET.SHOTTAGGING}}1{{/if}}{{#if !SET.SHOTTAGGING}}0{{/if}}",
+        "Settings.BinoTagging": "{{#if SET.BINOTAGGING}}1{{/if}}{{#if !SET.BINOTAGGING}}0{{/if}}",
+        "Settings.ShowPlayersKiller": "{{#if SET.SHOWPLAYERSKILLER}}1{{/if}}{{#if !SET.SHOWPLAYERSKILLER}}0{{/if}}",
+        "Settings.SpectatorOverview": "{{#if SET.SPECTATOROVERVIEW}}1{{/if}}{{#if !SET.SPECTATOROVERVIEW}}0{{/if}}",
+        "Settings.BulletCam": "{{#if SET.BULLETCAM}}1{{/if}}{{#if !SET.BULLETCAM}}0{{/if}}",
+        "Settings.Sprint": "{{#if SET.SPRINT}}1{{/if}}{{#if !SET.SPRINT}}0{{/if}}",
+        "Settings.MeleeKills": "{{#if SET.MELEEKILLS}}1{{/if}}{{#if !SET.MELEEKILLS}}0{{/if}}",
+        "Settings.BulletDrop": "{{#if SET.BULLETDROP}}1{{/if}}{{#if !SET.BULLETDROP}}0{{/if}}",
+        "Settings.FriendlyFire": "{{#if SET.FRIENDLYFIRE}}1{{/if}}{{#if !SET.FRIENDLYFIRE}}0{{/if}}",
+        "Settings.OneShotKills": "{{#if SET.ONESHOTKILLS}}1{{/if}}{{#if !SET.ONESHOTKILLS}}0{{/if}}",
+        "Settings.HeadshotsOnly": "{{#if SET.HEADSHOTSONLY}}1{{/if}}{{#if !SET.HEADSHOTSONLY}}0{{/if}}",
+        "Settings.SingleBulletReload": "{{#if SET.SINGLEBULLETRELOAD}}1{{/if}}{{#if !SET.SINGLEBULLETRELOAD}}0{{/if}}",
+        "Settings.ForceRespawn": "{{#if SET.FORCERESPAWN}}1{{/if}}{{#if !SET.FORCERESPAWN}}0{{/if}}",
+        "Settings.SideSwapping": "{{#if SET.SIDESWAPPING}}1{{/if}}{{#if !SET.SIDESWAPPING}}0{{/if}}",
+        "Settings.Autobalance": "{{#if SET.AUTOBALANCE}}1{{/if}}{{#if !SET.AUTOBALANCE}}0{{/if}}",
+        "Settings.SuddenDeath": "{{#if SET.SUDDENDEATH}}1{{/if}}{{#if !SET.SUDDENDEATH}}0{{/if}}"
+      },
+      "create": ""
+    },
+    {
+      "path": "amp_rcon.cfg",
+      "format": "spaced",
+      "values": {
+        "Rcon.IP": "{{SET.RCONIP}}",
+        "Rcon.Port": "{{PORT.rconport}}",
+        "Rcon.Password": "{{#if SET.RCONPASSWORD}}{{SET.RCONPASSWORD}}{{/if}}{{#if !SET.RCONPASSWORD}}{{CONSOLE}}{{/if}}"
+      },
+      "create": ""
+    }
+  ],
+  "console": {
+    "logFile": "logfiles/dedicated_console.txt",
+    "ignoreStdout": true
+  },
+  "ready": "^\\s*Initialising steam server\\s*$",
+  "players": {
+    "join": "^\\s*(?<name>.+?) connected(?: \\(.+?\\))? \\(\\d+ players? total\\)$",
+    "leave": "^\\s*(?<name>.+?) (?:disconnected \\(\\d+\\)\\.|quit) \\(Connected time = \\d+:\\d+:\\d+\\)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 312660
+  }
+}

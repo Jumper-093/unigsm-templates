@@ -1,0 +1,821 @@
+{
+  "id": "counter-strike-go",
+  "name": "Counter-Strike: Global Offensive",
+  "folder": "Counter-Strike Global Offensive",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 740
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "srcds.exe"
+    },
+    "args": [
+      {
+        "line": "-game {{SET.MOD}} -console -usercon -nobreakpad -port {{PORT.serverport}} -ip 0.0.0.0 -maxplayers_override {{SET.MAXPLAYERS}} -authkey \"{{SET.AUTHKEY}}\" -tickrate {{SET.TICKRATE}} {{#if SET.INSECURE}}-insecure {{/if}}{{#if SET.NOHLTV}}-nohltv {{/if}}{{SET.CUSTOMPARAMETERS}} {{SET.CUSTOMCONVARS}} +tv_port {{PORT.sourcetvport}} +sv_logfile 1 {{#if SET.SV_SETSTEAMACCOUNT}}+sv_setsteamaccount {{SET.SV_SETSTEAMACCOUNT}}{{/if}} {{#if SET.SV_PURE}}+sv_pure {{SET.SV_PURE}}{{/if}} +exec server.cfg +map {{#if SET.MAP=o0}}cs_agency{{/if}}{{#if SET.MAP=o1}}de_ancient{{/if}}{{#if SET.MAP=o2}}de_anubis{{/if}}{{#if SET.MAP=o3}}cs_assault{{/if}}{{#if SET.MAP=o4}}ar_baggage{{/if}}{{#if SET.MAP=o5}}de_bank{{/if}}{{#if SET.MAP=o6}}dz_blacksite{{/if}}{{#if SET.MAP=o7}}de_boyard{{/if}}{{#if SET.MAP=o8}}de_cache{{/if}}{{#if SET.MAP=o9}}de_canals{{/if}}{{#if SET.MAP=o10}}de_cbble{{/if}}{{#if SET.MAP=o11}}gd_cbble{{/if}}{{#if SET.MAP=o12}}de_chalice{{/if}}{{#if SET.MAP=o13}}ar_dizzy{{/if}}{{#if SET.MAP=o14}}de_dust2{{/if}}{{#if SET.MAP=o15}}dz_ember{{/if}}{{#if SET.MAP=o16}}de_inferno{{/if}}{{#if SET.MAP=o17}}cs_italy{{/if}}{{#if SET.MAP=o18}}de_lake{{/if}}{{#if SET.MAP=o19}}ar_lunacy{{/if}}{{#if SET.MAP=o20}}ar_monastery{{/if}}{{#if SET.MAP=o21}}cs_militia{{/if}}{{#if SET.MAP=o22}}de_mirage{{/if}}{{#if SET.MAP=o23}}de_nuke{{/if}}{{#if SET.MAP=o24}}cs_office{{/if}}{{#if SET.MAP=o25}}de_overpass{{/if}}{{#if SET.MAP=o26}}de_safehouse{{/if}}{{#if SET.MAP=o27}}ar_shoots{{/if}}{{#if SET.MAP=o28}}de_shortdust{{/if}}{{#if SET.MAP=o29}}de_shortnuke{{/if}}{{#if SET.MAP=o30}}dz_sirocco{{/if}}{{#if SET.MAP=o31}}de_stmarc{{/if}}{{#if SET.MAP=o32}}de_sugarcane{{/if}}{{#if SET.MAP=o33}}de_train{{/if}}{{#if SET.MAP=o34}}de_tuscan{{/if}}{{#if SET.MAP=o35}}de_vertigo{{/if}}{{#if SET.MAP=o36}}dz_vineyard{{/if}}{{#if SET.MAP=o37}}{{SET.CUSTOMMAP}}{{/if}} {{#if SET.GAMEMODE=o0}}+game_type 0 +game_mode 0{{/if}}{{#if SET.GAMEMODE=o1}}+game_type 0 +game_mode 1{{/if}}{{#if SET.GAMEMODE=o2}}+game_type 0 +game_mode 2{{/if}}{{#if SET.GAMEMODE=o3}}+game_type 0 +game_mode 3{{/if}}{{#if SET.GAMEMODE=o4}}+game_type 1 +game_mode 0{{/if}}{{#if SET.GAMEMODE=o5}}+game_type 1 +game_mode 1{{/if}}{{#if SET.GAMEMODE=o6}}+game_type 1 +game_mode 2{{/if}}{{#if SET.GAMEMODE=o7}}+game_type 2 +game_mode 0{{/if}}{{#if SET.GAMEMODE=o8}}+game_type 3 +game_mode 0{{/if}}{{#if SET.GAMEMODE=o9}}+game_type 4 +game_mode 0{{/if}}{{#if SET.GAMEMODE=o10}}+game_type 4 +game_mode 1{{/if}}{{#if SET.GAMEMODE=o11}}+game_type 5 +game_mode 0{{/if}}{{#if SET.GAMEMODE=o12}}+game_type 6 +game_mode 0{{/if}} +sv_game_mode_flags {{SET.SV_GAME_MODE_FLAGS}} +sv_skirmish_id {{SET.SV_SKIRMISH_ID}} +log on"
+      }
+    ],
+    "env": {
+      "SteamAppId": "4465480"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "sourcetvport",
+      "label": {
+        "de": "SourceTV Port",
+        "en": "SourceTV Port"
+      },
+      "protocol": "udp",
+      "default": 27020
+    },
+    {
+      "key": "clientport",
+      "label": {
+        "de": "Client Port",
+        "en": "Client Port"
+      },
+      "protocol": "udp",
+      "default": 27005
+    }
+  ],
+  "portStep": 20,
+  "settings": [
+    {
+      "key": "MOD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Mod Name",
+        "en": "Server Mod Name"
+      },
+      "hint": {
+        "de": "Sets the name of the mod directory to load, allowing the use of third-party CS:GO mods. Don't change this from the default 'csgo' unless you know what you are doing!",
+        "en": "Sets the name of the mod directory to load, allowing the use of third-party CS:GO mods. Don't change this from the default 'csgo' unless you know what you are doing!"
+      },
+      "type": "text",
+      "default": "csgo"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 128
+    },
+    {
+      "key": "AUTHKEY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Steam Web API Key",
+        "en": "Steam Web API Key"
+      },
+      "hint": {
+        "de": "Sets the Steam Web API key for the server, to enable the use of a workshop collection",
+        "en": "Sets the Steam Web API key for the server, to enable the use of a workshop collection"
+      },
+      "type": "password"
+    },
+    {
+      "key": "TICKRATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Tickrate",
+        "en": "Server Tickrate"
+      },
+      "hint": {
+        "de": "Sets the server tickrate",
+        "en": "Sets the server tickrate"
+      },
+      "type": "number",
+      "default": 64,
+      "min": 1,
+      "max": 128
+    },
+    {
+      "key": "INSECURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Valve Anti-Cheat",
+        "en": "Disable Valve Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, Valve Anti-Cheat (VAC) will be disabled",
+        "en": "If set, Valve Anti-Cheat (VAC) will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NOHLTV",
+      "group": {
+        "de": "SourceTV",
+        "en": "SourceTV"
+      },
+      "label": {
+        "de": "Disable SourceTV",
+        "en": "Disable SourceTV"
+      },
+      "hint": {
+        "de": "If set, SourceTV will be disabled on the server",
+        "en": "If set, SourceTV will be disabled on the server"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "CUSTOMPARAMETERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMCONVARS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Console Variables",
+        "en": "Additional Console Variables"
+      },
+      "hint": {
+        "de": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\"",
+        "en": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "SV_SETSTEAMACCOUNT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Server Login Token (GSLT)",
+        "en": "Game Server Login Token (GSLT)"
+      },
+      "hint": {
+        "de": "Sets the Steam Game Server Login Token for the server, to allow it to be listed in the server browser. Use app ID 4465480 when generating the token",
+        "en": "Sets the Steam Game Server Login Token for the server, to allow it to be listed in the server browser. Use app ID 4465480 when generating the token"
+      },
+      "type": "password"
+    },
+    {
+      "key": "SV_PURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Pure Server Mode",
+        "en": "Pure Server Mode"
+      },
+      "hint": {
+        "de": "Sets whether clients are only allowed to use certain files",
+        "en": "Sets whether clients are only allowed to use certain files"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Client files not restricted",
+            "en": "Client files not restricted"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "All client files except those listed in pure_server_whitelist.txt must match the server",
+            "en": "All client files except those listed in pure_server_whitelist.txt must match the server"
+          }
+        }
+      ],
+      "default": "0"
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Initial Map",
+        "en": "Custom Initial Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected",
+        "en": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified",
+        "en": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Agency",
+            "en": "Agency"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Ancient",
+            "en": "Ancient"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Anubis",
+            "en": "Anubis"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Assault",
+            "en": "Assault"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Baggage",
+            "en": "Baggage"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Bank",
+            "en": "Bank"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Blacksite",
+            "en": "Blacksite"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Boyard",
+            "en": "Boyard"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Cache",
+            "en": "Cache"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Canals",
+            "en": "Canals"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Cobblestone",
+            "en": "Cobblestone"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Cobblestone (Guardian)",
+            "en": "Cobblestone (Guardian)"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Chalice",
+            "en": "Chalice"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Dizzy",
+            "en": "Dizzy"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Dust II (default)",
+            "en": "Dust II (default)"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "Ember",
+            "en": "Ember"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "Inferno",
+            "en": "Inferno"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "Italy",
+            "en": "Italy"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "Lake",
+            "en": "Lake"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "Lunacy",
+            "en": "Lunacy"
+          }
+        },
+        {
+          "value": "o20",
+          "label": {
+            "de": "Monastery",
+            "en": "Monastery"
+          }
+        },
+        {
+          "value": "o21",
+          "label": {
+            "de": "Militia",
+            "en": "Militia"
+          }
+        },
+        {
+          "value": "o22",
+          "label": {
+            "de": "Mirage",
+            "en": "Mirage"
+          }
+        },
+        {
+          "value": "o23",
+          "label": {
+            "de": "Nuke",
+            "en": "Nuke"
+          }
+        },
+        {
+          "value": "o24",
+          "label": {
+            "de": "Office",
+            "en": "Office"
+          }
+        },
+        {
+          "value": "o25",
+          "label": {
+            "de": "Overpass",
+            "en": "Overpass"
+          }
+        },
+        {
+          "value": "o26",
+          "label": {
+            "de": "Safehouse",
+            "en": "Safehouse"
+          }
+        },
+        {
+          "value": "o27",
+          "label": {
+            "de": "Shoots",
+            "en": "Shoots"
+          }
+        },
+        {
+          "value": "o28",
+          "label": {
+            "de": "Shortdust",
+            "en": "Shortdust"
+          }
+        },
+        {
+          "value": "o29",
+          "label": {
+            "de": "Shortnuke",
+            "en": "Shortnuke"
+          }
+        },
+        {
+          "value": "o30",
+          "label": {
+            "de": "Sirocco",
+            "en": "Sirocco"
+          }
+        },
+        {
+          "value": "o31",
+          "label": {
+            "de": "St. Marc",
+            "en": "St. Marc"
+          }
+        },
+        {
+          "value": "o32",
+          "label": {
+            "de": "Sugarcane",
+            "en": "Sugarcane"
+          }
+        },
+        {
+          "value": "o33",
+          "label": {
+            "de": "Train",
+            "en": "Train"
+          }
+        },
+        {
+          "value": "o34",
+          "label": {
+            "de": "Tuscan",
+            "en": "Tuscan"
+          }
+        },
+        {
+          "value": "o35",
+          "label": {
+            "de": "Vertigo",
+            "en": "Vertigo"
+          }
+        },
+        {
+          "value": "o36",
+          "label": {
+            "de": "Vineyard",
+            "en": "Vineyard"
+          }
+        },
+        {
+          "value": "o37",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o14"
+    },
+    {
+      "key": "GAMEMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Game Mode",
+        "en": "Initial Game Mode"
+      },
+      "hint": {
+        "de": "Sets the game mode (game_type and game_mode) to start the server with. Set a Game Mode Flag or Skirmish ID separately to modify the game mode, if required",
+        "en": "Sets the game mode (game_type and game_mode) to start the server with. Set a Game Mode Flag or Skirmish ID separately to modify the game mode, if required"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Casual (default)",
+            "en": "Casual (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Competitive",
+            "en": "Competitive"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Wingman (Competitive 2x2)",
+            "en": "Wingman (Competitive 2x2)"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Weapons Expert",
+            "en": "Weapons Expert"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Arms Race",
+            "en": "Arms Race"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Demolition",
+            "en": "Demolition"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Deathmatch",
+            "en": "Deathmatch"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Training",
+            "en": "Training"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Custom",
+            "en": "Custom"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Guardian (Co-operative)",
+            "en": "Guardian (Co-operative)"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Co-op Strike (Co-op Mission)",
+            "en": "Co-op Strike (Co-op Mission)"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "War Games",
+            "en": "War Games"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Danger Zone",
+            "en": "Danger Zone"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "SV_GAME_MODE_FLAGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Mode Flag",
+        "en": "Game Mode Flag"
+      },
+      "hint": {
+        "de": "Sets a game mode flag to modify the selected Initial Game Mode",
+        "en": "Sets a game mode flag to modify the selected Initial Game Mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "None (default)",
+            "en": "None (default)"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "4 (tmm)",
+            "en": "4 (tmm)"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "de": "32 (short)",
+            "en": "32 (short)"
+          }
+        },
+        {
+          "value": "36",
+          "label": {
+            "de": "36 (tmm + short)",
+            "en": "36 (tmm + short)"
+          }
+        }
+      ],
+      "default": "0"
+    },
+    {
+      "key": "SV_SKIRMISH_ID",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Skirmish ID",
+        "en": "Skirmish ID"
+      },
+      "hint": {
+        "de": "Sets a skirmish ID to modify the selected Initial Game Mode",
+        "en": "Sets a skirmish ID to modify the selected Initial Game Mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "None (default)",
+            "en": "None (default)"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Stab Stab Zap",
+            "en": "Stab Stab Zap"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Free For All",
+            "en": "Free For All"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Flying Scoutsman",
+            "en": "Flying Scoutsman"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "Trigger Discipline",
+            "en": "Trigger Discipline"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "de": "Boom! Headshot!",
+            "en": "Boom! Headshot!"
+          }
+        },
+        {
+          "value": "7",
+          "label": {
+            "de": "Hunter-Gatherers",
+            "en": "Hunter-Gatherers"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "de": "Arms Race",
+            "en": "Arms Race"
+          }
+        },
+        {
+          "value": "11",
+          "label": {
+            "de": "Demolition",
+            "en": "Demolition"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "de": "Retakes",
+            "en": "Retakes"
+          }
+        }
+      ],
+      "default": "0"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "players": {
+    "join": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><(BOT|(?<id>(?!BOT).+?))><>\" entered the game$",
+    "leave": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><(BOT|(?<id>(?!BOT).+?))><.*>\" disconnected \\(reason \".*\"\\)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  }
+}

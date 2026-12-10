@@ -1,0 +1,83 @@
+{
+  "id": "astroneer",
+  "name": "Astroneer",
+  "folder": "Astroneer",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 728470
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Astro/Binaries/Win64/AstroServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "Port={{PORT.port1}} ConsolePort={{PORT.remoteadminport}} -log"
+      }
+    ],
+    "env": {
+      "SteamAppId": "361420"
+    },
+    "cwd": "Astro/Binaries/Win64"
+  },
+  "ports": [
+    {
+      "key": "port1",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "remoteadminport",
+      "label": {
+        "de": "Console Port",
+        "en": "Console Port"
+      },
+      "protocol": "tcp",
+      "default": 1234,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "DSServerShutdown",
+    "timeoutSec": 30
+  },
+  "console": {
+    "telnet": {
+      "port": "remoteadminport"
+    }
+  },
+  "image": {
+    "steam": 361420
+  }
+}

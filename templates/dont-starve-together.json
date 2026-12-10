@@ -1,0 +1,148 @@
+{
+  "id": "dont-starve-together",
+  "name": "Don't Starve Together",
+  "folder": "Don't Starve Together",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 343050
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "bin/dontstarve_dedicated_server_nullrenderer.exe"
+    },
+    "args": [
+      {
+        "line": "-persistent_storage_root \"../dstserver\" -conf_dir \"dstserver_config\" -shard shard {{#if SET.TICKRATE}}-tickrate \"{{SET.TICKRATE}}\"{{/if}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "322330"
+    },
+    "cwd": "bin"
+  },
+  "ports": [
+    {
+      "key": "port1",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "udp",
+      "default": 10999
+    },
+    {
+      "key": "port2",
+      "label": {
+        "de": "Auth Port",
+        "en": "Auth Port"
+      },
+      "protocol": "udp",
+      "default": 8766
+    },
+    {
+      "key": "port3",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27016
+    },
+    {
+      "key": "remoteadminport",
+      "label": {
+        "de": "Master Port",
+        "en": "Master Port"
+      },
+      "protocol": "udp",
+      "default": 10889,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "TICKRATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Tick Rate",
+        "en": "Tick Rate"
+      },
+      "hint": {
+        "de": "Force the server to run at a specific tick rate, higher is better performing but requires more bandwidth and CPU",
+        "en": "Force the server to run at a specific tick rate, higher is better performing but requires more bandwidth and CPU"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "10",
+          "label": {
+            "de": "10",
+            "en": "10"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "de": "15",
+            "en": "15"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "de": "30",
+            "en": "30"
+          }
+        },
+        {
+          "value": "60",
+          "label": {
+            "de": "60",
+            "en": "60"
+          }
+        }
+      ],
+      "default": "60"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "c_shutdown(true)",
+    "timeoutSec": 30
+  },
+  "players": {
+    "join": "^\\[\\d+:\\d+:\\d+\\]: \\[Join Announcement\\] (?<name>.+?)$",
+    "leave": "^\\[\\d+:\\d+:\\d+\\]: \\[Leave Announcement\\] (?<name>.+?)$"
+  },
+  "image": {
+    "steam": 322330
+  }
+}

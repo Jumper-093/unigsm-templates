@@ -1,0 +1,566 @@
+{
+  "id": "holdfast",
+  "name": "Holdfast: Nations At War",
+  "folder": "Holdfast Nations At War",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1424230
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Holdfast NaW.exe"
+    },
+    "args": [
+      {
+        "line": "-startserver -batchmode -nographics --serverheadless -serverConfigFilePath serverconfig_amp.txt -logFile - -logArchivesDirectory logs_archive/ -p {{PORT.gameport}} -playersLogFilePath logs_playerlogin/playerlogin.txt -adminCommandsLogFilePath logs_adminactions/adminactions.txt -chatLogFilePath logs_chat/chatlog.txt -scoreboardLogFilePath logs_score/scorelog.txt -vacLogFilePath logs_vac/vaclog.txt"
+      }
+    ]
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 20100
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Steam Query Port",
+        "en": "Steam Query Port"
+      },
+      "protocol": "udp",
+      "default": 27000
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "SERVERREGION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Region",
+        "en": "Region"
+      },
+      "hint": {
+        "de": "Region the server is listed under in the server browser",
+        "en": "Region the server is listed under in the server browser"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "Europe",
+          "label": {
+            "de": "Europe",
+            "en": "Europe"
+          }
+        },
+        {
+          "value": "USA",
+          "label": {
+            "de": "USA",
+            "en": "USA"
+          }
+        },
+        {
+          "value": "USAEast",
+          "label": {
+            "de": "USA East",
+            "en": "USA East"
+          }
+        },
+        {
+          "value": "USAWest",
+          "label": {
+            "de": "USA West",
+            "en": "USA West"
+          }
+        },
+        {
+          "value": "Australia",
+          "label": {
+            "de": "Australia",
+            "en": "Australia"
+          }
+        },
+        {
+          "value": "Brazil",
+          "label": {
+            "de": "Brazil",
+            "en": "Brazil"
+          }
+        },
+        {
+          "value": "China",
+          "label": {
+            "de": "China",
+            "en": "China"
+          }
+        },
+        {
+          "value": "Japan",
+          "label": {
+            "de": "Japan",
+            "en": "Japan"
+          }
+        },
+        {
+          "value": "Russia",
+          "label": {
+            "de": "Russia",
+            "en": "Russia"
+          }
+        },
+        {
+          "value": "SouthKorea",
+          "label": {
+            "de": "South Korea",
+            "en": "South Korea"
+          }
+        },
+        {
+          "value": "SEA",
+          "label": {
+            "de": "Southeast Asia",
+            "en": "Southeast Asia"
+          }
+        }
+      ],
+      "default": "Europe"
+    },
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Password players need to join. Leave empty for a public server. Do not use the # character",
+        "en": "Password players need to join. Leave empty for a public server. Do not use the # character"
+      },
+      "type": "password"
+    },
+    {
+      "key": "ADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Password",
+        "en": "Admin Password"
+      },
+      "hint": {
+        "de": "Leer = UniGSM erzeugt ein zufälliges Passwort. Password for remote console commands. Log in from the in-game console (F1) with: rc login <password>. Do not use the # character",
+        "en": "Empty = UniGSM generates a random password. Password for remote console commands. Log in from the in-game console (F1) with: rc login <password>. Do not use the # character"
+      },
+      "type": "password"
+    },
+    {
+      "key": "SENIORADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Senior Admin Password",
+        "en": "Senior Admin Password"
+      },
+      "hint": {
+        "de": "Optional second admin password with senior admin rights. Leave empty to disable. Do not use the # character",
+        "en": "Optional second admin password with senior admin rights. Leave empty to disable. Do not use the # character"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Maximum number of players that may be connected at one time. A maximum_players line in the map rotation file overrides this",
+        "en": "Maximum number of players that may be connected at one time. A maximum_players line in the map rotation file overrides this"
+      },
+      "type": "number",
+      "default": 150,
+      "min": 1,
+      "max": 255
+    },
+    {
+      "key": "MAXQUEUESIZE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Queue Size",
+        "en": "Queue Size"
+      },
+      "hint": {
+        "de": "Number of players that can wait in a queue when the server is full. 0 disables the queue",
+        "en": "Number of players that can wait in a queue when the server is full. 0 disables the queue"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 255
+    },
+    {
+      "key": "WELCOMEMESSAGE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Welcome Message",
+        "en": "Welcome Message"
+      },
+      "hint": {
+        "de": "Message shown to players in chat when they join",
+        "en": "Message shown to players in chat when they join"
+      },
+      "type": "text",
+      "default": "Welcome to the server!"
+    },
+    {
+      "key": "INTROTITLE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Intro Title",
+        "en": "Intro Title"
+      },
+      "hint": {
+        "de": "Title of the popup shown to players when they join",
+        "en": "Title of the popup shown to players when they join"
+      },
+      "type": "text",
+      "default": "Welcome!"
+    },
+    {
+      "key": "INTROBODY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Intro Body",
+        "en": "Intro Body"
+      },
+      "hint": {
+        "de": "Text of the popup shown to players when they join",
+        "en": "Text of the popup shown to players when they join"
+      },
+      "type": "text",
+      "default": "Have fun and follow the rules."
+    },
+    {
+      "key": "NETWORKBROADCASTMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Network Broadcast Mode",
+        "en": "Network Broadcast Mode"
+      },
+      "hint": {
+        "de": "Network update mode. Competitive sends more updates for close-range combat and suits lower player counts",
+        "en": "Network update mode. Competitive sends more updates for close-range combat and suits lower player counts"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "Standard",
+          "label": {
+            "de": "Standard",
+            "en": "Standard"
+          }
+        },
+        {
+          "value": "Competitive",
+          "label": {
+            "de": "Competitive",
+            "en": "Competitive"
+          }
+        }
+      ],
+      "default": "Standard"
+    },
+    {
+      "key": "HIBERNATIONENABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Hibernation",
+        "en": "Hibernation"
+      },
+      "hint": {
+        "de": "Lowers the server frame rate while no players are connected, to save CPU",
+        "en": "Lowers the server frame rate while no players are connected, to save CPU"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "HIBERNATIONFPS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Hibernation FPS",
+        "en": "Hibernation FPS"
+      },
+      "hint": {
+        "de": "Server frame rate while hibernating",
+        "en": "Server frame rate while hibernating"
+      },
+      "type": "number",
+      "default": 5,
+      "min": 1,
+      "max": 120
+    },
+    {
+      "key": "SHOWPERFORMANCEWARNING",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Show Performance Warning",
+        "en": "Show Performance Warning"
+      },
+      "hint": {
+        "de": "Shows players a warning when the server is struggling to keep up",
+        "en": "Shows players a warning when the server is struggling to keep up"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "ANTIGRIEFING",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Artillery Anti-Griefing",
+        "en": "Artillery Anti-Griefing"
+      },
+      "hint": {
+        "de": "Enables the anti-griefing mechanics for artillery pieces",
+        "en": "Enables the anti-griefing mechanics for artillery pieces"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "RANDOMISEROTATION",
+      "group": {
+        "de": "Maps",
+        "en": "Maps"
+      },
+      "label": {
+        "de": "Randomize Rotation Start",
+        "en": "Randomize Rotation Start"
+      },
+      "hint": {
+        "de": "Starts the map rotation at a random entry instead of the first. Map rotations are edited in serverconfig_rotations.txt in the File Manager",
+        "en": "Starts the map rotation at a random entry instead of the first. Map rotations are edited in serverconfig_rotations.txt in the File Manager"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MAPVOTINGENABLED",
+      "group": {
+        "de": "Maps",
+        "en": "Maps"
+      },
+      "label": {
+        "de": "Map Voting",
+        "en": "Map Voting"
+      },
+      "hint": {
+        "de": "Lets players vote on the next map from the map rotations at the end of each round",
+        "en": "Lets players vote on the next map from the map rotations at the end of each round"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MAPVOTINGDURATION",
+      "group": {
+        "de": "Maps",
+        "en": "Maps"
+      },
+      "label": {
+        "de": "Map Voting Duration",
+        "en": "Map Voting Duration"
+      },
+      "hint": {
+        "de": "How long the map vote stays open",
+        "en": "How long the map vote stays open"
+      },
+      "type": "number",
+      "default": 15,
+      "min": 1
+    },
+    {
+      "key": "MAPVOTINGALLOWSAMEMAP",
+      "group": {
+        "de": "Maps",
+        "en": "Maps"
+      },
+      "label": {
+        "de": "Map Voting Allows Same Map",
+        "en": "Map Voting Allows Same Map"
+      },
+      "hint": {
+        "de": "Allows the same map to be offered more than once in a vote, for example with different rotation settings",
+        "en": "Allows the same map to be offered more than once in a vote, for example with different rotation settings"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MAPVOTINGHISTORYCOUNT",
+      "group": {
+        "de": "Maps",
+        "en": "Maps"
+      },
+      "label": {
+        "de": "Map Voting History",
+        "en": "Map Voting History"
+      },
+      "hint": {
+        "de": "Number of rounds a map must not have been played before it can be voted for again",
+        "en": "Number of rounds a map must not have been played before it can be voted for again"
+      },
+      "type": "number",
+      "default": 3,
+      "min": 0
+    },
+    {
+      "key": "MAPVOTINGRANDOMCHOICE",
+      "group": {
+        "de": "Maps",
+        "en": "Maps"
+      },
+      "label": {
+        "de": "Map Voting Random Choice",
+        "en": "Map Voting Random Choice"
+      },
+      "hint": {
+        "de": "Adds a random map option to each vote",
+        "en": "Adds a random map option to each vote"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MAPVOTINGGAMEPLAYMODES",
+      "group": {
+        "de": "Maps",
+        "en": "Maps"
+      },
+      "label": {
+        "de": "Map Voting Game Modes",
+        "en": "Map Voting Game Modes"
+      },
+      "hint": {
+        "de": "Space-separated order of game modes the vote cycles through, for example: ArmyBattlefield ArmyConquest ArmySiege. Repeat a mode to make it more frequent. Leave empty when map voting is off",
+        "en": "Space-separated order of game modes the vote cycles through, for example: ArmyBattlefield ArmyConquest ArmySiege. Repeat a mode to make it more frequent. Leave empty when map voting is off"
+      },
+      "type": "text"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "serverconfig_amp.txt",
+      "format": "spaced",
+      "values": {
+        "server_name": "{{NAME}}",
+        "server_region": "{{SET.SERVERREGION}}",
+        "server_password": "{{SET.SERVERPASSWORD}}",
+        "server_admin_password": "{{#if SET.ADMINPASSWORD}}{{SET.ADMINPASSWORD}}{{/if}}{{#if !SET.ADMINPASSWORD}}{{CONSOLE}}{{/if}}",
+        "server_admin_senior_password": "{{SET.SENIORADMINPASSWORD}}",
+        "server_port": "{{PORT.gameport}}",
+        "steam_query_port": "{{PORT.queryport}}",
+        "maximum_players": "{{SET.MAXPLAYERS}}",
+        "maximum_queue_size": "{{SET.MAXQUEUESIZE}}",
+        "server_welcome_message": "{{SET.WELCOMEMESSAGE}}",
+        "server_intro_title": "{{SET.INTROTITLE}}",
+        "server_intro_body": "{{SET.INTROBODY}}",
+        "network_broadcast_mode": "{{SET.NETWORKBROADCASTMODE}}",
+        "server_hibernation_enabled": "{{#if SET.HIBERNATIONENABLED}}true{{/if}}{{#if !SET.HIBERNATIONENABLED}}false{{/if}}",
+        "server_hibernation_fps": "{{SET.HIBERNATIONFPS}}",
+        "show_serverperformance_warning": "{{#if SET.SHOWPERFORMANCEWARNING}}true{{/if}}{{#if !SET.SHOWPERFORMANCEWARNING}}false{{/if}}",
+        "antigriefing_enabled": "{{#if SET.ANTIGRIEFING}}true{{/if}}{{#if !SET.ANTIGRIEFING}}false{{/if}}",
+        "map_rotation_start_randomise": "{{#if SET.RANDOMISEROTATION}}true{{/if}}{{#if !SET.RANDOMISEROTATION}}false{{/if}}",
+        "map_voting_enabled": "{{#if SET.MAPVOTINGENABLED}}true{{/if}}{{#if !SET.MAPVOTINGENABLED}}false{{/if}}",
+        "map_voting_duration": "{{SET.MAPVOTINGDURATION}}",
+        "map_voting_allow_same_map": "{{#if SET.MAPVOTINGALLOWSAMEMAP}}true{{/if}}{{#if !SET.MAPVOTINGALLOWSAMEMAP}}false{{/if}}",
+        "map_voting_history_count": "{{SET.MAPVOTINGHISTORYCOUNT}}",
+        "map_voting_include_random_choice": "{{#if SET.MAPVOTINGRANDOMCHOICE}}true{{/if}}{{#if !SET.MAPVOTINGRANDOMCHOICE}}false{{/if}}",
+        "map_voting_gameplay_modes": "{{SET.MAPVOTINGGAMEPLAYMODES}}"
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^Finished loading map in [\\d.]+$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 589290
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "id": "survive-the-nights",
+  "name": "Survive the Nights",
+  "folder": "Survive the Nights",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1502300
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "STN_Dedicated_Server.exe"
+    },
+    "args": [
+      {
+        "line": "-config \"Config\" -batchmode -host {{#if SET.PUBLICIP=o0}}{{/if}}{{#if SET.PUBLICIP=o1}}{{SET.MANUALPUBLICIP}}{{/if}} -port {{PORT.serverport}} -MaxConnections {{SET.MAXPLAYERS}} -useSteamRelays {{#if SET.USESTEAMRELAYS}}True{{/if}}{{#if !SET.USESTEAMRELAYS}}False{{/if}} -useUpnp {{#if SET.USEUPNP}}True{{/if}}{{#if !SET.USEUPNP}}False{{/if}} -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "541300"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "udp",
+      "default": 7950
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 7951
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MANUALPUBLICIP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Public IP",
+        "en": "Public IP"
+      },
+      "hint": {
+        "de": "Sets the public IP advertised for the server, if \"Manual\" is selected as the Public IP Selection Mode. Useful if the host network has multiple public IPs, or the server is behind a public proxy",
+        "en": "Sets the public IP advertised for the server, if \"Manual\" is selected as the Public IP Selection Mode. Useful if the host network has multiple public IPs, or the server is behind a public proxy"
+      },
+      "type": "text"
+    },
+    {
+      "key": "PUBLICIP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Public IP Selection Mode",
+        "en": "Public IP Selection Mode"
+      },
+      "hint": {
+        "de": "Sets whether AMP should automatically select the public IP advertised for the server, or whether it should use the IP set under Public IP",
+        "en": "Sets whether AMP should automatically select the public IP advertised for the server, or whether it should use the IP set under Public IP"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Automatic (default)",
+            "en": "Automatic (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Manual",
+            "en": "Manual"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may connect to the server at one time",
+        "en": "Sets the maximum number of players that may connect to the server at one time"
+      },
+      "type": "number",
+      "default": 10,
+      "min": 1
+    },
+    {
+      "key": "USESTEAMRELAYS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Use Steam Relays",
+        "en": "Use Steam Relays"
+      },
+      "hint": {
+        "de": "If set, the server will use the Steam relay network for players to connect",
+        "en": "If set, the server will use the Steam relay network for players to connect"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "USEUPNP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable UPnP",
+        "en": "Enable UPnP"
+      },
+      "hint": {
+        "de": "If set, the server will use UPnP on compatible routers",
+        "en": "If set, the server will use UPnP on compatible routers"
+      },
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 60
+  },
+  "ready": "^LoadStatus-World Save Ready$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 541300
+  }
+}

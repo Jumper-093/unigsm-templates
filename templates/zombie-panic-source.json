@@ -1,0 +1,433 @@
+{
+  "id": "zombie-panic-source",
+  "name": "Zombie Panic! Source",
+  "folder": "Zombie Panic! Source",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 17505
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "srcds.exe"
+    },
+    "args": [
+      {
+        "line": "-game zps -console -usercon -nobreakpad -port {{PORT.serverport}} -ip 0.0.0.0 -maxplayers {{SET.MAXPLAYERS}} -tickrate {{SET.TICKRATE}} {{#if SET.INSECURE}}-insecure {{/if}}{{#if SET.NOHLTV}}-nohltv {{/if}}{{SET.CUSTOMPARAMETERS}} {{SET.CUSTOMCONVARS}} +tv_port {{PORT.sourcetvport}} +clientport {{PORT.clientport}} +sv_logfile 1 +exec server.cfg +map {{#if SET.MAP=o0}}zph_pithole{{/if}}{{#if SET.MAP=o1}}zpo_aquatica{{/if}}{{#if SET.MAP=o2}}zpo_biotec{{/if}}{{#if SET.MAP=o3}}zpo_corpsington{{/if}}{{#if SET.MAP=o4}}zpo_frozenheart{{/if}}{{#if SET.MAP=o5}}zpo_harvest{{/if}}{{#if SET.MAP=o6}}zpo_keretti{{/if}}{{#if SET.MAP=o7}}zpo_murksville{{/if}}{{#if SET.MAP=o8}}zpo_shreddingfield{{/if}}{{#if SET.MAP=o9}}zpo_subway{{/if}}{{#if SET.MAP=o10}}zpo_tanker{{/if}}{{#if SET.MAP=o11}}zpo_zomboeing{{/if}}{{#if SET.MAP=o12}}zps_asylum{{/if}}{{#if SET.MAP=o13}}zps_blackout{{/if}}{{#if SET.MAP=o14}}zps_cinema{{/if}}{{#if SET.MAP=o15}}zps_clubzombo{{/if}}{{#if SET.MAP=o16}}zps_corpsington{{/if}}{{#if SET.MAP=o17}}zps_deadend{{/if}}{{#if SET.MAP=o18}}zps_haunted{{/if}}{{#if SET.MAP=o19}}zps_keretti{{/if}}{{#if SET.MAP=o20}}zps_nightmare{{/if}}{{#if SET.MAP=o21}}zps_policestation{{/if}}{{#if SET.MAP=o22}}zps_ruralpanic{{/if}}{{#if SET.MAP=o23}}zps_sapidcerebrum{{/if}}{{#if SET.MAP=o24}}zps_silence{{/if}}{{#if SET.MAP=o25}}zps_thrillvile{{/if}}{{#if SET.MAP=o26}}zps_town{{/if}}{{#if SET.MAP=o27}}zps_underground{{/if}}{{#if SET.MAP=o28}}{{SET.CUSTOMMAP}}{{/if}} +log on"
+      }
+    ],
+    "env": {
+      "SteamAppId": "17500"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "sourcetvport",
+      "label": {
+        "de": "SourceTV Port",
+        "en": "SourceTV Port"
+      },
+      "protocol": "udp",
+      "default": 27020
+    },
+    {
+      "key": "clientport",
+      "label": {
+        "de": "Client Port",
+        "en": "Client Port"
+      },
+      "protocol": "udp",
+      "default": 27005
+    }
+  ],
+  "portStep": 20,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 24,
+      "min": 1,
+      "max": 128
+    },
+    {
+      "key": "TICKRATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Tickrate",
+        "en": "Server Tickrate"
+      },
+      "hint": {
+        "de": "Sets the server tickrate",
+        "en": "Sets the server tickrate"
+      },
+      "type": "number",
+      "default": 64,
+      "min": 1,
+      "max": 128
+    },
+    {
+      "key": "INSECURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Valve Anti-Cheat",
+        "en": "Disable Valve Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, Valve Anti-Cheat (VAC) will be disabled",
+        "en": "If set, Valve Anti-Cheat (VAC) will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NOHLTV",
+      "group": {
+        "de": "SourceTV",
+        "en": "SourceTV"
+      },
+      "label": {
+        "de": "Disable SourceTV",
+        "en": "Disable SourceTV"
+      },
+      "hint": {
+        "de": "If set, SourceTV will be disabled on the server",
+        "en": "If set, SourceTV will be disabled on the server"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "CUSTOMPARAMETERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMCONVARS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Console Variables",
+        "en": "Additional Console Variables"
+      },
+      "hint": {
+        "de": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\"",
+        "en": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Initial Map",
+        "en": "Custom Initial Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected",
+        "en": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified",
+        "en": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Pithole (Hardcore)",
+            "en": "Pithole (Hardcore)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Aquatica (Objective)",
+            "en": "Aquatica (Objective)"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Biotec (Objective)",
+            "en": "Biotec (Objective)"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Corpsington (Objective)",
+            "en": "Corpsington (Objective)"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Frozenheart (Objective)",
+            "en": "Frozenheart (Objective)"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Harvest (Objective)",
+            "en": "Harvest (Objective)"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Keretti (Objective)",
+            "en": "Keretti (Objective)"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Murksville (Objective)",
+            "en": "Murksville (Objective)"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Shreddingfield (Objective)",
+            "en": "Shreddingfield (Objective)"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Subway (Objective)",
+            "en": "Subway (Objective)"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Tanker (Objective)",
+            "en": "Tanker (Objective)"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Zomboeing (Objective)",
+            "en": "Zomboeing (Objective)"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Asylum (Survival)",
+            "en": "Asylum (Survival)"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Blackout (Survival)",
+            "en": "Blackout (Survival)"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Cinema (Survival)",
+            "en": "Cinema (Survival)"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "Club Zombo (Survival)",
+            "en": "Club Zombo (Survival)"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "Corpsington (Survival)",
+            "en": "Corpsington (Survival)"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "Dead End (Survival)",
+            "en": "Dead End (Survival)"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "Haunted (Survival)",
+            "en": "Haunted (Survival)"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "Keretti (Survival)",
+            "en": "Keretti (Survival)"
+          }
+        },
+        {
+          "value": "o20",
+          "label": {
+            "de": "Nightmare (Survival)",
+            "en": "Nightmare (Survival)"
+          }
+        },
+        {
+          "value": "o21",
+          "label": {
+            "de": "Police Station (Survival)",
+            "en": "Police Station (Survival)"
+          }
+        },
+        {
+          "value": "o22",
+          "label": {
+            "de": "Rural Panic (Survival)",
+            "en": "Rural Panic (Survival)"
+          }
+        },
+        {
+          "value": "o23",
+          "label": {
+            "de": "Sapid Cerebrum (Survival)",
+            "en": "Sapid Cerebrum (Survival)"
+          }
+        },
+        {
+          "value": "o24",
+          "label": {
+            "de": "Silence (Survival)",
+            "en": "Silence (Survival)"
+          }
+        },
+        {
+          "value": "o25",
+          "label": {
+            "de": "Thrillvile (Survival)",
+            "en": "Thrillvile (Survival)"
+          }
+        },
+        {
+          "value": "o26",
+          "label": {
+            "de": "Town (Survival)",
+            "en": "Town (Survival)"
+          }
+        },
+        {
+          "value": "o27",
+          "label": {
+            "de": "Underground (Survival)",
+            "en": "Underground (Survival)"
+          }
+        },
+        {
+          "value": "o28",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o2"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "players": {
+    "join": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><(BOT|(?<id>(?!BOT).+?))><>\" entered the game$",
+    "leave": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><(BOT|(?<id>(?!BOT).+?))><.*>\" disconnected \\(reason \".*\"\\)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 17500
+  }
+}

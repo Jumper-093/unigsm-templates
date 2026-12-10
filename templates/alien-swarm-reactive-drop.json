@@ -1,0 +1,773 @@
+{
+  "id": "alien-swarm-reactive-drop",
+  "name": "Alien Swarm: Reactive Drop",
+  "folder": "Alien Swarm Reactive Drop",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 582400
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "srcds.exe"
+    },
+    "args": [
+      {
+        "line": "-game reactivedrop -console -usercon -nobreakpad -port {{PORT.serverport}} -ip 0.0.0.0 -insecure -maxplayers {{SET.MAXPLAYERS}} {{#if SET.NOHLTV}}-nohltv {{/if}}{{SET.CUSTOMPARAMETERS}} {{SET.CUSTOMCONVARS}} +tv_port {{PORT.sourcetvport}} +clientport {{PORT.clientport}} +sv_logfile 1 {{#if SET.SV_PURE}}+sv_pure {{SET.SV_PURE}}{{/if}} +exec server.cfg +map {{#if SET.MAP=o0}}asi-jac1-landingbay_01{{/if}}{{#if SET.MAP=o1}}asi-jac1-landingbay_02{{/if}}{{#if SET.MAP=o2}}asi-jac1-landingbay_pract{{/if}}{{#if SET.MAP=o3}}asi-jac2-deima{{/if}}{{#if SET.MAP=o4}}asi-jac3-rydberg{{/if}}{{#if SET.MAP=o5}}asi-jac4-residential{{/if}}{{#if SET.MAP=o6}}asi-jac6-sewerjunction{{/if}}{{#if SET.MAP=o7}}asi-jac7-timorstation{{/if}}{{#if SET.MAP=o8}}dm_deima{{/if}}{{#if SET.MAP=o9}}dm_desert{{/if}}{{#if SET.MAP=o10}}dm_residential{{/if}}{{#if SET.MAP=o11}}dm_testlab{{/if}}{{#if SET.MAP=o12}}lobby{{/if}}{{#if SET.MAP=o13}}rd-acc1_infodep{{/if}}{{#if SET.MAP=o14}}rd-acc2_powerhood{{/if}}{{#if SET.MAP=o15}}rd-acc3_rescenter{{/if}}{{#if SET.MAP=o16}}rd-acc4_confacility{{/if}}{{#if SET.MAP=o17}}rd-acc5_j5connector{{/if}}{{#if SET.MAP=o18}}rd-acc6_labruins{{/if}}{{#if SET.MAP=o19}}rd-acc_complex{{/if}}{{#if SET.MAP=o20}}rd-area9800lz{{/if}}{{#if SET.MAP=o21}}rd-area9800pp1{{/if}}{{#if SET.MAP=o22}}rd-area9800pp2{{/if}}{{#if SET.MAP=o23}}rd-area9800wl{{/if}}{{#if SET.MAP=o24}}rd-bio1operationx5{{/if}}{{#if SET.MAP=o25}}rd-bio2invisiblethreat{{/if}}{{#if SET.MAP=o26}}rd-bio3biogenlabs{{/if}}{{#if SET.MAP=o27}}rd-bonus10_sewrev{{/if}}{{#if SET.MAP=o28}}rd-bonus12_rydrev{{/if}}{{#if SET.MAP=o29}}rd-bonus14_cargrev{{/if}}{{#if SET.MAP=o30}}rd-bonus15_landrev{{/if}}{{#if SET.MAP=o31}}rd-bonus_mission1{{/if}}{{#if SET.MAP=o32}}rd-bonus_mission2{{/if}}{{#if SET.MAP=o33}}rd-bonus_mission3{{/if}}{{#if SET.MAP=o34}}rd-bonus_mission4{{/if}}{{#if SET.MAP=o35}}rd-bonus_mission5{{/if}}{{#if SET.MAP=o36}}rd-bonus_mission6{{/if}}{{#if SET.MAP=o37}}rd-bonus_mission7{{/if}}{{#if SET.MAP=o38}}rd-ht-marine_academy{{/if}}{{#if SET.MAP=o39}}rd-lan1_bridge{{/if}}{{#if SET.MAP=o40}}rd-lan2_sewer{{/if}}{{#if SET.MAP=o41}}rd-lan3_maintenance{{/if}}{{#if SET.MAP=o42}}rd-lan4_vent{{/if}}{{#if SET.MAP=o43}}rd-lan5_complex{{/if}}{{#if SET.MAP=o44}}rd-nh01_logisticsarea{{/if}}{{#if SET.MAP=o45}}rd-nh02_platformxvii{{/if}}{{#if SET.MAP=o46}}rd-nh03_groundworklabs{{/if}}{{#if SET.MAP=o47}}rd-ocs1storagefacility{{/if}}{{#if SET.MAP=o48}}rd-ocs2landingbay7{{/if}}{{#if SET.MAP=o49}}rd-ocs3uscmedusa{{/if}}{{#if SET.MAP=o50}}rd-par1unexpected_encounter{{/if}}{{#if SET.MAP=o51}}rd-par2hostile_places{{/if}}{{#if SET.MAP=o52}}rd-par3close_contact{{/if}}{{#if SET.MAP=o53}}rd-par4high_tension{{/if}}{{#if SET.MAP=o54}}rd-par5crucial_point{{/if}}{{#if SET.MAP=o55}}rd-reduction1{{/if}}{{#if SET.MAP=o56}}rd-reduction2{{/if}}{{#if SET.MAP=o57}}rd-reduction3{{/if}}{{#if SET.MAP=o58}}rd-reduction4{{/if}}{{#if SET.MAP=o59}}rd-reduction5{{/if}}{{#if SET.MAP=o60}}rd-reduction6{{/if}}{{#if SET.MAP=o61}}rd-res1forestentrance{{/if}}{{#if SET.MAP=o62}}rd-res2research7{{/if}}{{#if SET.MAP=o63}}rd-res3miningcamp{{/if}}{{#if SET.MAP=o64}}rd-res4mines{{/if}}{{#if SET.MAP=o65}}rd-tft1desertoutpost{{/if}}{{#if SET.MAP=o66}}rd-tft2abandonedmaintenance{{/if}}{{#if SET.MAP=o67}}rd-tft3spaceport{{/if}}{{#if SET.MAP=o68}}rd-til1midnightport{{/if}}{{#if SET.MAP=o69}}rd-til2roadtodawn{{/if}}{{#if SET.MAP=o70}}rd-til3arcticinfiltration{{/if}}{{#if SET.MAP=o71}}rd-til4area9800{{/if}}{{#if SET.MAP=o72}}rd-til5coldcatwalks{{/if}}{{#if SET.MAP=o73}}rd-til6yanaurusmine{{/if}}{{#if SET.MAP=o74}}rd-til7factory{{/if}}{{#if SET.MAP=o75}}rd-til8comcenter{{/if}}{{#if SET.MAP=o76}}rd-til9syntekhospital{{/if}}{{#if SET.MAP=o77}}{{SET.CUSTOMMAP}}{{/if}} +log on"
+      }
+    ],
+    "env": {
+      "SteamAppId": "563560"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "sourcetvport",
+      "label": {
+        "de": "SourceTV Port",
+        "en": "SourceTV Port"
+      },
+      "protocol": "udp",
+      "default": 27020
+    },
+    {
+      "key": "clientport",
+      "label": {
+        "de": "Client Port",
+        "en": "Client Port"
+      },
+      "protocol": "udp",
+      "default": 27005
+    }
+  ],
+  "portStep": 20,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 32
+    },
+    {
+      "key": "NOHLTV",
+      "group": {
+        "de": "SourceTV",
+        "en": "SourceTV"
+      },
+      "label": {
+        "de": "Disable SourceTV",
+        "en": "Disable SourceTV"
+      },
+      "hint": {
+        "de": "If set, SourceTV will be disabled on the server",
+        "en": "If set, SourceTV will be disabled on the server"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "CUSTOMPARAMETERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMCONVARS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Console Variables",
+        "en": "Additional Console Variables"
+      },
+      "hint": {
+        "de": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\"",
+        "en": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "SV_PURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Pure Server Mode",
+        "en": "Pure Server Mode"
+      },
+      "hint": {
+        "de": "Sets whether clients are only allowed to use certain files",
+        "en": "Sets whether clients are only allowed to use certain files"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "1",
+          "label": {
+            "de": "All client files must match server files, except as whitelisted in 'pure_server_whitelist.txt'",
+            "en": "All client files must match server files, except as whitelisted in 'pure_server_whitelist.txt'"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "All client files must match server files",
+            "en": "All client files must match server files"
+          }
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Initial Map",
+        "en": "Custom Initial Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected",
+        "en": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified",
+        "en": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "asi-jac1-landingbay_01",
+            "en": "asi-jac1-landingbay_01"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "asi-jac1-landingbay_02",
+            "en": "asi-jac1-landingbay_02"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "asi-jac1-landingbay_pract",
+            "en": "asi-jac1-landingbay_pract"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "asi-jac2-deima",
+            "en": "asi-jac2-deima"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "asi-jac3-rydberg",
+            "en": "asi-jac3-rydberg"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "asi-jac4-residential",
+            "en": "asi-jac4-residential"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "asi-jac6-sewerjunction",
+            "en": "asi-jac6-sewerjunction"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "asi-jac7-timorstation",
+            "en": "asi-jac7-timorstation"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "dm_deima",
+            "en": "dm_deima"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "dm_desert",
+            "en": "dm_desert"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "dm_residential",
+            "en": "dm_residential"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "dm_testlab",
+            "en": "dm_testlab"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "lobby (default)",
+            "en": "lobby (default)"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "rd-acc1_infodep",
+            "en": "rd-acc1_infodep"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "rd-acc2_powerhood",
+            "en": "rd-acc2_powerhood"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "rd-acc3_rescenter",
+            "en": "rd-acc3_rescenter"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "rd-acc4_confacility",
+            "en": "rd-acc4_confacility"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "rd-acc5_j5connector",
+            "en": "rd-acc5_j5connector"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "rd-acc6_labruins",
+            "en": "rd-acc6_labruins"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "rd-acc_complex",
+            "en": "rd-acc_complex"
+          }
+        },
+        {
+          "value": "o20",
+          "label": {
+            "de": "rd-area9800lz",
+            "en": "rd-area9800lz"
+          }
+        },
+        {
+          "value": "o21",
+          "label": {
+            "de": "rd-area9800pp1",
+            "en": "rd-area9800pp1"
+          }
+        },
+        {
+          "value": "o22",
+          "label": {
+            "de": "rd-area9800pp2",
+            "en": "rd-area9800pp2"
+          }
+        },
+        {
+          "value": "o23",
+          "label": {
+            "de": "rd-area9800wl",
+            "en": "rd-area9800wl"
+          }
+        },
+        {
+          "value": "o24",
+          "label": {
+            "de": "rd-bio1operationx5",
+            "en": "rd-bio1operationx5"
+          }
+        },
+        {
+          "value": "o25",
+          "label": {
+            "de": "rd-bio2invisiblethreat",
+            "en": "rd-bio2invisiblethreat"
+          }
+        },
+        {
+          "value": "o26",
+          "label": {
+            "de": "rd-bio3biogenlabs",
+            "en": "rd-bio3biogenlabs"
+          }
+        },
+        {
+          "value": "o27",
+          "label": {
+            "de": "rd-bonus10_sewrev",
+            "en": "rd-bonus10_sewrev"
+          }
+        },
+        {
+          "value": "o28",
+          "label": {
+            "de": "rd-bonus12_rydrev",
+            "en": "rd-bonus12_rydrev"
+          }
+        },
+        {
+          "value": "o29",
+          "label": {
+            "de": "rd-bonus14_cargrev",
+            "en": "rd-bonus14_cargrev"
+          }
+        },
+        {
+          "value": "o30",
+          "label": {
+            "de": "rd-bonus15_landrev",
+            "en": "rd-bonus15_landrev"
+          }
+        },
+        {
+          "value": "o31",
+          "label": {
+            "de": "rd-bonus_mission1",
+            "en": "rd-bonus_mission1"
+          }
+        },
+        {
+          "value": "o32",
+          "label": {
+            "de": "rd-bonus_mission2",
+            "en": "rd-bonus_mission2"
+          }
+        },
+        {
+          "value": "o33",
+          "label": {
+            "de": "rd-bonus_mission3",
+            "en": "rd-bonus_mission3"
+          }
+        },
+        {
+          "value": "o34",
+          "label": {
+            "de": "rd-bonus_mission4",
+            "en": "rd-bonus_mission4"
+          }
+        },
+        {
+          "value": "o35",
+          "label": {
+            "de": "rd-bonus_mission5",
+            "en": "rd-bonus_mission5"
+          }
+        },
+        {
+          "value": "o36",
+          "label": {
+            "de": "rd-bonus_mission6",
+            "en": "rd-bonus_mission6"
+          }
+        },
+        {
+          "value": "o37",
+          "label": {
+            "de": "rd-bonus_mission7",
+            "en": "rd-bonus_mission7"
+          }
+        },
+        {
+          "value": "o38",
+          "label": {
+            "de": "rd-ht-marine_academy",
+            "en": "rd-ht-marine_academy"
+          }
+        },
+        {
+          "value": "o39",
+          "label": {
+            "de": "rd-lan1_bridge",
+            "en": "rd-lan1_bridge"
+          }
+        },
+        {
+          "value": "o40",
+          "label": {
+            "de": "rd-lan2_sewer",
+            "en": "rd-lan2_sewer"
+          }
+        },
+        {
+          "value": "o41",
+          "label": {
+            "de": "rd-lan3_maintenance",
+            "en": "rd-lan3_maintenance"
+          }
+        },
+        {
+          "value": "o42",
+          "label": {
+            "de": "rd-lan4_vent",
+            "en": "rd-lan4_vent"
+          }
+        },
+        {
+          "value": "o43",
+          "label": {
+            "de": "rd-lan5_complex",
+            "en": "rd-lan5_complex"
+          }
+        },
+        {
+          "value": "o44",
+          "label": {
+            "de": "rd-nh01_logisticsarea",
+            "en": "rd-nh01_logisticsarea"
+          }
+        },
+        {
+          "value": "o45",
+          "label": {
+            "de": "rd-nh02_platformxvii",
+            "en": "rd-nh02_platformxvii"
+          }
+        },
+        {
+          "value": "o46",
+          "label": {
+            "de": "rd-nh03_groundworklabs",
+            "en": "rd-nh03_groundworklabs"
+          }
+        },
+        {
+          "value": "o47",
+          "label": {
+            "de": "rd-ocs1storagefacility",
+            "en": "rd-ocs1storagefacility"
+          }
+        },
+        {
+          "value": "o48",
+          "label": {
+            "de": "rd-ocs2landingbay7",
+            "en": "rd-ocs2landingbay7"
+          }
+        },
+        {
+          "value": "o49",
+          "label": {
+            "de": "rd-ocs3uscmedusa",
+            "en": "rd-ocs3uscmedusa"
+          }
+        },
+        {
+          "value": "o50",
+          "label": {
+            "de": "rd-par1unexpected_encounter",
+            "en": "rd-par1unexpected_encounter"
+          }
+        },
+        {
+          "value": "o51",
+          "label": {
+            "de": "rd-par2hostile_places",
+            "en": "rd-par2hostile_places"
+          }
+        },
+        {
+          "value": "o52",
+          "label": {
+            "de": "rd-par3close_contact",
+            "en": "rd-par3close_contact"
+          }
+        },
+        {
+          "value": "o53",
+          "label": {
+            "de": "rd-par4high_tension",
+            "en": "rd-par4high_tension"
+          }
+        },
+        {
+          "value": "o54",
+          "label": {
+            "de": "rd-par5crucial_point",
+            "en": "rd-par5crucial_point"
+          }
+        },
+        {
+          "value": "o55",
+          "label": {
+            "de": "rd-reduction1",
+            "en": "rd-reduction1"
+          }
+        },
+        {
+          "value": "o56",
+          "label": {
+            "de": "rd-reduction2",
+            "en": "rd-reduction2"
+          }
+        },
+        {
+          "value": "o57",
+          "label": {
+            "de": "rd-reduction3",
+            "en": "rd-reduction3"
+          }
+        },
+        {
+          "value": "o58",
+          "label": {
+            "de": "rd-reduction4",
+            "en": "rd-reduction4"
+          }
+        },
+        {
+          "value": "o59",
+          "label": {
+            "de": "rd-reduction5",
+            "en": "rd-reduction5"
+          }
+        },
+        {
+          "value": "o60",
+          "label": {
+            "de": "rd-reduction6",
+            "en": "rd-reduction6"
+          }
+        },
+        {
+          "value": "o61",
+          "label": {
+            "de": "rd-res1forestentrance",
+            "en": "rd-res1forestentrance"
+          }
+        },
+        {
+          "value": "o62",
+          "label": {
+            "de": "rd-res2research7",
+            "en": "rd-res2research7"
+          }
+        },
+        {
+          "value": "o63",
+          "label": {
+            "de": "rd-res3miningcamp",
+            "en": "rd-res3miningcamp"
+          }
+        },
+        {
+          "value": "o64",
+          "label": {
+            "de": "rd-res4mines",
+            "en": "rd-res4mines"
+          }
+        },
+        {
+          "value": "o65",
+          "label": {
+            "de": "rd-tft1desertoutpost",
+            "en": "rd-tft1desertoutpost"
+          }
+        },
+        {
+          "value": "o66",
+          "label": {
+            "de": "rd-tft2abandonedmaintenance",
+            "en": "rd-tft2abandonedmaintenance"
+          }
+        },
+        {
+          "value": "o67",
+          "label": {
+            "de": "rd-tft3spaceport",
+            "en": "rd-tft3spaceport"
+          }
+        },
+        {
+          "value": "o68",
+          "label": {
+            "de": "rd-til1midnightport",
+            "en": "rd-til1midnightport"
+          }
+        },
+        {
+          "value": "o69",
+          "label": {
+            "de": "rd-til2roadtodawn",
+            "en": "rd-til2roadtodawn"
+          }
+        },
+        {
+          "value": "o70",
+          "label": {
+            "de": "rd-til3arcticinfiltration",
+            "en": "rd-til3arcticinfiltration"
+          }
+        },
+        {
+          "value": "o71",
+          "label": {
+            "de": "rd-til4area9800",
+            "en": "rd-til4area9800"
+          }
+        },
+        {
+          "value": "o72",
+          "label": {
+            "de": "rd-til5coldcatwalks",
+            "en": "rd-til5coldcatwalks"
+          }
+        },
+        {
+          "value": "o73",
+          "label": {
+            "de": "rd-til6yanaurusmine",
+            "en": "rd-til6yanaurusmine"
+          }
+        },
+        {
+          "value": "o74",
+          "label": {
+            "de": "rd-til7factory",
+            "en": "rd-til7factory"
+          }
+        },
+        {
+          "value": "o75",
+          "label": {
+            "de": "rd-til8comcenter",
+            "en": "rd-til8comcenter"
+          }
+        },
+        {
+          "value": "o76",
+          "label": {
+            "de": "rd-til9syntekhospital",
+            "en": "rd-til9syntekhospital"
+          }
+        },
+        {
+          "value": "o77",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o12"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "players": {
+    "join": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><(BOT|(?<id>(?!BOT).+?))><>\" entered the game$",
+    "leave": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><(BOT|(?<id>(?!BOT).+?))><.*>\" disconnected \\(reason \".*\"\\)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 563560
+  }
+}

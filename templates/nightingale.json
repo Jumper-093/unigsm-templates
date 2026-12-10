@@ -1,0 +1,164 @@
+{
+  "id": "nightingale",
+  "name": "Nightingale",
+  "folder": "Nightingale",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 3796810
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "NWX/Binaries/Win64/NWXServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "NWX -port={{PORT.gameport}} -statusPort={{PORT.statusport}} -multihome=0.0.0.0 -ini:Engine:[HTTPServer.Listeners]:+ListenerOverrides=(Port={{PORT.statusport}},BindAddress=0.0.0.0) -ini:Game:[/Script/Engine.GameSession]:MaxPlayers={{SET.MAXPLAYERS}} -ini:ServerSettings:[/Script/NWX.NWXServerSettings]:StartingDifficulty={{SET.STARTINGDIFFICULTY}} {{#if SET.ENABLECHEATS}}-EnableCheats {{/if}}-stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1928980"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "statusport",
+      "label": {
+        "de": "Status Port",
+        "en": "Status Port"
+      },
+      "protocol": "tcp",
+      "default": 7778
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time. Warning: increasing the maximum above 6 is unsupported and may result in unintended behaviour",
+        "en": "Sets the maximum number of players allowed on the server at one time. Warning: increasing the maximum above 6 is unsupported and may result in unintended behaviour"
+      },
+      "type": "number",
+      "default": 6,
+      "min": 1
+    },
+    {
+      "key": "STARTINGDIFFICULTY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Starting Map Difficulty",
+        "en": "Starting Map Difficulty"
+      },
+      "hint": {
+        "de": "Sets the starting map difficulty for the very first map, if one is not supplied from an imported character",
+        "en": "Sets the starting map difficulty for the very first map, if one is not supplied from an imported character"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "easy",
+          "label": {
+            "de": "Easy (default)",
+            "en": "Easy (default)"
+          }
+        },
+        {
+          "value": "medium",
+          "label": {
+            "de": "Medium",
+            "en": "Medium"
+          }
+        },
+        {
+          "value": "hard",
+          "label": {
+            "de": "Hard",
+            "en": "Hard"
+          }
+        },
+        {
+          "value": "extreme",
+          "label": {
+            "de": "Extreme",
+            "en": "Extreme"
+          }
+        }
+      ],
+      "default": "easy"
+    },
+    {
+      "key": "ENABLECHEATS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Cheats",
+        "en": "Enable Cheats"
+      },
+      "hint": {
+        "de": "If set, cheats will be enabled on the server",
+        "en": "If set, cheats will be enabled on the server"
+      },
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "ready": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogNWXGameMode: GameModeAwaiter became ready\\.$",
+  "players": {
+    "join": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogNWXPlayerController: Received initial persistence data from client (?<id>.+?), loading into controller\\.$",
+    "leave": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogSocial: EndPlay: (?<id>.+?) stop listening for events$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1928980
+  }
+}

@@ -1,0 +1,443 @@
+{
+  "id": "avorion",
+  "name": "Avorion",
+  "folder": "Avorion",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 565060
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "bin/AvorionServer.exe"
+    },
+    "args": [
+      {
+        "line": "--port {{PORT.gameport}} --query-port {{PORT.queryport}} --steam-query-port {{PORT.steamqueryport}} --steam-master-port {{PORT.steamport}} --rcon-port {{PORT.rconport}} --rcon-password \"{{CONSOLE}}\" --datapath \"{{DIR}}/galaxies\" --server-name \"{{NAME}}\" --listed \"{{#if SET.LISTED}}true{{/if}}{{#if !SET.LISTED}}false{{/if}}\" {{#if SET.USESTEAMNETWORKING}}--use-steam-networking \"{{SET.USESTEAMNETWORKING}}\"{{/if}} {{#if SET.GALAXYNAME}}--galaxy-name \"{{SET.GALAXYNAME}}\"{{/if}} {{#if SET.SEED}}--seed \"{{SET.SEED}}\"{{/if}} {{#if SET.SCENARIO}}--scenario \"{{SET.SCENARIO}}\"{{/if}} {{#if SET.DIFFICULTY}}--difficulty \"{{SET.DIFFICULTY}}\"{{/if}} {{#if SET.ADMIN}}--admin \"{{SET.ADMIN}}\"{{/if}} --max-players \"{{SET.MAXPLAYERS}}\" --save-interval \"{{SET.SAVEINTERVAL}}\" --same-start-sector \"{{#if SET.SAMESTARTSECTOR}}true{{/if}}{{#if !SET.SAMESTARTSECTOR}}false{{/if}}\" --collision-damage \"{{SET.COLLISIONDAMAGE}}\""
+      }
+    ],
+    "env": {
+      "SteamAppId": "445220"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "both",
+      "default": 27000
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27003
+    },
+    {
+      "key": "steamqueryport",
+      "label": {
+        "de": "Steam Query Port",
+        "en": "Steam Query Port"
+      },
+      "protocol": "udp",
+      "default": 27020
+    },
+    {
+      "key": "steamport",
+      "label": {
+        "de": "Steam Port",
+        "en": "Steam Port"
+      },
+      "protocol": "udp",
+      "default": 27021
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 27015,
+      "local": true
+    }
+  ],
+  "portStep": 30,
+  "settings": [
+    {
+      "key": "LISTED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "List Server",
+        "en": "List Server"
+      },
+      "hint": {
+        "de": "If enabled, the server will be displayed on public server lists. Requires the \"Steam Relay Network\" connection mode",
+        "en": "If enabled, the server will be displayed on public server lists. Requires the \"Steam Relay Network\" connection mode"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "USESTEAMNETWORKING",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Connection Mode",
+        "en": "Connection Mode"
+      },
+      "hint": {
+        "de": "Sets the connection mode - either through the Steam relay network, or via a direct port connection on the Game Port. Steam relay network is recommended for dedicated servers",
+        "en": "Sets the connection mode - either through the Steam relay network, or via a direct port connection on the Game Port. Steam relay network is recommended for dedicated servers"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "1",
+          "label": {
+            "de": "Steam Relay Network",
+            "en": "Steam Relay Network"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "de": "Direct Port Connection",
+            "en": "Direct Port Connection"
+          }
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "key": "GALAXYNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Galaxy Name",
+        "en": "Galaxy Name"
+      },
+      "hint": {
+        "de": "Sets the galaxy name for the server, with the world data saved under this name in the \"galaxies\" directory. Start and stop the server after changing this setting to allow galaxy generation",
+        "en": "Sets the galaxy name for the server, with the world data saved under this name in the \"galaxies\" directory. Start and stop the server after changing this setting to allow galaxy generation"
+      },
+      "type": "text",
+      "default": "avorion_galaxy"
+    },
+    {
+      "key": "SEED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Galaxy Seed",
+        "en": "Galaxy Seed"
+      },
+      "hint": {
+        "de": "Sets the seed to generate the galaxy. Alphanumeric characters only. Default is 0. Changing this after the server has been running and players logged in can lead to broken saves",
+        "en": "Sets the seed to generate the galaxy. Alphanumeric characters only. Default is 0. Changing this after the server has been running and players logged in can lead to broken saves"
+      },
+      "type": "text",
+      "default": "0"
+    },
+    {
+      "key": "SCENARIO",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Galaxy Scenario",
+        "en": "Galaxy Scenario"
+      },
+      "hint": {
+        "de": "Sets the scenario for the galaxy. Changing this after the server has been running and players logged in can lead to broken saves",
+        "en": "Sets the scenario for the galaxy. Changing this after the server has been running and players logged in can lead to broken saves"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "creative",
+          "label": {
+            "de": "Creative",
+            "en": "Creative"
+          }
+        },
+        {
+          "value": "normal",
+          "label": {
+            "de": "Normal",
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "classic",
+          "label": {
+            "de": "Classic",
+            "en": "Classic"
+          }
+        },
+        {
+          "value": "freeplay",
+          "label": {
+            "de": "FreePlay",
+            "en": "FreePlay"
+          }
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "key": "DIFFICULTY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Difficulty",
+        "en": "Server Difficulty"
+      },
+      "hint": {
+        "de": "Sets the difficulty level of the server",
+        "en": "Sets the difficulty level of the server"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "-3",
+          "label": {
+            "de": "Beginner",
+            "en": "Beginner"
+          }
+        },
+        {
+          "value": "-2",
+          "label": {
+            "de": "Easy",
+            "en": "Easy"
+          }
+        },
+        {
+          "value": "-1",
+          "label": {
+            "de": "Normal",
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "de": "Veteran (default)",
+            "en": "Veteran (default)"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Expert",
+            "en": "Expert"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Hardcore",
+            "en": "Hardcore"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Insane",
+            "en": "Insane"
+          }
+        }
+      ],
+      "default": "0"
+    },
+    {
+      "key": "ADMIN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Administrators",
+        "en": "Server Administrators"
+      },
+      "hint": {
+        "de": "Comma-separated list of Steam64 IDs of the server administrators",
+        "en": "Comma-separated list of Steam64 IDs of the server administrators"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Maximum number of players that can connect to the server at any given time",
+        "en": "Maximum number of players that can connect to the server at any given time"
+      },
+      "type": "number",
+      "default": 10,
+      "min": 1
+    },
+    {
+      "key": "SAVEINTERVAL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Save Interval",
+        "en": "Save Interval"
+      },
+      "hint": {
+        "de": "Sets the time interval between auto saves",
+        "en": "Sets the time interval between auto saves"
+      },
+      "type": "number",
+      "default": 300
+    },
+    {
+      "key": "SAMESTARTSECTOR",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Same Sector Start",
+        "en": "Same Sector Start"
+      },
+      "hint": {
+        "de": "If enabled, all players will start in the same sector",
+        "en": "If enabled, all players will start in the same sector"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "COLLISIONDAMAGE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Collision Damage Level",
+        "en": "Collision Damage Level"
+      },
+      "hint": {
+        "de": "Sets the level of damage to an object on collison. 0 = no damage, 1 = full damage",
+        "en": "Sets the level of damage to an object on collison. 0 = no damage, 1 = full damage"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "DESCRIPTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Description",
+        "en": "Server Description"
+      },
+      "hint": {
+        "de": "Server description shown in the server list. Requires the galaxy to be generated first",
+        "en": "Server description shown in the server list. Requires the galaxy to be generated first"
+      },
+      "type": "text"
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password to connect to the server. Default is no password. Requires the galaxy to be generated first",
+        "en": "Sets the password to connect to the server. Default is no password. Requires the galaxy to be generated first"
+      },
+      "type": "password"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "galaxies/avorion_galaxy/server.ini",
+      "format": "ini",
+      "values": {
+        "Administration/description": "{{SET.DESCRIPTION}}",
+        "Administration/password": "{{SET.PASSWORD}}"
+      },
+      "create": ""
+    }
+  ],
+  "console": {
+    "rcon": {
+      "port": "rconport",
+      "password": "{{CONSOLE}}"
+    }
+  },
+  "ready": "^Server startup complete\\.$",
+  "players": {
+    "join": "^<Server> Player (?<name>.+?) joined the galaxy$",
+    "leave": "^<Server> Player (?<name>.+?) left the galaxy$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 445220
+  }
+}

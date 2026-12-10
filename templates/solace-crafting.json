@@ -1,0 +1,305 @@
+{
+  "id": "solace-crafting",
+  "name": "Solace Crafting",
+  "folder": "Solace Crafting",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1086950
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Solace Crafting.exe"
+    },
+    "args": [
+      {
+        "line": "-batchmode -nographics -uselocalfolder -logfile -"
+      }
+    ],
+    "env": {
+      "SteamAppId": "670260"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27016
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max Players",
+        "en": "Max Players"
+      },
+      "hint": {
+        "de": "Maximum number of players that can be connected at once",
+        "en": "Maximum number of players that can be connected at once"
+      },
+      "type": "number",
+      "default": 12
+    },
+    {
+      "key": "NAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Name",
+        "en": "Server Name"
+      },
+      "hint": {
+        "de": "Name of the server shown in the server list",
+        "en": "Name of the server shown in the server list"
+      },
+      "type": "text",
+      "default": "UniGSM Solace Crafting Server"
+    },
+    {
+      "key": "DESCRIPTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Description",
+        "en": "Server Description"
+      },
+      "hint": {
+        "de": "Description of the server shown in the server list",
+        "en": "Description of the server shown in the server list"
+      },
+      "type": "text",
+      "default": "No description"
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Password players need to join. Leave empty for no password",
+        "en": "Password players need to join. Leave empty for no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "ISPRIVATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Private Server",
+        "en": "Private Server"
+      },
+      "hint": {
+        "de": "If set, the server is hidden from the public server list",
+        "en": "If set, the server is hidden from the public server list"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "REQUIRESTEAMID",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Require Steam ID",
+        "en": "Require Steam ID"
+      },
+      "hint": {
+        "de": "If set, players must connect with a Steam account",
+        "en": "If set, players must connect with a Steam account"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "WORLDSAVETOUSE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World Save Name",
+        "en": "World Save Name"
+      },
+      "hint": {
+        "de": "Name of the world folder to load from Solace Crafting_Data/Worlds. A new world is generated if it doesn't exist",
+        "en": "Name of the world folder to load from Solace Crafting_Data/Worlds. A new world is generated if it doesn't exist"
+      },
+      "type": "text",
+      "default": "MultiplayerWorld"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "Solace Crafting_Data/servercfg.dat",
+      "format": "json",
+      "values": {
+        "$.port": "{{PORT.serverport|int}}",
+        "$.steamQueryPort": "{{PORT.queryport|int}}",
+        "$.maxPlayers": "{{SET.MAXPLAYERS|int}}",
+        "$.name": "{{SET.NAME}}",
+        "$.description": "{{SET.DESCRIPTION}}",
+        "$.password": "{{SET.PASSWORD}}",
+        "$.isPrivate": "{{#if SET.ISPRIVATE}}true{{/if}}{{#if !SET.ISPRIVATE}}false{{/if}}",
+        "$.requireSteamID": "{{#if SET.REQUIRESTEAMID}}true{{/if}}{{#if !SET.REQUIRESTEAMID}}false{{/if}}",
+        "$.worldSaveToUse": "{{SET.WORLDSAVETOUSE}}"
+      },
+      "docs": {
+        "$.allowAdmin": {
+          "group": {
+            "de": "Admin",
+            "en": "Admin"
+          },
+          "label": {
+            "de": "Allow Admin",
+            "en": "Allow Admin"
+          },
+          "desc": {
+            "de": "If set, players can log in as admin with the admin password",
+            "en": "If set, players can log in as admin with the admin password"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.adminPassword": {
+          "group": {
+            "de": "Admin",
+            "en": "Admin"
+          },
+          "label": {
+            "de": "Admin Password",
+            "en": "Admin Password"
+          },
+          "desc": {
+            "de": "Password for admin login. Change it before enabling Allow Admin",
+            "en": "Password for admin login. Change it before enabling Allow Admin"
+          }
+        },
+        "$.allowModerator": {
+          "group": {
+            "de": "Admin",
+            "en": "Admin"
+          },
+          "label": {
+            "de": "Allow Moderator",
+            "en": "Allow Moderator"
+          },
+          "desc": {
+            "de": "If set, players can log in as moderator with the moderator password",
+            "en": "If set, players can log in as moderator with the moderator password"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.moderatorPassword": {
+          "group": {
+            "de": "Admin",
+            "en": "Admin"
+          },
+          "label": {
+            "de": "Moderator Password",
+            "en": "Moderator Password"
+          },
+          "desc": {
+            "de": "Password for moderator login. Change it before enabling Allow Moderator",
+            "en": "Password for moderator login. Change it before enabling Allow Moderator"
+          }
+        }
+      }
+    }
+  ],
+  "ready": "^finished loading \\d+$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 670260
+  }
+}

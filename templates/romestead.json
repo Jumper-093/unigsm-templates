@@ -1,0 +1,227 @@
+{
+  "id": "romestead",
+  "name": "Romestead",
+  "folder": "Romestead",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 4763510
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Server.exe"
+    },
+    "args": [],
+    "env": {
+      "SteamAppId": "1805320",
+      "DOTNET_ROOT": "{{DIR}}/Dotnet",
+      "XDG_DATA_HOME": "{{DIR}}/"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 8050
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "AUTOSTARTWORLDNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World Name",
+        "en": "World Name"
+      },
+      "hint": {
+        "de": "Sets the name of the world to load when the server starts. A new world will be generated if it does not already exist",
+        "en": "Sets the name of the world to load when the server starts. A new world will be generated if it does not already exist"
+      },
+      "type": "text",
+      "default": "world"
+    },
+    {
+      "key": "AUTOCREATEWORLDSIZE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World Size",
+        "en": "World Size"
+      },
+      "hint": {
+        "de": "Sets the size for generation of a new world. A large world requires at least 8GB of RAM to generate",
+        "en": "Sets the size for generation of a new world. A large world requires at least 8GB of RAM to generate"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Small",
+            "en": "Small"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Standard",
+            "en": "Standard"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Large",
+            "en": "Large"
+          }
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "key": "AUTOCREATEWORLDSEED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World Seed",
+        "en": "World Seed"
+      },
+      "hint": {
+        "de": "Sets the seed for generation of a new world. Empty = random seed",
+        "en": "Sets the seed for generation of a new world. Empty = random seed"
+      },
+      "type": "text"
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required to join the server. Empty = no password",
+        "en": "Sets the password required to join the server. Empty = no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 8
+    },
+    {
+      "key": "ENABLECHEATS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Cheats",
+        "en": "Enable Cheats"
+      },
+      "hint": {
+        "de": "If set, cheats will be enabled on the server. Not currently used",
+        "en": "If set, cheats will be enabled on the server. Not currently used"
+      },
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "stop",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "config.json",
+      "format": "json",
+      "values": {
+        "$.Port": "{{PORT.gameport|int}}",
+        "$.AutoStartWorldName": "{{SET.AUTOSTARTWORLDNAME}}",
+        "$.AutoCreateWorldSize": "{{SET.AUTOCREATEWORLDSIZE}}",
+        "$.AutoCreateWorldSeed": "{{SET.AUTOCREATEWORLDSEED}}",
+        "$.Password": "{{SET.PASSWORD}}",
+        "$.MaxPlayers": "{{SET.MAXPLAYERS|int}}",
+        "$.EnableCheats": "{{#if SET.ENABLECHEATS}}true{{/if}}{{#if !SET.ENABLECHEATS}}false{{/if}}"
+      },
+      "docs": {
+        "DotnetVersion": {
+          "group": {
+            "de": "Runtime Configuration",
+            "en": "Runtime Configuration"
+          },
+          "label": {
+            "de": "Dotnet Version",
+            "en": "Dotnet Version"
+          },
+          "desc": {
+            "de": "Sets the .NET Runtime 8.0 version to install. Empty = latest. Update the server after changing this setting",
+            "en": "Sets the .NET Runtime 8.0 version to install. Empty = latest. Update the server after changing this setting"
+          }
+        }
+      }
+    }
+  ],
+  "ready": "^Server ready\\.\\.\\.$",
+  "players": {
+    "join": "^Character '(?<name>.+?)' \\(Peer \\d+ - (?:.+?)\\) logged in with external id '.*', assigned to player id \\d+$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1805320
+  }
+}

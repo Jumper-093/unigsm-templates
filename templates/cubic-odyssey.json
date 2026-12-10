@@ -1,0 +1,122 @@
+{
+  "id": "cubic-odyssey",
+  "name": "Cubic Odyssey",
+  "folder": "Cubic Odyssey",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 3858450
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "server/CubicOdysseyServer.exe"
+    },
+    "args": [
+      {
+        "line": "-Gamemode={{SET.GAMEMODE}} -MaxNumPlayers={{SET.MAXPLAYERS}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "3400000"
+    },
+    "cwd": "server"
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "udp",
+      "default": 27000
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "GAMEMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Mode",
+        "en": "Game Mode"
+      },
+      "hint": {
+        "de": "Sets the game mode",
+        "en": "Sets the game mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "adventure",
+          "label": {
+            "de": "Adventure (default)",
+            "en": "Adventure (default)"
+          }
+        },
+        {
+          "value": "creative",
+          "label": {
+            "de": "Creative",
+            "en": "Creative"
+          }
+        }
+      ],
+      "default": "adventure"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players able to join the server at one time",
+        "en": "Sets the maximum number of players able to join the server at one time"
+      },
+      "type": "number",
+      "default": 48
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "ready": "^Try \"help\" for the list of commands\\.$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 3400000
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "id": "renown",
+  "name": "Renown",
+  "folder": "Renown",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1512690,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "Renown_Combat/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Renown_Combat/Binaries/Win64/Renown_CombatServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "Renown_Combat -Port={{PORT.gameport}} -QueryPort={{PORT.queryport}} -BeaconPort={{PORT.beaconport}} -RCONPort={{PORT.rconport}} -RCONPassword=\"{{CONSOLE}}\" {{#if SET.NETSERVERMAXTICKRATE}}-ini:Engine:[Script/SteamSockets.SteamSocketsNetDriver]:NetServerMaxTickRate={{SET.NETSERVERMAXTICKRATE}}{{/if}} {{#if SET.SERVER_FIRSTPERSONONLY}}-ini:Engine:[SystemSettings]:Server.FirstPersonOnly={{#if SET.SERVER_FIRSTPERSONONLY}}1{{/if}}{{#if !SET.SERVER_FIRSTPERSONONLY}}0{{/if}}{{/if}} -ini:Engine:[EpicOnlineServices]:DedicatedServerClientId=xyza78917DzEE5Ey0isciVt66QDm5IzM -ini:Engine:[EpicOnlineServices]:DedicatedServerClientSecret=m/mrnywFCdeA1mW3ZSvv3qcVlQlfwi1a+7Z63Q44EGU -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1488310"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Main Game Port",
+        "en": "Main Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "beaconport",
+      "label": {
+        "de": "Beacon Port",
+        "en": "Beacon Port"
+      },
+      "protocol": "udp",
+      "default": 9999
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 25575,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "NETSERVERMAXTICKRATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Network Maximum Tick Rate",
+        "en": "Network Maximum Tick Rate"
+      },
+      "hint": {
+        "de": "Sets the maximum tick rate for the server's network driver",
+        "en": "Sets the maximum tick rate for the server's network driver"
+      },
+      "type": "number",
+      "default": 30,
+      "min": 1
+    },
+    {
+      "key": "SERVER_FIRSTPERSONONLY",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable First Person Only",
+        "en": "Enable First Person Only"
+      },
+      "hint": {
+        "de": "If set, the server will enforce first-person-only gameplay",
+        "en": "If set, the server will enforce first-person-only gameplay"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PRIVATESESSION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Make Server Private",
+        "en": "Make Server Private"
+      },
+      "hint": {
+        "de": "If set, the server will not be listed in the server browser and can only be joined via direct connect",
+        "en": "If set, the server will not be listed in the server browser and can only be joined via direct connect"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MOTD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server MOTD",
+        "en": "Server MOTD"
+      },
+      "hint": {
+        "de": "Sets the message of the day (MOTD) shown to players when they join",
+        "en": "Sets the message of the day (MOTD) shown to players when they join"
+      },
+      "type": "text",
+      "default": "Welome to my server!"
+    },
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required to join the server. Empty = no password",
+        "en": "Sets the password required to join the server. Empty = no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "ADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Password",
+        "en": "Admin Password"
+      },
+      "hint": {
+        "de": "Sets the password for server admins in-game",
+        "en": "Sets the password for server admins in-game"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "type": "number",
+      "default": 40
+    },
+    {
+      "key": "GAMESAVENAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Save Name",
+        "en": "Game Save Name"
+      },
+      "hint": {
+        "de": "Sets the name of the game save",
+        "en": "Sets the name of the game save"
+      },
+      "type": "text",
+      "default": "Save 1"
+    },
+    {
+      "key": "MAXPING",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Maximum Ping",
+        "en": "Maximum Ping"
+      },
+      "hint": {
+        "de": "Sets the maximum ping allowed for players to join the server. 0 = no limit",
+        "en": "Sets the maximum ping allowed for players to join the server. 0 = no limit"
+      },
+      "type": "number",
+      "default": 180,
+      "min": 0
+    },
+    {
+      "key": "RCONCHATMESSAGESLIMIT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "RCON Chat Messages Limit",
+        "en": "RCON Chat Messages Limit"
+      },
+      "hint": {
+        "de": "Sets the limit for RCON chat messages",
+        "en": "Sets the limit for RCON chat messages"
+      },
+      "type": "number",
+      "default": 30,
+      "min": 0
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "DoExit 1",
+    "timeoutSec": 90
+  },
+  "configFiles": [
+    {
+      "path": "Renown_Combat/Saved/Config/WindowsServer/Game.ini",
+      "format": "ini",
+      "values": {
+        "/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C/RCONPassword": "{{CONSOLE}}",
+        "/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C/RCONPort": "{{PORT.rconport}}",
+        "/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C/ServerName": "{{NAME}}",
+        "/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C/PrivateSession": "{{#if SET.PRIVATESESSION}}True{{/if}}{{#if !SET.PRIVATESESSION}}False{{/if}}",
+        "/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C/MOTD": "{{SET.MOTD}}",
+        "/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C/ServerPassword": "{{SET.SERVERPASSWORD}}",
+        "/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C/AdminPassword": "{{SET.ADMINPASSWORD}}",
+        "/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C/MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "/Script/Engine.GameSession/MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C/GameSaveName": "{{SET.GAMESAVENAME}}",
+        "/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C/MaxPing": "{{SET.MAXPING}}",
+        "/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C/RCONChatMessagesLimit": "{{SET.RCONCHATMESSAGESLIMIT}}"
+      },
+      "docs": {
+        "/Game/Core/Blueprints/GameModes/Renown_Survival_GameMode.Renown_Survival_GameMode_C/ResourceGainMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Resource Gain Multiplier",
+            "en": "Resource Gain Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for resource gain, which determines how much players gather from resources",
+            "en": "Sets the multiplier for resource gain, which determines how much players gather from resources"
+          }
+        },
+        "/Game/Core/Blueprints/GameModes/Renown_Survival_GameMode.Renown_Survival_GameMode_C/GoldCoinGainMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Gold Coin Gain Multiplier",
+            "en": "Gold Coin Gain Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for gold coin gain, which determines how much gold players earn",
+            "en": "Sets the multiplier for gold coin gain, which determines how much gold players earn"
+          }
+        },
+        "/Game/Core/Blueprints/GameModes/Renown_Survival_GameMode.Renown_Survival_GameMode_C/GlobalCraftingMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Global Crafting Multiplier",
+            "en": "Global Crafting Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for crafting speed globally",
+            "en": "Sets the multiplier for crafting speed globally"
+          }
+        },
+        "/Game/Core/Blueprints/GameModes/Renown_Survival_GameMode.Renown_Survival_GameMode_C/GlobalSmeltingMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Global Smelting Multiplier",
+            "en": "Global Smelting Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for smelting speed globally",
+            "en": "Sets the multiplier for smelting speed globally"
+          }
+        }
+      },
+      "create": ""
+    }
+  ],
+  "console": {
+    "rcon": {
+      "port": "rconport",
+      "password": "{{CONSOLE}}"
+    }
+  },
+  "ready": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogGameState: Match State Changed from WaitingToStart to InProgress$",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogBlueprintUserMessages:.*[\\d-]+T[\\d\\.:]+Z\\* (?<name>.+?) has joined the server\\. (?<id>\\d+?)$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogBlueprintUserMessages:.*\\*Chat\\*System \\d+:\\d+(?:am|pm) .* \\d+ (?<name>.+?) has left the server\\.- \\((?<id>\\d+?)\\)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1488310
+  }
+}

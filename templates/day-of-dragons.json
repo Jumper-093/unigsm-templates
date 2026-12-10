@@ -1,0 +1,482 @@
+{
+  "id": "day-of-dragons",
+  "name": "Day of Dragons",
+  "folder": "Day of Dragons",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1088320,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "Dragons/Binaries/Win64/"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Dragons/Binaries/Win64/DragonsServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "Dragons -Port={{PORT.gameport}} -QueryPort={{PORT.queryport}} -SteamServerName=\"{{SET.STEAMSERVERNAME}}\" -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1088090"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "STEAMSERVERNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Name",
+        "en": "Server Name"
+      },
+      "hint": {
+        "de": "Name of the server as it appears publicly",
+        "en": "Name of the server as it appears publicly"
+      },
+      "type": "text",
+      "default": "UniGSM Day of Dragons Server"
+    },
+    {
+      "key": "SSERVERMOTD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Welcome Message",
+        "en": "Welcome Message"
+      },
+      "hint": {
+        "de": "Welcome message when players join the server",
+        "en": "Welcome message when players join the server"
+      },
+      "type": "text",
+      "default": "Welcome to this Day of Dragons server - powered by AMP!"
+    },
+    {
+      "key": "SSERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Password",
+        "en": "Admin Password"
+      },
+      "hint": {
+        "de": "Sets the password for admins to access the admin panel. Default is no password",
+        "en": "Sets the password for admins to access the admin panel. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Maximum number of players that may connect to the server",
+        "en": "Maximum number of players that may connect to the server"
+      },
+      "type": "number",
+      "default": 100,
+      "min": 1,
+      "max": 200
+    },
+    {
+      "key": "BUSEFRIENDSLIST",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Friends List",
+        "en": "Enable Friends List"
+      },
+      "hint": {
+        "de": "If enabled, only players with Steam IDs listed in Game.ini using \"sServerFriends\" can join the server. Other players will be kicked automatically",
+        "en": "If enabled, only players with Steam IDs listed in Game.ini using \"sServerFriends\" can join the server. Other players will be kicked automatically"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "IMAXCLANMEMBERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Clan Size Limit",
+        "en": "Clan Size Limit"
+      },
+      "hint": {
+        "de": "Maximum number of members of a clan",
+        "en": "Maximum number of members of a clan"
+      },
+      "type": "number",
+      "default": 1024,
+      "min": 8,
+      "max": 1024
+    },
+    {
+      "key": "IMAXCLANS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Clan Number Limit",
+        "en": "Clan Number Limit"
+      },
+      "hint": {
+        "de": "Maximum number of clans that can be created. Set to 0 to disable clan creation",
+        "en": "Maximum number of clans that can be created. Set to 0 to disable clan creation"
+      },
+      "type": "number",
+      "default": 255,
+      "min": 0,
+      "max": 255
+    },
+    {
+      "key": "BDISABLEPVP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable PvP",
+        "en": "Disable PvP"
+      },
+      "hint": {
+        "de": "If enabled, server will be a PvE server and player on player fighting will be disabled",
+        "en": "If enabled, server will be a PvE server and player on player fighting will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "BDISABLEAI",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable AI",
+        "en": "Disable AI"
+      },
+      "hint": {
+        "de": "If enabled, server will not spawn AI, allowing for a PvP only survival experience",
+        "en": "If enabled, server will not spawn AI, allowing for a PvP only survival experience"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ICORPSEDESPAWNTIME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Corpse Despawn Time",
+        "en": "Corpse Despawn Time"
+      },
+      "hint": {
+        "de": "Sets how long corpses remain before despawning. Recommended to keep this low to free up resources",
+        "en": "Sets how long corpses remain before despawning. Recommended to keep this low to free up resources"
+      },
+      "type": "number",
+      "default": 300,
+      "min": 60,
+      "max": 86400
+    },
+    {
+      "key": "BROLEPLAY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Roleplay Features",
+        "en": "Enable Roleplay Features"
+      },
+      "hint": {
+        "de": "If enabled, the server browser type will be appended with the RP tag and roleplay features will be enabled, if available",
+        "en": "If enabled, the server browser type will be appended with the RP tag and roleplay features will be enabled, if available"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "BENABLEGROUPDAMAGE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Group Damage",
+        "en": "Enable Group Damage"
+      },
+      "hint": {
+        "de": "If enabled, group members will be allowed to damage each other when grouped",
+        "en": "If enabled, group members will be allowed to damage each other when grouped"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "BALWAYSSHOWADMINTAGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Show Admin Tags",
+        "en": "Show Admin Tags"
+      },
+      "hint": {
+        "de": "If enabled, admin tags will always show to all players on the server. Recommended for servers that want people to easily identify the admins",
+        "en": "If enabled, admin tags will always show to all players on the server. Recommended for servers that want people to easily identify the admins"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "BALWAYSSHOWPLAYERTAGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Show Player Tags",
+        "en": "Show Player Tags"
+      },
+      "hint": {
+        "de": "If enabled, player nametags will always show regardless if grouped or clanned. By default, nametags only show up on grouped or clanned players",
+        "en": "If enabled, player nametags will always show regardless if grouped or clanned. By default, nametags only show up on grouped or clanned players"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "BCHATSHOWCLANTAGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Show Clan Tags",
+        "en": "Show Clan Tags"
+      },
+      "hint": {
+        "de": "If enabled, clan tags will show in the chat box",
+        "en": "If enabled, clan tags will show in the chat box"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "BFLAGHATCHLINGKILLERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Flag Hatchling Killers",
+        "en": "Flag Hatchling Killers"
+      },
+      "hint": {
+        "de": "If enabled, adult or elder dragons that kill hatchlings will be flagged with red glowing eyes for 20 minutes. Safelog will be unavailable to them while flagged",
+        "en": "If enabled, adult or elder dragons that kill hatchlings will be flagged with red glowing eyes for 20 minutes. Safelog will be unavailable to them while flagged"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "BDISABLEDD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Desync/Hack Checks",
+        "en": "Disable Desync/Hack Checks"
+      },
+      "hint": {
+        "de": "If enabled, the server will not check for client desyncs or hacks. May be useful for personal servers, private servers experiencing frequent disconnects, or servers that allow cheating",
+        "en": "If enabled, the server will not check for client desyncs or hacks. May be useful for personal servers, private servers experiencing frequent disconnects, or servers that allow cheating"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "IAUTOSAVESECONDS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Autosave Interval",
+        "en": "Autosave Interval"
+      },
+      "hint": {
+        "de": "Sets the time interval between each automatic save",
+        "en": "Sets the time interval between each automatic save"
+      },
+      "type": "number",
+      "default": 300,
+      "min": 60,
+      "max": 3600
+    },
+    {
+      "key": "IMAXLATENCYMS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Maximum Latency",
+        "en": "Maximum Latency"
+      },
+      "hint": {
+        "de": "Sets the maximum allowed latency on the server. Players who exceed this will be auto-kicked. Requires Desync/Hack Checks to be disabled",
+        "en": "Sets the maximum allowed latency on the server. Players who exceed this will be auto-kicked. Requires Desync/Hack Checks to be disabled"
+      },
+      "type": "number",
+      "default": 800,
+      "min": 100,
+      "max": 800
+    },
+    {
+      "key": "BUSELATENCYHARDCAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Use Latency Hard Cap",
+        "en": "Use Latency Hard Cap"
+      },
+      "hint": {
+        "de": "If enabled, server will kick players who exceed the Maximum Latency. Otherwise, the server will use a soft cap and kick players only if the Maximum Latency is exceeded due to a lag spike. Requires Desync/Hack Checks to be disabled",
+        "en": "If enabled, server will kick players who exceed the Maximum Latency. Otherwise, the server will use a soft cap and kick players only if the Maximum Latency is exceeded due to a lag spike. Requires Desync/Hack Checks to be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SSERVERDISCORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Discord Server",
+        "en": "Discord Server"
+      },
+      "hint": {
+        "de": "Sets the link to a Discord server. Include the full URL",
+        "en": "Sets the link to a Discord server. Include the full URL"
+      },
+      "type": "text"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "Dragons/Saved/Config/WindowsServer/Game.ini",
+      "format": "ini",
+      "values": {
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/sServerMOTD": "{{SET.SSERVERMOTD}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/sServerPassword": "{{SET.SSERVERPASSWORD}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/iMaxPlayers": "{{SET.MAXPLAYERS}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/bUseFriendsList": "{{#if SET.BUSEFRIENDSLIST}}True{{/if}}{{#if !SET.BUSEFRIENDSLIST}}False{{/if}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/iMaxClanMembers": "{{SET.IMAXCLANMEMBERS}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/iMaxClans": "{{SET.IMAXCLANS}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/bDisablePVP": "{{#if SET.BDISABLEPVP}}True{{/if}}{{#if !SET.BDISABLEPVP}}False{{/if}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/bDisableAI": "{{#if SET.BDISABLEAI}}True{{/if}}{{#if !SET.BDISABLEAI}}False{{/if}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/iCorpseDespawnTime": "{{SET.ICORPSEDESPAWNTIME}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/bRoleplay": "{{#if SET.BROLEPLAY}}True{{/if}}{{#if !SET.BROLEPLAY}}False{{/if}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/bEnableGroupDamage": "{{#if SET.BENABLEGROUPDAMAGE}}True{{/if}}{{#if !SET.BENABLEGROUPDAMAGE}}False{{/if}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/bAlwaysShowAdminTags": "{{#if SET.BALWAYSSHOWADMINTAGS}}True{{/if}}{{#if !SET.BALWAYSSHOWADMINTAGS}}False{{/if}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/bAlwaysShowPlayerTags": "{{#if SET.BALWAYSSHOWPLAYERTAGS}}True{{/if}}{{#if !SET.BALWAYSSHOWPLAYERTAGS}}False{{/if}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/bChatShowClanTags": "{{#if SET.BCHATSHOWCLANTAGS}}True{{/if}}{{#if !SET.BCHATSHOWCLANTAGS}}False{{/if}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/bFlagHatchlingKillers": "{{#if SET.BFLAGHATCHLINGKILLERS}}True{{/if}}{{#if !SET.BFLAGHATCHLINGKILLERS}}False{{/if}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/bDisableDD": "{{#if SET.BDISABLEDD}}True{{/if}}{{#if !SET.BDISABLEDD}}False{{/if}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/iAutoSaveSeconds": "{{SET.IAUTOSAVESECONDS}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/iMaxLatencyMS": "{{SET.IMAXLATENCYMS}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/bUseLatencyHardCap": "{{#if SET.BUSELATENCYHARDCAP}}True{{/if}}{{#if !SET.BUSELATENCYHARDCAP}}False{{/if}}",
+        "/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C/sServerDiscord": "{{SET.SSERVERDISCORD}}"
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^(?:.*Display:\\s*Match State Changed from WaitingToStart to InProgress.*|.*DragonsLog:\\s*\\[(?:.+?)\\]\\s*(?:All streaming levels loaded!|Server Started at.*))$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1088090
+  }
+}

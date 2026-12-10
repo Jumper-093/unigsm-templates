@@ -1,0 +1,396 @@
+{
+  "id": "pre-fortress2",
+  "name": "Pre-Fortress 2",
+  "folder": "Pre-Fortress 2",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 244310
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "server/srcds.exe"
+    },
+    "args": [
+      {
+        "line": "-game pf2 -console -usercon -nobreakpad -port {{PORT.serverport}} -ip 0.0.0.0 {{#if SET.INSECURE}}-insecure {{/if}}{{#if SET.NOHLTV}}-nohltv {{/if}}{{SET.CUSTOMPARAMETERS}} {{SET.CUSTOMCONVARS}} +tv_port {{PORT.sourcetvport}} +clientport {{PORT.clientport}} +sv_logfile 1 {{#if SET.MAP}}+map {{#if SET.MAP=o0}}ad_dustbowl{{/if}}{{#if SET.MAP=o1}}ad_gravelpit{{/if}}{{#if SET.MAP=o2}}arena_bridge{{/if}}{{#if SET.MAP=o3}}arena_trainyard{{/if}}{{#if SET.MAP=o4}}arena_well{{/if}}{{#if SET.MAP=o5}}cp_badlands{{/if}}{{#if SET.MAP=o6}}cp_granary{{/if}}{{#if SET.MAP=o7}}cp_staredown{{/if}}{{#if SET.MAP=o8}}cp_well{{/if}}{{#if SET.MAP=o9}}ctf_2fort{{/if}}{{#if SET.MAP=o10}}ctf_badlands{{/if}}{{#if SET.MAP=o11}}ctf_well{{/if}}{{#if SET.MAP=o12}}koth_badlands{{/if}}{{#if SET.MAP=o13}}koth_crossover{{/if}}{{#if SET.MAP=o14}}pl_goldrush{{/if}}{{#if SET.MAP=o15}}plr_chariots{{/if}}{{#if SET.MAP=o16}}background01{{/if}}{{#if SET.MAP=o17}}pf_target{{/if}}{{#if SET.MAP=o18}}tc_hydro{{/if}}{{#if SET.MAP=o19}}{{SET.CUSTOMMAP}}{{/if}}{{/if}} +maxplayers {{SET.MAXPLAYERS}} {{#if SET.SV_PURE}}+sv_pure {{SET.SV_PURE}}{{/if}} +log on"
+      }
+    ],
+    "env": {
+      "SteamAppId": "243750"
+    },
+    "cwd": "server"
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "sourcetvport",
+      "label": {
+        "de": "SourceTV Port",
+        "en": "SourceTV Port"
+      },
+      "protocol": "udp",
+      "default": 27020
+    },
+    {
+      "key": "clientport",
+      "label": {
+        "de": "Client Port",
+        "en": "Client Port"
+      },
+      "protocol": "udp",
+      "default": 27005
+    }
+  ],
+  "portStep": 20,
+  "settings": [
+    {
+      "key": "INSECURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Valve Anti-Cheat",
+        "en": "Disable Valve Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, Valve Anti-Cheat (VAC) will be disabled",
+        "en": "If set, Valve Anti-Cheat (VAC) will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NOHLTV",
+      "group": {
+        "de": "SourceTV",
+        "en": "SourceTV"
+      },
+      "label": {
+        "de": "Disable SourceTV",
+        "en": "Disable SourceTV"
+      },
+      "hint": {
+        "de": "If set, SourceTV will be disabled on the server",
+        "en": "If set, SourceTV will be disabled on the server"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "CUSTOMPARAMETERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care (maximum 512 characters for command line)",
+        "en": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care (maximum 512 characters for command line)"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMCONVARS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Console Variables",
+        "en": "Additional Console Variables"
+      },
+      "hint": {
+        "de": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care (maximum 512 characters for command line). Preferably, specify the equivalent under \"Additional Server Settings\"",
+        "en": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care (maximum 512 characters for command line). Preferably, specify the equivalent under \"Additional Server Settings\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Initial Map",
+        "en": "Custom Initial Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected",
+        "en": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified",
+        "en": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Attack-Defend: Dustbowl",
+            "en": "Attack-Defend: Dustbowl"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Attack-Defend: Gravelpit",
+            "en": "Attack-Defend: Gravelpit"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Arena: Bridge",
+            "en": "Arena: Bridge"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Arena: Trainyard",
+            "en": "Arena: Trainyard"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Arena: Well",
+            "en": "Arena: Well"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Control Points: Badlands",
+            "en": "Control Points: Badlands"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Control Points: Granary",
+            "en": "Control Points: Granary"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Control Points: Staredown",
+            "en": "Control Points: Staredown"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Control Points: Well",
+            "en": "Control Points: Well"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Capture The Flag: 2Fort (default)",
+            "en": "Capture The Flag: 2Fort (default)"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Capture The Flag: Badlands",
+            "en": "Capture The Flag: Badlands"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Capture The Flag: Well",
+            "en": "Capture The Flag: Well"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "King Of The Hill: Badlands",
+            "en": "King Of The Hill: Badlands"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "King Of The Hill: Crossover",
+            "en": "King Of The Hill: Crossover"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Payload: Goldrush",
+            "en": "Payload: Goldrush"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "Payload Race: Chariots",
+            "en": "Payload Race: Chariots"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "Practice: Background",
+            "en": "Practice: Background"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "Practice: Target",
+            "en": "Practice: Target"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "Territory Control: Hydro",
+            "en": "Territory Control: Hydro"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o9"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 24,
+      "min": 2,
+      "max": 33
+    },
+    {
+      "key": "SV_PURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Pure Server Mode",
+        "en": "Pure Server Mode"
+      },
+      "hint": {
+        "de": "Sets whether clients are only allowed to use certain files",
+        "en": "Sets whether clients are only allowed to use certain files"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "-1",
+          "label": {
+            "de": "Do not restrict client files",
+            "en": "Do not restrict client files"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "de": "Apply rules in 'pure_server_minimal.txt' only",
+            "en": "Apply rules in 'pure_server_minimal.txt' only"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Apply rules in 'pure_server_full.txt' and then 'pure_server_whitelist.txt'",
+            "en": "Apply rules in 'pure_server_full.txt' and then 'pure_server_whitelist.txt'"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Apply rules in 'pure_server_full.txt'",
+            "en": "Apply rules in 'pure_server_full.txt'"
+          }
+        }
+      ],
+      "default": "-1"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "players": {
+    "join": "^[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><(BOT|(?<id>(?!BOT).+?))><>\" entered the game$",
+    "leave": "^[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><(BOT|(?<id>(?!BOT).+?))><.*>\" disconnected \\(reason \".*\"\\)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  }
+}

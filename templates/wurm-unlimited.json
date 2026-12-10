@@ -1,0 +1,307 @@
+{
+  "id": "wurm-unlimited",
+  "name": "Wurm Unlimited",
+  "folder": "Wurm Unlimited",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 402370
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "WurmServerLauncher.exe"
+    },
+    "args": [
+      {
+        "line": "ip=\"0.0.0.0\" externalport=\"{{PORT.port1}}\" queryport=\"{{PORT.port2}}\" servername=\"{{NAME}}\" {{#if SET.SERVERPASSWORD}}serverpassword=\"{{SET.SERVERPASSWORD}}\"{{/if}} {{#if SET.ADMINPWD}}adminpwd=\"{{#if SET.ADMINPWD}}{{SET.ADMINPWD}}{{/if}}{{#if !SET.ADMINPWD}}{{CONSOLE}}{{/if}}\"{{/if}} maxplayers=\"{{SET.MAXPLAYERS}}\" {{#if SET.START}}start=\"{{#if SET.START=o0}}dist/Adventure{{/if}}{{#if SET.START=o1}}dist/Creative{{/if}}{{#if SET.START=o2}}{{SET.CUSTOMGAMEMODE}}{{/if}}\"{{/if}} epicsettings=\"{{#if SET.EPICSETTINGS}}true{{/if}}{{#if !SET.EPICSETTINGS}}false{{/if}}\" pvp=\"{{#if SET.PVP}}true{{/if}}{{#if !SET.PVP}}false{{/if}}\" loginserver=\"{{#if SET.LOGINSERVER}}true{{/if}}{{#if !SET.LOGINSERVER}}false{{/if}}\" homeserver=\"{{#if SET.HOMESERVER}}true{{/if}}{{#if !SET.HOMESERVER}}false{{/if}}\" {{#if SET.HOMEKINGDOM}}homekingdom=\"{{SET.HOMEKINGDOM}}\"{{/if}} {{#if SET.RMIPORT}}rmiport=\"{{SET.RMIPORT}}\"{{/if}} {{#if SET.RMIREGPORT}}rmiregport=\"{{SET.RMIREGPORT}}\"{{/if}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "366220"
+    }
+  },
+  "ports": [
+    {
+      "key": "port1",
+      "label": {
+        "de": "Client Port",
+        "en": "Client Port"
+      },
+      "protocol": "tcp",
+      "default": 3724
+    },
+    {
+      "key": "port2",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27016
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password that is used when trying to connect to the server.",
+        "en": "Sets the password that is used when trying to connect to the server."
+      },
+      "type": "password"
+    },
+    {
+      "key": "ADMINPWD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Password",
+        "en": "Admin Password"
+      },
+      "hint": {
+        "de": "Leer = UniGSM erzeugt ein zufälliges Passwort. Unlocks the admin commands from within the game, that can be used to change the gameplay settings of the server, such as skill gain rate and field growth time.",
+        "en": "Empty = UniGSM generates a random password. Unlocks the admin commands from within the game, that can be used to change the gameplay settings of the server, such as skill gain rate and field growth time."
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max Players",
+        "en": "Max Players"
+      },
+      "hint": {
+        "de": "Sets the max number of players allowed on the server. This overrides the internal game commands to change the player limit.",
+        "en": "Sets the max number of players allowed on the server. This overrides the internal game commands to change the player limit."
+      },
+      "type": "number",
+      "default": 100,
+      "min": 1
+    },
+    {
+      "key": "CUSTOMGAMEMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Game Mode",
+        "en": "Custom Game Mode"
+      },
+      "hint": {
+        "de": "Sets a custom subdirectory to use for the Game Mode, if \"Custom\" is selected.",
+        "en": "Sets a custom subdirectory to use for the Game Mode, if \"Custom\" is selected."
+      },
+      "type": "text"
+    },
+    {
+      "key": "START",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Mode",
+        "en": "Game Mode"
+      },
+      "hint": {
+        "de": "Starts the server with the configuration and world data from the subdirectory specified. If \"Custom\" is selected, Custom Game Mode must also be specified.",
+        "en": "Starts the server with the configuration and world data from the subdirectory specified. If \"Custom\" is selected, Custom Game Mode must also be specified."
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Adventure",
+            "en": "Adventure"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Creative",
+            "en": "Creative"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "EPICSETTINGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Epic Settings",
+        "en": "Enable Epic Settings"
+      },
+      "hint": {
+        "de": "If true the server will follow the rules from the Epic servers in Wurm Online. For instance it will use the skill curve.",
+        "en": "If true the server will follow the rules from the Epic servers in Wurm Online. For instance it will use the skill curve."
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PVP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable PVP",
+        "en": "Enable PVP"
+      },
+      "hint": {
+        "de": "Toggles PvP on or off on the server.",
+        "en": "Toggles PvP on or off on the server."
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "LOGINSERVER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Set as Login Server",
+        "en": "Set as Login Server"
+      },
+      "hint": {
+        "de": "Defaults to On, should only be set to Off if the server is intended to be connected with another server that is going to act as a loginserver.",
+        "en": "Defaults to On, should only be set to Off if the server is intended to be connected with another server that is going to act as a loginserver."
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "HOMESERVER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Home Server",
+        "en": "Enable Home Server"
+      },
+      "hint": {
+        "de": "If the server is a home server (belongs to a single kingdom).",
+        "en": "If the server is a home server (belongs to a single kingdom)."
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "HOMEKINGDOM",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Home Kingdom ID",
+        "en": "Home Kingdom ID"
+      },
+      "hint": {
+        "de": "The kingdom the server belongs to.",
+        "en": "The kingdom the server belongs to."
+      },
+      "type": "number",
+      "default": 0
+    },
+    {
+      "key": "RMIPORT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "RMI Port",
+        "en": "RMI Port"
+      },
+      "hint": {
+        "de": "Used for server to server communication. Must manually add the same port number under the ADS Edit Ports button.",
+        "en": "Used for server to server communication. Must manually add the same port number under the ADS Edit Ports button."
+      },
+      "type": "number",
+      "default": 0
+    },
+    {
+      "key": "RMIREGPORT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "RMI REG Port",
+        "en": "RMI REG Port"
+      },
+      "hint": {
+        "de": "Used for server to server communication. Must manually add the same port number under the ADS Edit Ports button.",
+        "en": "Used for server to server communication. Must manually add the same port number under the ADS Edit Ports button."
+      },
+      "type": "number",
+      "default": 0
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "ready": "^Wurm Server launcher finished at.+$",
+  "players": {
+    "join": "^(?:\\[[\\d:]+(?: [AP]M)?\\] )?(?:INFO )?com\\.wurmonline\\.server\\.LoginHandler: (?:[^/,]*/)?(?:[^,]+),(?<name>.+?) successfully logged on, id: (?<id>\\d+)\\.?$",
+    "leave": "^(?:\\[[\\d:]+(?: [AP]M)?\\] )?(?:INFO )?com\\.wurmonline\\.server\\.players\\.Player: Logout complete for Player \\[id: (?<id>\\d+), name: (?<name>.+?)\\]$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 366220
+  }
+}

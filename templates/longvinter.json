@@ -1,0 +1,399 @@
+{
+  "id": "longvinter",
+  "name": "Longvinter",
+  "folder": "Longvinter",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1639880
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Longvinter/Binaries/Win64/LongvinterServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "-Port={{PORT.gameport}} -MultiHome=0.0.0.0 Longvinter -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1635450"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "SERVERTAG",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Tag",
+        "en": "Server Tag"
+      },
+      "hint": {
+        "de": "Sets a single tag that allows for easier search for the server. Don't use OFFICIAL",
+        "en": "Sets a single tag that allows for easier search for the server. Don't use OFFICIAL"
+      },
+      "type": "text",
+      "default": "none"
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Password",
+        "en": "Password"
+      },
+      "hint": {
+        "de": "Sets a password for the server. Default is no password. Use only numbers and letters",
+        "en": "Sets a password for the server. Default is no password. Use only numbers and letters"
+      },
+      "type": "password"
+    },
+    {
+      "key": "ADMINSTEAMID",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Admins",
+        "en": "Server Admins"
+      },
+      "hint": {
+        "de": "Space separated list of EOS IDs for server admins. Press ESC > Options > General in-game to find your EOS ID",
+        "en": "Space separated list of EOS IDs for server admins. Press ESC > Options > General in-game to find your EOS ID"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that can connect to the server at any given time",
+        "en": "Sets the maximum number of players that can connect to the server at any given time"
+      },
+      "type": "number",
+      "default": 64,
+      "min": 1
+    },
+    {
+      "key": "SERVERMOTD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "MOTD",
+        "en": "MOTD"
+      },
+      "hint": {
+        "de": "Sets the server message displayed on signs around the island",
+        "en": "Sets the server message displayed on signs around the island"
+      },
+      "type": "text",
+      "default": "Welcome to Longvinter Island!"
+    },
+    {
+      "key": "COMMUNITYWEBSITE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Community Website",
+        "en": "Community Website"
+      },
+      "hint": {
+        "de": "Sets a website that is displayed in-game alongside the MOTD. The website link can be opened in-game",
+        "en": "Sets a website that is displayed in-game alongside the MOTD. The website link can be opened in-game"
+      },
+      "type": "text"
+    },
+    {
+      "key": "SAVEBACKUPS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Save Backups",
+        "en": "Enable Save Backups"
+      },
+      "hint": {
+        "de": "If enabled, backups will be saved once a day to two different folders",
+        "en": "If enabled, backups will be saved once a day to two different folders"
+      },
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "Longvinter/Saved/Config/WindowsServer/Game.ini",
+      "format": "ini",
+      "values": {
+        "/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C/ServerName": "{{NAME}}",
+        "/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C/Tag": "{{SET.SERVERTAG}}",
+        "/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C/Password": "{{SET.PASSWORD}}",
+        "/Game/Blueprints/Server/GM_Longvinter.GM_Longvinter_C/AdminSteamID": "{{SET.ADMINSTEAMID}}",
+        "/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C/MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C/ServerMOTD": "{{SET.SERVERMOTD}}",
+        "/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C/CommunityWebsite": "{{SET.COMMUNITYWEBSITE}}",
+        "/Game/Blueprints/Server/GM_Longvinter.GM_Longvinter_C/SaveBackups": "{{#if SET.SAVEBACKUPS}}true{{/if}}{{#if !SET.SAVEBACKUPS}}false{{/if}}"
+      },
+      "docs": {
+        "/Game/Blueprints/Server/GM_Longvinter.GM_Longvinter_C/PVP": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable PVP",
+            "en": "Enable PVP"
+          },
+          "desc": {
+            "de": "If enabled, Player vs Player combat will be allowed",
+            "en": "If enabled, Player vs Player combat will be allowed"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C/CoopPlay": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Co-op",
+            "en": "Enable Co-op"
+          },
+          "desc": {
+            "de": "If enabled, players will spawn at the same location (as set under Co-op Spawn Location)",
+            "en": "If enabled, players will spawn at the same location (as set under Co-op Spawn Location)"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C/CoopSpawn": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Co-op Spawn Location",
+            "en": "Co-op Spawn Location"
+          },
+          "desc": {
+            "de": "Sets the spawn point location for players if Co-op is enabled",
+            "en": "Sets the spawn point location for players if Co-op is enabled"
+          }
+        },
+        "/Game/Blueprints/Server/GM_Longvinter.GM_Longvinter_C/TentDecay": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Tent Decay",
+            "en": "Enable Tent Decay"
+          },
+          "desc": {
+            "de": "If enabled, tent decay will occur, to ensure there aren't excessive abandoned tents in the server",
+            "en": "If enabled, tent decay will occur, to ensure there aren't excessive abandoned tents in the server"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Game/Blueprints/Server/GM_Longvinter.GM_Longvinter_C/MaxTents": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Maximum Tents Allowed",
+            "en": "Maximum Tents Allowed"
+          },
+          "desc": {
+            "de": "Sets the maximum number of tents allowed to be placed in the server",
+            "en": "Sets the maximum number of tents allowed to be placed in the server"
+          }
+        },
+        "/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C/ChestRespawnTime": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Maximum Chest Respawn Period",
+            "en": "Maximum Chest Respawn Period"
+          },
+          "desc": {
+            "de": "Sets the maximum respawn time for loot chests",
+            "en": "Sets the maximum respawn time for loot chests"
+          }
+        },
+        "/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C/DisableWanderingTraders": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Disable Wandering Traders",
+            "en": "Disable Wandering Traders"
+          },
+          "desc": {
+            "de": "If set, wandering traders will not spawn",
+            "en": "If set, wandering traders will not spawn"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C/CheckVPN": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Check VPN",
+            "en": "Check VPN"
+          },
+          "desc": {
+            "de": "If set, VPN checking for connecting players will be enabled",
+            "en": "If set, VPN checking for connecting players will be enabled"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogWorld: Bringing up level for play took: \\d+\\.\\d+$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1635450
+  }
+}

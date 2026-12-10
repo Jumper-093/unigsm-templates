@@ -1,0 +1,95 @@
+{
+  "id": "jc3mp",
+  "name": "Just Cause 3 Multiplayer Mod",
+  "folder": "Just Cause 3 Multiplayer Mod",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 619960
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Server.exe"
+    },
+    "args": [],
+    "env": {
+      "SteamAppId": "619910"
+    }
+  },
+  "ports": [
+    {
+      "key": "port",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "tcp",
+      "default": 4200
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "both",
+      "default": 4201
+    },
+    {
+      "key": "steamport",
+      "label": {
+        "de": "Steam Port",
+        "en": "Steam Port"
+      },
+      "protocol": "both",
+      "default": 4202
+    },
+    {
+      "key": "httpport",
+      "label": {
+        "de": "HTTP Port",
+        "en": "HTTP Port"
+      },
+      "protocol": "both",
+      "default": 4203
+    }
+  ],
+  "portStep": 10,
+  "settings": [],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "ready": "^\\[[\\d\\-]+ [\\d:\\.]+\\] \\[Server\\] \\[info\\] Server successfully started up, awaiting connects\\.\\.\\.$",
+  "players": {
+    "join": "^(?<name>.+?) has joined\\.$",
+    "leave": "^(?<name>.+?) has left\\.$"
+  },
+  "image": {
+    "steam": 619910
+  }
+}

@@ -1,0 +1,567 @@
+{
+  "id": "hurtworld",
+  "name": "Hurtworld",
+  "folder": "Hurtworld",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 405100
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Hurtworld.exe"
+    },
+    "args": [
+      {
+        "line": "-batchmode -nographics -exec \"host {{PORT.gameport}} {{SET.MAP}};queryport {{PORT.queryport}};servername {{NAME}} maxplayers {{SET.MAXPLAYERS}} creativemode {{#if SET.CREATIVEMODE}}1{{/if}}{{#if !SET.CREATIVEMODE}}0{{/if}} {{#if SET.ADDADMIN}}addadmin {{SET.ADDADMIN}}{{/if}} enforceeac {{#if SET.ENFORCEEAC}}1{{/if}}{{#if !SET.ENFORCEEAC}}0{{/if}} {{#if SET.LOADMOD}}loadmod {{SET.LOADMOD}}{{/if}} autowipe {{#if SET.AUTOWIPE}}1{{/if}}{{#if !SET.AUTOWIPE}}0{{/if}} {{#if SET.WIPEINTERVAL}}wipeinterval {{SET.WIPEINTERVAL}}{{/if}} {{#if SET.PLAYERLOOTMODE}}playerlootmode {{#if SET.PLAYERLOOTMODE=o0}}{{/if}}{{#if SET.PLAYERLOOTMODE=o1}}1{{/if}}{{#if SET.PLAYERLOOTMODE=o2}}2{{/if}}{{#if SET.PLAYERLOOTMODE=o3}}3{{/if}}{{#if SET.PLAYERLOOTMODE=o4}}4{{/if}}{{#if SET.PLAYERLOOTMODE=o5}}5{{/if}}{{#if SET.PLAYERLOOTMODE=o6}}6{{/if}}{{/if}} autosaveenabled {{#if SET.AUTOSAVEENABLED}}1{{/if}}{{#if !SET.AUTOSAVEENABLED}}0{{/if}} {{#if SET.AUTOBACKUPINTERVAL}}autobackupinterval {{SET.AUTOBACKUPINTERVAL}}{{/if}} structuredecayenabled {{#if SET.STRUCTUREDECAYENABLED}}1{{/if}}{{#if !SET.STRUCTUREDECAYENABLED}}0{{/if}} {{#if SET.STRUCTUREDECAYFREQUENCY}}structuredecayfrequency {{SET.STRUCTUREDECAYFREQUENCY}}{{/if}} {{#if SET.STRUCTUREDECAYDAMAGE}}structuredecaydamage {{SET.STRUCTUREDECAYDAMAGE}}{{/if}} {{#if SET.STRUCTUREDECAYMODIFYTIME}}structuredecaymodifytime {{SET.STRUCTUREDECAYMODIFYTIME}}{{/if}} chatconnectionmessagesenabled {{#if SET.CHATCONNECTIONMESSAGESENABLED}}1{{/if}}{{#if !SET.CHATCONNECTIONMESSAGESENABLED}}0{{/if}} chatdeathmessagesenabled {{#if SET.CHATDEATHMESSAGESENABLED}}1{{/if}}{{#if !SET.CHATDEATHMESSAGESENABLED}}0{{/if}} {{#if SET.CHATSPAMBUDGET}}chatspambudget {{SET.CHATSPAMBUDGET}}{{/if}} {{#if SET.SPAWNERCELLUPDATESPERFRAME}}spawnercellupdatesperframe {{SET.SPAWNERCELLUPDATESPERFRAME}}{{/if}} {{#if SET.STAKEDEAUTHTIME}}stakedeauthtime {{SET.STAKEDEAUTHTIME}}{{/if}} {{#if SET.TARGETFPS}}targetfps {{SET.TARGETFPS}}{{/if}} {{#if SET.LOADBALANCERFRAMEBUDGET}}loadbalancerframebudget {{SET.LOADBALANCERFRAMEBUDGET}}{{/if}} monitorloadbalancer {{#if SET.MONITORLOADBALANCER}}1{{/if}}{{#if !SET.MONITORLOADBALANCER}}0{{/if}};{{SET.CUSTOMCONVARS}}\" -logfile -"
+      }
+    ],
+    "env": {
+      "SteamAppId": "393420"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "both",
+      "default": 12871
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "both",
+      "default": 12881
+    }
+  ],
+  "portStep": 20,
+  "settings": [
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Map",
+        "en": "Map"
+      },
+      "hint": {
+        "de": "Sets the map to load on the server",
+        "en": "Sets the map to load on the server"
+      },
+      "type": "text",
+      "default": "nullius"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Maximum number of players that may connect to the server",
+        "en": "Maximum number of players that may connect to the server"
+      },
+      "type": "number",
+      "default": 20,
+      "min": 1
+    },
+    {
+      "key": "CREATIVEMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Creative Mode",
+        "en": "Enable Creative Mode"
+      },
+      "hint": {
+        "de": "If enabled, creative mode will apply (free build)",
+        "en": "If enabled, creative mode will apply (free build)"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ADDADMIN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Add Admin",
+        "en": "Add Admin"
+      },
+      "hint": {
+        "de": "Steam64 ID of server admin. Find Steam64 IDs",
+        "en": "Steam64 ID of server admin. Find Steam64 IDs"
+      },
+      "type": "number",
+      "default": 0
+    },
+    {
+      "key": "ENFORCEEAC",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Easy Anti-Cheat",
+        "en": "Enable Easy Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, Easy Anti-Cheat will be enabled on the server",
+        "en": "If set, Easy Anti-Cheat will be enabled on the server"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "LOADMOD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Load Steam Workshop Mods",
+        "en": "Load Steam Workshop Mods"
+      },
+      "hint": {
+        "de": "Space-separated list of Steam Workshop mod IDs to load on the server",
+        "en": "Space-separated list of Steam Workshop mod IDs to load on the server"
+      },
+      "type": "text"
+    },
+    {
+      "key": "AUTOWIPE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Autowipe",
+        "en": "Enable Autowipe"
+      },
+      "hint": {
+        "de": "If enabled, server wipe will be enabled",
+        "en": "If enabled, server wipe will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "WIPEINTERVAL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Wipe Interval",
+        "en": "Wipe Interval"
+      },
+      "hint": {
+        "de": "Sets the server wipe schedule, as shown in the server browser. A negative number will show no wipe. Needs wipe enabled to work",
+        "en": "Sets the server wipe schedule, as shown in the server browser. A negative number will show no wipe. Needs wipe enabled to work"
+      },
+      "type": "number",
+      "default": 1209600
+    },
+    {
+      "key": "PLAYERLOOTMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Loot Mode",
+        "en": "Player Loot Mode"
+      },
+      "hint": {
+        "de": "Sets the player loot mode. Note: Alternate loot modes are experimental and may not work properly",
+        "en": "Sets the player loot mode. Note: Alternate loot modes are experimental and may not work properly"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Drop everything (default)",
+            "en": "Drop everything (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Drop backpack contents only",
+            "en": "Drop backpack contents only"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Drop backpack and one random item",
+            "en": "Drop backpack and one random item"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Drop backpack and two random items",
+            "en": "Drop backpack and two random items"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Drop backpack and three random items",
+            "en": "Drop backpack and three random items"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Drop nothing",
+            "en": "Drop nothing"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Destroy everything",
+            "en": "Destroy everything"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "AUTOSAVEENABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Autosave",
+        "en": "Enable Autosave"
+      },
+      "hint": {
+        "de": "If enabled, server will be autosaved",
+        "en": "If enabled, server will be autosaved"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "AUTOBACKUPINTERVAL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Auto Backup Interval",
+        "en": "Auto Backup Interval"
+      },
+      "hint": {
+        "de": "Sets how often the autosave should be backed up. Specify -1 to disable backup",
+        "en": "Sets how often the autosave should be backed up. Specify -1 to disable backup"
+      },
+      "type": "number",
+      "default": 7200
+    },
+    {
+      "key": "STRUCTUREDECAYENABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Structure Decay",
+        "en": "Enable Structure Decay"
+      },
+      "hint": {
+        "de": "If enabled, structures will decay",
+        "en": "If enabled, structures will decay"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "STRUCTUREDECAYFREQUENCY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Structure Decay Frequency",
+        "en": "Structure Decay Frequency"
+      },
+      "hint": {
+        "de": "Sets how often a structure will be damaged by decay. Low values may have a performance impact",
+        "en": "Sets how often a structure will be damaged by decay. Low values may have a performance impact"
+      },
+      "type": "number",
+      "default": 600
+    },
+    {
+      "key": "STRUCTUREDECAYDAMAGE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Structure Decay Damage",
+        "en": "Structure Decay Damage"
+      },
+      "hint": {
+        "de": "Sets how much damage occurs when a structure decays. Specify one value for a set damage amount, or specify two values for a range",
+        "en": "Sets how much damage occurs when a structure decays. Specify one value for a set damage amount, or specify two values for a range"
+      },
+      "type": "text",
+      "default": "5 10"
+    },
+    {
+      "key": "STRUCTUREDECAYMODIFYTIME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Structure Decay Start Time",
+        "en": "Structure Decay Start Time"
+      },
+      "hint": {
+        "de": "Sets how long a structure must be both unclaimed and unmodified, before it begins to decay",
+        "en": "Sets how long a structure must be both unclaimed and unmodified, before it begins to decay"
+      },
+      "type": "number",
+      "default": 86400
+    },
+    {
+      "key": "CHATCONNECTIONMESSAGESENABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Display Connection/Disconnection Messages",
+        "en": "Display Connection/Disconnection Messages"
+      },
+      "hint": {
+        "de": "If enabled, connection and disconnection messages will be displayed",
+        "en": "If enabled, connection and disconnection messages will be displayed"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CHATDEATHMESSAGESENABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Display Death Messages",
+        "en": "Display Death Messages"
+      },
+      "hint": {
+        "de": "If enabled, death messages will be displayed",
+        "en": "If enabled, death messages will be displayed"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CHATSPAMBUDGET",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Chat Spam Filter Threshold",
+        "en": "Chat Spam Filter Threshold"
+      },
+      "hint": {
+        "de": "Sets the chat spam filter threshold. Lower values mean players will be muted sooner",
+        "en": "Sets the chat spam filter threshold. Lower values mean players will be muted sooner"
+      },
+      "type": "number",
+      "default": 200
+    },
+    {
+      "key": "SPAWNERCELLUPDATESPERFRAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Spawner Time",
+        "en": "Spawner Time"
+      },
+      "hint": {
+        "de": "Sets how much time spawners can take",
+        "en": "Sets how much time spawners can take"
+      },
+      "type": "number",
+      "default": 20
+    },
+    {
+      "key": "STAKEDEAUTHTIME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Stake Deauthorise Time",
+        "en": "Stake Deauthorise Time"
+      },
+      "hint": {
+        "de": "Sets the time a full ownership stake will take to deauthorise",
+        "en": "Sets the time a full ownership stake will take to deauthorise"
+      },
+      "type": "number",
+      "default": 7200
+    },
+    {
+      "key": "TARGETFPS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Target FPS",
+        "en": "Target FPS"
+      },
+      "hint": {
+        "de": "Sets the target FPS for the server. Specify -1 for unlimited (not recommended)",
+        "en": "Sets the target FPS for the server. Specify -1 for unlimited (not recommended)"
+      },
+      "type": "number",
+      "default": 100
+    },
+    {
+      "key": "LOADBALANCERFRAMEBUDGET",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Load Balancer Resources",
+        "en": "Load Balancer Resources"
+      },
+      "hint": {
+        "de": "Sets how many resources the Load Balancer can use per frame",
+        "en": "Sets how many resources the Load Balancer can use per frame"
+      },
+      "type": "number",
+      "default": 100
+    },
+    {
+      "key": "MONITORLOADBALANCER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Load Balancer Monitoring",
+        "en": "Enable Load Balancer Monitoring"
+      },
+      "hint": {
+        "de": "If enabled, allows monitoring of the Load Balancer (view using \"dumploadbalancer\" command). Do not leave this enabled, as it has significant overhead",
+        "en": "If enabled, allows monitoring of the Load Balancer (view using \"dumploadbalancer\" command). Do not leave this enabled, as it has significant overhead"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CUSTOMCONVARS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Launch Console Variables",
+        "en": "Additional Launch Console Variables"
+      },
+      "hint": {
+        "de": "Specifies a semi-colon separated list of additional console variables to launch the server with that are not otherwise set by AMP. Use with care",
+        "en": "Specifies a semi-colon separated list of additional console variables to launch the server with that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "UMOD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Install uMod",
+        "en": "Install uMod"
+      },
+      "hint": {
+        "de": "If enabled, auto-installs uMod when the server is updated",
+        "en": "If enabled, auto-installs uMod when the server is updated"
+      },
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "autoexec.cfg",
+      "format": "spaced",
+      "values": {
+        "host": "{{PORT.gameport}}",
+        "queryport": "{{PORT.queryport}}",
+        "uMod": "{{#if SET.UMOD}}true{{/if}}{{#if !SET.UMOD}}false{{/if}}"
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^Changing state: Hosting from Ready$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 405100
+  }
+}

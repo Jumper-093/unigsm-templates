@@ -1,0 +1,140 @@
+{
+  "id": "theisle-evrima",
+  "name": "The Isle (EVRIMA)",
+  "folder": "The Isle (EVRIMA)",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 412680,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "TheIsle/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "TheIsle/Binaries/Win64/TheIsleServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "TheIsle ?Port={{PORT.gameport}}?QueryPort={{PORT.queryport}}?MaxPlayers={{SET.MAXPLAYERS}} {{#if SET.MULTIHOME}}-MultiHome={{SET.MULTIHOME}}{{/if}} -stdout -FullStdOutLogOutput -ini:Engine:[EpicOnlineServices]:DedicatedServerClientId=xyza7891gk5PRo3J7G9puCJGFJjmEguW -ini:Engine:[EpicOnlineServices]:DedicatedServerClientSecret=pKWl6t5i9NJK8gTpVlAxzENZ65P8hYzodV8Dqe5Rlc8"
+      }
+    ],
+    "env": {
+      "SteamAppId": "376210"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Steam Query Port",
+        "en": "Steam Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "queueport",
+      "label": {
+        "de": "Queue Port",
+        "en": "Queue Port"
+      },
+      "protocol": "tcp",
+      "default": 10000
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 8888,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may connect to the server at one time. More than 100 not recommended",
+        "en": "Sets the maximum number of players that may connect to the server at one time. More than 100 not recommended"
+      },
+      "type": "number",
+      "default": 100,
+      "min": 1
+    },
+    {
+      "key": "MULTIHOME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Set MultiHome IP",
+        "en": "Set MultiHome IP"
+      },
+      "hint": {
+        "de": "If needed, set a private or public IP to bind the server to, or 0.0.0.0 for all IPs",
+        "en": "If needed, set a private or public IP to bind the server to, or 0.0.0.0 for all IPs"
+      },
+      "type": "text"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "players": {
+    "join": "^\\[[\\d.]*-[\\d.]*:\\d*\\]\\[[\\d ]*\\]LogTheIsleJoinData: Verbose: \\[[\\d: ]+\\] (?<name>.+?) \\[(?<id>\\d+?)\\] Joined The Server.*$",
+    "leave": "^\\[[\\d.]*-[\\d.]*:\\d*\\]\\[[\\d ]*\\]LogTheIsleJoinData: Verbose: \\[[\\d: ]+\\] (?<name>.+?) \\[(?<id>\\d+?)\\] Left The Server.*$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 376210
+  }
+}

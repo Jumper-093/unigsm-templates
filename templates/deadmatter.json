@@ -1,0 +1,220 @@
+{
+  "id": "deadmatter",
+  "name": "Dead Matter",
+  "folder": "Dead Matter",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2584780,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "DeadMatter/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "DeadMatter/Binaries/Win64/DeadMatterServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "DeadMatter -stdout -FullStdOutLogOutput -Port={{PORT.gameport}} -QueryPort={{PORT.queryport}} {{#if SET.STEAMSERVERNAME}}-SteamServerName=\"{{SET.STEAMSERVERNAME}}\"{{/if}} -MaxPlayers=\"{{SET.MAXPLAYERS}}\" {{#if SET.HARDCORE}}-hardcore {{/if}}{{#if SET.HEARTBEAT}}-heartbeat {{/if}}{{#if SET.ENABLEVEHICLESONDEDICATED}}-EnableVehiclesOnDedicated {{/if}}-Wait"
+      }
+    ],
+    "env": {
+      "SteamAppId": "2184150"
+    },
+    "cwd": "DeadMatter/Binaries/Win64"
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "both",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "both",
+      "default": 7778
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "STEAMSERVERNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Name",
+        "en": "Server Name"
+      },
+      "hint": {
+        "de": "Sets the server name shown in the server browser and lobby",
+        "en": "Sets the server name shown in the server browser and lobby"
+      },
+      "type": "text",
+      "default": "UniGSM Server"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server",
+        "en": "Sets the maximum number of players allowed on the server"
+      },
+      "type": "number",
+      "default": 32,
+      "min": 1
+    },
+    {
+      "key": "HARDCORE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Hardcore Mode",
+        "en": "Enable Hardcore Mode"
+      },
+      "hint": {
+        "de": "If set, hardcore mode will be enabled",
+        "en": "If set, hardcore mode will be enabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "HEARTBEAT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Show Server Heartbeat",
+        "en": "Show Server Heartbeat"
+      },
+      "hint": {
+        "de": "If set, the server heartbeat will be shown in the console",
+        "en": "If set, the server heartbeat will be shown in the console"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ENABLEVEHICLESONDEDICATED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Vehicles",
+        "en": "Enable Vehicles"
+      },
+      "hint": {
+        "de": "If set, enables vehicles on the server",
+        "en": "If set, enables vehicles on the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MOTD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "MOTD",
+        "en": "MOTD"
+      },
+      "hint": {
+        "de": "Sets the server Message of the Day (MOTD)",
+        "en": "Sets the server Message of the Day (MOTD)"
+      },
+      "type": "text",
+      "default": "This server is powered by AMP"
+    },
+    {
+      "key": "PVP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable PvP",
+        "en": "Enable PvP"
+      },
+      "hint": {
+        "de": "If set, PvP will be enabled",
+        "en": "If set, PvP will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "Saved/Config/WindowsServer/Game.ini",
+      "format": "ini",
+      "values": {
+        "/Script/DeadMatter.DMGameSession/MOTD": "{{SET.MOTD}}",
+        "/Script/DeadMatter.DMGameSession/PVP": "{{#if SET.PVP}}true{{/if}}{{#if !SET.PVP}}false{{/if}}"
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^\\[\\d{4}\\.\\d{2}\\.\\d{2}-\\d{2}\\.\\d{2}\\.\\d{2}:\\d{3}\\]\\[.+\\d+\\]LogOnline: STEAM: AUTH: Revoking all tickets\\.$",
+  "players": {
+    "join": "^\\[\\d{4}\\.\\d{2}\\.\\d{2}-\\d{2}\\.\\d{2}\\.\\d{2}:\\d{3}\\]\\[.+\\d+\\]LogNet: Login request: (?:\\?Password=(?:.+)?\\?GameVersion=\\d+\\.\\d+\\.\\d+\\.\\d+)?\\?Name=(?<name>.+?)\\?\\?GameVersion=\\d+\\.\\d+\\.\\d+\\.\\d+ userId: STEAM:UNKNOWN \\[(?<id>.+)\\] platform: STEAM$",
+    "leave": "^\\[\\d{4}\\.\\d{2}\\.\\d{2}-\\d{2}\\.\\d{2}\\.\\d{2}:\\d{3}\\]\\[.+\\d+\\]LogNet: UChannel::Close: Sending CloseBunch. ChIndex == \\d+\\. Name: \\[UChannel\\] ChIndex: \\d+\\, Closing: \\d+ \\[UNetConnection\\] RemoteAddr: \\d+\\.\\d+\\.\\d+\\.\\d+\\:\\d+\\, Name: IpConnection_\\d+\\, Driver: GameNetDriver IpNetDriver_\\d+\\, IsServer: YES\\, PC: BP_PlayerController_C_\\d+\\, Owner: BP_PlayerController_C_\\d+\\, UniqueId: STEAM:UNKNOWN \\[(?<id>.+)\\]$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 2184150
+  }
+}

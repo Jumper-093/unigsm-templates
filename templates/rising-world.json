@@ -1,0 +1,2754 @@
+{
+  "id": "rising-world",
+  "name": "Rising World (Unity Version)",
+  "folder": "Rising World (Unity Version)",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 339010
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "RisingWorldServer.exe"
+    },
+    "args": [
+      {
+        "line": "+Server_Port={{PORT.serverport}} +RCON_Port={{PORT.rconport}} +Server_IP=0.0.0.0 +Settings_MaxPlayers={{SET.MAXPLAYERS}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "324080"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "both",
+      "default": 4255
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "tcp",
+      "default": 4254
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 4253,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "General",
+        "en": "General"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 64,
+      "min": 1,
+      "max": 64
+    },
+    {
+      "key": "SERVER_SHORTNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Short Name",
+        "en": "Server Short Name"
+      },
+      "hint": {
+        "de": "Sets an optional short name for the server. Maximum 32 characters",
+        "en": "Sets an optional short name for the server. Maximum 32 characters"
+      },
+      "type": "text"
+    },
+    {
+      "key": "SERVER_DESCRIPTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Description",
+        "en": "Server Description"
+      },
+      "hint": {
+        "de": "Sets an optional description for the server that is visible in the server browser when the server is selected. Maximum 4096 characters",
+        "en": "Sets an optional description for the server that is visible in the server browser when the server is selected. Maximum 4096 characters"
+      },
+      "type": "text"
+    },
+    {
+      "key": "SERVER_CONTACT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Contact",
+        "en": "Server Contact"
+      },
+      "hint": {
+        "de": "Sets an optional contact email address or website (where players may contact the server owner)",
+        "en": "Sets an optional contact email address or website (where players may contact the server owner)"
+      },
+      "type": "text"
+    },
+    {
+      "key": "SERVER_VISIBLE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Show In Server List",
+        "en": "Show In Server List"
+      },
+      "hint": {
+        "de": "If set, the server will be visible in the server list",
+        "en": "If set, the server will be visible in the server list"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SERVER_PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password to join the server. Default is no password",
+        "en": "Sets the password to join the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "SERVER_ADMINS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Admins",
+        "en": "Server Admins"
+      },
+      "hint": {
+        "de": "Sets a semicolon-separated list of UIDs of server admins",
+        "en": "Sets a semicolon-separated list of UIDs of server admins"
+      },
+      "type": "text"
+    },
+    {
+      "key": "SERVER_CUSTOMHEADERIMAGE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Server Header Image",
+        "en": "Custom Server Header Image"
+      },
+      "hint": {
+        "de": "Sets a relative path to an optional server header image (shown in the server browser if a user selects the server). Recommended size: 1024x512 px",
+        "en": "Sets a relative path to an optional server header image (shown in the server browser if a user selects the server). Recommended size: 1024x512 px"
+      },
+      "type": "text"
+    },
+    {
+      "key": "SERVER_USEWHITELIST",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Whitelist",
+        "en": "Enable Whitelist"
+      },
+      "hint": {
+        "de": "If set, the server will only accept players whose UIDs are in the 'whitelist' file",
+        "en": "If set, the server will only accept players whose UIDs are in the 'whitelist' file"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SERVER_USEBLACKLIST",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Blacklist",
+        "en": "Enable Blacklist"
+      },
+      "hint": {
+        "de": "If set, the server will block all players whose UIDs are in the 'blacklist' file",
+        "en": "If set, the server will block all players whose UIDs are in the 'blacklist' file"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SERVER_USERESERVEDNAMES",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Use Reserved Names",
+        "en": "Use Reserved Names"
+      },
+      "hint": {
+        "de": "If set, the server ensures that no player uses a reserved name (unless their UID matches)",
+        "en": "If set, the server ensures that no player uses a reserved name (unless their UID matches)"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SERVER_DISABLECONVERSIONSAVEPOINTS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Conversion Savepoints",
+        "en": "Disable Conversion Savepoints"
+      },
+      "hint": {
+        "de": "If set, SQLite won't set up a savepoint or use a transaction when performing a world conversion",
+        "en": "If set, SQLite won't set up a savepoint or use a transaction when performing a world conversion"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SERVER_ENABLEPORTCHECK",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Port Check",
+        "en": "Enable Port Check"
+      },
+      "hint": {
+        "de": "If set, the server will check if any of the server ports (UDP and TCP) are already in use",
+        "en": "If set, the server will check if any of the server ports (UDP and TCP) are already in use"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SERVER_FRAMERATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Target Framerate",
+        "en": "Server Target Framerate"
+      },
+      "hint": {
+        "de": "Sets the server target framerate (only affects the main thread)",
+        "en": "Sets the server target framerate (only affects the main thread)"
+      },
+      "type": "number",
+      "default": 60
+    },
+    {
+      "key": "SERVER_STEAMRECONNECTATTEMPTS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Steam Reconnect Attempts",
+        "en": "Steam Reconnect Attempts"
+      },
+      "hint": {
+        "de": "Sets how often Steam tries to reconnect after losing connection. -1 = unlimited retries",
+        "en": "Sets how often Steam tries to reconnect after losing connection. -1 = unlimited retries"
+      },
+      "type": "number",
+      "default": -1
+    },
+    {
+      "key": "SERVER_DELETEOLDLOGSDAYS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Log Retention Period",
+        "en": "Log Retention Period"
+      },
+      "hint": {
+        "de": "Sets the period after which old server logs should be deleted. -1 = keep all",
+        "en": "Sets the period after which old server logs should be deleted. -1 = keep all"
+      },
+      "type": "number",
+      "default": 7,
+      "min": -1,
+      "max": 365
+    },
+    {
+      "key": "SERVERBRANCH",
+      "group": {
+        "de": "Steam Downloads",
+        "en": "Steam Downloads"
+      },
+      "label": {
+        "de": "Server Branch",
+        "en": "Server Branch"
+      },
+      "hint": {
+        "de": "Sets the server branch to install. Update the server after switching branches",
+        "en": "Sets the server branch to install. Update the server after switching branches"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "public",
+          "label": {
+            "de": "Public (default)",
+            "en": "Public (default)"
+          }
+        },
+        {
+          "value": "unity_previous2",
+          "label": {
+            "de": "Old 0.9",
+            "en": "Old 0.9"
+          }
+        },
+        {
+          "value": "unity_previous",
+          "label": {
+            "de": "Old 0.8.5.2",
+            "en": "Old 0.8.5.2"
+          }
+        },
+        {
+          "value": "unity_old",
+          "label": {
+            "de": "Old 0.7.5.2",
+            "en": "Old 0.7.5.2"
+          }
+        }
+      ],
+      "default": "public"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "server.properties",
+      "format": "properties",
+      "values": {
+        "Server_Port": "{{PORT.serverport}}",
+        "RCON_Port": "{{PORT.rconport}}",
+        "Server_IP": "0.0.0.0",
+        "Server_Name": "{{NAME}}",
+        "Server_ShortName": "{{SET.SERVER_SHORTNAME}}",
+        "Server_Description": "{{SET.SERVER_DESCRIPTION}}",
+        "Server_Contact": "{{SET.SERVER_CONTACT}}",
+        "Server_Visible": "{{#if SET.SERVER_VISIBLE}}True{{/if}}{{#if !SET.SERVER_VISIBLE}}False{{/if}}",
+        "Server_Password": "{{SET.SERVER_PASSWORD}}",
+        "Server_Admins": "{{SET.SERVER_ADMINS}}",
+        "Server_CustomHeaderImage": "{{SET.SERVER_CUSTOMHEADERIMAGE}}",
+        "Server_UseWhitelist": "{{#if SET.SERVER_USEWHITELIST}}True{{/if}}{{#if !SET.SERVER_USEWHITELIST}}False{{/if}}",
+        "Server_UseBlacklist": "{{#if SET.SERVER_USEBLACKLIST}}True{{/if}}{{#if !SET.SERVER_USEBLACKLIST}}False{{/if}}",
+        "Server_UseReservedNames": "{{#if SET.SERVER_USERESERVEDNAMES}}True{{/if}}{{#if !SET.SERVER_USERESERVEDNAMES}}False{{/if}}",
+        "Server_DisableConversionSavepoints": "{{#if SET.SERVER_DISABLECONVERSIONSAVEPOINTS}}True{{/if}}{{#if !SET.SERVER_DISABLECONVERSIONSAVEPOINTS}}False{{/if}}",
+        "Server_EnablePortCheck": "{{#if SET.SERVER_ENABLEPORTCHECK}}True{{/if}}{{#if !SET.SERVER_ENABLEPORTCHECK}}False{{/if}}",
+        "Server_Framerate": "{{SET.SERVER_FRAMERATE}}",
+        "Server_SteamReconnectAttempts": "{{SET.SERVER_STEAMRECONNECTATTEMPTS}}",
+        "Server_DeleteOldLogsDays": "{{SET.SERVER_DELETEOLDLOGSDAYS}}",
+        "ServerBranch": "{{SET.SERVERBRANCH}}"
+      },
+      "docs": {
+        "World_Name": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "World Name",
+            "en": "World Name"
+          },
+          "desc": {
+            "de": "Sets the name of the world to load, or to create if it does not exist",
+            "en": "Sets the name of the world to load, or to create if it does not exist"
+          }
+        },
+        "World_Seed": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "World Seed",
+            "en": "World Seed"
+          },
+          "desc": {
+            "de": "Sets the seed used to create a new world. Empty = random seed",
+            "en": "Sets the seed used to create a new world. Empty = random seed"
+          }
+        },
+        "World_GameMode": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "World Creation Game Mode",
+            "en": "World Creation Game Mode"
+          },
+          "desc": {
+            "de": "Sets the default world game mode when creating a new world",
+            "en": "Sets the default world game mode when creating a new world"
+          },
+          "options": [
+            {
+              "value": "Survival",
+              "label": {
+                "de": "Survival (default)",
+                "en": "Survival (default)"
+              }
+            },
+            {
+              "value": "Creative",
+              "label": {
+                "de": "Creative",
+                "en": "Creative"
+              }
+            }
+          ]
+        },
+        "World_FlatWorldTerrainElevation": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Flat World Terrain Elevation",
+            "en": "Flat World Terrain Elevation"
+          },
+          "desc": {
+            "de": "Sets the default elevation of terrain in newly created superflat worlds",
+            "en": "Sets the default elevation of terrain in newly created superflat worlds"
+          }
+        },
+        "World_FlatWorldTerrainID": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Flat World Terrain ID",
+            "en": "Flat World Terrain ID"
+          },
+          "desc": {
+            "de": "Sets the default terrain ID for newly created superflat worlds",
+            "en": "Sets the default terrain ID for newly created superflat worlds"
+          }
+        },
+        "World_Flatness": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "World Flatness Factor",
+            "en": "World Flatness Factor"
+          },
+          "desc": {
+            "de": "Sets the world flatness factor when creating a new world",
+            "en": "Sets the world flatness factor when creating a new world"
+          },
+          "options": [
+            {
+              "value": "VeryFlat",
+              "label": {
+                "de": "Very flat",
+                "en": "Very flat"
+              }
+            },
+            {
+              "value": "Flat",
+              "label": {
+                "de": "Flat",
+                "en": "Flat"
+              }
+            },
+            {
+              "value": "Default",
+              "label": {
+                "de": "Default",
+                "en": "Default"
+              }
+            },
+            {
+              "value": "Steep",
+              "label": {
+                "de": "Steep",
+                "en": "Steep"
+              }
+            },
+            {
+              "value": "VerySteep",
+              "label": {
+                "de": "Very steep",
+                "en": "Very steep"
+              }
+            }
+          ]
+        },
+        "World_OreAmount": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "World Ore Amount",
+            "en": "World Ore Amount"
+          },
+          "desc": {
+            "de": "Sets the world ore amount when creating a new world",
+            "en": "Sets the world ore amount when creating a new world"
+          },
+          "options": [
+            {
+              "value": "Off",
+              "label": {
+                "de": "Off",
+                "en": "Off"
+              }
+            },
+            {
+              "value": "Low",
+              "label": {
+                "de": "Low",
+                "en": "Low"
+              }
+            },
+            {
+              "value": "Default",
+              "label": {
+                "de": "Default",
+                "en": "Default"
+              }
+            },
+            {
+              "value": "High",
+              "label": {
+                "de": "High",
+                "en": "High"
+              }
+            },
+            {
+              "value": "VeryHigh",
+              "label": {
+                "de": "Very high",
+                "en": "Very high"
+              }
+            }
+          ]
+        },
+        "World_CreateBackupBeforeConversion": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Create Backup Before Conversion",
+            "en": "Create Backup Before Conversion"
+          },
+          "desc": {
+            "de": "If set, the game will automatically create a backup of the world when performing a conversion (after an update)",
+            "en": "If set, the game will automatically create a backup of the world when performing a conversion (after an update)"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "World_DisabledNpcs": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Disabled NPCs",
+            "en": "Disabled NPCs"
+          },
+          "desc": {
+            "de": "Sets an optional comma-separated list of disabled NPCs",
+            "en": "Sets an optional comma-separated list of disabled NPCs"
+          }
+        },
+        "World_CavesDisabled": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Disable Caves",
+            "en": "Disable Caves"
+          },
+          "desc": {
+            "de": "If set, caves will be disabled",
+            "en": "If set, caves will be disabled"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "World_OceanDisabled": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Disable Ocean (Water)",
+            "en": "Disable Ocean (Water)"
+          },
+          "desc": {
+            "de": "If set, the ocean (water) will be disabled",
+            "en": "If set, the ocean (water) will be disabled"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "World_VegetationDisabled": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Disable Vegetation",
+            "en": "Disable Vegetation"
+          },
+          "desc": {
+            "de": "If set, vegetation will be disabled",
+            "en": "If set, vegetation will be disabled"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "World_WorldType": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "World Terrain Type",
+            "en": "World Terrain Type"
+          },
+          "desc": {
+            "de": "Sets the world terrain type. Example: 'Default', 'Superflat' or 'FlatIslands'",
+            "en": "Sets the world terrain type. Example: 'Default', 'Superflat' or 'FlatIslands'"
+          }
+        },
+        "World_SaveWorld": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Save World",
+            "en": "Save World"
+          },
+          "desc": {
+            "de": "If disabled, the game will no longer save world changes",
+            "en": "If disabled, the game will no longer save world changes"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_GameMode": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Game Mode",
+            "en": "Game Mode"
+          },
+          "desc": {
+            "de": "Sets the game mode to run the server with",
+            "en": "Sets the game mode to run the server with"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Survival (default)",
+                "en": "Survival (default)"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Creative",
+                "en": "Creative"
+              }
+            }
+          ]
+        },
+        "Settings_ChatEnabled": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Enable Chat",
+            "en": "Enable Chat"
+          },
+          "desc": {
+            "de": "If set, the global chat will be active",
+            "en": "If set, the global chat will be active"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_ChatShowEmojis": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Show Emojis In Chat",
+            "en": "Show Emojis In Chat"
+          },
+          "desc": {
+            "de": "If set, emojis will be shown in chat (depending on player permissions)",
+            "en": "If set, emojis will be shown in chat (depending on player permissions)"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_ChunkLifeSpan": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Chunk Life Span",
+            "en": "Chunk Life Span"
+          },
+          "desc": {
+            "de": "Sets the time period until an unused chunk gets disposed. Low values reduce memory consumption, high values improve performance",
+            "en": "Sets the time period until an unused chunk gets disposed. Low values reduce memory consumption, high values improve performance"
+          }
+        },
+        "Settings_ChunkWorkerThreads": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Chunk Worker Threads",
+            "en": "Chunk Worker Threads"
+          },
+          "desc": {
+            "de": "Sets the number of chunk worker threads. 0 = automatic assignment",
+            "en": "Sets the number of chunk worker threads. 0 = automatic assignment"
+          }
+        },
+        "Settings_CookingDurationFactor": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Cooking Duration Factor",
+            "en": "Cooking Duration Factor"
+          },
+          "desc": {
+            "de": "Sets the factor to modify the duration it takes to cook or process food. Example: 0.5 = cooking takes half the time",
+            "en": "Sets the factor to modify the duration it takes to cook or process food. Example: 0.5 = cooking takes half the time"
+          }
+        },
+        "Settings_CraftingProgression": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Enable Crafting Progression",
+            "en": "Enable Crafting Progression"
+          },
+          "desc": {
+            "de": "If set, crafting progression is enabled, meaning recipes need to be unlocked first before they're available",
+            "en": "If set, crafting progression is enabled, meaning recipes need to be unlocked first before they're available"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_DeadBodyDespawnTime": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Dead Body Despawn Time",
+            "en": "Dead Body Despawn Time"
+          },
+          "desc": {
+            "de": "Sets the time until dead bodies despawn",
+            "en": "Sets the time until dead bodies despawn"
+          }
+        },
+        "Settings_DeleteWorldEventLogsDays": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Delete World Event Logs Period",
+            "en": "Delete World Event Logs Period"
+          },
+          "desc": {
+            "de": "Sets the period after which old world event entries will be deleted. -1 = keep all entries",
+            "en": "Sets the period after which old world event entries will be deleted. -1 = keep all entries"
+          }
+        },
+        "Settings_GravityAffectsObjects": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Gravity Affects Objects",
+            "en": "Gravity Affects Objects"
+          },
+          "desc": {
+            "de": "If set, floating objects (like furniture) break under certain circumstances",
+            "en": "If set, floating objects (like furniture) break under certain circumstances"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_GravityAffectsPlants": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Gravity Affects Plants",
+            "en": "Gravity Affects Plants"
+          },
+          "desc": {
+            "de": "If set, floating plants break under certain circumstances",
+            "en": "If set, floating plants break under certain circumstances"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_HungerThirstDurationFactor": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Hunger Thirst Duration Factor",
+            "en": "Hunger Thirst Duration Factor"
+          },
+          "desc": {
+            "de": "Sets the factor to modify the duration until a player gets hungry/thirsty. Smaller values make the player more hungry/thirsty",
+            "en": "Sets the factor to modify the duration until a player gets hungry/thirsty. Smaller values make the player more hungry/thirsty"
+          }
+        },
+        "Settings_IllegalStateLimit": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Illegal State Limit",
+            "en": "Illegal State Limit"
+          },
+          "desc": {
+            "de": "If too many illegal states are detected for a player, they will be kicked from the server",
+            "en": "If too many illegal states are detected for a player, they will be kicked from the server"
+          }
+        },
+        "Settings_ItemDespawnTime": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Item Despawn Time",
+            "en": "Item Despawn Time"
+          },
+          "desc": {
+            "de": "Sets the time until a dropped item despawns",
+            "en": "Sets the time until a dropped item despawns"
+          }
+        },
+        "Settings_ItemDurabilityFactor": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Item Durability Factor",
+            "en": "Item Durability Factor"
+          },
+          "desc": {
+            "de": "Sets the factor for how durable items are. Examples: 2 = items are twice as durable, 0.5 = half durability. -1 = infinite durability",
+            "en": "Sets the factor for how durable items are. Examples: 2 = items are twice as durable, 0.5 = half durability. -1 = infinite durability"
+          }
+        },
+        "Settings_LogWorldEvents": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Log World Events",
+            "en": "Log World Events"
+          },
+          "desc": {
+            "de": "If set, player world events (such as placing or removing elements or terrain) will be tracked and logged",
+            "en": "If set, player world events (such as placing or removing elements or terrain) will be tracked and logged"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_MapTileResolution": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Map Tile Resolution",
+            "en": "Map Tile Resolution"
+          },
+          "desc": {
+            "de": "Sets the resolution of a map tile (per sector). High values consume more memory (and more VRAM on clientside)",
+            "en": "Sets the resolution of a map tile (per sector). High values consume more memory (and more VRAM on clientside)"
+          }
+        },
+        "Settings_MaxNpcs": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Maximum NPCs",
+            "en": "Maximum NPCs"
+          },
+          "desc": {
+            "de": "Sets how many NPCs are allowed on the server. -1 = no limit",
+            "en": "Sets how many NPCs are allowed on the server. -1 = no limit"
+          }
+        },
+        "Settings_MoonPhase": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Moon Phase",
+            "en": "Moon Phase"
+          },
+          "desc": {
+            "de": "Sets an optional pre-defined moon phase. If set, this moon phase will always be active. Empty = varying moon phases",
+            "en": "Sets an optional pre-defined moon phase. If set, this moon phase will always be active. Empty = varying moon phases"
+          }
+        },
+        "Settings_MoonSize": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Moon Size",
+            "en": "Moon Size"
+          },
+          "desc": {
+            "de": "Sets the scale factor for the moon",
+            "en": "Sets the scale factor for the moon"
+          }
+        },
+        "Settings_NpcDropEquippedItem": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "NPCs Drop Equipped Items",
+            "en": "NPCs Drop Equipped Items"
+          },
+          "desc": {
+            "de": "If set, killed NPCs will drop their equipped items",
+            "en": "If set, killed NPCs will drop their equipped items"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_NpcEnemyRespawnCooldown": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "NPC Enemy Respawn Cooldown",
+            "en": "NPC Enemy Respawn Cooldown"
+          },
+          "desc": {
+            "de": "Sets the cooldown until the game tries to respawn enemy npcs (monsters, bandits) in a chunk",
+            "en": "Sets the cooldown until the game tries to respawn enemy npcs (monsters, bandits) in a chunk"
+          }
+        },
+        "Settings_NpcHitDamageFactor": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "NPC Hit Damage Factor",
+            "en": "NPC Hit Damage Factor"
+          },
+          "desc": {
+            "de": "Sets the factor for the damage dealt by NPCs",
+            "en": "Sets the factor for the damage dealt by NPCs"
+          }
+        },
+        "Settings_NpcRespawnCooldown": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "NPC Respawn Cooldown",
+            "en": "NPC Respawn Cooldown"
+          },
+          "desc": {
+            "de": "Sets the cooldown until the game tries to respawn NPCs in a chunk",
+            "en": "Sets the cooldown until the game tries to respawn NPCs in a chunk"
+          }
+        },
+        "Settings_NpcSpawnMonstersAtSurface": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "NPC Spawn Monsters At Surface",
+            "en": "NPC Spawn Monsters At Surface"
+          },
+          "desc": {
+            "de": "If set, monsters will spawn at the surface at night. They will disappear at dawn",
+            "en": "If set, monsters will spawn at the surface at night. They will disappear at dawn"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_NpcSpawnrateAnimals": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "NPC Spawnrate For Animals",
+            "en": "NPC Spawnrate For Animals"
+          },
+          "desc": {
+            "de": "Sets the spawn rate for animals. Lower values for less animals, higher values for more",
+            "en": "Sets the spawn rate for animals. Lower values for less animals, higher values for more"
+          }
+        },
+        "Settings_NpcSpawnrateBandits": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "NPC Spawnrate For Bandits",
+            "en": "NPC Spawnrate For Bandits"
+          },
+          "desc": {
+            "de": "Sets the spawn rate for bandits and similar enemies. Lower values for less enemies, higher values for more",
+            "en": "Sets the spawn rate for bandits and similar enemies. Lower values for less enemies, higher values for more"
+          }
+        },
+        "Settings_NpcSpawnrateSurfaceMonsters": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "NPC Spawnrate For Surface Monsters",
+            "en": "NPC Spawnrate For Surface Monsters"
+          },
+          "desc": {
+            "de": "Sets the spawn rate for surface monsters during night. Lower values for less enemies, higher values for more",
+            "en": "Sets the spawn rate for surface monsters during night. Lower values for less enemies, higher values for more"
+          }
+        },
+        "Settings_NpcSpawnrateUndergroundMonsters": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "NPC Spawnrate For Underground Monsters",
+            "en": "NPC Spawnrate For Underground Monsters"
+          },
+          "desc": {
+            "de": "Sets the spawn rate for monsters which spawn underground (dungeons, hell etc). Lower values for less enemies, higher values for more",
+            "en": "Sets the spawn rate for monsters which spawn underground (dungeons, hell etc). Lower values for less enemies, higher values for more"
+          }
+        },
+        "Settings_NpcSurfaceSkeletonsHaveTorch": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Surface Skeletons Have Torch",
+            "en": "Surface Skeletons Have Torch"
+          },
+          "desc": {
+            "de": "If set, surface skeletons will spawn with a torch at night (making them more visible)",
+            "en": "If set, surface skeletons will spawn with a torch at night (making them more visible)"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_ObjectRecoverTime": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Object Recover Time",
+            "en": "Object Recover Time"
+          },
+          "desc": {
+            "de": "If a floating object breaks, it will spawn as an item if its place time is less than this value",
+            "en": "If a floating object breaks, it will spawn as an item if its place time is less than this value"
+          }
+        },
+        "Settings_OreSmeltingDurationFactor": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Ore Smelting Duration Factor",
+            "en": "Ore Smelting Duration Factor"
+          },
+          "desc": {
+            "de": "Sets the factor to modify the duration it takes to smelt ores. Example: 0.5 = smelting takes half the time",
+            "en": "Sets the factor to modify the duration it takes to smelt ores. Example: 0.5 = smelting takes half the time"
+          }
+        },
+        "Settings_OverrideDeepUndergroundLocationName": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Override Deep Underground Location Name",
+            "en": "Override Deep Underground Location Name"
+          },
+          "desc": {
+            "de": "Sets an override for the deep underground location name ('Deep Underground')",
+            "en": "Sets an override for the deep underground location name ('Deep Underground')"
+          }
+        },
+        "Settings_OverrideDefaultLocationName": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Override Default Location Name",
+            "en": "Override Default Location Name"
+          },
+          "desc": {
+            "de": "Sets an override for the default location name ('Wilderness')",
+            "en": "Sets an override for the default location name ('Wilderness')"
+          }
+        },
+        "Settings_OverrideHellLocationName": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Override Hell Location Name",
+            "en": "Override Hell Location Name"
+          },
+          "desc": {
+            "de": "Sets an override for the hell location name ('Hell')",
+            "en": "Sets an override for the hell location name ('Hell')"
+          }
+        },
+        "Settings_OverrideOrbitLocationName": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Override Orbit Location Name",
+            "en": "Override Orbit Location Name"
+          },
+          "desc": {
+            "de": "Sets an override for the orbit location name ('Orbit')",
+            "en": "Sets an override for the orbit location name ('Orbit')"
+          }
+        },
+        "Settings_OverrideUndergroundLocationName": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Override Underground Location Name",
+            "en": "Override Underground Location Name"
+          },
+          "desc": {
+            "de": "Set an override for the underground location name ('Underground')",
+            "en": "Set an override for the underground location name ('Underground')"
+          }
+        },
+        "Settings_PackWorldItemStacks": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Pack World Item Stacks",
+            "en": "Pack World Item Stacks"
+          },
+          "desc": {
+            "de": "If set, the server will try to merge world items when spawning several at once (performance reasons)",
+            "en": "If set, the server will try to merge world items when spawning several at once (performance reasons)"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_PeacefulMode": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Enable Peaceful Mode",
+            "en": "Enable Peaceful Mode"
+          },
+          "desc": {
+            "de": "If set, peaceful mode will be active, meaning enemies do not attack (unless provoked)",
+            "en": "If set, peaceful mode will be active, meaning enemies do not attack (unless provoked)"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_PickupOnDeconstruct": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Pickup On Deconstruct",
+            "en": "Pickup On Deconstruct"
+          },
+          "desc": {
+            "de": "If set, blocks will be picked up automatically when deconstructing them with a sledgehammer",
+            "en": "If set, blocks will be picked up automatically when deconstructing them with a sledgehammer"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_PlantGrowthDurationFactor": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Plant Growth Duration Factor",
+            "en": "Plant Growth Duration Factor"
+          },
+          "desc": {
+            "de": "Sets the factor to modify the duration it takes for plants to grow. Example: 0.5 = growth is twice as fast",
+            "en": "Sets the factor to modify the duration it takes for plants to grow. Example: 0.5 = growth is twice as fast"
+          }
+        },
+        "Settings_PlayerListShowDistance": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Player List Shows Distance",
+            "en": "Player List Shows Distance"
+          },
+          "desc": {
+            "de": "If set, the player list (i) will show the distance to other players",
+            "en": "If set, the player list (i) will show the distance to other players"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_PlayerListShowPermissionGroup": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Player List Shows Permission Group",
+            "en": "Player List Shows Permission Group"
+          },
+          "desc": {
+            "de": "If set, the player list (i) will show the permission group of other players",
+            "en": "If set, the player list (i) will show the permission group of other players"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_PlayerListShowPlayTime": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Player List Shows Play Time",
+            "en": "Player List Shows Play Time"
+          },
+          "desc": {
+            "de": "If set, the player list (i) will show the total playtime of other players",
+            "en": "If set, the player list (i) will show the total playtime of other players"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_PlayerUndoSteps": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Player Undo Steps",
+            "en": "Player Undo Steps"
+          },
+          "desc": {
+            "de": "Sets how many 'undo' steps are tracked per player",
+            "en": "Sets how many 'undo' steps are tracked per player"
+          }
+        },
+        "Settings_PlayerUndoTime": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Player Undo Time",
+            "en": "Player Undo Time"
+          },
+          "desc": {
+            "de": "Sets how long an undo step is valid",
+            "en": "Sets how long an undo step is valid"
+          }
+        },
+        "Settings_PlayHeartbeatSoundOnAttack": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Play Heartbeat Sound On Attack",
+            "en": "Play Heartbeat Sound On Attack"
+          },
+          "desc": {
+            "de": "If set, players will hear a heartbeat sound when being detected by a hostile NPC",
+            "en": "If set, players will hear a heartbeat sound when being detected by a hostile NPC"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_PvE": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Advertise PvE",
+            "en": "Advertise PvE"
+          },
+          "desc": {
+            "de": "If set, the server will be advertised as a PvE server (this alone does not affect the gameplay)",
+            "en": "If set, the server will be advertised as a PvE server (this alone does not affect the gameplay)"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_PvP": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Advertise PvP",
+            "en": "Advertise PvP"
+          },
+          "desc": {
+            "de": "If set, the server will be advertised as a PvP server (this alone does not affect the gameplay)",
+            "en": "If set, the server will be advertised as a PvP server (this alone does not affect the gameplay)"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_RegionalWeather": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Enable Regional Weather",
+            "en": "Enable Regional Weather"
+          },
+          "desc": {
+            "de": "If set, there will be different weather per region (each region overrides the global weather)",
+            "en": "If set, there will be different weather per region (each region overrides the global weather)"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_SeasonsEnabled": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Enable Seasons",
+            "en": "Enable Seasons"
+          },
+          "desc": {
+            "de": "If set, seasons will be enabled",
+            "en": "If set, seasons will be enabled"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_ShowGeneralMessages": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Show General Messages",
+            "en": "Show General Messages"
+          },
+          "desc": {
+            "de": "If set, general messages (time of day or weather changed) will show up in the chat",
+            "en": "If set, general messages (time of day or weather changed) will show up in the chat"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_ShowLocationDuration": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Show Location Duration",
+            "en": "Show Location Duration"
+          },
+          "desc": {
+            "de": "Sets how long the current location should be shown to the player. -1 = always show the location",
+            "en": "Sets how long the current location should be shown to the player. -1 = always show the location"
+          }
+        },
+        "Settings_ShowPlayerConnectMessage": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Show Player Connect Message",
+            "en": "Show Player Connect Message"
+          },
+          "desc": {
+            "de": "If set, all players will be notified when a player connects to the server",
+            "en": "If set, all players will be notified when a player connects to the server"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_ShowPlayerDeathMessage": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Show Player Death Message",
+            "en": "Show Player Death Message"
+          },
+          "desc": {
+            "de": "If set, all players will be notified when a player dies",
+            "en": "If set, all players will be notified when a player dies"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_ShowPlayerDeathMessageReason": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Show Player Death Message Reason",
+            "en": "Show Player Death Message Reason"
+          },
+          "desc": {
+            "de": "If set, all players will see why a player died (only if Show Player Death Message is enabled)",
+            "en": "If set, all players will see why a player died (only if Show Player Death Message is enabled)"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_ShowPlayerDisconnectMessage": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Show Player Disconnect Message",
+            "en": "Show Player Disconnect Message"
+          },
+          "desc": {
+            "de": "If set, all players will be notified when a player leaves the server",
+            "en": "If set, all players will be notified when a player leaves the server"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_ShowPlayersOnMap": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Show Players On Map",
+            "en": "Show Players On Map"
+          },
+          "desc": {
+            "de": "If set, all players will be visible on the in-game map",
+            "en": "If set, all players will be visible on the in-game map"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_ShowRestartReminder": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Show Restart Reminder",
+            "en": "Show Restart Reminder"
+          },
+          "desc": {
+            "de": "If set, a restart reminder will be sent to all admins if the server is running for more than 24 hours",
+            "en": "If set, a restart reminder will be sent to all admins if the server is running for more than 24 hours"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_SkipLoadingAllowed": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Skip Loading Allowed",
+            "en": "Skip Loading Allowed"
+          },
+          "desc": {
+            "de": "If set, clients will be allowed to skip the loading screen when connecting to the server",
+            "en": "If set, clients will be allowed to skip the loading screen when connecting to the server"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_SkyRotation": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Sky Rotation",
+            "en": "Sky Rotation"
+          },
+          "desc": {
+            "de": "Sets the optional rotation (in degrees) of the sky (determines where the sun rises and sets)",
+            "en": "Sets the optional rotation (in degrees) of the sky (determines where the sun rises and sets)"
+          }
+        },
+        "Settings_SpawnChestItemsOnDestroy": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Spawn Chest Items On Destroy",
+            "en": "Spawn Chest Items On Destroy"
+          },
+          "desc": {
+            "de": "If set, chests will spawn all their content as world items if a player breaks them. May have performance implications",
+            "en": "If set, chests will spawn all their content as world items if a player breaks them. May have performance implications"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Settings_SpawnProtection": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Spawn Protection Period",
+            "en": "Spawn Protection Period"
+          },
+          "desc": {
+            "de": "Sets the player spawn protection period. Newly spawned players won't get attacked by NPCs during the spawn protection period",
+            "en": "Sets the player spawn protection period. Newly spawned players won't get attacked by NPCs during the spawn protection period"
+          }
+        },
+        "Settings_StartWeather": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Starting Weather",
+            "en": "Starting Weather"
+          },
+          "desc": {
+            "de": "Sets the initial weather effect (such as 'fog', 'rain' etc). Empty = default weather",
+            "en": "Sets the initial weather effect (such as 'fog', 'rain' etc). Empty = default weather"
+          }
+        },
+        "Settings_TimeDuration": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Day Duration",
+            "en": "Day Duration"
+          },
+          "desc": {
+            "de": "Sets the duration (in real time) of one in-game day",
+            "en": "Sets the duration (in real time) of one in-game day"
+          }
+        },
+        "Settings_WaterUpdateInterval": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Water Update Interval",
+            "en": "Water Update Interval"
+          },
+          "desc": {
+            "de": "Sets how often flowing water should be updated. 0 = disable flowing water",
+            "en": "Sets how often flowing water should be updated. 0 = disable flowing water"
+          }
+        },
+        "Settings_WaterUpdateSyncInterval": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Water Update Sync Interval",
+            "en": "Water Update Sync Interval"
+          },
+          "desc": {
+            "de": "Sets how often flowing water updates should be synced with clients",
+            "en": "Sets how often flowing water updates should be synced with clients"
+          }
+        },
+        "Settings_WaterWorkerThreads": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Water Worker Threads",
+            "en": "Water Worker Threads"
+          },
+          "desc": {
+            "de": "Sets the number of water worker threads (responsible for handling water updates). 0 = automatic assignment",
+            "en": "Sets the number of water worker threads (responsible for handling water updates). 0 = automatic assignment"
+          }
+        },
+        "Settings_WeatherDurationFactor": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Weather Duration Factor",
+            "en": "Weather Duration Factor"
+          },
+          "desc": {
+            "de": "Sets the factor to modify the time until the weather changes. Example: 0.5 = weather changes twice as frequently",
+            "en": "Sets the factor to modify the time until the weather changes. Example: 0.5 = weather changes twice as frequently"
+          }
+        },
+        "Settings_WeatherPreset": {
+          "group": {
+            "de": "General",
+            "en": "General"
+          },
+          "label": {
+            "de": "Weather Preset",
+            "en": "Weather Preset"
+          },
+          "desc": {
+            "de": "Sets the weather preset",
+            "en": "Sets the weather preset"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Off (no weather changes)",
+                "en": "Off (no weather changes)"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Default",
+                "en": "Default"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Sunny",
+                "en": "Sunny"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Unsettled",
+                "en": "Unsettled"
+              }
+            }
+          ]
+        },
+        "Database_InMemory": {
+          "group": {
+            "de": "Database",
+            "en": "Database"
+          },
+          "label": {
+            "de": "Enable In-Memory Database",
+            "en": "Enable In-Memory Database"
+          },
+          "desc": {
+            "de": "If set, the database runs in RAM (faster) and is only stored periodically on disk. Increases memory usage",
+            "en": "If set, the database runs in RAM (faster) and is only stored periodically on disk. Increases memory usage"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Database_InMemoryBackupInterval": {
+          "group": {
+            "de": "Database",
+            "en": "Database"
+          },
+          "label": {
+            "de": "In-Memory Database Save Interval",
+            "en": "In-Memory Database Save Interval"
+          },
+          "desc": {
+            "de": "Sets the save interval for the database being saved to disk when using the in-memory database",
+            "en": "Sets the save interval for the database being saved to disk when using the in-memory database"
+          }
+        },
+        "Database_JournalMode": {
+          "group": {
+            "de": "Database",
+            "en": "Database"
+          },
+          "label": {
+            "de": "Journal Mode",
+            "en": "Journal Mode"
+          },
+          "desc": {
+            "de": "Sets the journal mode. It's recommended to use WAL (Write-Ahead Logging)",
+            "en": "Sets the journal mode. It's recommended to use WAL (Write-Ahead Logging)"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Off",
+                "en": "Off"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Memory",
+                "en": "Memory"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Delete",
+                "en": "Delete"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Truncate",
+                "en": "Truncate"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "de": "Persist",
+                "en": "Persist"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "de": "WAL (default)",
+                "en": "WAL (default)"
+              }
+            }
+          ]
+        },
+        "Database_SynchronousMode": {
+          "group": {
+            "de": "Database",
+            "en": "Database"
+          },
+          "label": {
+            "de": "Synchronous Mode",
+            "en": "Synchronous Mode"
+          },
+          "desc": {
+            "de": "Sets the synchronous mode",
+            "en": "Sets the synchronous mode"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Off",
+                "en": "Off"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Full",
+                "en": "Full"
+              }
+            }
+          ]
+        },
+        "RCON_Enabled": {
+          "group": {
+            "de": "RCON",
+            "en": "RCON"
+          },
+          "label": {
+            "de": "Enable RCON",
+            "en": "Enable RCON"
+          },
+          "desc": {
+            "de": "If set, the RCON tool will be enabled",
+            "en": "If set, the RCON tool will be enabled"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "RCON_APIOnly": {
+          "group": {
+            "de": "RCON",
+            "en": "RCON"
+          },
+          "label": {
+            "de": "Enable RCON API Only",
+            "en": "Enable RCON API Only"
+          },
+          "desc": {
+            "de": "If set, allows the use of a custom RCON tool (disables the built-in RCON tool)",
+            "en": "If set, allows the use of a custom RCON tool (disables the built-in RCON tool)"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "RCON_Certificate": {
+          "group": {
+            "de": "RCON",
+            "en": "RCON"
+          },
+          "label": {
+            "de": "RCON Certificate",
+            "en": "RCON Certificate"
+          },
+          "desc": {
+            "de": "Sets the RCON certificate path (relative to the server directory)",
+            "en": "Sets the RCON certificate path (relative to the server directory)"
+          }
+        },
+        "RCON_CertificatePassword": {
+          "group": {
+            "de": "RCON",
+            "en": "RCON"
+          },
+          "label": {
+            "de": "RCON Certificate Password",
+            "en": "RCON Certificate Password"
+          },
+          "desc": {
+            "de": "Sets the RCON certificate password",
+            "en": "Sets the RCON certificate password"
+          }
+        },
+        "RCON_IP": {
+          "group": {
+            "de": "RCON",
+            "en": "RCON"
+          },
+          "label": {
+            "de": "RCON IP Binding",
+            "en": "RCON IP Binding"
+          },
+          "desc": {
+            "de": "Sets the RCON IP binding. Empty = default server IP",
+            "en": "Sets the RCON IP binding. Empty = default server IP"
+          }
+        },
+        "RCON_Password": {
+          "group": {
+            "de": "RCON",
+            "en": "RCON"
+          },
+          "label": {
+            "de": "RCON Password",
+            "en": "RCON Password"
+          },
+          "desc": {
+            "de": "Sets the password required for RCON login. Minimum 6 characters",
+            "en": "Sets the password required for RCON login. Minimum 6 characters"
+          }
+        },
+        "RCON_WhitelistIP": {
+          "group": {
+            "de": "RCON",
+            "en": "RCON"
+          },
+          "label": {
+            "de": "RCON Whitelist IP",
+            "en": "RCON Whitelist IP"
+          },
+          "desc": {
+            "de": "Sets a semicolon-separated lists of IPs that can access the RCON tool",
+            "en": "Sets a semicolon-separated lists of IPs that can access the RCON tool"
+          }
+        },
+        "Plugins_Enabled": {
+          "group": {
+            "de": "Plugins",
+            "en": "Plugins"
+          },
+          "label": {
+            "de": "Enable Plugins",
+            "en": "Enable Plugins"
+          },
+          "desc": {
+            "de": "If true, plugins will be loaded. If disabled, no Java VM will be created",
+            "en": "If true, plugins will be loaded. If disabled, no Java VM will be created"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Plugins_Memory": {
+          "group": {
+            "de": "Plugins",
+            "en": "Plugins"
+          },
+          "label": {
+            "de": "Plugin Memory",
+            "en": "Plugin Memory"
+          },
+          "desc": {
+            "de": "Sets the amount of heap memory for the Java VM",
+            "en": "Sets the amount of heap memory for the Java VM"
+          }
+        },
+        "Plugins_VMOptions": {
+          "group": {
+            "de": "Plugins",
+            "en": "Plugins"
+          },
+          "label": {
+            "de": "Java VM Options",
+            "en": "Java VM Options"
+          },
+          "desc": {
+            "de": "Sets a semicolon-separated list of Java VM options",
+            "en": "Sets a semicolon-separated list of Java VM options"
+          }
+        },
+        "Plugins_DebugEvents": {
+          "group": {
+            "de": "Plugins",
+            "en": "Plugins"
+          },
+          "label": {
+            "de": "Debug Plugin Events",
+            "en": "Debug Plugin Events"
+          },
+          "desc": {
+            "de": "If true, the game will track event call durations and also detects infinite loops in plugin event methods",
+            "en": "If true, the game will track event call durations and also detects infinite loops in plugin event methods"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Plugins_DebugEventsDurationThreshold": {
+          "group": {
+            "de": "Plugins",
+            "en": "Plugins"
+          },
+          "label": {
+            "de": "Debug Events Duration Threshold",
+            "en": "Debug Events Duration Threshold"
+          },
+          "desc": {
+            "de": "Sets the maximum allowed duration of event calls until a log message is printed. Debug Plugin Events must be enabled",
+            "en": "Sets the maximum allowed duration of event calls until a log message is printed. Debug Plugin Events must be enabled"
+          }
+        },
+        "Plugins_ErrorThreshold": {
+          "group": {
+            "de": "Plugins",
+            "en": "Plugins"
+          },
+          "label": {
+            "de": "Plugin Error Threshold",
+            "en": "Plugin Error Threshold"
+          },
+          "desc": {
+            "de": "Sets the maximum number of plugin errors until the server throws an exception",
+            "en": "Sets the maximum number of plugin errors until the server throws an exception"
+          }
+        },
+        "Plugins_SuppressFatalErrorLogs": {
+          "group": {
+            "de": "Plugins",
+            "en": "Plugins"
+          },
+          "label": {
+            "de": "Suppress Fatal Error Logs",
+            "en": "Suppress Fatal Error Logs"
+          },
+          "desc": {
+            "de": "If set, the Java VM will not generate hs_err_pid files in case of a native crash",
+            "en": "If set, the Java VM will not generate hs_err_pid files in case of a native crash"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "Permissions_DefaultNewPlayerPermissionGroup": {
+          "group": {
+            "de": "Permissions",
+            "en": "Permissions"
+          },
+          "label": {
+            "de": "Default New Player Permission Group",
+            "en": "Default New Player Permission Group"
+          },
+          "desc": {
+            "de": "Sets the default permission group for new players. Empty = default permissions",
+            "en": "Sets the default permission group for new players. Empty = default permissions"
+          }
+        },
+        "Permissions_AdminsFullPermissions": {
+          "group": {
+            "de": "Permissions",
+            "en": "Permissions"
+          },
+          "label": {
+            "de": "Give Admins Full Permissions",
+            "en": "Give Admins Full Permissions"
+          },
+          "desc": {
+            "de": "If set, server admins get full permissions, irrespective of their actual permission group",
+            "en": "If set, server admins get full permissions, irrespective of their actual permission group"
+          },
+          "options": [
+            {
+              "value": "True",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "False",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^Dedicated server is ready! \\(\\d+\\.\\d+ s\\)$",
+  "players": {
+    "join": "^\\[?[\\d:]+\\]? - PLAYER CONNECT: (?<name>.+?) \\(ID: (?:\\d+?)\\)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 324080
+  }
+}

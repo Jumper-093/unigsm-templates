@@ -1,0 +1,443 @@
+{
+  "id": "half-life-opposing-force",
+  "name": "Half-Life: Opposing Force",
+  "folder": "Half-Life Opposing Force",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 90
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "hlds.exe"
+    },
+    "args": [
+      {
+        "line": "-console -game {{SET.MOD}} -port {{PORT.gamerconport}} -sys_ticrate={{SET.SYS_TICRATE}} -nobreakpad {{#if SET.INSECURE}}-insecure {{/if}}{{#if SET.PINGBOOST=o0}}{{/if}}{{#if SET.PINGBOOST=o1}}-pingboost 1 {{/if}}{{#if SET.PINGBOOST=o2}}-pingboost 2 {{/if}}{{#if SET.PINGBOOST=o3}}-pingboost 3 {{/if}}{{SET.CUSTOMPARAMETERS}} {{SET.CUSTOMCONVARS}} +ip 0.0.0.0 +rcon_password \"{{CONSOLE}}\" {{#if SET.MAP}}+map \"{{#if SET.MAP=o0}}op4_bootcamp{{/if}}{{#if SET.MAP=o1}}op4_datacore{{/if}}{{#if SET.MAP=o2}}op4_demise{{/if}}{{#if SET.MAP=o3}}op4_disposal{{/if}}{{#if SET.MAP=o4}}op4_gasworks{{/if}}{{#if SET.MAP=o5}}op4_kbase{{/if}}{{#if SET.MAP=o6}}op4_kndyone{{/if}}{{#if SET.MAP=o7}}op4_meanie{{/if}}{{#if SET.MAP=o8}}op4_outpost{{/if}}{{#if SET.MAP=o9}}op4_park{{/if}}{{#if SET.MAP=o10}}op4_repent{{/if}}{{#if SET.MAP=o11}}op4_rubble{{/if}}{{#if SET.MAP=o12}}op4_xendance{{/if}}{{#if SET.MAP=o13}}op4cp_park{{/if}}{{#if SET.MAP=o14}}op4ctf_biodomes{{/if}}{{#if SET.MAP=o15}}op4ctf_chasm{{/if}}{{#if SET.MAP=o16}}op4ctf_crash{{/if}}{{#if SET.MAP=o17}}op4ctf_dam{{/if}}{{#if SET.MAP=o18}}op4ctf_gunyard{{/if}}{{#if SET.MAP=o19}}op4ctf_hairball{{/if}}{{#if SET.MAP=o20}}op4ctf_mortar{{/if}}{{#if SET.MAP=o21}}op4ctf_power{{/if}}{{#if SET.MAP=o22}}op4ctf_repent{{/if}}{{#if SET.MAP=o23}}op4ctf_wonderland{{/if}}{{#if SET.MAP=o24}}op4ctf_xendance{{/if}}{{#if SET.MAP=o25}}{{SET.CUSTOMMAP}}{{/if}}\"{{/if}} +maxplayers \"{{SET.MAXPLAYERS}}\" +log on"
+      }
+    ],
+    "env": {
+      "SteamAppId": "50"
+    }
+  },
+  "ports": [
+    {
+      "key": "gamerconport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "udp",
+      "default": 27015,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MOD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Mod Name",
+        "en": "Server Mod Name"
+      },
+      "hint": {
+        "de": "Sets the name of the mod directory to load, allowing the use of third-party Half-Life: Opposing Force mods. Don't change this from the default 'gearbox' unless you know what you are doing!",
+        "en": "Sets the name of the mod directory to load, allowing the use of third-party Half-Life: Opposing Force mods. Don't change this from the default 'gearbox' unless you know what you are doing!"
+      },
+      "type": "text",
+      "default": "gearbox"
+    },
+    {
+      "key": "SYS_TICRATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Tick Rate",
+        "en": "Tick Rate"
+      },
+      "hint": {
+        "de": "Sets the maximum number of frames per second (FPS) that the server can calculate",
+        "en": "Sets the maximum number of frames per second (FPS) that the server can calculate"
+      },
+      "type": "number",
+      "default": 1000,
+      "min": 0,
+      "max": 10000
+    },
+    {
+      "key": "INSECURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Valve Anti-Cheat",
+        "en": "Disable Valve Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, Valve Anti-Cheat (VAC) will be disabled",
+        "en": "If set, Valve Anti-Cheat (VAC) will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PINGBOOST",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Ping Boost",
+        "en": "Ping Boost"
+      },
+      "hint": {
+        "de": "Selects between optimised network code stack. Setting at 2 usually reduces latency toward 1ms without loss of activity input packets",
+        "en": "Selects between optimised network code stack. Setting at 2 usually reduces latency toward 1ms without loss of activity input packets"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "None",
+            "en": "None"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "1",
+            "en": "1"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "2",
+            "en": "2"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "3",
+            "en": "3"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "CUSTOMPARAMETERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMCONVARS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Console Variables",
+        "en": "Additional Console Variables"
+      },
+      "hint": {
+        "de": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\"",
+        "en": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Initial Map",
+        "en": "Custom Initial Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected",
+        "en": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified",
+        "en": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "op4_bootcamp",
+            "en": "op4_bootcamp"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "op4_datacore",
+            "en": "op4_datacore"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "op4_demise",
+            "en": "op4_demise"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "op4_disposal",
+            "en": "op4_disposal"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "op4_gasworks",
+            "en": "op4_gasworks"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "op4_kbase",
+            "en": "op4_kbase"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "op4_kndyone",
+            "en": "op4_kndyone"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "op4_meanie",
+            "en": "op4_meanie"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "op4_outpost",
+            "en": "op4_outpost"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "op4_park",
+            "en": "op4_park"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "op4_repent",
+            "en": "op4_repent"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "op4_rubble",
+            "en": "op4_rubble"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "op4_xendance",
+            "en": "op4_xendance"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "op4cp_park",
+            "en": "op4cp_park"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "op4ctf_biodomes",
+            "en": "op4ctf_biodomes"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "op4ctf_chasm",
+            "en": "op4ctf_chasm"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "op4ctf_crash",
+            "en": "op4ctf_crash"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "op4ctf_dam",
+            "en": "op4ctf_dam"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "op4ctf_gunyard",
+            "en": "op4ctf_gunyard"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "op4ctf_hairball",
+            "en": "op4ctf_hairball"
+          }
+        },
+        {
+          "value": "o20",
+          "label": {
+            "de": "op4ctf_mortar",
+            "en": "op4ctf_mortar"
+          }
+        },
+        {
+          "value": "o21",
+          "label": {
+            "de": "op4ctf_power",
+            "en": "op4ctf_power"
+          }
+        },
+        {
+          "value": "o22",
+          "label": {
+            "de": "op4ctf_repent",
+            "en": "op4ctf_repent"
+          }
+        },
+        {
+          "value": "o23",
+          "label": {
+            "de": "op4ctf_wonderland",
+            "en": "op4ctf_wonderland"
+          }
+        },
+        {
+          "value": "o24",
+          "label": {
+            "de": "op4ctf_xendance",
+            "en": "op4ctf_xendance"
+          }
+        },
+        {
+          "value": "o25",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 24,
+      "min": 2,
+      "max": 32
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "ready": "^Connection to Steam servers successful\\.$",
+  "players": {
+    "join": "^(?:L )?[\\d\\/]+ - [\\d:]+: .*\"(?<name>.+?)<\\d+><(?<id>\\d+?)><.*>\" entered the game$",
+    "leave": "^(?:L )?[\\d\\/]+ - [\\d:]+: .*\"(?<name>.+?)<\\d+><(?<id>\\d+?)><.*>\" disconnected .*$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 50
+  }
+}

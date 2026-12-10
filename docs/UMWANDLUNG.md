@@ -1,0 +1,475 @@
+# Umwandlung aus AMP
+
+Erzeugt mit `python3 tools/amp/convert.py`. Umgewandelt: 114, übersprungen: 120, Fehler: 0.
+
+
+## Umgewandelt
+
+- **Alchemy Factory** (`alchemy-factory`)
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Alien Swarm: Reactive Drop** (`alien-swarm-reactive-drop`)
+  - Config-Datei reactivedrop/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Archean** (`archean`)
+- **ARK: Survival Evolved** (`ark-se`)
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: Executable, FetchURL
+- **Arma Reforger** (`arma-reforger`)
+  - Config-Datei Configs/serverconfig.json (template) nicht unterstützt
+  - Konsolenart BattlEyeRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **ASKA** (`aska`)
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile, Executable
+- **Astro Colony** (`astro-colony`)
+- **Astroneer** (`astroneer`)
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Avorion** (`avorion`)
+- **Barotrauma** (`barotrauma`)
+  - Config-Datei serversettings.xml (xml) nicht unterstützt
+  - weitere AMP-Installationsschritte nicht übernommen: Executable, FetchURL
+- **BATTALION: Legacy** (`battalion-legacy`)
+  - weitere AMP-Installationsschritte nicht übernommen: CopyFilePath
+- **Beasts of Bermuda** (`beasts-of-bermuda`)
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Bellwright** (`bellwright`)
+- **Black Mesa** (`black-mesa`)
+  - Config-Datei bms/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile, Executable, ExtractArchive, FetchURL
+- **Blackwake** (`blackwake`)
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+- **Brickadia** (`brickadia`)
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Chivalry: Medieval Warfare** (`chivalry-medieval-warfare`)
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Colony Survival** (`colony-survival`)
+- **Contagion** (`contagion`)
+  - Config-Datei contagion/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Counter-Strike: Condition Zero** (`counter-strike-czero`)
+  - Config-Datei czero/server.cfg (template) nicht unterstützt
+  - Konsolenart GoldSrcRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - weitere AMP-Installationsschritte nicht übernommen: Executable, FetchURL, GithubRelease
+- **Counter-Strike: Global Offensive** (`counter-strike-go`)
+  - Config-Datei csgo/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile, Executable, ExtractArchive, FetchURL, GithubRelease
+- **Counter-Strike: Source** (`counter-strike-source`)
+  - Config-Datei cstrike/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile, Executable, ExtractArchive, FetchURL
+- **Counter-Strike 1.6** (`counter-strike16`)
+  - Config-Datei cstrike/server.cfg (template) nicht unterstützt
+  - Konsolenart GoldSrcRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - weitere AMP-Installationsschritte nicht übernommen: Executable, FetchURL, GithubRelease
+- **Craftopia** (`craftopia`)
+  - Config-Datei ServerSetting.ini (None) nicht unterstützt
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Creativerse** (`creativerse`)
+  - weitere AMP-Installationsschritte nicht übernommen: Executable, FetchURL
+- **Cubic Odyssey** (`cubic-odyssey`)
+  - Config-Datei config/server_config.txt (kvp) nicht unterstützt
+  - weitere AMP-Installationsschritte nicht übernommen: CopyFilePath
+- **Dark and Light** (`dark-and-light`)
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+- **Day of Defeat** (`day-of-defeat`)
+  - Config-Datei dod/server.cfg (template) nicht unterstützt
+  - Konsolenart GoldSrcRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - weitere AMP-Installationsschritte nicht übernommen: Executable, FetchURL, GithubRelease
+- **Day of Defeat: Source** (`day-of-defeat-source`)
+  - Config-Datei dod/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile, Executable, ExtractArchive, FetchURL
+- **Day of Dragons** (`day-of-dragons`)
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Dead Matter** (`deadmatter`)
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **DeadPoly** (`deadpoly`)
+  - weitere AMP-Installationsschritte nicht übernommen: CopyFilePath
+- **Deathmatch Classic** (`deathmatch-classic`)
+  - Config-Datei dmc/motd.txt (kvp) nicht unterstützt
+  - Config-Datei dmc/server.cfg (template) nicht unterstützt
+  - Konsolenart GoldSrcRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - weitere AMP-Installationsschritte nicht übernommen: Executable, FetchURL, GithubRelease
+- **Desynced** (`desynced`)
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+- **Don't Starve Together** (`dont-starve-together`)
+  - Config-Datei dstserver/dstserver_config/Cluster_1/cluster.ini (None) nicht unterstützt
+  - Config-Datei dstserver/dstserver_config/Cluster_1/cluster_token.txt (kvp) nicht unterstützt
+  - Config-Datei dstserver/dstserver_config/Cluster_1/shard/server.ini (None) nicht unterstützt
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: CopyFilePath
+- **Draconia** (`draconia`)
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile
+- **Dysterra** (`dysterra`)
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: CopyFilePath
+- **Dystopia** (`dystopia`)
+  - Config-Datei dystopia/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Everlast: Undying Tale** (`everlast-undying-tale`)
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile
+- **EXFIL** (`exfil`)
+  - weitere AMP-Installationsschritte nicht übernommen: CopyFilePath, CreateFile
+- **Fistful of Frags** (`fistful-of-frags`)
+  - Config-Datei fof/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile, Executable, ExtractArchive, FetchURL
+- **Frozen Flame** (`frozen-flame`)
+  - Platzhalter {{$ExternalIP}} unbekannt, leer gelassen
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Ground Branch** (`ground-branch`)
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Half-Life** (`half-life`)
+  - Config-Datei valve/motd.txt (kvp) nicht unterstützt
+  - Config-Datei valve/server.cfg (template) nicht unterstützt
+  - Konsolenart GoldSrcRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - weitere AMP-Installationsschritte nicht übernommen: Executable, FetchURL, GithubRelease
+- **Half-Life Deathmatch: Source** (`half-life-deathmatch-source`)
+  - Config-Datei hl1mp/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile, Executable, ExtractArchive, FetchURL
+- **Half-Life: Opposing Force** (`half-life-opposing-force`)
+  - Config-Datei gearbox/motd.txt (kvp) nicht unterstützt
+  - Config-Datei gearbox/server.cfg (template) nicht unterstützt
+  - Konsolenart GoldSrcRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - weitere AMP-Installationsschritte nicht übernommen: Executable, FetchURL, GithubRelease
+- **Half-Life 2: Deathmatch** (`half-life2dm`)
+  - Config-Datei hl2mp/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile, Executable, ExtractArchive, FetchURL
+- **Holdfast: Nations At War** (`holdfast`)
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile
+- **HumanitZ** (`humanitz`)
+  - weitere AMP-Installationsschritte nicht übernommen: CopyFilePath
+- **Hurtworld** (`hurtworld`)
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURLFromJQ
+- **Insurgency** (`insurgency`)
+  - Config-Datei insurgency/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile, Executable, ExtractArchive, FetchURL
+- **Insurgency Sandstorm** (`insurgencysandstorm`)
+  - Config-Datei Insurgency/Config/Server/Motd.txt (kvp) nicht unterstützt
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Just Cause 3 Multiplayer Mod** (`jc3mp`)
+  - Config-Datei config.json (template) nicht unterstützt
+  - weitere AMP-Installationsschritte nicht übernommen: Executable, FetchURL
+- **Killing Floor 2** (`killing-floor-2`)
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: ShutdownApplication, StartApplication, WaitForStartupComplete
+- **Last Oasis** (`last-oasis`)
+  - Platzhalter {{$ExternalIP}} unbekannt, leer gelassen
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile
+- **Left 4 Dead** (`left-4-dead`)
+  - Config-Datei left4dead/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile, Executable, ExtractArchive, FetchURL
+- **Longvinter** (`longvinter`)
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Military Conflict: Vietnam** (`military-conflict-vietnam`)
+  - Config-Datei vietnam/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Miscreated** (`miscreated`)
+  - Config-Datei hosting.cfg (kvp) nicht unterstützt
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Mordhau** (`mordhau`)
+  - weitere AMP-Installationsschritte nicht übernommen: ShutdownApplication, StartApplication, WaitForStartupComplete
+- **Mount & Blade II: Bannerlord** (`mount-and-blade2`)
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+- **Myth of Empires** (`myth-of-empires`)
+  - Platzhalter {{$ExternalIP}} unbekannt, leer gelassen
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+- **Natural Selection 2** (`natural-selection-2`)
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile
+- **Night of the Dead** (`night-of-the-dead`)
+  - weitere AMP-Installationsschritte nicht übernommen: CopyFilePath
+- **Nightingale** (`nightingale`)
+  - weitere AMP-Installationsschritte nicht übernommen: CopyFilePath
+- **No More Room in Hell** (`no-more-room-in-hell`)
+  - Config-Datei nmrih/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile, Executable, ExtractArchive, FetchURL
+- **No One Survived** (`no-one-survived`)
+- **Nuclear Option** (`nuclear-option`)
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL, FetchURLFromJQ
+- **Operation: Harsh Doorstop** (`operation-harsh-doorstop`)
+  - weitere AMP-Installationsschritte nicht übernommen: CopyFilePath
+- **Pirates, Vikings, & Knights II** (`pirates-vikings-knights2`)
+  - Config-Datei pvkii/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile, Executable, ExtractArchive, FetchURL
+- **PixARK** (`pixark`)
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+- **Plains of Pain** (`plains-of-pain`)
+- **Squad 44** (`post-scriptum`)
+- **Pre-Fortress 2** (`pre-fortress2`)
+  - Config-Datei pf2/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: Executable, FetchURL, FetchURLFromJQ
+- **Puck** (`puck`)
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Reign Of Kings** (`reign-of-kings`)
+  - Config-Datei Configuration/ConsoleSettings.cfg (kvp) nicht unterstützt
+  - Config-Datei Configuration/ServerSettings.cfg (kvp) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - weitere AMP-Installationsschritte nicht übernommen: Executable, FetchURL, GithubRelease
+- **Renown** (`renown`)
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Ricochet** (`ricochet`)
+  - Config-Datei ricochet/motd.txt (kvp) nicht unterstützt
+  - Config-Datei ricochet/server.cfg (template) nicht unterstützt
+  - Konsolenart GoldSrcRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - weitere AMP-Installationsschritte nicht übernommen: Executable, FetchURL, GithubRelease
+- **Rising Storm 2: Vietnam** (`rising-storm2-vietnam`)
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Rising World (Unity Version)** (`rising-world`)
+  - weitere AMP-Installationsschritte nicht übernommen: CopyFilePath
+- **Romestead** (`romestead`)
+  - weitere AMP-Installationsschritte nicht übernommen: Executable, FetchURL
+- **RuneScape: Dragonwilds** (`runescape-dragonwilds`)
+- **Sapiens** (`sapiens`)
+- **SCP: Secret Laboratory** (`scp-secret-laboratory`)
+  - Config-Datei AppData/SCP Secret Laboratory/LabAPI/configs/{{$GamePort}}/Exiled Loader/config.yml übersprungen
+  - Config-Datei AppData/SCP Secret Laboratory/LabAPI/configs/{{$GamePort}}/Exiled Loader/properties.yml übersprungen
+  - Config-Datei AppData/config/{{$GamePort}}/config_gameplay.txt übersprungen
+  - Config-Datei AppData/config/{{$GamePort}}/config_remoteadmin.txt übersprungen
+  - weitere AMP-Installationsschritte nicht übernommen: CopyFilePath, CreateFile, Executable, FetchURL, GithubRelease
+- **Ships At Sea** (`ships-at-sea`)
+- **Silica** (`silica`)
+  - Config-Datei Documents/Silica/GameSettings.xml (xml) nicht unterstützt
+  - Config-Datei Silica_Data/ServerSettings.xml (xml) nicht unterstützt
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Smalland: Survive the Wilds** (`smalland`)
+  - Platzhalter {{$ExternalIP}} unbekannt, leer gelassen
+- **Sniper Elite 4** (`sniper-elite-4`)
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile
+- **Solace Crafting** (`solace-crafting`)
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Soldat** (`soldat`)
+- **Space Engineers** (`space-engineers-generic`)
+  - Config-Datei servers/Saves/World/Sandbox_config.sbc (xml) nicht unterstützt
+  - Config-Datei servers/SpaceEngineers-Dedicated.cfg (xml) nicht unterstützt
+  - weitere AMP-Installationsschritte nicht übernommen: CopyFilePath, FetchURL
+- **Space Engineers 2 (SE2 Online)** (`space-engineers2-se2online`)
+  - weitere AMP-Installationsschritte nicht übernommen: CopyFilePath, CreateFile, Executable
+- **Squad** (`squad-dedicated-server`)
+  - Config-Datei ServerConfig/Server.cfg (kvp) nicht unterstützt
+  - Config-Datei ServerConfig/VoteConfig.cfg (kvp) nicht unterstützt
+- **StarRupture** (`star-rupture`)
+  - Config-Datei Password.json (template) nicht unterstützt
+  - Config-Datei PlayerPassword.json (template) nicht unterstützt
+  - Platzhalter {{$ExternalIP}} unbekannt, leer gelassen
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Stationeers** (`stationeers`)
+  - Config-Datei setting.xml (xml) nicht unterstützt
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURLFromJQ
+- **Stormforge** (`stormforge`)
+- **Subsistence** (`subsistence`)
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: Pause, ShutdownApplication, StartApplication
+- **Survive the Nights** (`survive-the-nights`)
+  - Platzhalter {{$ExternalIP}} unbekannt, leer gelassen
+- **Swords 'n Magic and Stuff** (`swords-n-magic-and-stuff`)
+- **Team Fortress Classic** (`team-fortress-classic`)
+  - Config-Datei tfc/motd.txt (kvp) nicht unterstützt
+  - Config-Datei tfc/server.cfg (template) nicht unterstützt
+  - Konsolenart GoldSrcRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - weitere AMP-Installationsschritte nicht übernommen: Executable, FetchURL, GithubRelease
+- **Team Fortress 2** (`team-fortress2`)
+  - Config-Datei tf/cfg/mapcycle.txt (kvp) nicht unterstützt
+  - Config-Datei tf/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile, Executable, ExtractArchive, FetchURL
+- **TerraTech Worlds** (`terratech-worlds`)
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **The Front** (`the-front`)
+  - Platzhalter {{$ExternalIP}} unbekannt, leer gelassen
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **The Isle (EVRIMA)** (`theisle-evrima`)
+  - Config-Datei TheIsle/Saved/Config/WindowsServer/Game.ini (template) nicht unterstützt
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Tower Unite** (`tower-unite`)
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Turbo Sliders Unlimited** (`turbo-sliders-unlimited`)
+  - weitere AMP-Installationsschritte nicht übernommen: ShutdownApplication, StartApplication, WaitForStartupComplete
+- **Unturned** (`unturned`)
+  - Config-Datei Servers/Unturned/OpenMod/openmod.unturned.yaml (kvp) nicht unterstützt
+  - Config-Datei Servers/Unturned/Rocket/Rocket.config.xml (xml) nicht unterstützt
+  - Config-Datei Servers/Unturned/WorkshopDownloadConfig.json (template) nicht unterstützt
+  - weitere AMP-Installationsschritte nicht übernommen: Executable, FetchURL, GithubRelease, ShutdownApplication, StartApplication, WaitForStartupComplete
+- **VEIN** (`vein`)
+  - weitere AMP-Installationsschritte nicht übernommen: CopyFilePath, CreateFile
+- **Voyagers of Nera** (`voyagers-of-nera`)
+  - Platzhalter {{$ExternalIP}} unbekannt, leer gelassen
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Wreckfest** (`wreckfest`)
+  - weitere AMP-Installationsschritte nicht übernommen: CopyFilePath, CreateFile
+- **Wreckfest 2** (`wreckfest2`)
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Wurm Unlimited** (`wurm-unlimited`)
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile, Executable, FetchURLFromJQ, ShutdownApplication, StartApplication, WaitForStartupComplete
+- **Zombie Panic!** (`zombie-panic`)
+  - Config-Datei zp/motd.txt (kvp) nicht unterstützt
+  - Config-Datei zp/server.cfg (template) nicht unterstützt
+  - Konsolenart GoldSrcRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - weitere AMP-Installationsschritte nicht übernommen: FetchURL
+- **Zombie Panic! Source** (`zombie-panic-source`)
+  - Config-Datei zps/cfg/server.cfg (template) nicht unterstützt
+  - Konsolenart SourceRCON nicht unterstützt, Befehle gehen über die normale Eingabe
+  - keine Läuft-Erkennung, gilt nach 15 s als gestartet
+  - weitere AMP-Installationsschritte nicht übernommen: CreateFile, Executable, ExtractArchive, FetchURL
+
+
+## Fehler
+
+
+
+## Übersprungen
+
+- `alien-swarm`: braucht Steam-Login
+- `american-truck-simulator`: kein Windows-Programm
+- `aneurismiv`: kein Windows-Programm
+- `arma2`: braucht Steam-Login
+- `arma3`: braucht Steam-Login
+- `assaultcube`: kein Steam-Download
+- `assetto-corsa`: braucht Steam-Login
+- `assetto-corsa-comp`: braucht Steam-Login
+- `beammp`: kein Steam-Download
+- `bigambitions`: braucht Steam-Login
+- `broke-protocol`: braucht Steam-Login
+- `call-of-duty4mw`: braucht Steam-Login
+- `call-of-dutybo1`: braucht Steam-Login
+- `call-of-dutybo2`: braucht Steam-Login
+- `call-of-dutymw2`: braucht Steam-Login
+- `call-of-dutymw3`: braucht Steam-Login
+- `call-of-dutymw3-plutonium`: braucht Steam-Login
+- `call-of-dutywaw`: braucht Steam-Login
+- `carrier-command2`: braucht Steam-Login
+- `clone-hero`: kein Steam-Download
+- `cryofall`: nur Linux
+- `cube2-sauerbraten`: nur Linux
+- `dayz-original`: braucht Steam-Login
+- `ddnet`: kein Steam-Download
+- `dino-d-day`: braucht Steam-Login
+- `doom2`: braucht Steam-Login
+- `dota2`: braucht Steam-Login
+- `dr-robotniks-ring-racers`: kein Steam-Download
+- `duneawakening`: nur Linux
+- `echoes-of-elysium`: kein Windows-Programm
+- `et-legacy`: kein Steam-Download
+- `euro-truck-simulator-2`: kein Windows-Programm
+- `eye-dc`: braucht Steam-Login
+- `factorio`: braucht Steam-Login
+- `farming-simulator-19`: braucht Steam-Login
+- `farming-simulator-22`: braucht Steam-Login
+- `farming-simulator-25`: braucht Steam-Login
+- `fivem`: kein Steam-Download
+- `halo-ce`: kein Steam-Download
+- `halo3-project-reclaimer`: braucht Steam-Login
+- `hytale`: kein Steam-Download
+- `impostor`: braucht Steam-Login
+- `jedi-academy`: braucht Steam-Login
+- `kaboom`: braucht Steam-Login
+- `killing-floor`: braucht Steam-Login
+- `kissmp`: kein Steam-Download
+- `knockout-city`: braucht Steam-Login
+- `left-4-dead2`: braucht Steam-Login
+- `luanti`: braucht Steam-Login
+- `marvel-heroes`: kein Steam-Download
+- `mesozoic-dawn`: kein Windows-Programm
+- `mindustry`: kein Steam-Download
+- `minetest`: braucht Steam-Login
+- `monday-night-combat`: braucht Steam-Login
+- `motortown`: braucht Steam-Login
+- `mount-and-blade-warband`: kein Steam-Download
+- `mount-and-blade2-coop`: braucht Steam-Login
+- `mta-sa`: kein Steam-Download
+- `mxbikes`: braucht Steam-Login
+- `nazi-zombies-portable`: kein Steam-Download
+- `nebulous-fleet-command`: nur Linux
+- `nuclear-dawn`: braucht Steam-Login
+- `nukkit`: kein Steam-Download
+- `open-mp`: braucht Steam-Login
+- `open-world`: braucht Steam-Login
+- `openra-dune-2000`: braucht Steam-Login
+- `openra-red-alert`: braucht Steam-Login
+- `openra-tiberian-dawn`: braucht Steam-Login
+- `openrct2`: braucht Steam-Login
+- `openstarbound`: braucht Steam-Login
+- `openttd`: braucht Steam-Login
+- `over-the-top-wwi`: braucht Steam-Login
+- `path-of-titans`: kein Steam-Download
+- `pavlov-vr`: nur Linux
+- `pocketmine-mp`: kein Steam-Download
+- `portal-knights`: braucht Steam-Login
+- `project5-sightseer`: braucht Steam-Login
+- `pumpkin`: braucht Steam-Login
+- `quake-live`: nur Linux
+- `quake3-arena`: braucht Steam-Login
+- `ragemp`: kein Steam-Download
+- `rathena`: kein Windows-Programm
+- `red-orchestra2`: braucht Steam-Login
+- `redm`: kein Steam-Download
+- `refresh`: kein Steam-Download
+- `renegadex`: kein Steam-Download
+- `rimworld-together`: braucht Steam-Login
+- `running-with-rifles`: braucht Steam-Login
+- `sa-mp`: kein Steam-Download
+- `screeps`: kein Windows-Programm
+- `skyrim-together-reborn`: kein Steam-Download
+- `snapshot-vr`: kein Windows-Programm
+- `sonic-robo-blast2-kart`: kein Steam-Download
+- `space-station14`: kein Steam-Download
+- `spellmasons`: kein Steam-Download
+- `star-conflict`: braucht Steam-Login
+- `starbound`: braucht Steam-Login
+- `stardew-valley`: braucht Steam-Login
+- `starmade`: braucht Steam-Login
+- `staxel`: braucht Steam-Login
+- `stormworks`: braucht Steam-Login
+- `subnautica2`: braucht Steam-Login
+- `sven-co-op`: braucht Steam-Login
+- `synergy`: braucht Steam-Login
+- `tarkov-fika`: kein Steam-Download
+- `teeworlds`: kein Steam-Download
+- `terraria`: braucht Steam-Login
+- `tes3mp`: kein Steam-Download
+- `the-ship`: braucht Steam-Login
+- `titanfall2`: braucht Steam-Login
+- `tmodloader`: braucht Steam-Login
+- `urban-terror`: kein Windows-Programm
+- `ut2004`: kein Steam-Download
+- `ut99`: kein Steam-Download
+- `veloren`: kein Steam-Download
+- `vintage-story`: kein Steam-Download
+- `windward`: braucht Steam-Login
+- `windward-horizon`: braucht Steam-Login
+- `wolfenstein-et`: braucht Steam-Login
+- `xonotic`: kein Steam-Download

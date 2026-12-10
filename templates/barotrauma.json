@@ -1,0 +1,77 @@
+{
+  "id": "barotrauma",
+  "name": "Barotrauma",
+  "folder": "Barotrauma",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1026340
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "DedicatedServer.exe"
+    },
+    "args": [],
+    "env": {
+      "SteamAppId": "602960",
+      "XDG_DATA_HOME": "{{DIR}}/"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27016
+    }
+  ],
+  "portStep": 10,
+  "settings": [],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "ready": "^\\s+Server started$",
+  "players": {
+    "join": "^\\s+(?<name>.+?) has joined the server\\.$",
+    "leave": "^\\s+(?<name>.+?) has left the server\\.$"
+  },
+  "image": {
+    "steam": 602960
+  }
+}

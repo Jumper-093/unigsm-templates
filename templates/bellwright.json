@@ -1,0 +1,239 @@
+{
+  "id": "bellwright",
+  "name": "Bellwright",
+  "folder": "Bellwright",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 4664430
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Bellwright/Binaries/Win64/BellwrightServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "Karvenia_08?listen?MaxSessionPlayers={{SET.MAXPLAYERS}} -log -stdout -FullStdOutLogOutput -unattended {{#if SET.PLATFORMMODE=o0}}-PlatformMode=Steam -SteamServer=1 -SteamGSGameDir=Bellwright -SteamGSProductName=Bellwright -SteamGSGameDesc=Bellwright{{/if}}{{#if SET.PLATFORMMODE=o1}}-PlatformMode=Crossplay{{/if}} -Port={{PORT.gameport}} -QueryPort={{PORT.queryport}} -PingPort={{PORT.pingport}} -ServerName=\"{{NAME}}\" -SaveFile=\"{{SET.SAVEFILE}}\" -ServerFpsCap={{SET.SERVERFPSCAP}} {{#if SET.PUBLICIPV6}}-multihome=:: -PublicIPv6={{SET.PUBLICIPV6}}{{/if}} {{#if SET.NETREVISION}}-NetRevision={{SET.NETREVISION}}{{/if}} {{SET.CUSTOMARGS}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1812450",
+      "MIST_SERVER_PASSWORD": "{{SET.SERVERPASSWORD}}"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "pingport",
+      "label": {
+        "de": "Ping Port",
+        "en": "Ping Port"
+      },
+      "protocol": "udp",
+      "default": 7778
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max players",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 10
+    },
+    {
+      "key": "PLATFORMMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Platform Mode",
+        "en": "Platform Mode"
+      },
+      "hint": {
+        "de": "Steam lists the server for Steam players only. Crossplay also lets console players join",
+        "en": "Steam lists the server for Steam players only. Crossplay also lets console players join"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Steam",
+            "en": "Steam"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Crossplay",
+            "en": "Crossplay"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "SAVEFILE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Save Name",
+        "en": "Save Name"
+      },
+      "hint": {
+        "de": "Name of the world save to load, or to create if it doesn't exist. Saves are kept in Bellwright/Saved/SaveGames inside the instance",
+        "en": "Name of the world save to load, or to create if it doesn't exist. Saves are kept in Bellwright/Saved/SaveGames inside the instance"
+      },
+      "type": "text",
+      "default": "AMPWorld"
+    },
+    {
+      "key": "SERVERFPSCAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server FPS Cap",
+        "en": "Server FPS Cap"
+      },
+      "hint": {
+        "de": "Maximum server tick rate",
+        "en": "Maximum server tick rate"
+      },
+      "type": "number",
+      "default": 60,
+      "min": 1,
+      "max": 1000
+    },
+    {
+      "key": "PUBLICIPV6",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Public IPv6 Address",
+        "en": "Public IPv6 Address"
+      },
+      "hint": {
+        "de": "Crossplay mode only: IPv6 address to list the server at, or 'auto' to follow the current address. Also binds the server to IPv6. Leave empty in Steam mode, or to list the IPv4 address",
+        "en": "Crossplay mode only: IPv6 address to list the server at, or 'auto' to follow the current address. Also binds the server to IPv6. Leave empty in Steam mode, or to list the IPv4 address"
+      },
+      "type": "text"
+    },
+    {
+      "key": "NETREVISION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Network Revision Override",
+        "en": "Network Revision Override"
+      },
+      "hint": {
+        "de": "Forces the network protocol revision the server reports. Leave empty unless clients on a different build need to connect",
+        "en": "Forces the network protocol revision the server reports. Leave empty unless clients on a different build need to connect"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0
+    },
+    {
+      "key": "CUSTOMARGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Args",
+        "en": "Additional Command Line Args"
+      },
+      "hint": {
+        "de": "Additional command line arguments to pass to the server",
+        "en": "Additional command line arguments to pass to the server"
+      },
+      "type": "text"
+    },
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Password players need to join the server. Leave empty for no password",
+        "en": "Password players need to join the server. Leave empty for no password"
+      },
+      "type": "password"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "kill"
+  },
+  "ready": "^\\[[\\d.:-]+\\]\\[[\\d ]+\\]LogGame: Display: \\[EOSSession\\] Create: 1\\b.*$",
+  "players": {
+    "join": "^\\[[\\d.:-]+\\]\\[[\\d ]+\\]LogNet: Login request: .*?\\?Name=(?<name>[^?]+?)(?:\\?\\S*)? userId: [^\\[]*\\[(?<id>0x[0-9A-Fa-f]+)\\] platform: .*$",
+    "leave": "^\\[[\\d.:-]+\\]\\[[\\d ]+\\]LogNet: UNetDriver::RemoveClientConnection - .*UniqueId: [^\\[]*\\[(?<id>0x[0-9A-Fa-f]+)\\]\\s*$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1812450
+  }
+}

@@ -1,0 +1,1245 @@
+{
+  "id": "space-engineers2-se2online",
+  "name": "Space Engineers 2 (SE2 Online)",
+  "folder": "Space Engineers 2 (SE2 Online)",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1007
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "server/Y51_SE2Online.DedicatedServer.exe"
+    },
+    "args": [
+      {
+        "line": "--nogui"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1133870"
+    },
+    "cwd": "server"
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 27016
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 27020,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "DESCRIPTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Description",
+        "en": "Description"
+      },
+      "hint": {
+        "de": "Sets the server description shown in the SE2 Online server browser",
+        "en": "Sets the server description shown in the SE2 Online server browser"
+      },
+      "type": "text"
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password players must enter to join. Default is no password",
+        "en": "Sets the password players must enter to join. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max Players",
+        "en": "Max Players"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players",
+        "en": "Sets the maximum number of players"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 64
+    },
+    {
+      "key": "ADVERTISE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Advertise",
+        "en": "Advertise"
+      },
+      "hint": {
+        "de": "If set, the server is listed in the SE2 Online server browser",
+        "en": "If set, the server is listed in the SE2 Online server browser"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "ALLOWDIRECTIP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Allow Direct IP",
+        "en": "Allow Direct IP"
+      },
+      "hint": {
+        "de": "If set, players can join by IP address and port as well as through Steam",
+        "en": "If set, players can join by IP address and port as well as through Steam"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "FRIENDSONLY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Friends Only",
+        "en": "Friends Only"
+      },
+      "hint": {
+        "de": "If set, only Steam friends of the server account can join",
+        "en": "If set, only Steam friends of the server account can join"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PUBLICADDRESS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Public Address",
+        "en": "Public Address"
+      },
+      "hint": {
+        "de": "Sets the public IP address advertised for direct IP joins. Leave blank to detect it automatically",
+        "en": "Sets the public IP address advertised for direct IP joins. Leave blank to detect it automatically"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MOTD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Message of the Day",
+        "en": "Message of the Day"
+      },
+      "hint": {
+        "de": "Sets the message shown to players when they join",
+        "en": "Sets the message shown to players when they join"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MOTDTITLE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Message of the Day Title",
+        "en": "Message of the Day Title"
+      },
+      "hint": {
+        "de": "Sets the title of the message of the day window",
+        "en": "Sets the title of the message of the day window"
+      },
+      "type": "text"
+    },
+    {
+      "key": "COUNTRY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Country",
+        "en": "Server Country"
+      },
+      "hint": {
+        "de": "Sets the country shown in the SE2 Online server browser: auto, or a 2-letter country code such as US, GB or DE",
+        "en": "Sets the country shown in the SE2 Online server browser: auto, or a 2-letter country code such as US, GB or DE"
+      },
+      "type": "text",
+      "default": "auto"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "stop now",
+    "timeoutSec": 90
+  },
+  "configFiles": [
+    {
+      "path": "server/server.json",
+      "format": "json",
+      "values": {
+        "$.Network.SessionName": "{{NAME}}",
+        "$.Network.Description": "{{SET.DESCRIPTION}}",
+        "$.Network.Password": "{{SET.PASSWORD}}",
+        "$.Network.MaxPlayers": "{{SET.MAXPLAYERS|int}}",
+        "$.Network.Advertise": "{{#if SET.ADVERTISE}}true{{/if}}{{#if !SET.ADVERTISE}}false{{/if}}",
+        "$.Network.AllowDirectIp": "{{#if SET.ALLOWDIRECTIP}}true{{/if}}{{#if !SET.ALLOWDIRECTIP}}false{{/if}}",
+        "$.Network.FriendsOnly": "{{#if SET.FRIENDSONLY}}true{{/if}}{{#if !SET.FRIENDSONLY}}false{{/if}}",
+        "$.Network.PublicAddress": "{{SET.PUBLICADDRESS}}",
+        "$.Motd": "{{SET.MOTD}}",
+        "$.MotdTitle": "{{SET.MOTDTITLE}}",
+        "$.Network.Country": "{{SET.COUNTRY}}",
+        "$.Network.ListenPort": "{{PORT.serverport|int}}",
+        "$.Network.BindAddress": "0.0.0.0"
+      },
+      "docs": {
+        "$.WorldName": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "World Name",
+            "en": "World Name"
+          },
+          "desc": {
+            "de": "Sets the name of the world created when no save is loaded",
+            "en": "Sets the name of the world created when no save is loaded"
+          }
+        },
+        "$.SaveId": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Save ID",
+            "en": "Save ID"
+          },
+          "desc": {
+            "de": "Sets the save to load from the server's profile folder. Leave blank to create a new world",
+            "en": "Sets the save to load from the server's profile folder. Leave blank to create a new world"
+          }
+        },
+        "$.StartContent": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Starting World",
+            "en": "Starting World"
+          },
+          "desc": {
+            "de": "Sets the base game world a new world is created from. Only applies when the server creates a new world, not to an existing save. Choose None to use the Workshop world below",
+            "en": "Sets the base game world a new world is created from. Only applies when the server creates a new world, not to an existing save. Choose None to use the Workshop world below"
+          }
+        },
+        "$.StartWorkshop": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Workshop World",
+            "en": "Workshop World"
+          },
+          "desc": {
+            "de": "Sets a Steam Workshop world (item ID or link) to create a new world from. Set Starting World to None when you use it",
+            "en": "Sets a Steam Workshop world (item ID or link) to create a new world from. Set Starting World to None when you use it"
+          }
+        },
+        "$.SaveOnExit": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Save On Exit",
+            "en": "Save On Exit"
+          },
+          "desc": {
+            "de": "If set, the world is saved when the server stops",
+            "en": "If set, the world is saved when the server stops"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.Network.Pvp": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "PvP",
+            "en": "PvP"
+          },
+          "desc": {
+            "de": "If set, players can damage each other and each other's grids",
+            "en": "If set, players can damage each other and each other's grids"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.Network.OfflineRaidProtection": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Offline Raid Protection",
+            "en": "Offline Raid Protection"
+          },
+          "desc": {
+            "de": "If set, grids of offline players are protected from damage",
+            "en": "If set, grids of offline players are protected from damage"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.Network.Progression": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Progression",
+            "en": "Progression"
+          },
+          "desc": {
+            "de": "If set, research progression is enabled",
+            "en": "If set, research progression is enabled"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.EnableAutosave": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Enable Autosave",
+            "en": "Enable Autosave"
+          },
+          "desc": {
+            "de": "If set, the world is saved automatically",
+            "en": "If set, the world is saved automatically"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.SaveIntervalSeconds": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Autosave Interval",
+            "en": "Autosave Interval"
+          },
+          "desc": {
+            "de": "Sets the time between automatic saves",
+            "en": "Sets the time between automatic saves"
+          }
+        },
+        "$.SessionSettings['Keen.Game2.Simulation.GameSystems.Player.GameModeObjectBuilder'].CreativeGlobal": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Creative Mode",
+            "en": "Creative Mode"
+          },
+          "desc": {
+            "de": "If set, the world is in creative mode for everyone. Turn it off for survival. Applies when the world is created or loaded",
+            "en": "If set, the world is in creative mode for everyone. Turn it off for survival. Applies when the world is created or loaded"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.Network.TeamGrids": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Team Grids",
+            "en": "Team Grids"
+          },
+          "desc": {
+            "de": "If set, grids are shared with the builder's faction",
+            "en": "If set, grids are shared with the builder's faction"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.Network.ResearchSharing": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Research Sharing",
+            "en": "Research Sharing"
+          },
+          "desc": {
+            "de": "Sets who shares research progress",
+            "en": "Sets who shares research progress"
+          },
+          "options": [
+            {
+              "value": "everyone",
+              "label": {
+                "de": "Everyone",
+                "en": "Everyone"
+              }
+            },
+            {
+              "value": "faction",
+              "label": {
+                "de": "Faction",
+                "en": "Faction"
+              }
+            },
+            {
+              "value": "individual",
+              "label": {
+                "de": "Individual",
+                "en": "Individual"
+              }
+            }
+          ]
+        },
+        "$.Network.ContractSharing": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Contract Sharing",
+            "en": "Contract Sharing"
+          },
+          "desc": {
+            "de": "Sets who shares contracts",
+            "en": "Sets who shares contracts"
+          },
+          "options": [
+            {
+              "value": "everyone",
+              "label": {
+                "de": "Everyone",
+                "en": "Everyone"
+              }
+            },
+            {
+              "value": "faction",
+              "label": {
+                "de": "Faction",
+                "en": "Faction"
+              }
+            },
+            {
+              "value": "individual",
+              "label": {
+                "de": "Individual",
+                "en": "Individual"
+              }
+            }
+          ]
+        },
+        "$.Network.Hacking": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Hacking",
+            "en": "Hacking"
+          },
+          "desc": {
+            "de": "If set, players can take over grids at a terminal or control block (never in safe zones)",
+            "en": "If set, players can take over grids at a terminal or control block (never in safe zones)"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.Network.AllowHackingPlayerGrids": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Allow Hacking Player Grids",
+            "en": "Allow Hacking Player Grids"
+          },
+          "desc": {
+            "de": "If set, hacking also works on other players' grids, not only unowned ones",
+            "en": "If set, hacking also works on other players' grids, not only unowned ones"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.Network.SpawnNearHost": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Spawn Near Host",
+            "en": "Spawn Near Host"
+          },
+          "desc": {
+            "de": "If set, joining players spawn near the server's spawn point instead of choosing a spawn",
+            "en": "If set, joining players spawn near the server's spawn point instead of choosing a spawn"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.Network.VanillaRespawnShips": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Vanilla Respawn Ships",
+            "en": "Vanilla Respawn Ships"
+          },
+          "desc": {
+            "de": "If set, the game's own respawn ships can be offered as well as SE2 Online's respawn blueprints",
+            "en": "If set, the game's own respawn ships can be offered as well as SE2 Online's respawn blueprints"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.Network.RespawnShipCooldownMinutes": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Respawn Ship Cooldown",
+            "en": "Respawn Ship Cooldown"
+          },
+          "desc": {
+            "de": "Sets how long a player waits before spawning another respawn ship",
+            "en": "Sets how long a player waits before spawning another respawn ship"
+          }
+        },
+        "$.Network.EnergyUsageMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Energy Usage Multiplier",
+            "en": "Energy Usage Multiplier"
+          },
+          "desc": {
+            "de": "Sets how fast blocks use energy. 1 is normal",
+            "en": "Sets how fast blocks use energy. 1 is normal"
+          }
+        },
+        "$.Network.HydrogenUsageMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Hydrogen Usage Multiplier",
+            "en": "Hydrogen Usage Multiplier"
+          },
+          "desc": {
+            "de": "Sets how fast hydrogen is used. 1 is normal",
+            "en": "Sets how fast hydrogen is used. 1 is normal"
+          }
+        },
+        "$.Network.OxygenUsageMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Oxygen Usage Multiplier",
+            "en": "Oxygen Usage Multiplier"
+          },
+          "desc": {
+            "de": "Sets how fast oxygen is used. 1 is normal",
+            "en": "Sets how fast oxygen is used. 1 is normal"
+          }
+        },
+        "$.Network.PlayerInventoryMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Player Inventory Multiplier",
+            "en": "Player Inventory Multiplier"
+          },
+          "desc": {
+            "de": "Sets the size of player inventories. 1 is normal",
+            "en": "Sets the size of player inventories. 1 is normal"
+          }
+        },
+        "$.Network.CargoInventoryMultiplier": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Cargo Inventory Multiplier",
+            "en": "Cargo Inventory Multiplier"
+          },
+          "desc": {
+            "de": "Sets the size of cargo containers. 1 is normal",
+            "en": "Sets the size of cargo containers. 1 is normal"
+          }
+        },
+        "$.Network.Nametags": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Nametags",
+            "en": "Nametags"
+          },
+          "desc": {
+            "de": "If set, player nametags are shown above characters",
+            "en": "If set, player nametags are shown above characters"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.Network.NametagRange": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Nametag Range",
+            "en": "Nametag Range"
+          },
+          "desc": {
+            "de": "Sets how far away nametags are visible",
+            "en": "Sets how far away nametags are visible"
+          }
+        },
+        "$.Network.VoiceRadiusMeters": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Voice Chat Range",
+            "en": "Voice Chat Range"
+          },
+          "desc": {
+            "de": "Sets how far proximity voice chat carries. 0 turns voice chat off",
+            "en": "Sets how far proximity voice chat carries. 0 turns voice chat off"
+          }
+        },
+        "$.Network.PingAudience": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Ping Audience",
+            "en": "Ping Audience"
+          },
+          "desc": {
+            "de": "Sets who sees a player's pings",
+            "en": "Sets who sees a player's pings"
+          },
+          "options": [
+            {
+              "value": "faction",
+              "label": {
+                "de": "Faction",
+                "en": "Faction"
+              }
+            },
+            {
+              "value": "allies",
+              "label": {
+                "de": "Allies",
+                "en": "Allies"
+              }
+            },
+            {
+              "value": "all",
+              "label": {
+                "de": "Everyone",
+                "en": "Everyone"
+              }
+            },
+            {
+              "value": "range",
+              "label": {
+                "de": "Players within range",
+                "en": "Players within range"
+              }
+            }
+          ]
+        },
+        "$.Network.PingRangeMeters": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Ping Range",
+            "en": "Ping Range"
+          },
+          "desc": {
+            "de": "With Ping Audience set to players within range: how far from the ping other players still see it",
+            "en": "With Ping Audience set to players within range: how far from the ping other players still see it"
+          }
+        },
+        "$.Network.PingLifetimeSeconds": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Ping Lifetime",
+            "en": "Ping Lifetime"
+          },
+          "desc": {
+            "de": "Sets how long a ping stays on screen",
+            "en": "Sets how long a ping stays on screen"
+          }
+        },
+        "$.Mods": {
+          "group": {
+            "de": "Mods",
+            "en": "Mods"
+          },
+          "label": {
+            "de": "Workshop Mods",
+            "en": "Workshop Mods"
+          },
+          "desc": {
+            "de": "Sets the Steam Workshop mods the server loads. Each entry is a Workshop item ID or link",
+            "en": "Sets the Steam Workshop mods the server loads. Each entry is a Workshop item ID or link"
+          }
+        },
+        "$.ModUpdates.CheckMinutes": {
+          "group": {
+            "de": "Mods",
+            "en": "Mods"
+          },
+          "label": {
+            "de": "Mod Update Check Interval",
+            "en": "Mod Update Check Interval"
+          },
+          "desc": {
+            "de": "Sets how often the server checks its Workshop mods for updates",
+            "en": "Sets how often the server checks its Workshop mods for updates"
+          }
+        },
+        "$.ModUpdates.Restart": {
+          "group": {
+            "de": "Mods",
+            "en": "Mods"
+          },
+          "label": {
+            "de": "Restart For Mod Updates",
+            "en": "Restart For Mod Updates"
+          },
+          "desc": {
+            "de": "If set, the server restarts with a warning when a Workshop mod is updated",
+            "en": "If set, the server restarts with a warning when a Workshop mod is updated"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.ShutdownCountdownSeconds": {
+          "group": {
+            "de": "Restarts",
+            "en": "Restarts"
+          },
+          "label": {
+            "de": "Shutdown Countdown",
+            "en": "Shutdown Countdown"
+          },
+          "desc": {
+            "de": "Sets the warning countdown players get before a shutdown or restart. 0 stops at once",
+            "en": "Sets the warning countdown players get before a shutdown or restart. 0 stops at once"
+          }
+        },
+        "$.AutoRestart.EveryHours": {
+          "group": {
+            "de": "Restarts",
+            "en": "Restarts"
+          },
+          "label": {
+            "de": "Scheduled Restart Interval",
+            "en": "Scheduled Restart Interval"
+          },
+          "desc": {
+            "de": "Sets SE2 Online's own restart interval in whole hours. 0 turns it off; AMP's scheduler works either way",
+            "en": "Sets SE2 Online's own restart interval in whole hours. 0 turns it off; AMP's scheduler works either way"
+          }
+        },
+        "$.AutoRestart.MinUptimeMinutes": {
+          "group": {
+            "de": "Restarts",
+            "en": "Restarts"
+          },
+          "label": {
+            "de": "Minimum Uptime Before Restart",
+            "en": "Minimum Uptime Before Restart"
+          },
+          "desc": {
+            "de": "Sets how long the server must have run before a scheduled restart happens",
+            "en": "Sets how long the server must have run before a scheduled restart happens"
+          }
+        },
+        "$.AutoRestart.MaxCrashRestartsPerHour": {
+          "group": {
+            "de": "Restarts",
+            "en": "Restarts"
+          },
+          "label": {
+            "de": "Max Crash Restarts Per Hour",
+            "en": "Max Crash Restarts Per Hour"
+          },
+          "desc": {
+            "de": "With Restart On Crash set: sets how many crash restarts SE2 Online makes per hour before giving up",
+            "en": "With Restart On Crash set: sets how many crash restarts SE2 Online makes per hour before giving up"
+          }
+        },
+        "$.RconEnabled": {
+          "group": {
+            "de": "Remote Console",
+            "en": "Remote Console"
+          },
+          "label": {
+            "de": "Enable RCON",
+            "en": "Enable RCON"
+          },
+          "desc": {
+            "de": "If set, SE2 Online's remote console listens on the RCON port",
+            "en": "If set, SE2 Online's remote console listens on the RCON port"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.RconPassword": {
+          "group": {
+            "de": "Remote Console",
+            "en": "Remote Console"
+          },
+          "label": {
+            "de": "RCON Password",
+            "en": "RCON Password"
+          },
+          "desc": {
+            "de": "Sets the password for the remote console",
+            "en": "Sets the password for the remote console"
+          }
+        },
+        "$.RconSteamAuth": {
+          "group": {
+            "de": "Remote Console",
+            "en": "Remote Console"
+          },
+          "label": {
+            "de": "RCON Steam Sign-in",
+            "en": "RCON Steam Sign-in"
+          },
+          "desc": {
+            "de": "If set, remote console users can sign in with their Steam account",
+            "en": "If set, remote console users can sign in with their Steam account"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.RconPort": {
+          "group": {
+            "de": "Remote Console",
+            "en": "Remote Console"
+          },
+          "label": {
+            "de": "RCON Port",
+            "en": "RCON Port"
+          }
+        },
+        "$.RconBindAddress": {
+          "group": {
+            "de": "Remote Console",
+            "en": "Remote Console"
+          },
+          "label": {
+            "de": "RCON Bind Address",
+            "en": "RCON Bind Address"
+          }
+        },
+        "$.AutoUpdate.Enabled": {
+          "group": {
+            "de": "Installation",
+            "en": "Installation"
+          },
+          "label": {
+            "de": "Server Self-Update",
+            "en": "Server Self-Update"
+          },
+          "desc": {
+            "de": "If set, the SE2 Online server checks for and installs its own updates while running",
+            "en": "If set, the SE2 Online server checks for and installs its own updates while running"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.AutoUpdate.CheckMinutes": {
+          "group": {
+            "de": "Installation",
+            "en": "Installation"
+          },
+          "label": {
+            "de": "Self-Update Check Interval",
+            "en": "Self-Update Check Interval"
+          },
+          "desc": {
+            "de": "With Server Self-Update set: sets how often the SE2 Online server checks for its own updates",
+            "en": "With Server Self-Update set: sets how often the SE2 Online server checks for its own updates"
+          }
+        },
+        "$.AutoRestart.RestartOnCrash": {
+          "group": {
+            "de": "Installation",
+            "en": "Installation"
+          },
+          "label": {
+            "de": "Restart On Crash",
+            "en": "Restart On Crash"
+          },
+          "desc": {
+            "de": "If set, SE2 Online restarts the world itself after a crash. AMP's own crash restart works either way",
+            "en": "If set, SE2 Online restarts the world itself after a crash. AMP's own crash restart works either way"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "ready": "^\\[[\\d:]+\\] Hosting \\(Steam dedicated server\\)$",
+  "players": {
+    "join": "^\\[[\\d:]+\\] Info: chat: Server: (?<name>.+?) joined the server\\.$",
+    "leave": "^\\[[\\d:]+\\] Info: chat: Server: (?<name>.+?) left the server\\.$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1133870
+  }
+}

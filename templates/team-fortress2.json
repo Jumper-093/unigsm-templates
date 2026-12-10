@@ -1,0 +1,1548 @@
+{
+  "id": "team-fortress2",
+  "name": "Team Fortress 2",
+  "folder": "Team Fortress 2",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 232250
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "srcds.exe"
+    },
+    "args": [
+      {
+        "line": "-game tf -console -usercon -nobreakpad -port {{PORT.serverport}} -ip 0.0.0.0 -maxplayers {{SET.MAXPLAYERS}} {{#if SET.INSECURE}}-insecure {{/if}}{{#if SET.NOHLTV}}-nohltv {{/if}}{{SET.CUSTOMPARAMETERS}} {{SET.CUSTOMCONVARS}} +tv_port {{PORT.sourcetvport}} +clientport {{PORT.clientport}} +sv_logfile 1 {{#if SET.SV_SETSTEAMACCOUNT}}+sv_setsteamaccount {{SET.SV_SETSTEAMACCOUNT}}{{/if}} {{#if SET.SV_PURE}}+sv_pure {{SET.SV_PURE}}{{/if}} +exec server.cfg +map {{#if SET.MAP=o0}}arena_badlands{{/if}}{{#if SET.MAP=o1}}arena_byre{{/if}}{{#if SET.MAP=o2}}arena_granary{{/if}}{{#if SET.MAP=o3}}arena_lumberyard{{/if}}{{#if SET.MAP=o4}}arena_lumberyard_event{{/if}}{{#if SET.MAP=o5}}arena_nucleus{{/if}}{{#if SET.MAP=o6}}arena_offblast_final{{/if}}{{#if SET.MAP=o7}}arena_perks{{/if}}{{#if SET.MAP=o8}}arena_ravine{{/if}}{{#if SET.MAP=o9}}arena_sawmill{{/if}}{{#if SET.MAP=o10}}arena_watchtower{{/if}}{{#if SET.MAP=o11}}arena_well{{/if}}{{#if SET.MAP=o12}}cp_altitude{{/if}}{{#if SET.MAP=o13}}cp_brew{{/if}}{{#if SET.MAP=o14}}cp_carrier{{/if}}{{#if SET.MAP=o15}}cp_gravelpit_snowy{{/if}}{{#if SET.MAP=o16}}cp_degrootkeep{{/if}}{{#if SET.MAP=o17}}cp_dustbowl{{/if}}{{#if SET.MAP=o18}}cp_egypt_final{{/if}}{{#if SET.MAP=o19}}cp_ambush_event{{/if}}{{#if SET.MAP=o20}}cp_frostwatch{{/if}}{{#if SET.MAP=o21}}cp_gorge{{/if}}{{#if SET.MAP=o22}}cp_gorge_event{{/if}}{{#if SET.MAP=o23}}cp_gravelpit{{/if}}{{#if SET.MAP=o24}}cp_hardwood_final{{/if}}{{#if SET.MAP=o25}}tc_hydro{{/if}}{{#if SET.MAP=o26}}cp_junction_final{{/if}}{{#if SET.MAP=o27}}cp_lavapit_final{{/if}}{{#if SET.MAP=o28}}cp_manor_event{{/if}}{{#if SET.MAP=o29}}cp_mercenarypark{{/if}}{{#if SET.MAP=o30}}cp_mossrock{{/if}}{{#if SET.MAP=o31}}cp_mountainlab{{/if}}{{#if SET.MAP=o32}}cp_degrootkeep_rats{{/if}}{{#if SET.MAP=o33}}cp_snowplow{{/if}}{{#if SET.MAP=o34}}cp_spookeyridge{{/if}}{{#if SET.MAP=o35}}cp_standin_final{{/if}}{{#if SET.MAP=o36}}cp_steel{{/if}}{{#if SET.MAP=o37}}cp_sulfur{{/if}}{{#if SET.MAP=o38}}cp_5gorge{{/if}}{{#if SET.MAP=o39}}cp_badlands{{/if}}{{#if SET.MAP=o40}}cp_cloak{{/if}}{{#if SET.MAP=o41}}cp_coldfront{{/if}}{{#if SET.MAP=o42}}cp_fastlane{{/if}}{{#if SET.MAP=o43}}cp_foundry{{/if}}{{#if SET.MAP=o44}}cp_freight_final1{{/if}}{{#if SET.MAP=o45}}cp_granary{{/if}}{{#if SET.MAP=o46}}cp_gullywash_final1{{/if}}{{#if SET.MAP=o47}}cp_metalworks{{/if}}{{#if SET.MAP=o48}}cp_powerhouse{{/if}}{{#if SET.MAP=o49}}cp_process_final{{/if}}{{#if SET.MAP=o50}}cp_reckoner{{/if}}{{#if SET.MAP=o51}}cp_sunshine_event{{/if}}{{#if SET.MAP=o52}}cp_snakewater_final1{{/if}}{{#if SET.MAP=o53}}cp_sunshine{{/if}}{{#if SET.MAP=o54}}cp_vanguard{{/if}}{{#if SET.MAP=o55}}cp_well{{/if}}{{#if SET.MAP=o56}}cp_yukon_final{{/if}}{{#if SET.MAP=o57}}ctf_2fort{{/if}}{{#if SET.MAP=o58}}ctf_2fort_invasion{{/if}}{{#if SET.MAP=o59}}ctf_crasher{{/if}}{{#if SET.MAP=o60}}ctf_doublecross{{/if}}{{#if SET.MAP=o61}}ctf_doublecross_snowy{{/if}}{{#if SET.MAP=o62}}ctf_frosty{{/if}}{{#if SET.MAP=o63}}ctf_haarp{{/if}}{{#if SET.MAP=o64}}ctf_helltrain_event{{/if}}{{#if SET.MAP=o65}}ctf_landfall{{/if}}{{#if SET.MAP=o66}}ctf_pelican_peak{{/if}}{{#if SET.MAP=o67}}ctf_sawmill{{/if}}{{#if SET.MAP=o68}}ctf_snowfall_final{{/if}}{{#if SET.MAP=o69}}ctf_turbine{{/if}}{{#if SET.MAP=o70}}ctf_turbine_winter{{/if}}{{#if SET.MAP=o71}}ctf_well{{/if}}{{#if SET.MAP=o72}}koth_badlands{{/if}}{{#if SET.MAP=o73}}koth_brazil{{/if}}{{#if SET.MAP=o74}}koth_cascade{{/if}}{{#if SET.MAP=o75}}koth_bagel_event{{/if}}{{#if SET.MAP=o76}}koth_viaduct_event{{/if}}{{#if SET.MAP=o77}}koth_lakeside_event{{/if}}{{#if SET.MAP=o78}}koth_harvest_final{{/if}}{{#if SET.MAP=o79}}koth_harvest_event{{/if}}{{#if SET.MAP=o80}}koth_highpass{{/if}}{{#if SET.MAP=o81}}koth_king{{/if}}{{#if SET.MAP=o82}}koth_krampus{{/if}}{{#if SET.MAP=o83}}koth_lakeside_final{{/if}}{{#if SET.MAP=o84}}koth_slaughter_event{{/if}}{{#if SET.MAP=o85}}koth_lazarus{{/if}}{{#if SET.MAP=o86}}koth_los_muertos{{/if}}{{#if SET.MAP=o87}}koth_maple_ridge_event{{/if}}{{#if SET.MAP=o88}}koth_megalo{{/if}}{{#if SET.MAP=o89}}koth_undergrove_event{{/if}}{{#if SET.MAP=o90}}koth_moonshine_event{{/if}}{{#if SET.MAP=o91}}koth_nucleus{{/if}}{{#if SET.MAP=o92}}koth_probed{{/if}}{{#if SET.MAP=o93}}koth_rotunda{{/if}}{{#if SET.MAP=o94}}koth_sawmill{{/if}}{{#if SET.MAP=o95}}koth_sharkbay{{/if}}{{#if SET.MAP=o96}}koth_synthetic_event{{/if}}{{#if SET.MAP=o97}}koth_slasher{{/if}}{{#if SET.MAP=o98}}koth_slime{{/if}}{{#if SET.MAP=o99}}koth_snowtower{{/if}}{{#if SET.MAP=o100}}koth_sawmill_event{{/if}}{{#if SET.MAP=o101}}koth_suijin{{/if}}{{#if SET.MAP=o102}}koth_viaduct{{/if}}{{#if SET.MAP=o103}}ctf_foundry{{/if}}{{#if SET.MAP=o104}}ctf_gorge{{/if}}{{#if SET.MAP=o105}}ctf_hellfire{{/if}}{{#if SET.MAP=o106}}ctf_thundermountain{{/if}}{{#if SET.MAP=o107}}mvm_bigrock{{/if}}{{#if SET.MAP=o108}}mvm_coaltown{{/if}}{{#if SET.MAP=o109}}mvm_decoy{{/if}}{{#if SET.MAP=o110}}mvm_ghost_town{{/if}}{{#if SET.MAP=o111}}mvm_mannhattan{{/if}}{{#if SET.MAP=o112}}mvm_mannworks{{/if}}{{#if SET.MAP=o113}}mvm_rottenburg{{/if}}{{#if SET.MAP=o114}}pass_brickyard{{/if}}{{#if SET.MAP=o115}}pass_district{{/if}}{{#if SET.MAP=o116}}pass_timbertown{{/if}}{{#if SET.MAP=o117}}pl_badwater{{/if}}{{#if SET.MAP=o118}}pl_barnblitz{{/if}}{{#if SET.MAP=o119}}pl_bloodwater{{/if}}{{#if SET.MAP=o120}}pl_borneo{{/if}}{{#if SET.MAP=o121}}pl_breadspace{{/if}}{{#if SET.MAP=o122}}pl_fifthcurve_event{{/if}}{{#if SET.MAP=o123}}pl_cactuscanyon{{/if}}{{#if SET.MAP=o124}}pl_camber{{/if}}{{#if SET.MAP=o125}}pl_cashworks{{/if}}{{#if SET.MAP=o126}}pl_chilly{{/if}}{{#if SET.MAP=o127}}pl_corruption{{/if}}{{#if SET.MAP=o128}}pl_emerge{{/if}}{{#if SET.MAP=o129}}pl_enclosure_final{{/if}}{{#if SET.MAP=o130}}pl_frontier_final{{/if}}{{#if SET.MAP=o131}}pl_frostcliff{{/if}}{{#if SET.MAP=o132}}pl_goldrush{{/if}}{{#if SET.MAP=o133}}pl_rumble_event{{/if}}{{#if SET.MAP=o134}}pl_sludgepit_event{{/if}}{{#if SET.MAP=o135}}pl_hasslecastle{{/if}}{{#if SET.MAP=o136}}pl_millstone_event{{/if}}{{#if SET.MAP=o137}}pl_hoodoo_final{{/if}}{{#if SET.MAP=o138}}pl_phoenix{{/if}}{{#if SET.MAP=o139}}pl_pier{{/if}}{{#if SET.MAP=o140}}pl_coal_event{{/if}}{{#if SET.MAP=o141}}pl_precipice_event_final{{/if}}{{#if SET.MAP=o142}}pl_rumford_event{{/if}}{{#if SET.MAP=o143}}pl_snowycoast{{/if}}{{#if SET.MAP=o144}}pl_spineyard{{/if}}{{#if SET.MAP=o145}}pl_swiftwater_final1{{/if}}{{#if SET.MAP=o146}}pl_terror_event{{/if}}{{#if SET.MAP=o147}}pl_thundermountain{{/if}}{{#if SET.MAP=o148}}pl_upward{{/if}}{{#if SET.MAP=o149}}pl_venice{{/if}}{{#if SET.MAP=o150}}pl_wutville_event{{/if}}{{#if SET.MAP=o151}}plr_bananabay{{/if}}{{#if SET.MAP=o152}}plr_hacksaw_event{{/if}}{{#if SET.MAP=o153}}plr_hacksaw{{/if}}{{#if SET.MAP=o154}}plr_hightower_event{{/if}}{{#if SET.MAP=o155}}plr_hightower{{/if}}{{#if SET.MAP=o156}}plr_nightfall_final{{/if}}{{#if SET.MAP=o157}}plr_pipeline{{/if}}{{#if SET.MAP=o158}}pd_cursed_cove_event{{/if}}{{#if SET.MAP=o159}}pd_farmageddon{{/if}}{{#if SET.MAP=o160}}pd_galleria{{/if}}{{#if SET.MAP=o161}}pd_mannsylvania{{/if}}{{#if SET.MAP=o162}}pd_monster_bash{{/if}}{{#if SET.MAP=o163}}pd_pit_of_death_event{{/if}}{{#if SET.MAP=o164}}pd_selbyen{{/if}}{{#if SET.MAP=o165}}pd_snowville_event{{/if}}{{#if SET.MAP=o166}}pd_watergate{{/if}}{{#if SET.MAP=o167}}rd_asteroid{{/if}}{{#if SET.MAP=o168}}sd_doomsday{{/if}}{{#if SET.MAP=o169}}sd_doomsday_event{{/if}}{{#if SET.MAP=o170}}tr_dustbowl{{/if}}{{#if SET.MAP=o171}}tr_target{{/if}}{{#if SET.MAP=o172}}vsh_distillery{{/if}}{{#if SET.MAP=o173}}vsh_nucleus{{/if}}{{#if SET.MAP=o174}}vsh_skirmish{{/if}}{{#if SET.MAP=o175}}vsh_tinyrock{{/if}}{{#if SET.MAP=o176}}zi_atoll{{/if}}{{#if SET.MAP=o177}}zi_devastation_final1{{/if}}{{#if SET.MAP=o178}}zi_murky{{/if}}{{#if SET.MAP=o179}}zi_sanitarium{{/if}}{{#if SET.MAP=o180}}zi_woods{{/if}}{{#if SET.MAP=o181}}{{SET.CUSTOMMAP}}{{/if}} +log on"
+      }
+    ],
+    "env": {
+      "SteamAppId": "440"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "sourcetvport",
+      "label": {
+        "de": "SourceTV Port",
+        "en": "SourceTV Port"
+      },
+      "protocol": "udp",
+      "default": 27020
+    },
+    {
+      "key": "clientport",
+      "label": {
+        "de": "Client Port",
+        "en": "Client Port"
+      },
+      "protocol": "udp",
+      "default": 27005
+    }
+  ],
+  "portStep": 20,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time. Must be set to 32 for Man vs Machine maps",
+        "en": "Sets the maximum number of players allowed on the server at one time. Must be set to 32 for Man vs Machine maps"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "key": "INSECURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Valve Anti-Cheat",
+        "en": "Disable Valve Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, Valve Anti-Cheat (VAC) will be disabled",
+        "en": "If set, Valve Anti-Cheat (VAC) will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NOHLTV",
+      "group": {
+        "de": "SourceTV",
+        "en": "SourceTV"
+      },
+      "label": {
+        "de": "Disable SourceTV",
+        "en": "Disable SourceTV"
+      },
+      "hint": {
+        "de": "If set, SourceTV will be disabled on the server",
+        "en": "If set, SourceTV will be disabled on the server"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "CUSTOMPARAMETERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMCONVARS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Console Variables",
+        "en": "Additional Console Variables"
+      },
+      "hint": {
+        "de": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\"",
+        "en": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "SV_SETSTEAMACCOUNT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Server Login Token (GSLT)",
+        "en": "Game Server Login Token (GSLT)"
+      },
+      "hint": {
+        "de": "Sets the Steam Game Server Login Token for the server, to allow it to be listed in the server browser. Use app ID 440 when generating the token",
+        "en": "Sets the Steam Game Server Login Token for the server, to allow it to be listed in the server browser. Use app ID 440 when generating the token"
+      },
+      "type": "password"
+    },
+    {
+      "key": "SV_PURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Pure Server Mode",
+        "en": "Pure Server Mode"
+      },
+      "hint": {
+        "de": "Sets whether clients are only allowed to use certain files",
+        "en": "Sets whether clients are only allowed to use certain files"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "-1",
+          "label": {
+            "de": "Do not restrict client files",
+            "en": "Do not restrict client files"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "de": "Apply rules in 'pure_server_minimal.txt' only",
+            "en": "Apply rules in 'pure_server_minimal.txt' only"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Apply rules in 'pure_server_full.txt' and then 'pure_server_whitelist.txt'",
+            "en": "Apply rules in 'pure_server_full.txt' and then 'pure_server_whitelist.txt'"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Apply rules in 'pure_server_full.txt'",
+            "en": "Apply rules in 'pure_server_full.txt'"
+          }
+        }
+      ],
+      "default": "-1"
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Initial Map",
+        "en": "Custom Initial Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected",
+        "en": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified. The Player Limit must be set to 32 for Man vs Machine maps",
+        "en": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified. The Player Limit must be set to 32 for Man vs Machine maps"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Arena: Badlands",
+            "en": "Arena: Badlands"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Arena: Byre",
+            "en": "Arena: Byre"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Arena: Granary",
+            "en": "Arena: Granary"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Arena: Lumberyard",
+            "en": "Arena: Lumberyard"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Arena: Graveyard",
+            "en": "Arena: Graveyard"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Arena: Nucleus",
+            "en": "Arena: Nucleus"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Arena: Offblast",
+            "en": "Arena: Offblast"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Arena: Perks",
+            "en": "Arena: Perks"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Arena: Ravine",
+            "en": "Arena: Ravine"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Arena: Sawmill",
+            "en": "Arena: Sawmill"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Arena: Watchtower",
+            "en": "Arena: Watchtower"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Arena: Well",
+            "en": "Arena: Well"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Attack/Defend: Altitude",
+            "en": "Attack/Defend: Altitude"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Attack/Defend: Brew",
+            "en": "Attack/Defend: Brew"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Attack/Defend: Carrier",
+            "en": "Attack/Defend: Carrier"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "Attack/Defend: Coal Pit",
+            "en": "Attack/Defend: Coal Pit"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "Attack/Defend: DeGroot Keep",
+            "en": "Attack/Defend: DeGroot Keep"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "Attack/Defend: Dustbowl",
+            "en": "Attack/Defend: Dustbowl"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "Attack/Defend: Egypt",
+            "en": "Attack/Defend: Egypt"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "Attack/Defend: Erebus",
+            "en": "Attack/Defend: Erebus"
+          }
+        },
+        {
+          "value": "o20",
+          "label": {
+            "de": "Attack/Defend: Frostwatch",
+            "en": "Attack/Defend: Frostwatch"
+          }
+        },
+        {
+          "value": "o21",
+          "label": {
+            "de": "Attack/Defend: Gorge",
+            "en": "Attack/Defend: Gorge"
+          }
+        },
+        {
+          "value": "o22",
+          "label": {
+            "de": "Attack/Defend: Gorge Event",
+            "en": "Attack/Defend: Gorge Event"
+          }
+        },
+        {
+          "value": "o23",
+          "label": {
+            "de": "Attack/Defend: Gravel Pit",
+            "en": "Attack/Defend: Gravel Pit"
+          }
+        },
+        {
+          "value": "o24",
+          "label": {
+            "de": "Attack/Defend: Hardwood",
+            "en": "Attack/Defend: Hardwood"
+          }
+        },
+        {
+          "value": "o25",
+          "label": {
+            "de": "Attack/Defend: Hydro",
+            "en": "Attack/Defend: Hydro"
+          }
+        },
+        {
+          "value": "o26",
+          "label": {
+            "de": "Attack/Defend: Junction",
+            "en": "Attack/Defend: Junction"
+          }
+        },
+        {
+          "value": "o27",
+          "label": {
+            "de": "Attack/Defend: Lava Pit",
+            "en": "Attack/Defend: Lava Pit"
+          }
+        },
+        {
+          "value": "o28",
+          "label": {
+            "de": "Attack/Defend: Mann Manor",
+            "en": "Attack/Defend: Mann Manor"
+          }
+        },
+        {
+          "value": "o29",
+          "label": {
+            "de": "Attack/Defend: Mercenary Park",
+            "en": "Attack/Defend: Mercenary Park"
+          }
+        },
+        {
+          "value": "o30",
+          "label": {
+            "de": "Attack/Defend: Mossrock",
+            "en": "Attack/Defend: Mossrock"
+          }
+        },
+        {
+          "value": "o31",
+          "label": {
+            "de": "Attack/Defend: Mountain Lab",
+            "en": "Attack/Defend: Mountain Lab"
+          }
+        },
+        {
+          "value": "o32",
+          "label": {
+            "de": "Attack/Defend: Sandcastle",
+            "en": "Attack/Defend: Sandcastle"
+          }
+        },
+        {
+          "value": "o33",
+          "label": {
+            "de": "Attack/Defend: Snowplow",
+            "en": "Attack/Defend: Snowplow"
+          }
+        },
+        {
+          "value": "o34",
+          "label": {
+            "de": "Attack/Defend: Spookeyridge",
+            "en": "Attack/Defend: Spookeyridge"
+          }
+        },
+        {
+          "value": "o35",
+          "label": {
+            "de": "Attack/Defend: Standin",
+            "en": "Attack/Defend: Standin"
+          }
+        },
+        {
+          "value": "o36",
+          "label": {
+            "de": "Attack/Defend: Steel",
+            "en": "Attack/Defend: Steel"
+          }
+        },
+        {
+          "value": "o37",
+          "label": {
+            "de": "Attack/Defend: Sulfur",
+            "en": "Attack/Defend: Sulfur"
+          }
+        },
+        {
+          "value": "o38",
+          "label": {
+            "de": "Control Point: 5Gorge",
+            "en": "Control Point: 5Gorge"
+          }
+        },
+        {
+          "value": "o39",
+          "label": {
+            "de": "Control Point: Badlands",
+            "en": "Control Point: Badlands"
+          }
+        },
+        {
+          "value": "o40",
+          "label": {
+            "de": "Control Point: Cloak",
+            "en": "Control Point: Cloak"
+          }
+        },
+        {
+          "value": "o41",
+          "label": {
+            "de": "Control Point: Coldfront",
+            "en": "Control Point: Coldfront"
+          }
+        },
+        {
+          "value": "o42",
+          "label": {
+            "de": "Control Point: Fastlane",
+            "en": "Control Point: Fastlane"
+          }
+        },
+        {
+          "value": "o43",
+          "label": {
+            "de": "Control Point: Foundry",
+            "en": "Control Point: Foundry"
+          }
+        },
+        {
+          "value": "o44",
+          "label": {
+            "de": "Control Point: Freight",
+            "en": "Control Point: Freight"
+          }
+        },
+        {
+          "value": "o45",
+          "label": {
+            "de": "Control Point: Granary",
+            "en": "Control Point: Granary"
+          }
+        },
+        {
+          "value": "o46",
+          "label": {
+            "de": "Control Point: Gullywash",
+            "en": "Control Point: Gullywash"
+          }
+        },
+        {
+          "value": "o47",
+          "label": {
+            "de": "Control Point: Metalworks",
+            "en": "Control Point: Metalworks"
+          }
+        },
+        {
+          "value": "o48",
+          "label": {
+            "de": "Control Point: Powerhouse",
+            "en": "Control Point: Powerhouse"
+          }
+        },
+        {
+          "value": "o49",
+          "label": {
+            "de": "Control Point: Process",
+            "en": "Control Point: Process"
+          }
+        },
+        {
+          "value": "o50",
+          "label": {
+            "de": "Control Point: Reckoner",
+            "en": "Control Point: Reckoner"
+          }
+        },
+        {
+          "value": "o51",
+          "label": {
+            "de": "Control Point: Sinshine",
+            "en": "Control Point: Sinshine"
+          }
+        },
+        {
+          "value": "o52",
+          "label": {
+            "de": "Control Point: Snakewater",
+            "en": "Control Point: Snakewater"
+          }
+        },
+        {
+          "value": "o53",
+          "label": {
+            "de": "Control Point: Sunshine",
+            "en": "Control Point: Sunshine"
+          }
+        },
+        {
+          "value": "o54",
+          "label": {
+            "de": "Control Point: Vanguard",
+            "en": "Control Point: Vanguard"
+          }
+        },
+        {
+          "value": "o55",
+          "label": {
+            "de": "Control Point: Well",
+            "en": "Control Point: Well"
+          }
+        },
+        {
+          "value": "o56",
+          "label": {
+            "de": "Control Point: Yukon",
+            "en": "Control Point: Yukon"
+          }
+        },
+        {
+          "value": "o57",
+          "label": {
+            "de": "Capture the Flag: 2Fort",
+            "en": "Capture the Flag: 2Fort"
+          }
+        },
+        {
+          "value": "o58",
+          "label": {
+            "de": "Capture the Flag: 2Fort Invasion",
+            "en": "Capture the Flag: 2Fort Invasion"
+          }
+        },
+        {
+          "value": "o59",
+          "label": {
+            "de": "Capture the Flag: Crasher",
+            "en": "Capture the Flag: Crasher"
+          }
+        },
+        {
+          "value": "o60",
+          "label": {
+            "de": "Capture the Flag: Double Cross",
+            "en": "Capture the Flag: Double Cross"
+          }
+        },
+        {
+          "value": "o61",
+          "label": {
+            "de": "Capture the Flag: Doublefrost",
+            "en": "Capture the Flag: Doublefrost"
+          }
+        },
+        {
+          "value": "o62",
+          "label": {
+            "de": "Capture the Flag: Frosty",
+            "en": "Capture the Flag: Frosty"
+          }
+        },
+        {
+          "value": "o63",
+          "label": {
+            "de": "Capture the Flag: Haarp",
+            "en": "Capture the Flag: Haarp"
+          }
+        },
+        {
+          "value": "o64",
+          "label": {
+            "de": "Capture the Flag: Helltrain",
+            "en": "Capture the Flag: Helltrain"
+          }
+        },
+        {
+          "value": "o65",
+          "label": {
+            "de": "Capture the Flag: Landfall",
+            "en": "Capture the Flag: Landfall"
+          }
+        },
+        {
+          "value": "o66",
+          "label": {
+            "de": "Capture the Flag: Pelican Peak",
+            "en": "Capture the Flag: Pelican Peak"
+          }
+        },
+        {
+          "value": "o67",
+          "label": {
+            "de": "Capture the Flag: Sawmill",
+            "en": "Capture the Flag: Sawmill"
+          }
+        },
+        {
+          "value": "o68",
+          "label": {
+            "de": "Capture the Flag: Snowfall",
+            "en": "Capture the Flag: Snowfall"
+          }
+        },
+        {
+          "value": "o69",
+          "label": {
+            "de": "Capture the Flag: Turbine",
+            "en": "Capture the Flag: Turbine"
+          }
+        },
+        {
+          "value": "o70",
+          "label": {
+            "de": "Capture the Flag: Turbine Center",
+            "en": "Capture the Flag: Turbine Center"
+          }
+        },
+        {
+          "value": "o71",
+          "label": {
+            "de": "Capture the Flag: Well",
+            "en": "Capture the Flag: Well"
+          }
+        },
+        {
+          "value": "o72",
+          "label": {
+            "de": "King of the Hill: Badlands",
+            "en": "King of the Hill: Badlands"
+          }
+        },
+        {
+          "value": "o73",
+          "label": {
+            "de": "King of the Hill: Brazil",
+            "en": "King of the Hill: Brazil"
+          }
+        },
+        {
+          "value": "o74",
+          "label": {
+            "de": "King of the Hill: Cascade",
+            "en": "King of the Hill: Cascade"
+          }
+        },
+        {
+          "value": "o75",
+          "label": {
+            "de": "King of the Hill: Cauldron",
+            "en": "King of the Hill: Cauldron"
+          }
+        },
+        {
+          "value": "o76",
+          "label": {
+            "de": "King of the Hill: Eyeaduct",
+            "en": "King of the Hill: Eyeaduct"
+          }
+        },
+        {
+          "value": "o77",
+          "label": {
+            "de": "King of the Hill: Ghost Fort",
+            "en": "King of the Hill: Ghost Fort"
+          }
+        },
+        {
+          "value": "o78",
+          "label": {
+            "de": "King of the Hill: Harvest",
+            "en": "King of the Hill: Harvest"
+          }
+        },
+        {
+          "value": "o79",
+          "label": {
+            "de": "King of the Hill: Harvest Event",
+            "en": "King of the Hill: Harvest Event"
+          }
+        },
+        {
+          "value": "o80",
+          "label": {
+            "de": "King of the Hill: Highpass",
+            "en": "King of the Hill: Highpass"
+          }
+        },
+        {
+          "value": "o81",
+          "label": {
+            "de": "King of the Hill: Kong King",
+            "en": "King of the Hill: Kong King"
+          }
+        },
+        {
+          "value": "o82",
+          "label": {
+            "de": "King of the Hill: Krampus",
+            "en": "King of the Hill: Krampus"
+          }
+        },
+        {
+          "value": "o83",
+          "label": {
+            "de": "King of the Hill: Lakeside",
+            "en": "King of the Hill: Lakeside"
+          }
+        },
+        {
+          "value": "o84",
+          "label": {
+            "de": "King of the Hill: Laughter",
+            "en": "King of the Hill: Laughter"
+          }
+        },
+        {
+          "value": "o85",
+          "label": {
+            "de": "King of the Hill: Lazarus",
+            "en": "King of the Hill: Lazarus"
+          }
+        },
+        {
+          "value": "o86",
+          "label": {
+            "de": "King of the Hill: Los Muertos",
+            "en": "King of the Hill: Los Muertos"
+          }
+        },
+        {
+          "value": "o87",
+          "label": {
+            "de": "King of the Hill: Maple Ridge Event",
+            "en": "King of the Hill: Maple Ridge Event"
+          }
+        },
+        {
+          "value": "o88",
+          "label": {
+            "de": "King of the Hill: Megalo",
+            "en": "King of the Hill: Megalo"
+          }
+        },
+        {
+          "value": "o89",
+          "label": {
+            "de": "King of the Hill: Moldergrove",
+            "en": "King of the Hill: Moldergrove"
+          }
+        },
+        {
+          "value": "o90",
+          "label": {
+            "de": "King of the Hill: Moonshine Event",
+            "en": "King of the Hill: Moonshine Event"
+          }
+        },
+        {
+          "value": "o91",
+          "label": {
+            "de": "King of the Hill: Nucleus",
+            "en": "King of the Hill: Nucleus"
+          }
+        },
+        {
+          "value": "o92",
+          "label": {
+            "de": "King of the Hill: Probed",
+            "en": "King of the Hill: Probed"
+          }
+        },
+        {
+          "value": "o93",
+          "label": {
+            "de": "King of the Hill: Rotunda",
+            "en": "King of the Hill: Rotunda"
+          }
+        },
+        {
+          "value": "o94",
+          "label": {
+            "de": "King of the Hill: Sawmill",
+            "en": "King of the Hill: Sawmill"
+          }
+        },
+        {
+          "value": "o95",
+          "label": {
+            "de": "King of the Hill: Sharkbay",
+            "en": "King of the Hill: Sharkbay"
+          }
+        },
+        {
+          "value": "o96",
+          "label": {
+            "de": "King of the Hill: Sinthetic",
+            "en": "King of the Hill: Sinthetic"
+          }
+        },
+        {
+          "value": "o97",
+          "label": {
+            "de": "King of the Hill: Slasher",
+            "en": "King of the Hill: Slasher"
+          }
+        },
+        {
+          "value": "o98",
+          "label": {
+            "de": "King of the Hill: Slime",
+            "en": "King of the Hill: Slime"
+          }
+        },
+        {
+          "value": "o99",
+          "label": {
+            "de": "King of the Hill: Snowtower",
+            "en": "King of the Hill: Snowtower"
+          }
+        },
+        {
+          "value": "o100",
+          "label": {
+            "de": "King of the Hill: Soul-Mill",
+            "en": "King of the Hill: Soul-Mill"
+          }
+        },
+        {
+          "value": "o101",
+          "label": {
+            "de": "King of the Hill: Suijin",
+            "en": "King of the Hill: Suijin"
+          }
+        },
+        {
+          "value": "o102",
+          "label": {
+            "de": "King of the Hill: Viaduct",
+            "en": "King of the Hill: Viaduct"
+          }
+        },
+        {
+          "value": "o103",
+          "label": {
+            "de": "Mannpower: Foundry",
+            "en": "Mannpower: Foundry"
+          }
+        },
+        {
+          "value": "o104",
+          "label": {
+            "de": "Mannpower: Gorge",
+            "en": "Mannpower: Gorge"
+          }
+        },
+        {
+          "value": "o105",
+          "label": {
+            "de": "Mannpower: Hellfire",
+            "en": "Mannpower: Hellfire"
+          }
+        },
+        {
+          "value": "o106",
+          "label": {
+            "de": "Mannpower: Thunder Mountain",
+            "en": "Mannpower: Thunder Mountain"
+          }
+        },
+        {
+          "value": "o107",
+          "label": {
+            "de": "Man vs Machine: Bigrock",
+            "en": "Man vs Machine: Bigrock"
+          }
+        },
+        {
+          "value": "o108",
+          "label": {
+            "de": "Man vs Machine: Coal Town",
+            "en": "Man vs Machine: Coal Town"
+          }
+        },
+        {
+          "value": "o109",
+          "label": {
+            "de": "Man vs Machine: Decoy",
+            "en": "Man vs Machine: Decoy"
+          }
+        },
+        {
+          "value": "o110",
+          "label": {
+            "de": "Man vs Machine: Ghost Town",
+            "en": "Man vs Machine: Ghost Town"
+          }
+        },
+        {
+          "value": "o111",
+          "label": {
+            "de": "Man vs Machine: Mannhattan",
+            "en": "Man vs Machine: Mannhattan"
+          }
+        },
+        {
+          "value": "o112",
+          "label": {
+            "de": "Man vs Machine: Mannworks",
+            "en": "Man vs Machine: Mannworks"
+          }
+        },
+        {
+          "value": "o113",
+          "label": {
+            "de": "Man vs Machine: Rottenburg",
+            "en": "Man vs Machine: Rottenburg"
+          }
+        },
+        {
+          "value": "o114",
+          "label": {
+            "de": "PASS Time: Brickyard",
+            "en": "PASS Time: Brickyard"
+          }
+        },
+        {
+          "value": "o115",
+          "label": {
+            "de": "PASS Time: District",
+            "en": "PASS Time: District"
+          }
+        },
+        {
+          "value": "o116",
+          "label": {
+            "de": "PASS Time: Timbertown",
+            "en": "PASS Time: Timbertown"
+          }
+        },
+        {
+          "value": "o117",
+          "label": {
+            "de": "Payload: Badwater Basin",
+            "en": "Payload: Badwater Basin"
+          }
+        },
+        {
+          "value": "o118",
+          "label": {
+            "de": "Payload: Barnblitz",
+            "en": "Payload: Barnblitz"
+          }
+        },
+        {
+          "value": "o119",
+          "label": {
+            "de": "Payload: Bloodwater",
+            "en": "Payload: Bloodwater"
+          }
+        },
+        {
+          "value": "o120",
+          "label": {
+            "de": "Payload: Borneo",
+            "en": "Payload: Borneo"
+          }
+        },
+        {
+          "value": "o121",
+          "label": {
+            "de": "Payload: Bread Space",
+            "en": "Payload: Bread Space"
+          }
+        },
+        {
+          "value": "o122",
+          "label": {
+            "de": "Payload: Brimstone",
+            "en": "Payload: Brimstone"
+          }
+        },
+        {
+          "value": "o123",
+          "label": {
+            "de": "Payload: Cactus Canyon",
+            "en": "Payload: Cactus Canyon"
+          }
+        },
+        {
+          "value": "o124",
+          "label": {
+            "de": "Payload: Camber",
+            "en": "Payload: Camber"
+          }
+        },
+        {
+          "value": "o125",
+          "label": {
+            "de": "Payload: Cashworks",
+            "en": "Payload: Cashworks"
+          }
+        },
+        {
+          "value": "o126",
+          "label": {
+            "de": "Payload: Chilly",
+            "en": "Payload: Chilly"
+          }
+        },
+        {
+          "value": "o127",
+          "label": {
+            "de": "Payload: Corruption",
+            "en": "Payload: Corruption"
+          }
+        },
+        {
+          "value": "o128",
+          "label": {
+            "de": "Payload: Emerge",
+            "en": "Payload: Emerge"
+          }
+        },
+        {
+          "value": "o129",
+          "label": {
+            "de": "Payload: Enclosure",
+            "en": "Payload: Enclosure"
+          }
+        },
+        {
+          "value": "o130",
+          "label": {
+            "de": "Payload: Frontier",
+            "en": "Payload: Frontier"
+          }
+        },
+        {
+          "value": "o131",
+          "label": {
+            "de": "Payload: Frostcliff",
+            "en": "Payload: Frostcliff"
+          }
+        },
+        {
+          "value": "o132",
+          "label": {
+            "de": "Payload: Gold Rush",
+            "en": "Payload: Gold Rush"
+          }
+        },
+        {
+          "value": "o133",
+          "label": {
+            "de": "Payload: Gravestone",
+            "en": "Payload: Gravestone"
+          }
+        },
+        {
+          "value": "o134",
+          "label": {
+            "de": "Payload: Ghoulpit",
+            "en": "Payload: Ghoulpit"
+          }
+        },
+        {
+          "value": "o135",
+          "label": {
+            "de": "Payload: Hassle Castle",
+            "en": "Payload: Hassle Castle"
+          }
+        },
+        {
+          "value": "o136",
+          "label": {
+            "de": "Payload: Hellstone",
+            "en": "Payload: Hellstone"
+          }
+        },
+        {
+          "value": "o137",
+          "label": {
+            "de": "Payload: Hoodoo",
+            "en": "Payload: Hoodoo"
+          }
+        },
+        {
+          "value": "o138",
+          "label": {
+            "de": "Payload: Phoenix",
+            "en": "Payload: Phoenix"
+          }
+        },
+        {
+          "value": "o139",
+          "label": {
+            "de": "Payload: Pier",
+            "en": "Payload: Pier"
+          }
+        },
+        {
+          "value": "o140",
+          "label": {
+            "de": "Payload: Polar",
+            "en": "Payload: Polar"
+          }
+        },
+        {
+          "value": "o141",
+          "label": {
+            "de": "Payload: Precipice",
+            "en": "Payload: Precipice"
+          }
+        },
+        {
+          "value": "o142",
+          "label": {
+            "de": "Payload: Rumford",
+            "en": "Payload: Rumford"
+          }
+        },
+        {
+          "value": "o143",
+          "label": {
+            "de": "Payload: Snowycoast",
+            "en": "Payload: Snowycoast"
+          }
+        },
+        {
+          "value": "o144",
+          "label": {
+            "de": "Payload: Spineyard",
+            "en": "Payload: Spineyard"
+          }
+        },
+        {
+          "value": "o145",
+          "label": {
+            "de": "Payload: Swiftwater",
+            "en": "Payload: Swiftwater"
+          }
+        },
+        {
+          "value": "o146",
+          "label": {
+            "de": "Payload: Terror",
+            "en": "Payload: Terror"
+          }
+        },
+        {
+          "value": "o147",
+          "label": {
+            "de": "Payload: Thunder Mountain",
+            "en": "Payload: Thunder Mountain"
+          }
+        },
+        {
+          "value": "o148",
+          "label": {
+            "de": "Payload: Upward",
+            "en": "Payload: Upward"
+          }
+        },
+        {
+          "value": "o149",
+          "label": {
+            "de": "Payload: Venice",
+            "en": "Payload: Venice"
+          }
+        },
+        {
+          "value": "o150",
+          "label": {
+            "de": "Payload: Wutville",
+            "en": "Payload: Wutville"
+          }
+        },
+        {
+          "value": "o151",
+          "label": {
+            "de": "Payload Race: Banana Bay",
+            "en": "Payload Race: Banana Bay"
+          }
+        },
+        {
+          "value": "o152",
+          "label": {
+            "de": "Payload Race: Bonesaw",
+            "en": "Payload Race: Bonesaw"
+          }
+        },
+        {
+          "value": "o153",
+          "label": {
+            "de": "Payload Race: Hacksaw",
+            "en": "Payload Race: Hacksaw"
+          }
+        },
+        {
+          "value": "o154",
+          "label": {
+            "de": "Payload Race: Helltower",
+            "en": "Payload Race: Helltower"
+          }
+        },
+        {
+          "value": "o155",
+          "label": {
+            "de": "Payload Race: Hightower",
+            "en": "Payload Race: Hightower"
+          }
+        },
+        {
+          "value": "o156",
+          "label": {
+            "de": "Payload Race: Nightfall",
+            "en": "Payload Race: Nightfall"
+          }
+        },
+        {
+          "value": "o157",
+          "label": {
+            "de": "Payload Race: Pipeline",
+            "en": "Payload Race: Pipeline"
+          }
+        },
+        {
+          "value": "o158",
+          "label": {
+            "de": "Player Destruction: Cursed Cove",
+            "en": "Player Destruction: Cursed Cove"
+          }
+        },
+        {
+          "value": "o159",
+          "label": {
+            "de": "Player Destruction: Farmageddon",
+            "en": "Player Destruction: Farmageddon"
+          }
+        },
+        {
+          "value": "o160",
+          "label": {
+            "de": "Player Destruction: Galleria",
+            "en": "Player Destruction: Galleria"
+          }
+        },
+        {
+          "value": "o161",
+          "label": {
+            "de": "Player Destruction: Mannsylvania",
+            "en": "Player Destruction: Mannsylvania"
+          }
+        },
+        {
+          "value": "o162",
+          "label": {
+            "de": "Player Destruction: Monster Bash",
+            "en": "Player Destruction: Monster Bash"
+          }
+        },
+        {
+          "value": "o163",
+          "label": {
+            "de": "Player Destruction: Pit of Death",
+            "en": "Player Destruction: Pit of Death"
+          }
+        },
+        {
+          "value": "o164",
+          "label": {
+            "de": "Player Destruction: Selbyen",
+            "en": "Player Destruction: Selbyen"
+          }
+        },
+        {
+          "value": "o165",
+          "label": {
+            "de": "Player Destruction: SnowVille",
+            "en": "Player Destruction: SnowVille"
+          }
+        },
+        {
+          "value": "o166",
+          "label": {
+            "de": "Player Destruction: Watergate",
+            "en": "Player Destruction: Watergate"
+          }
+        },
+        {
+          "value": "o167",
+          "label": {
+            "de": "Robot Destruction: Asteroid",
+            "en": "Robot Destruction: Asteroid"
+          }
+        },
+        {
+          "value": "o168",
+          "label": {
+            "de": "Special Delivery: Doomsday",
+            "en": "Special Delivery: Doomsday"
+          }
+        },
+        {
+          "value": "o169",
+          "label": {
+            "de": "Special Delivery: Carnival of Carnage",
+            "en": "Special Delivery: Carnival of Carnage"
+          }
+        },
+        {
+          "value": "o170",
+          "label": {
+            "de": "Training Mode: Dustbowl",
+            "en": "Training Mode: Dustbowl"
+          }
+        },
+        {
+          "value": "o171",
+          "label": {
+            "de": "Training Mode: Target",
+            "en": "Training Mode: Target"
+          }
+        },
+        {
+          "value": "o172",
+          "label": {
+            "de": "Versus Saxton Hale: Distillery",
+            "en": "Versus Saxton Hale: Distillery"
+          }
+        },
+        {
+          "value": "o173",
+          "label": {
+            "de": "Versus Saxton Hale: Nucleus",
+            "en": "Versus Saxton Hale: Nucleus"
+          }
+        },
+        {
+          "value": "o174",
+          "label": {
+            "de": "Versus Saxton Hale: Skirmish",
+            "en": "Versus Saxton Hale: Skirmish"
+          }
+        },
+        {
+          "value": "o175",
+          "label": {
+            "de": "Versus Saxton Hale: Tiny Rock",
+            "en": "Versus Saxton Hale: Tiny Rock"
+          }
+        },
+        {
+          "value": "o176",
+          "label": {
+            "de": "Zombie Infection: Atoll",
+            "en": "Zombie Infection: Atoll"
+          }
+        },
+        {
+          "value": "o177",
+          "label": {
+            "de": "Zombie Infection: Devastation",
+            "en": "Zombie Infection: Devastation"
+          }
+        },
+        {
+          "value": "o178",
+          "label": {
+            "de": "Zombie Infection: Murky",
+            "en": "Zombie Infection: Murky"
+          }
+        },
+        {
+          "value": "o179",
+          "label": {
+            "de": "Zombie Infection: Sanitarium",
+            "en": "Zombie Infection: Sanitarium"
+          }
+        },
+        {
+          "value": "o180",
+          "label": {
+            "de": "Zombie Infection: Woods",
+            "en": "Zombie Infection: Woods"
+          }
+        },
+        {
+          "value": "o181",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o0"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "players": {
+    "join": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><(BOT|(?<id>(?!BOT).+?))><>\" entered the game$",
+    "leave": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><(BOT|(?<id>(?!BOT).+?))><.*>\" disconnected \\(reason \".*\"\\)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 440
+  }
+}

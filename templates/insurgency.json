@@ -1,0 +1,607 @@
+{
+  "id": "insurgency",
+  "name": "Insurgency",
+  "folder": "Insurgency",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 237410
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "srcds.exe"
+    },
+    "args": [
+      {
+        "line": "-console -usercon -nobreakpad -port {{PORT.serverport}} -ip 0.0.0.0 -maxplayers {{SET.MAXPLAYERS}} {{#if SET.INSECURE}}-insecure {{/if}}{{#if SET.NOHLTV}}-nohltv {{/if}}{{SET.CUSTOMPARAMETERS}} {{SET.CUSTOMCONVARS}} +tv_port {{PORT.sourcetvport}} +sv_logfile 1 {{#if SET.SV_SETSTEAMACCOUNT}}+sv_setsteamaccount {{SET.SV_SETSTEAMACCOUNT}}{{/if}} {{#if SET.SV_PURE}}+sv_pure {{SET.SV_PURE}}{{/if}} +exec server.cfg +map {{#if SET.MAP=o0}}buhriz{{/if}}{{#if SET.MAP=o1}}buhriz_coop{{/if}}{{#if SET.MAP=o2}}buhriz_night{{/if}}{{#if SET.MAP=o3}}contact{{/if}}{{#if SET.MAP=o4}}contact_coop{{/if}}{{#if SET.MAP=o5}}contact_night{{/if}}{{#if SET.MAP=o6}}district{{/if}}{{#if SET.MAP=o7}}district_coop{{/if}}{{#if SET.MAP=o8}}district_night{{/if}}{{#if SET.MAP=o9}}drycanal{{/if}}{{#if SET.MAP=o10}}drycanal_coop{{/if}}{{#if SET.MAP=o11}}drycanal_night{{/if}}{{#if SET.MAP=o12}}embassy{{/if}}{{#if SET.MAP=o13}}embassy_coop{{/if}}{{#if SET.MAP=o14}}embassy_night{{/if}}{{#if SET.MAP=o15}}heights{{/if}}{{#if SET.MAP=o16}}heights_coop{{/if}}{{#if SET.MAP=o17}}heights_night{{/if}}{{#if SET.MAP=o18}}kandagal{{/if}}{{#if SET.MAP=o19}}kandagal_night{{/if}}{{#if SET.MAP=o20}}market{{/if}}{{#if SET.MAP=o21}}market_coop{{/if}}{{#if SET.MAP=o22}}market_night{{/if}}{{#if SET.MAP=o23}}ministry{{/if}}{{#if SET.MAP=o24}}ministry_coop{{/if}}{{#if SET.MAP=o25}}ministry_night{{/if}}{{#if SET.MAP=o26}}panj{{/if}}{{#if SET.MAP=o27}}panj_night{{/if}}{{#if SET.MAP=o28}}peak{{/if}}{{#if SET.MAP=o29}}peak_night{{/if}}{{#if SET.MAP=o30}}revolt{{/if}}{{#if SET.MAP=o31}}revolt_coop{{/if}}{{#if SET.MAP=o32}}revolt_night{{/if}}{{#if SET.MAP=o33}}siege{{/if}}{{#if SET.MAP=o34}}siege_coop{{/if}}{{#if SET.MAP=o35}}sinjar{{/if}}{{#if SET.MAP=o36}}sinjar_coop{{/if}}{{#if SET.MAP=o37}}sinjar_night{{/if}}{{#if SET.MAP=o38}}station{{/if}}{{#if SET.MAP=o39}}station_night{{/if}}{{#if SET.MAP=o40}}tell{{/if}}{{#if SET.MAP=o41}}tell_coop{{/if}}{{#if SET.MAP=o42}}tell_night{{/if}}{{#if SET.MAP=o43}}training{{/if}}{{#if SET.MAP=o44}}uprising{{/if}}{{#if SET.MAP=o45}}uprising_night{{/if}}{{#if SET.MAP=o46}}verticality{{/if}}{{#if SET.MAP=o47}}verticality_coop{{/if}}{{#if SET.MAP=o48}}verticality_night{{/if}}{{#if SET.MAP=o49}}{{SET.CUSTOMMAP}}{{/if}} +log on"
+      }
+    ],
+    "env": {
+      "SteamAppId": "222880"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "sourcetvport",
+      "label": {
+        "de": "SourceTV Port",
+        "en": "SourceTV Port"
+      },
+      "protocol": "udp",
+      "default": 27020
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time. For more than 49 players, a suitable SourceMod plugin is required",
+        "en": "Sets the maximum number of players allowed on the server at one time. For more than 49 players, a suitable SourceMod plugin is required"
+      },
+      "type": "number",
+      "default": 32,
+      "min": 1
+    },
+    {
+      "key": "INSECURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Valve Anti-Cheat",
+        "en": "Disable Valve Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, Valve Anti-Cheat (VAC) will be disabled",
+        "en": "If set, Valve Anti-Cheat (VAC) will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NOHLTV",
+      "group": {
+        "de": "SourceTV",
+        "en": "SourceTV"
+      },
+      "label": {
+        "de": "Disable SourceTV",
+        "en": "Disable SourceTV"
+      },
+      "hint": {
+        "de": "If set, SourceTV will be disabled on the server",
+        "en": "If set, SourceTV will be disabled on the server"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "CUSTOMPARAMETERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMCONVARS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Console Variables",
+        "en": "Additional Console Variables"
+      },
+      "hint": {
+        "de": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\"",
+        "en": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "SV_SETSTEAMACCOUNT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Server Login Token (GSLT)",
+        "en": "Game Server Login Token (GSLT)"
+      },
+      "hint": {
+        "de": "Sets the Steam Game Server Login Token for the server, to allow it to be listed in the server browser. Use app ID 222880 when generating the token",
+        "en": "Sets the Steam Game Server Login Token for the server, to allow it to be listed in the server browser. Use app ID 222880 when generating the token"
+      },
+      "type": "password"
+    },
+    {
+      "key": "SV_PURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Pure Server Mode",
+        "en": "Pure Server Mode"
+      },
+      "hint": {
+        "de": "Sets whether clients are only allowed to use certain files",
+        "en": "Sets whether clients are only allowed to use certain files"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Client files not restricted",
+            "en": "Client files not restricted"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "All client files except those listed in pure_server_whitelist.txt must match the server",
+            "en": "All client files except those listed in pure_server_whitelist.txt must match the server"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "All client files must come from Steam",
+            "en": "All client files must come from Steam"
+          }
+        }
+      ],
+      "default": "0"
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Initial Map",
+        "en": "Custom Initial Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected",
+        "en": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified",
+        "en": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "buhriz",
+            "en": "buhriz"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "buhriz_coop",
+            "en": "buhriz_coop"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "buhriz_night",
+            "en": "buhriz_night"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "contact",
+            "en": "contact"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "contact_coop",
+            "en": "contact_coop"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "contact_night",
+            "en": "contact_night"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "district",
+            "en": "district"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "district_coop",
+            "en": "district_coop"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "district_night",
+            "en": "district_night"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "drycanal",
+            "en": "drycanal"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "drycanal_coop",
+            "en": "drycanal_coop"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "drycanal_night",
+            "en": "drycanal_night"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "embassy",
+            "en": "embassy"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "embassy_coop",
+            "en": "embassy_coop"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "embassy_night",
+            "en": "embassy_night"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "heights",
+            "en": "heights"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "heights_coop",
+            "en": "heights_coop"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "heights_night",
+            "en": "heights_night"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "kandagal",
+            "en": "kandagal"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "kandagal_night",
+            "en": "kandagal_night"
+          }
+        },
+        {
+          "value": "o20",
+          "label": {
+            "de": "market",
+            "en": "market"
+          }
+        },
+        {
+          "value": "o21",
+          "label": {
+            "de": "market_coop",
+            "en": "market_coop"
+          }
+        },
+        {
+          "value": "o22",
+          "label": {
+            "de": "market_night",
+            "en": "market_night"
+          }
+        },
+        {
+          "value": "o23",
+          "label": {
+            "de": "ministry",
+            "en": "ministry"
+          }
+        },
+        {
+          "value": "o24",
+          "label": {
+            "de": "ministry_coop",
+            "en": "ministry_coop"
+          }
+        },
+        {
+          "value": "o25",
+          "label": {
+            "de": "ministry_night",
+            "en": "ministry_night"
+          }
+        },
+        {
+          "value": "o26",
+          "label": {
+            "de": "panj",
+            "en": "panj"
+          }
+        },
+        {
+          "value": "o27",
+          "label": {
+            "de": "panj_night",
+            "en": "panj_night"
+          }
+        },
+        {
+          "value": "o28",
+          "label": {
+            "de": "peak",
+            "en": "peak"
+          }
+        },
+        {
+          "value": "o29",
+          "label": {
+            "de": "peak_night",
+            "en": "peak_night"
+          }
+        },
+        {
+          "value": "o30",
+          "label": {
+            "de": "revolt",
+            "en": "revolt"
+          }
+        },
+        {
+          "value": "o31",
+          "label": {
+            "de": "revolt_coop",
+            "en": "revolt_coop"
+          }
+        },
+        {
+          "value": "o32",
+          "label": {
+            "de": "revolt_night",
+            "en": "revolt_night"
+          }
+        },
+        {
+          "value": "o33",
+          "label": {
+            "de": "siege",
+            "en": "siege"
+          }
+        },
+        {
+          "value": "o34",
+          "label": {
+            "de": "siege_coop",
+            "en": "siege_coop"
+          }
+        },
+        {
+          "value": "o35",
+          "label": {
+            "de": "sinjar",
+            "en": "sinjar"
+          }
+        },
+        {
+          "value": "o36",
+          "label": {
+            "de": "sinjar_coop",
+            "en": "sinjar_coop"
+          }
+        },
+        {
+          "value": "o37",
+          "label": {
+            "de": "sinjar_night",
+            "en": "sinjar_night"
+          }
+        },
+        {
+          "value": "o38",
+          "label": {
+            "de": "station",
+            "en": "station"
+          }
+        },
+        {
+          "value": "o39",
+          "label": {
+            "de": "station_night",
+            "en": "station_night"
+          }
+        },
+        {
+          "value": "o40",
+          "label": {
+            "de": "tell",
+            "en": "tell"
+          }
+        },
+        {
+          "value": "o41",
+          "label": {
+            "de": "tell_coop",
+            "en": "tell_coop"
+          }
+        },
+        {
+          "value": "o42",
+          "label": {
+            "de": "tell_night",
+            "en": "tell_night"
+          }
+        },
+        {
+          "value": "o43",
+          "label": {
+            "de": "training",
+            "en": "training"
+          }
+        },
+        {
+          "value": "o44",
+          "label": {
+            "de": "uprising",
+            "en": "uprising"
+          }
+        },
+        {
+          "value": "o45",
+          "label": {
+            "de": "uprising_night",
+            "en": "uprising_night"
+          }
+        },
+        {
+          "value": "o46",
+          "label": {
+            "de": "verticality",
+            "en": "verticality"
+          }
+        },
+        {
+          "value": "o47",
+          "label": {
+            "de": "verticality_coop",
+            "en": "verticality_coop"
+          }
+        },
+        {
+          "value": "o48",
+          "label": {
+            "de": "verticality_night",
+            "en": "verticality_night"
+          }
+        },
+        {
+          "value": "o49",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o0"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "players": {
+    "join": "^[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><{{UserIDRegex}}><>\" entered the game$",
+    "leave": "^[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><{{UserIDRegex}}><.*>\" disconnected .*$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 222880
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "subsistence",
+  "name": "Subsistence",
+  "folder": "Subsistence",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1362640
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Binaries/Win64/UDK.exe"
+    },
+    "args": [
+      {
+        "line": "server coldmap1?steamsockets -Port={{PORT.gameport}} -ini:UDKEngine:OnlineSubsystemSteamworks.OnlineSubsystemSteamworks.QueryPort={{PORT.queryport}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "418030"
+    },
+    "cwd": "Binaries/Win64"
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "webapiport",
+      "label": {
+        "de": "Web API Port",
+        "en": "Web API Port"
+      },
+      "protocol": "tcp",
+      "default": 8000
+    }
+  ],
+  "portStep": 10,
+  "settings": [],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 20
+  },
+  "image": {
+    "steam": 418030
+  }
+}

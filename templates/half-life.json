@@ -1,0 +1,975 @@
+{
+  "id": "half-life",
+  "name": "Half-Life",
+  "folder": "Half-Life",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 90
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "hlds.exe"
+    },
+    "args": [
+      {
+        "line": "-console -game {{SET.MOD}} -port {{PORT.gamerconport}} -sys_ticrate={{SET.SYS_TICRATE}} -nobreakpad {{#if SET.INSECURE}}-insecure {{/if}}{{#if SET.PINGBOOST=o0}}{{/if}}{{#if SET.PINGBOOST=o1}}-pingboost 1 {{/if}}{{#if SET.PINGBOOST=o2}}-pingboost 2 {{/if}}{{#if SET.PINGBOOST=o3}}-pingboost 3 {{/if}}{{SET.CUSTOMPARAMETERS}} {{SET.CUSTOMCONVARS}} +ip 0.0.0.0 +rcon_password \"{{CONSOLE}}\" {{#if SET.MAP}}+map \"{{#if SET.MAP=o0}}boot_camp{{/if}}{{#if SET.MAP=o1}}c1a0a{{/if}}{{#if SET.MAP=o2}}c1a1{{/if}}{{#if SET.MAP=o3}}c1a2d{{/if}}{{#if SET.MAP=o4}}c1a4d{{/if}}{{#if SET.MAP=o5}}c2a1b{{/if}}{{#if SET.MAP=o6}}c2a2e{{/if}}{{#if SET.MAP=o7}}c2a3d{{/if}}{{#if SET.MAP=o8}}c2a4f{{/if}}{{#if SET.MAP=o9}}c2a5f{{/if}}{{#if SET.MAP=o10}}c3a2b{{/if}}{{#if SET.MAP=o11}}c4a1{{/if}}{{#if SET.MAP=o12}}c4a3{{/if}}{{#if SET.MAP=o13}}rapidcore{{/if}}{{#if SET.MAP=o14}}t0a0{{/if}}{{#if SET.MAP=o15}}bounce{{/if}}{{#if SET.MAP=o16}}c1a0b{{/if}}{{#if SET.MAP=o17}}c1a1c{{/if}}{{#if SET.MAP=o18}}c1a3a{{/if}}{{#if SET.MAP=o19}}c1a4e{{/if}}{{#if SET.MAP=o20}}c2a1{{/if}}{{#if SET.MAP=o21}}c2a2f{{/if}}{{#if SET.MAP=o22}}c2a3e{{/if}}{{#if SET.MAP=o23}}c2a4g{{/if}}{{#if SET.MAP=o24}}c2a5g{{/if}}{{#if SET.MAP=o25}}c3a2{{/if}}{{#if SET.MAP=o26}}c4a1c{{/if}}{{#if SET.MAP=o27}}c5a1{{/if}}{{#if SET.MAP=o28}}snark_pit{{/if}}{{#if SET.MAP=o29}}t0a0c{{/if}}{{#if SET.MAP=o30}}c0a0a{{/if}}{{#if SET.MAP=o31}}c1a0{{/if}}{{#if SET.MAP=o32}}c1a1d{{/if}}{{#if SET.MAP=o33}}c1a3b{{/if}}{{#if SET.MAP=o34}}c1a4f{{/if}}{{#if SET.MAP=o35}}c2a2a{{/if}}{{#if SET.MAP=o36}}c2a2g{{/if}}{{#if SET.MAP=o37}}c2a4a{{/if}}{{#if SET.MAP=o38}}c2a5a{{/if}}{{#if SET.MAP=o39}}c2a5w{{/if}}{{#if SET.MAP=o40}}c3a2c{{/if}}{{#if SET.MAP=o41}}c4a1d{{/if}}{{#if SET.MAP=o42}}crossfire{{/if}}{{#if SET.MAP=o43}}stalkyard{{/if}}{{#if SET.MAP=o44}}t0a0d{{/if}}{{#if SET.MAP=o45}}c0a0b{{/if}}{{#if SET.MAP=o46}}c1a0c{{/if}}{{#if SET.MAP=o47}}c1a1f{{/if}}{{#if SET.MAP=o48}}c1a3{{/if}}{{#if SET.MAP=o49}}c1a4g{{/if}}{{#if SET.MAP=o50}}c2a2b1{{/if}}{{#if SET.MAP=o51}}c2a2h{{/if}}{{#if SET.MAP=o52}}c2a4b{{/if}}{{#if SET.MAP=o53}}c2a5b{{/if}}{{#if SET.MAP=o54}}c2a5x{{/if}}{{#if SET.MAP=o55}}c3a2d{{/if}}{{#if SET.MAP=o56}}c4a1e{{/if}}{{#if SET.MAP=o57}}datacore{{/if}}{{#if SET.MAP=o58}}subtransit{{/if}}{{#if SET.MAP=o59}}undertow{{/if}}{{#if SET.MAP=o60}}c0a0{{/if}}{{#if SET.MAP=o61}}c1a0d{{/if}}{{#if SET.MAP=o62}}c1a2a{{/if}}{{#if SET.MAP=o63}}c1a3c{{/if}}{{#if SET.MAP=o64}}c1a4i{{/if}}{{#if SET.MAP=o65}}c2a2b2{{/if}}{{#if SET.MAP=o66}}c2a3a{{/if}}{{#if SET.MAP=o67}}c2a4{{/if}}{{#if SET.MAP=o68}}c2a5{{/if}}{{#if SET.MAP=o69}}c3a1a{{/if}}{{#if SET.MAP=o70}}c3a2e{{/if}}{{#if SET.MAP=o71}}c4a1f{{/if}}{{#if SET.MAP=o72}}frenzy{{/if}}{{#if SET.MAP=o73}}t0a0a{{/if}}{{#if SET.MAP=o74}}c0a0c{{/if}}{{#if SET.MAP=o75}}c1a1a{{/if}}{{#if SET.MAP=o76}}c1a2{{/if}}{{#if SET.MAP=o77}}c1a4b{{/if}}{{#if SET.MAP=o78}}c1a4k{{/if}}{{#if SET.MAP=o79}}c2a2c{{/if}}{{#if SET.MAP=o80}}c2a3{{/if}}{{#if SET.MAP=o81}}c2a4d{{/if}}{{#if SET.MAP=o82}}c2a5d{{/if}}{{#if SET.MAP=o83}}c3a1{{/if}}{{#if SET.MAP=o84}}c4a1a{{/if}}{{#if SET.MAP=o85}}c4a2b{{/if}}{{#if SET.MAP=o86}}t0a0b2{{/if}}{{#if SET.MAP=o87}}c0a0e{{/if}}{{#if SET.MAP=o88}}c1a1b{{/if}}{{#if SET.MAP=o89}}c1a2c{{/if}}{{#if SET.MAP=o90}}c1a4{{/if}}{{#if SET.MAP=o91}}c2a1a{{/if}}{{#if SET.MAP=o92}}c2a2d{{/if}}{{#if SET.MAP=o93}}c2a3c{{/if}}{{#if SET.MAP=o94}}c2a4e{{/if}}{{#if SET.MAP=o95}}c2a5e{{/if}}{{#if SET.MAP=o96}}c3a2a{{/if}}{{#if SET.MAP=o97}}c4a1b{{/if}}{{#if SET.MAP=o98}}c4a2{{/if}}{{#if SET.MAP=o99}}lambda_bunker{{/if}}{{#if SET.MAP=o100}}t0a0b{{/if}}{{#if SET.MAP=o101}}{{SET.CUSTOMMAP}}{{/if}}\"{{/if}} +maxplayers \"{{SET.MAXPLAYERS}}\" +log on"
+      }
+    ],
+    "env": {
+      "SteamAppId": "70"
+    }
+  },
+  "ports": [
+    {
+      "key": "gamerconport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "udp",
+      "default": 27015,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MOD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Mod Name",
+        "en": "Server Mod Name"
+      },
+      "hint": {
+        "de": "Sets the name of the mod directory to load, allowing the use of third-party Half-Life mods. Don't change this from the default 'valve' unless you know what you are doing!",
+        "en": "Sets the name of the mod directory to load, allowing the use of third-party Half-Life mods. Don't change this from the default 'valve' unless you know what you are doing!"
+      },
+      "type": "text",
+      "default": "valve"
+    },
+    {
+      "key": "SYS_TICRATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Tick Rate",
+        "en": "Tick Rate"
+      },
+      "hint": {
+        "de": "Sets the maximum number of frames per second (FPS) that the server can calculate",
+        "en": "Sets the maximum number of frames per second (FPS) that the server can calculate"
+      },
+      "type": "number",
+      "default": 1000,
+      "min": 0,
+      "max": 10000
+    },
+    {
+      "key": "INSECURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Valve Anti-Cheat",
+        "en": "Disable Valve Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, Valve Anti-Cheat (VAC) will be disabled",
+        "en": "If set, Valve Anti-Cheat (VAC) will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PINGBOOST",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Ping Boost",
+        "en": "Ping Boost"
+      },
+      "hint": {
+        "de": "Selects between optimised network code stack. Setting at 2 usually reduces latency toward 1ms without loss of activity input packets",
+        "en": "Selects between optimised network code stack. Setting at 2 usually reduces latency toward 1ms without loss of activity input packets"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "None",
+            "en": "None"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "1",
+            "en": "1"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "2",
+            "en": "2"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "3",
+            "en": "3"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "CUSTOMPARAMETERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMCONVARS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Console Variables",
+        "en": "Additional Console Variables"
+      },
+      "hint": {
+        "de": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\"",
+        "en": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Initial Map",
+        "en": "Custom Initial Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected",
+        "en": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified",
+        "en": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "boot_camp",
+            "en": "boot_camp"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "c1a0a",
+            "en": "c1a0a"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "c1a1",
+            "en": "c1a1"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "c1a2d",
+            "en": "c1a2d"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "c1a4d",
+            "en": "c1a4d"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "c2a1b",
+            "en": "c2a1b"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "c2a2e",
+            "en": "c2a2e"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "c2a3d",
+            "en": "c2a3d"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "c2a4f",
+            "en": "c2a4f"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "c2a5f",
+            "en": "c2a5f"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "c3a2b",
+            "en": "c3a2b"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "c4a1",
+            "en": "c4a1"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "c4a3",
+            "en": "c4a3"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "rapidcore",
+            "en": "rapidcore"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "t0a0",
+            "en": "t0a0"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "bounce",
+            "en": "bounce"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "c1a0b",
+            "en": "c1a0b"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "c1a1c",
+            "en": "c1a1c"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "c1a3a",
+            "en": "c1a3a"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "c1a4e",
+            "en": "c1a4e"
+          }
+        },
+        {
+          "value": "o20",
+          "label": {
+            "de": "c2a1",
+            "en": "c2a1"
+          }
+        },
+        {
+          "value": "o21",
+          "label": {
+            "de": "c2a2f",
+            "en": "c2a2f"
+          }
+        },
+        {
+          "value": "o22",
+          "label": {
+            "de": "c2a3e",
+            "en": "c2a3e"
+          }
+        },
+        {
+          "value": "o23",
+          "label": {
+            "de": "c2a4g",
+            "en": "c2a4g"
+          }
+        },
+        {
+          "value": "o24",
+          "label": {
+            "de": "c2a5g",
+            "en": "c2a5g"
+          }
+        },
+        {
+          "value": "o25",
+          "label": {
+            "de": "c3a2",
+            "en": "c3a2"
+          }
+        },
+        {
+          "value": "o26",
+          "label": {
+            "de": "c4a1c",
+            "en": "c4a1c"
+          }
+        },
+        {
+          "value": "o27",
+          "label": {
+            "de": "c5a1",
+            "en": "c5a1"
+          }
+        },
+        {
+          "value": "o28",
+          "label": {
+            "de": "snark_pit",
+            "en": "snark_pit"
+          }
+        },
+        {
+          "value": "o29",
+          "label": {
+            "de": "t0a0c",
+            "en": "t0a0c"
+          }
+        },
+        {
+          "value": "o30",
+          "label": {
+            "de": "c0a0a",
+            "en": "c0a0a"
+          }
+        },
+        {
+          "value": "o31",
+          "label": {
+            "de": "c1a0",
+            "en": "c1a0"
+          }
+        },
+        {
+          "value": "o32",
+          "label": {
+            "de": "c1a1d",
+            "en": "c1a1d"
+          }
+        },
+        {
+          "value": "o33",
+          "label": {
+            "de": "c1a3b",
+            "en": "c1a3b"
+          }
+        },
+        {
+          "value": "o34",
+          "label": {
+            "de": "c1a4f",
+            "en": "c1a4f"
+          }
+        },
+        {
+          "value": "o35",
+          "label": {
+            "de": "c2a2a",
+            "en": "c2a2a"
+          }
+        },
+        {
+          "value": "o36",
+          "label": {
+            "de": "c2a2g",
+            "en": "c2a2g"
+          }
+        },
+        {
+          "value": "o37",
+          "label": {
+            "de": "c2a4a",
+            "en": "c2a4a"
+          }
+        },
+        {
+          "value": "o38",
+          "label": {
+            "de": "c2a5a",
+            "en": "c2a5a"
+          }
+        },
+        {
+          "value": "o39",
+          "label": {
+            "de": "c2a5w",
+            "en": "c2a5w"
+          }
+        },
+        {
+          "value": "o40",
+          "label": {
+            "de": "c3a2c",
+            "en": "c3a2c"
+          }
+        },
+        {
+          "value": "o41",
+          "label": {
+            "de": "c4a1d",
+            "en": "c4a1d"
+          }
+        },
+        {
+          "value": "o42",
+          "label": {
+            "de": "crossfire",
+            "en": "crossfire"
+          }
+        },
+        {
+          "value": "o43",
+          "label": {
+            "de": "stalkyard",
+            "en": "stalkyard"
+          }
+        },
+        {
+          "value": "o44",
+          "label": {
+            "de": "t0a0d",
+            "en": "t0a0d"
+          }
+        },
+        {
+          "value": "o45",
+          "label": {
+            "de": "c0a0b",
+            "en": "c0a0b"
+          }
+        },
+        {
+          "value": "o46",
+          "label": {
+            "de": "c1a0c",
+            "en": "c1a0c"
+          }
+        },
+        {
+          "value": "o47",
+          "label": {
+            "de": "c1a1f",
+            "en": "c1a1f"
+          }
+        },
+        {
+          "value": "o48",
+          "label": {
+            "de": "c1a3",
+            "en": "c1a3"
+          }
+        },
+        {
+          "value": "o49",
+          "label": {
+            "de": "c1a4g",
+            "en": "c1a4g"
+          }
+        },
+        {
+          "value": "o50",
+          "label": {
+            "de": "c2a2b1",
+            "en": "c2a2b1"
+          }
+        },
+        {
+          "value": "o51",
+          "label": {
+            "de": "c2a2h",
+            "en": "c2a2h"
+          }
+        },
+        {
+          "value": "o52",
+          "label": {
+            "de": "c2a4b",
+            "en": "c2a4b"
+          }
+        },
+        {
+          "value": "o53",
+          "label": {
+            "de": "c2a5b",
+            "en": "c2a5b"
+          }
+        },
+        {
+          "value": "o54",
+          "label": {
+            "de": "c2a5x",
+            "en": "c2a5x"
+          }
+        },
+        {
+          "value": "o55",
+          "label": {
+            "de": "c3a2d",
+            "en": "c3a2d"
+          }
+        },
+        {
+          "value": "o56",
+          "label": {
+            "de": "c4a1e",
+            "en": "c4a1e"
+          }
+        },
+        {
+          "value": "o57",
+          "label": {
+            "de": "datacore",
+            "en": "datacore"
+          }
+        },
+        {
+          "value": "o58",
+          "label": {
+            "de": "subtransit",
+            "en": "subtransit"
+          }
+        },
+        {
+          "value": "o59",
+          "label": {
+            "de": "undertow",
+            "en": "undertow"
+          }
+        },
+        {
+          "value": "o60",
+          "label": {
+            "de": "c0a0",
+            "en": "c0a0"
+          }
+        },
+        {
+          "value": "o61",
+          "label": {
+            "de": "c1a0d",
+            "en": "c1a0d"
+          }
+        },
+        {
+          "value": "o62",
+          "label": {
+            "de": "c1a2a",
+            "en": "c1a2a"
+          }
+        },
+        {
+          "value": "o63",
+          "label": {
+            "de": "c1a3c",
+            "en": "c1a3c"
+          }
+        },
+        {
+          "value": "o64",
+          "label": {
+            "de": "c1a4i",
+            "en": "c1a4i"
+          }
+        },
+        {
+          "value": "o65",
+          "label": {
+            "de": "c2a2b2",
+            "en": "c2a2b2"
+          }
+        },
+        {
+          "value": "o66",
+          "label": {
+            "de": "c2a3a",
+            "en": "c2a3a"
+          }
+        },
+        {
+          "value": "o67",
+          "label": {
+            "de": "c2a4",
+            "en": "c2a4"
+          }
+        },
+        {
+          "value": "o68",
+          "label": {
+            "de": "c2a5",
+            "en": "c2a5"
+          }
+        },
+        {
+          "value": "o69",
+          "label": {
+            "de": "c3a1a",
+            "en": "c3a1a"
+          }
+        },
+        {
+          "value": "o70",
+          "label": {
+            "de": "c3a2e",
+            "en": "c3a2e"
+          }
+        },
+        {
+          "value": "o71",
+          "label": {
+            "de": "c4a1f",
+            "en": "c4a1f"
+          }
+        },
+        {
+          "value": "o72",
+          "label": {
+            "de": "frenzy",
+            "en": "frenzy"
+          }
+        },
+        {
+          "value": "o73",
+          "label": {
+            "de": "t0a0a",
+            "en": "t0a0a"
+          }
+        },
+        {
+          "value": "o74",
+          "label": {
+            "de": "c0a0c",
+            "en": "c0a0c"
+          }
+        },
+        {
+          "value": "o75",
+          "label": {
+            "de": "c1a1a",
+            "en": "c1a1a"
+          }
+        },
+        {
+          "value": "o76",
+          "label": {
+            "de": "c1a2",
+            "en": "c1a2"
+          }
+        },
+        {
+          "value": "o77",
+          "label": {
+            "de": "c1a4b",
+            "en": "c1a4b"
+          }
+        },
+        {
+          "value": "o78",
+          "label": {
+            "de": "c1a4k",
+            "en": "c1a4k"
+          }
+        },
+        {
+          "value": "o79",
+          "label": {
+            "de": "c2a2c",
+            "en": "c2a2c"
+          }
+        },
+        {
+          "value": "o80",
+          "label": {
+            "de": "c2a3",
+            "en": "c2a3"
+          }
+        },
+        {
+          "value": "o81",
+          "label": {
+            "de": "c2a4d",
+            "en": "c2a4d"
+          }
+        },
+        {
+          "value": "o82",
+          "label": {
+            "de": "c2a5d",
+            "en": "c2a5d"
+          }
+        },
+        {
+          "value": "o83",
+          "label": {
+            "de": "c3a1",
+            "en": "c3a1"
+          }
+        },
+        {
+          "value": "o84",
+          "label": {
+            "de": "c4a1a",
+            "en": "c4a1a"
+          }
+        },
+        {
+          "value": "o85",
+          "label": {
+            "de": "c4a2b",
+            "en": "c4a2b"
+          }
+        },
+        {
+          "value": "o86",
+          "label": {
+            "de": "t0a0b2",
+            "en": "t0a0b2"
+          }
+        },
+        {
+          "value": "o87",
+          "label": {
+            "de": "c0a0e",
+            "en": "c0a0e"
+          }
+        },
+        {
+          "value": "o88",
+          "label": {
+            "de": "c1a1b",
+            "en": "c1a1b"
+          }
+        },
+        {
+          "value": "o89",
+          "label": {
+            "de": "c1a2c",
+            "en": "c1a2c"
+          }
+        },
+        {
+          "value": "o90",
+          "label": {
+            "de": "c1a4",
+            "en": "c1a4"
+          }
+        },
+        {
+          "value": "o91",
+          "label": {
+            "de": "c2a1a",
+            "en": "c2a1a"
+          }
+        },
+        {
+          "value": "o92",
+          "label": {
+            "de": "c2a2d",
+            "en": "c2a2d"
+          }
+        },
+        {
+          "value": "o93",
+          "label": {
+            "de": "c2a3c",
+            "en": "c2a3c"
+          }
+        },
+        {
+          "value": "o94",
+          "label": {
+            "de": "c2a4e",
+            "en": "c2a4e"
+          }
+        },
+        {
+          "value": "o95",
+          "label": {
+            "de": "c2a5e",
+            "en": "c2a5e"
+          }
+        },
+        {
+          "value": "o96",
+          "label": {
+            "de": "c3a2a",
+            "en": "c3a2a"
+          }
+        },
+        {
+          "value": "o97",
+          "label": {
+            "de": "c4a1b",
+            "en": "c4a1b"
+          }
+        },
+        {
+          "value": "o98",
+          "label": {
+            "de": "c4a2",
+            "en": "c4a2"
+          }
+        },
+        {
+          "value": "o99",
+          "label": {
+            "de": "lambda_bunker",
+            "en": "lambda_bunker"
+          }
+        },
+        {
+          "value": "o100",
+          "label": {
+            "de": "t0a0b",
+            "en": "t0a0b"
+          }
+        },
+        {
+          "value": "o101",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o14"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 24,
+      "min": 2,
+      "max": 32
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "ready": "^Connection to Steam servers successful\\.$",
+  "players": {
+    "join": "^(?:L )?[\\d\\/]+ - [\\d:]+: .*\"(?<name>.+?)<\\d+><STEAM_\\d+:\\d+:(?<id>\\d+?)><\\d+>\" entered the game$",
+    "leave": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><STEAM_\\d+:\\d+:(?<id>\\d+?)><\\d+>\" disconnected.*$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 70
+  }
+}

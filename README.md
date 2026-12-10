@@ -10,7 +10,7 @@ Siehe [SPIELE.md](SPIELE.md).
 
 - **Stabil**: auf einem echten Server getestet und bestätigt
 - **Test**: von Hand geprüft und angepasst, auf Windows noch nicht bestätigt
-- **Neu**: automatisch aus AMP übernommen, Texte zunächst nur auf Englisch
+- **Neu**: automatisch aus AMP übernommen, Texte zunächst nur auf Englisch. Hinweise pro Spiel (was nicht übernommen werden konnte) stehen in [docs/UMWANDLUNG.md](docs/UMWANDLUNG.md). Diese Vorlagen brauchen UniGSM ab v0.45.0 (`minVersion`).
 
 ## Regeln für Änderungen
 

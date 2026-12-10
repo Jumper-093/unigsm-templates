@@ -1,0 +1,344 @@
+{
+  "id": "draconia",
+  "name": "Draconia",
+  "folder": "Draconia",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1956500,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "Draconia/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Draconia/Binaries/Win64/DraconiaServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "Draconia {{SET.MAP}} -SteamServerName=\"{{NAME}}\" -QueryPort={{PORT.queryport}} -ServerID=1 {{#if SET.SERVERTYPE}}-ServerType={{SET.SERVERTYPE}}{{/if}} {{#if SET.LOCATION}}-Location={{SET.LOCATION}}{{/if}} -MaxPlayers={{SET.MAXPLAYERS}} -LogChat={{#if SET.LOGCHAT}}1{{/if}}{{#if !SET.LOGCHAT}}0{{/if}} -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1295900"
+    }
+  },
+  "ports": [
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Map",
+        "en": "Map"
+      },
+      "hint": {
+        "de": "Sets the map for the server",
+        "en": "Sets the map for the server"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "Altuis",
+          "label": {
+            "de": "Altuis",
+            "en": "Altuis"
+          }
+        }
+      ],
+      "default": "Altuis"
+    },
+    {
+      "key": "SERVERTYPE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Type",
+        "en": "Server Type"
+      },
+      "hint": {
+        "de": "Sets the server type shown in the server browser",
+        "en": "Sets the server type shown in the server browser"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "None",
+            "en": "None"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "PvE",
+            "en": "PvE"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "PvP",
+            "en": "PvP"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "PvP-PvE (default)",
+            "en": "PvP-PvE (default)"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "RP PvE",
+            "en": "RP PvE"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "de": "RP PvP",
+            "en": "RP PvP"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "de": "RP PvP-PvE",
+            "en": "RP PvP-PvE"
+          }
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "key": "LOCATION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Location",
+        "en": "Server Location"
+      },
+      "hint": {
+        "de": "Sets an optional location for the server that is shown in the server browser",
+        "en": "Sets an optional location for the server that is shown in the server browser"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may connect to the server at one time. A player in the character creator also uses a slot",
+        "en": "Sets the maximum number of players that may connect to the server at one time. A player in the character creator also uses a slot"
+      },
+      "type": "number",
+      "default": 65,
+      "min": 1
+    },
+    {
+      "key": "LOGCHAT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Log Chat",
+        "en": "Log Chat"
+      },
+      "hint": {
+        "de": "If enabled, the public chat channels (global, local, species and RP) are logged",
+        "en": "If enabled, the public chat channels (global, local, species and RP) are logged"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets a password that players must enter to join the server. Leave blank for no password",
+        "en": "Sets a password that players must enter to join the server. Leave blank for no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "SERVERANNOUNCEMENT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Announcement",
+        "en": "Server Announcement"
+      },
+      "hint": {
+        "de": "Sets the announcement shown to players on the server",
+        "en": "Sets the announcement shown to players on the server"
+      },
+      "type": "text",
+      "default": "Welcome to an AMP powered Draconia server!"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "Draconia/Saved/Config/WindowsServer/ServerSettings_Dedicated_1.ini",
+      "format": "ini",
+      "values": {
+        "/Script/Draconia.DServerSettings/ServerPassword": "{{SET.SERVERPASSWORD}}",
+        "/Script/Draconia.DServerSettings/ServerAnnouncement": "{{SET.SERVERANNOUNCEMENT}}"
+      },
+      "docs": {
+        "/Script/Draconia.DServerSettings/TOD_OneDayInSec": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Day Length",
+            "en": "Day Length"
+          },
+          "desc": {
+            "de": "Sets the length of one in-game day",
+            "en": "Sets the length of one in-game day"
+          }
+        },
+        "/Script/Draconia.DServerSettings/TOD_StartingTime": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Starting Time of Day",
+            "en": "Starting Time of Day"
+          },
+          "desc": {
+            "de": "Sets the in-game time of day when the server starts",
+            "en": "Sets the in-game time of day when the server starts"
+          }
+        },
+        "/Script/Draconia.DServerSettings/DefaultDecayRate": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Default Decay Rate",
+            "en": "Default Decay Rate"
+          },
+          "desc": {
+            "de": "Sets the default decay rate of buildings",
+            "en": "Sets the default decay rate of buildings"
+          }
+        },
+        "/Script/Draconia.DServerSettings/DefaultDecayDamage": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Default Decay Damage",
+            "en": "Default Decay Damage"
+          },
+          "desc": {
+            "de": "Sets the default damage that decay deals to buildings",
+            "en": "Sets the default damage that decay deals to buildings"
+          }
+        },
+        "/Script/Draconia.DServerSettings/DefaultDecayEnergy": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Default Decay Energy",
+            "en": "Default Decay Energy"
+          },
+          "desc": {
+            "de": "Sets the default decay energy of buildings",
+            "en": "Sets the default decay energy of buildings"
+          }
+        }
+      },
+      "create": ""
+    }
+  ],
+  "console": {
+    "logFile": "Draconia/Saved/DraconiaData/Server_1/ChatLog/*_[EChatType_Global].txt",
+    "ignoreStdout": true
+  },
+  "ready": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogOnlineGame: Draconia Session Created$",
+  "players": {
+    "join": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogTemp: Warning: \\[DedicatedServer\\] \\(\\) : Player Presence Saved for: (?<name>.+)$",
+    "leave": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]Log\\w+: .*Player: (?<name>.+?) is logging out$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1295900
+  }
+}

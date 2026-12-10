@@ -1,0 +1,147 @@
+{
+  "id": "runescape-dragonwilds",
+  "name": "RuneScape: Dragonwilds",
+  "folder": "RuneScape Dragonwilds",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 4019830
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "RSDragonwilds/Binaries/Win64/RSDragonwildsServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "RSDragonwilds -Port={{PORT.gameport}} {{#if SET.ADMINPASSWORD}}-ini:DedicatedServer:[/Script/Dominion.DedicatedServerSettings]:AdminPassword={{#if SET.ADMINPASSWORD}}{{SET.ADMINPASSWORD}}{{/if}}{{#if !SET.ADMINPASSWORD}}{{CONSOLE}}{{/if}}{{/if}} -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1374490"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "ADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Password",
+        "en": "Admin Password"
+      },
+      "hint": {
+        "de": "Leer = UniGSM erzeugt ein zufälliges Passwort. Sets the admin password, allowing access to the Server Management tab in-game. Default is a secure random password",
+        "en": "Empty = UniGSM generates a random password. Sets the admin password, allowing access to the Server Management tab in-game. Default is a secure random password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "OWNERID",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Owner ID",
+        "en": "Owner ID"
+      },
+      "hint": {
+        "de": "Sets the server owner's RuneScape: Dragonwilds EOS Player ID. This can be found in-game at the bottom of the Settings Menu",
+        "en": "Sets the server owner's RuneScape: Dragonwilds EOS Player ID. This can be found in-game at the bottom of the Settings Menu"
+      },
+      "type": "text"
+    },
+    {
+      "key": "DEFAULTWORLDNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Default World Name",
+        "en": "Default World Name"
+      },
+      "hint": {
+        "de": "Sets the name of the default world that is created on start. This is shown as the server name in the client server list and is used for search. Case-sensitive. Maximum 64 characters",
+        "en": "Sets the name of the default world that is created on start. This is shown as the server name in the client server list and is used for search. Case-sensitive. Maximum 64 characters"
+      },
+      "type": "text",
+      "default": "World-12345"
+    },
+    {
+      "key": "WORLDPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World Password",
+        "en": "World Password"
+      },
+      "hint": {
+        "de": "Sets the password required to join the server. Empty = no password",
+        "en": "Sets the password required to join the server. Empty = no password"
+      },
+      "type": "password"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "RSDragonwilds/Saved/Config/WindowsServer/DedicatedServer.ini",
+      "format": "ini",
+      "values": {
+        "/Script/Dominion.DedicatedServerSettings/OwnerId": "{{SET.OWNERID}}",
+        "/Script/Dominion.DedicatedServerSettings/ServerName": "{{NAME}}",
+        "/Script/Dominion.DedicatedServerSettings/DefaultWorldName": "{{SET.DEFAULTWORLDNAME}}",
+        "/Script/Dominion.DedicatedServerSettings/WorldPassword": "{{SET.WORLDPASSWORD}}"
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogDomMatcherSession: UPDATE SESSION - complete$",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogDomMatcherSession:\\s+Player\\s+ADDED\\s+to\\s+session\\s+\\[(?:.+?)\\]-\\[(?<name>.+?)\\]$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogDomMatcherSession:\\s+Player\\s+Removed\\s+from\\s+session\\s+\\[(?:.+?)\\]-\\[(?<name>.+?)\\]$"
+  }
+}

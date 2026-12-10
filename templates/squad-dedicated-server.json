@@ -1,0 +1,130 @@
+{
+  "id": "squad-dedicated-server",
+  "name": "Squad",
+  "folder": "Squad",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 403240
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "SquadGame/Binaries/Win64/SquadGameServer.exe"
+    },
+    "args": [
+      {
+        "line": "MULTIHOME=0.0.0.0 Port={{PORT.port1}} QueryPort={{PORT.port2}} RCONPORT={{PORT.remoteadminport}} RCONPASSWORD={{CONSOLE}} FIXEDMAXTICKRATE={{SET.MAXTPS}} -beaconport={{PORT.port3}} -log -fullcrashdump {{SET.CUSTOMARGS}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "393380"
+    }
+  },
+  "ports": [
+    {
+      "key": "port1",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7787
+    },
+    {
+      "key": "port2",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27165
+    },
+    {
+      "key": "port3",
+      "label": {
+        "de": "Beacon Port",
+        "en": "Beacon Port"
+      },
+      "protocol": "udp",
+      "default": 15000
+    },
+    {
+      "key": "remoteadminport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 21114,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAXTPS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max TPS",
+        "en": "Max TPS"
+      },
+      "hint": {
+        "de": "Set the maximum tickrate for the server (Set below 45 for best stability)",
+        "en": "Set the maximum tickrate for the server (Set below 45 for best stability)"
+      },
+      "type": "number",
+      "default": 40,
+      "min": 10
+    },
+    {
+      "key": "CUSTOMARGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Arguments",
+        "en": "Additional Command Line Arguments"
+      },
+      "hint": {
+        "de": "Specifies additional command line arguments (anything that begins with a - ) that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line arguments (anything that begins with a - ) that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "ready": "^(LogInit: Display: Starting Game\\.)|(LogOnline: GotoState: NewState: Playing)$",
+  "image": {
+    "steam": 393380
+  }
+}

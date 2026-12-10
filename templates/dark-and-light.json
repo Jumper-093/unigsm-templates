@@ -1,0 +1,289 @@
+{
+  "id": "dark-and-light",
+  "name": "Dark and Light",
+  "folder": "Dark and Light",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 630230
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "DNL/Binaries/Win64/DNLServer.exe"
+    },
+    "args": [
+      {
+        "line": "\"{{SET.MAP}}?listen?Port={{PORT.gameport}}?QueryPort={{PORT.queryport}}?RCONEnabled=True?RCONPort={{PORT.rconport}}?ServerAdminPassword={{CONSOLE}}?MaxPlayers={{SET.MAXPLAYERS}}?SessionName={{NAME}}?{{#if SET.SERVERPASSWORD}}ServerPassword={{SET.SERVERPASSWORD}}{{/if}} ServerPVE={{#if SET.SERVERPVE}}True{{/if}}{{#if !SET.SERVERPVE}}False{{/if}} DifficultyOffset={{SET.DIFFICULTYOFFSET}} XPMultiplier={{SET.XPMULTIPLIER}} TamingSpeedMultiplier={{SET.TAMINGSPEEDMULTIPLIER}} HarvestAmountMultiplier={{SET.HARVESTAMOUNTMULTIPLIER}} DayCycleSpeedScale={{SET.DAYCYCLESPEEDSCALE}}\" -server -log {{SET.CUSTOMFLAGS}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "529180"
+    },
+    "cwd": "DNL/Binaries/Win64"
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "rawudpport",
+      "label": {
+        "de": "Raw UDP Port",
+        "en": "Raw UDP Port"
+      },
+      "protocol": "udp",
+      "default": 7778
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 27020,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Map",
+        "en": "Map"
+      },
+      "hint": {
+        "de": "Map the server loads",
+        "en": "Map the server loads"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "DNL_ALL",
+          "label": {
+            "de": "Cape of Sacred Path (default)",
+            "en": "Cape of Sacred Path (default)"
+          }
+        }
+      ],
+      "default": "DNL_ALL"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max players",
+        "en": "Max players"
+      },
+      "type": "number",
+      "default": 40
+    },
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Password players need to join. Leave empty for a public server",
+        "en": "Password players need to join. Leave empty for a public server"
+      },
+      "type": "password"
+    },
+    {
+      "key": "SERVERPVE",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "PvE Mode",
+        "en": "PvE Mode"
+      },
+      "hint": {
+        "de": "Disables player versus player damage",
+        "en": "Disables player versus player damage"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "DIFFICULTYOFFSET",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Difficulty Offset",
+        "en": "Difficulty Offset"
+      },
+      "hint": {
+        "de": "Scales creature levels and loot quality (0.0 to 1.0)",
+        "en": "Scales creature levels and loot quality (0.0 to 1.0)"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "key": "XPMULTIPLIER",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "XP Multiplier",
+        "en": "XP Multiplier"
+      },
+      "hint": {
+        "de": "Multiplies experience gained",
+        "en": "Multiplies experience gained"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0.1,
+      "max": 100
+    },
+    {
+      "key": "TAMINGSPEEDMULTIPLIER",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Taming Speed Multiplier",
+        "en": "Taming Speed Multiplier"
+      },
+      "hint": {
+        "de": "Multiplies taming speed",
+        "en": "Multiplies taming speed"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0.1,
+      "max": 100
+    },
+    {
+      "key": "HARVESTAMOUNTMULTIPLIER",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Harvest Amount Multiplier",
+        "en": "Harvest Amount Multiplier"
+      },
+      "hint": {
+        "de": "Multiplies resources gained when harvesting",
+        "en": "Multiplies resources gained when harvesting"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0.1,
+      "max": 100
+    },
+    {
+      "key": "DAYCYCLESPEEDSCALE",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Day Cycle Speed Scale",
+        "en": "Day Cycle Speed Scale"
+      },
+      "hint": {
+        "de": "Speed of the day/night cycle",
+        "en": "Speed of the day/night cycle"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0.1,
+      "max": 100
+    },
+    {
+      "key": "CUSTOMFLAGS",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Additional Command Line Flags",
+        "en": "Additional Command Line Flags"
+      },
+      "hint": {
+        "de": "Extra flags appended after -server -log, e.g. -nosteamclient",
+        "en": "Extra flags appended after -server -log, e.g. -nosteamclient"
+      },
+      "type": "text"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "DoExit",
+    "timeoutSec": 60
+  },
+  "console": {
+    "rcon": {
+      "port": "rconport",
+      "password": "{{CONSOLE}}"
+    }
+  },
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 529180
+  }
+}

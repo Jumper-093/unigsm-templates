@@ -1,0 +1,317 @@
+{
+  "id": "deathmatch-classic",
+  "name": "Deathmatch Classic",
+  "folder": "Deathmatch Classic",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 90
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "hlds.exe"
+    },
+    "args": [
+      {
+        "line": "-console -game {{SET.MOD}} -port {{PORT.gamerconport}} -sys_ticrate={{SET.SYS_TICRATE}} -nobreakpad {{#if SET.INSECURE}}-insecure {{/if}}{{#if SET.PINGBOOST=o0}}{{/if}}{{#if SET.PINGBOOST=o1}}-pingboost 1 {{/if}}{{#if SET.PINGBOOST=o2}}-pingboost 2 {{/if}}{{#if SET.PINGBOOST=o3}}-pingboost 3 {{/if}}{{SET.CUSTOMPARAMETERS}} {{SET.CUSTOMCONVARS}} +ip 0.0.0.0 +rcon_password \"{{CONSOLE}}\" {{#if SET.MAP}}+map \"{{#if SET.MAP=o0}}dcdm5{{/if}}{{#if SET.MAP=o1}}dmc_dm2{{/if}}{{#if SET.MAP=o2}}dmc_dm3{{/if}}{{#if SET.MAP=o3}}dmc_dm4{{/if}}{{#if SET.MAP=o4}}dmc_dm6{{/if}}{{#if SET.MAP=o5}}dmc_e1m2{{/if}}{{#if SET.MAP=o6}}p_se_3{{/if}}{{#if SET.MAP=o7}}{{SET.CUSTOMMAP}}{{/if}}\"{{/if}} +maxplayers \"{{SET.MAXPLAYERS}}\" +log on"
+      }
+    ],
+    "env": {
+      "SteamAppId": "40"
+    }
+  },
+  "ports": [
+    {
+      "key": "gamerconport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "udp",
+      "default": 27015,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MOD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Mod Name",
+        "en": "Server Mod Name"
+      },
+      "hint": {
+        "de": "Sets the name of the mod directory to load, allowing the use of third-party Deathmatch Classic mods. Don't change this from the default 'dmc' unless you know what you are doing!",
+        "en": "Sets the name of the mod directory to load, allowing the use of third-party Deathmatch Classic mods. Don't change this from the default 'dmc' unless you know what you are doing!"
+      },
+      "type": "text",
+      "default": "dmc"
+    },
+    {
+      "key": "SYS_TICRATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Tick Rate",
+        "en": "Tick Rate"
+      },
+      "hint": {
+        "de": "Sets the maximum number of frames per second (FPS) that the server can calculate",
+        "en": "Sets the maximum number of frames per second (FPS) that the server can calculate"
+      },
+      "type": "number",
+      "default": 1000,
+      "min": 0,
+      "max": 10000
+    },
+    {
+      "key": "INSECURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Valve Anti-Cheat",
+        "en": "Disable Valve Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, Valve Anti-Cheat (VAC) will be disabled",
+        "en": "If set, Valve Anti-Cheat (VAC) will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PINGBOOST",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Ping Boost",
+        "en": "Ping Boost"
+      },
+      "hint": {
+        "de": "Selects between optimised network code stack. Setting at 2 usually reduces latency toward 1ms without loss of activity input packets",
+        "en": "Selects between optimised network code stack. Setting at 2 usually reduces latency toward 1ms without loss of activity input packets"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "None",
+            "en": "None"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "1",
+            "en": "1"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "2",
+            "en": "2"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "3",
+            "en": "3"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "CUSTOMPARAMETERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMCONVARS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Console Variables",
+        "en": "Additional Console Variables"
+      },
+      "hint": {
+        "de": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\"",
+        "en": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Initial Map",
+        "en": "Custom Initial Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected",
+        "en": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified",
+        "en": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "dcdm5",
+            "en": "dcdm5"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "dmc_dm2",
+            "en": "dmc_dm2"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "dmc_dm3",
+            "en": "dmc_dm3"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "dmc_dm4",
+            "en": "dmc_dm4"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "dmc_dm6",
+            "en": "dmc_dm6"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "dmc_e1m2",
+            "en": "dmc_e1m2"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "p_se_3",
+            "en": "p_se_3"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 16,
+      "min": 2,
+      "max": 32
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "ready": "^Connection to Steam servers successful\\.$",
+  "players": {
+    "join": "^(?:L )?[\\d\\/]+ - [\\d:]+: .*\"(?<name>.+?)<\\d+><STEAM_\\d+:\\d+:(?<id>\\d+?)><.*>\" entered the game$",
+    "leave": "^(?:L )?[\\d\\/]+ - [\\d:]+: .*\"(?<name>.+?)<\\d+><STEAM_\\d+:\\d+:(?<id>\\d+?)><.*>\" disconnected.*$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 40
+  }
+}

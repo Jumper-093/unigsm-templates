@@ -1,0 +1,91 @@
+{
+  "id": "space-engineers-generic",
+  "name": "Space Engineers",
+  "folder": "Space Engineers",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 298740
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "DedicatedServer64/SpaceEngineersDedicated.exe"
+    },
+    "args": [
+      {
+        "line": "-noconsole -path \"{{DIR}}/servers\""
+      }
+    ],
+    "env": {
+      "SteamAppId": "244850"
+    },
+    "cwd": "DedicatedServer64"
+  },
+  "ports": [
+    {
+      "key": "port1",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "udp",
+      "default": 27016
+    },
+    {
+      "key": "port2",
+      "label": {
+        "de": "Steam Port",
+        "en": "Steam Port"
+      },
+      "protocol": "udp",
+      "default": 8766
+    },
+    {
+      "key": "remoteadminport",
+      "label": {
+        "de": "Remote API Port",
+        "en": "Remote API Port"
+      },
+      "protocol": "both",
+      "default": 8777,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "ready": "^\\d+\\-\\d+\\-\\d+ \\d+\\:\\d+\\:\\d+.\\d+\\: Game ready.*$",
+  "players": {
+    "join": "^\\d+\\-\\d+\\-\\d+ \\d+\\:\\d+\\:\\d+.\\d+\\: World request received: (?<name>.+?)$",
+    "leave": "^\\d+\\-\\d+\\-\\d+ \\d+\\:\\d+\\:\\d+.\\d+\\: User left (?<name>.+?)$"
+  },
+  "image": {
+    "steam": 244850
+  }
+}

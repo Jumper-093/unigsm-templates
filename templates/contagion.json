@@ -1,0 +1,858 @@
+{
+  "id": "contagion",
+  "name": "Contagion",
+  "folder": "Contagion",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 293030
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "contagionds.exe"
+    },
+    "args": [
+      {
+        "line": "-game contagion -console -usercon -port {{PORT.serverport}} -ip 0.0.0.0 -maxplayers {{SET.MAXPLAYERS}} +rcon_password \"{{CONSOLE}}\" +sv_logfile 1 {{#if SET.DIFFICULTY}}+difficulty {{SET.DIFFICULTY}}{{/if}} +mp_timelimit {{SET.MP_TIMELIMIT}} {{#if SET.SV_ALLTALK}}+sv_alltalk {{SET.SV_ALLTALK}}{{/if}} +sv_vote_allow {{#if SET.SV_VOTE_ALLOW}}1{{/if}}{{#if !SET.SV_VOTE_ALLOW}}0{{/if}} +cx_max_zombies {{SET.CX_MAX_ZOMBIES}} +cp_betterstartingweapons {{#if SET.CP_BETTERSTARTINGWEAPONS}}1{{/if}}{{#if !SET.CP_BETTERSTARTINGWEAPONS}}0{{/if}} +exec server.cfg +map {{SET.MAP}} +log on"
+      }
+    ],
+    "env": {
+      "SteamAppId": "238430"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Maximum number of concurrent players",
+        "en": "Maximum number of concurrent players"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "key": "DIFFICULTY",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Difficulty",
+        "en": "Difficulty"
+      },
+      "hint": {
+        "de": "Overall game difficulty. Affects zombie health, damage, accuracy and infection rates",
+        "en": "Overall game difficulty. Affects zombie health, damage, accuracy and infection rates"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Easy",
+            "en": "Easy"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Normal",
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Hard",
+            "en": "Hard"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Extreme",
+            "en": "Extreme"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "Nightmare",
+            "en": "Nightmare"
+          }
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "key": "MP_TIMELIMIT",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Map Time Limit",
+        "en": "Map Time Limit"
+      },
+      "hint": {
+        "de": "Game time per map before it changes. 0 disables the time limit",
+        "en": "Game time per map before it changes. 0 disables the time limit"
+      },
+      "type": "number",
+      "default": 25,
+      "min": 0,
+      "max": 120
+    },
+    {
+      "key": "SV_ALLTALK",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "All-Talk Voice Chat",
+        "en": "All-Talk Voice Chat"
+      },
+      "hint": {
+        "de": "Lets all players hear each other's voice chat regardless of team",
+        "en": "Lets all players hear each other's voice chat regardless of team"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Off",
+            "en": "Off"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "On (mic icon hidden above enemies)",
+            "en": "On (mic icon hidden above enemies)"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "On (mic icon shown above enemies)",
+            "en": "On (mic icon shown above enemies)"
+          }
+        }
+      ],
+      "default": "0"
+    },
+    {
+      "key": "SV_VOTE_ALLOW",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Allow Voting",
+        "en": "Allow Voting"
+      },
+      "hint": {
+        "de": "Allow players to call votes (kick, map change, restart, difficulty change, etc.)",
+        "en": "Allow players to call votes (kick, map change, restart, difficulty change, etc.)"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "CX_MAX_ZOMBIES",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Max Zombies (Extraction Mode)",
+        "en": "Max Zombies (Extraction Mode)"
+      },
+      "hint": {
+        "de": "Maximum number of zombies alive at once in Extraction mode",
+        "en": "Maximum number of zombies alive at once in Extraction mode"
+      },
+      "type": "number",
+      "default": 45,
+      "min": 25,
+      "max": 50
+    },
+    {
+      "key": "CP_BETTERSTARTINGWEAPONS",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Better Starting Weapons (Panic Mode)",
+        "en": "Better Starting Weapons (Panic Mode)"
+      },
+      "hint": {
+        "de": "Gives survivors better starting weapons in Panic mode if they keep failing to win rounds",
+        "en": "Gives survivors better starting weapons in Panic mode if they keep failing to win rounds"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "The map loaded when the server starts. The prefix sets the game mode: ce=Escape, cx=Extraction, ch=Hunted, cp=Panic, cf=Flatline, chm=Horde",
+        "en": "The map loaded when the server starts. The prefix sets the game mode: ce=Escape, cx=Extraction, ch=Hunted, cp=Panic, cf=Flatline, chm=Horde"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "ce_barlowe",
+          "label": {
+            "de": "[Escape] Barlowe Square",
+            "en": "[Escape] Barlowe Square"
+          }
+        },
+        {
+          "value": "ce_barlowe_02",
+          "label": {
+            "de": "[Escape] Barlowe Square Ch.2",
+            "en": "[Escape] Barlowe Square Ch.2"
+          }
+        },
+        {
+          "value": "ce_barlowe_christmas",
+          "label": {
+            "de": "[Escape] Barlowe Square (Christmas)",
+            "en": "[Escape] Barlowe Square (Christmas)"
+          }
+        },
+        {
+          "value": "ce_barlowe_02_christmas",
+          "label": {
+            "de": "[Escape] Barlowe Square Ch.2 (Christmas)",
+            "en": "[Escape] Barlowe Square Ch.2 (Christmas)"
+          }
+        },
+        {
+          "value": "ce_biotec",
+          "label": {
+            "de": "[Escape] Biotec",
+            "en": "[Escape] Biotec"
+          }
+        },
+        {
+          "value": "ce_biotec_christmas",
+          "label": {
+            "de": "[Escape] Biotec (Christmas)",
+            "en": "[Escape] Biotec (Christmas)"
+          }
+        },
+        {
+          "value": "ce_campwhitner",
+          "label": {
+            "de": "[Escape] Camp Whitner",
+            "en": "[Escape] Camp Whitner"
+          }
+        },
+        {
+          "value": "ce_campwhitner_halloween",
+          "label": {
+            "de": "[Escape] Camp Whitner (Halloween)",
+            "en": "[Escape] Camp Whitner (Halloween)"
+          }
+        },
+        {
+          "value": "ce_downtown_01",
+          "label": {
+            "de": "[Escape] Downtown Ch.1",
+            "en": "[Escape] Downtown Ch.1"
+          }
+        },
+        {
+          "value": "ce_downtown_02",
+          "label": {
+            "de": "[Escape] Downtown Ch.2",
+            "en": "[Escape] Downtown Ch.2"
+          }
+        },
+        {
+          "value": "ce_downtown_03",
+          "label": {
+            "de": "[Escape] Downtown Ch.3",
+            "en": "[Escape] Downtown Ch.3"
+          }
+        },
+        {
+          "value": "ce_downtown_finale",
+          "label": {
+            "de": "[Escape] Downtown Finale",
+            "en": "[Escape] Downtown Finale"
+          }
+        },
+        {
+          "value": "ce_harvest",
+          "label": {
+            "de": "[Escape] Harvest",
+            "en": "[Escape] Harvest"
+          }
+        },
+        {
+          "value": "ce_harvest_halloween",
+          "label": {
+            "de": "[Escape] Harvest (Halloween)",
+            "en": "[Escape] Harvest (Halloween)"
+          }
+        },
+        {
+          "value": "ce_laststop",
+          "label": {
+            "de": "[Escape] Last Stop Ch.1",
+            "en": "[Escape] Last Stop Ch.1"
+          }
+        },
+        {
+          "value": "ce_laststop_02",
+          "label": {
+            "de": "[Escape] Last Stop Ch.2",
+            "en": "[Escape] Last Stop Ch.2"
+          }
+        },
+        {
+          "value": "ce_laststop_03",
+          "label": {
+            "de": "[Escape] Last Stop Ch.3",
+            "en": "[Escape] Last Stop Ch.3"
+          }
+        },
+        {
+          "value": "ce_laststop_04",
+          "label": {
+            "de": "[Escape] Last Stop Ch.4",
+            "en": "[Escape] Last Stop Ch.4"
+          }
+        },
+        {
+          "value": "ce_laststop_04b",
+          "label": {
+            "de": "[Escape] Last Stop Ch.4b",
+            "en": "[Escape] Last Stop Ch.4b"
+          }
+        },
+        {
+          "value": "ce_laststop_05",
+          "label": {
+            "de": "[Escape] Last Stop Ch.5",
+            "en": "[Escape] Last Stop Ch.5"
+          }
+        },
+        {
+          "value": "ce_laststop_05b",
+          "label": {
+            "de": "[Escape] Last Stop Ch.5b",
+            "en": "[Escape] Last Stop Ch.5b"
+          }
+        },
+        {
+          "value": "ce_laststop_06",
+          "label": {
+            "de": "[Escape] Last Stop Ch.6",
+            "en": "[Escape] Last Stop Ch.6"
+          }
+        },
+        {
+          "value": "ce_laststop_07",
+          "label": {
+            "de": "[Escape] Last Stop Ch.7",
+            "en": "[Escape] Last Stop Ch.7"
+          }
+        },
+        {
+          "value": "ce_laststop_08",
+          "label": {
+            "de": "[Escape] Last Stop Ch.8",
+            "en": "[Escape] Last Stop Ch.8"
+          }
+        },
+        {
+          "value": "ce_laststop_09",
+          "label": {
+            "de": "[Escape] Last Stop Ch.9",
+            "en": "[Escape] Last Stop Ch.9"
+          }
+        },
+        {
+          "value": "ce_laststop_10",
+          "label": {
+            "de": "[Escape] Last Stop Ch.10",
+            "en": "[Escape] Last Stop Ch.10"
+          }
+        },
+        {
+          "value": "ce_laststop_finale",
+          "label": {
+            "de": "[Escape] Last Stop Finale",
+            "en": "[Escape] Last Stop Finale"
+          }
+        },
+        {
+          "value": "ce_montclair",
+          "label": {
+            "de": "[Escape] Montclair",
+            "en": "[Escape] Montclair"
+          }
+        },
+        {
+          "value": "ce_montclair_partb",
+          "label": {
+            "de": "[Escape] Montclair Part B",
+            "en": "[Escape] Montclair Part B"
+          }
+        },
+        {
+          "value": "ce_roanokepd",
+          "label": {
+            "de": "[Escape] Roanoke PD",
+            "en": "[Escape] Roanoke PD"
+          }
+        },
+        {
+          "value": "ce_roanokepd_halloween",
+          "label": {
+            "de": "[Escape] Roanoke PD (Halloween)",
+            "en": "[Escape] Roanoke PD (Halloween)"
+          }
+        },
+        {
+          "value": "ce_stonecreek",
+          "label": {
+            "de": "[Escape] Stone Creek",
+            "en": "[Escape] Stone Creek"
+          }
+        },
+        {
+          "value": "cx_auroraestates",
+          "label": {
+            "de": "[Extraction] Aurora Estates",
+            "en": "[Extraction] Aurora Estates"
+          }
+        },
+        {
+          "value": "cx_auroraestates_christmas",
+          "label": {
+            "de": "[Extraction] Aurora Estates (Christmas)",
+            "en": "[Extraction] Aurora Estates (Christmas)"
+          }
+        },
+        {
+          "value": "cx_barlowesquare",
+          "label": {
+            "de": "[Extraction] Barlowe Square",
+            "en": "[Extraction] Barlowe Square"
+          }
+        },
+        {
+          "value": "cx_biotec",
+          "label": {
+            "de": "[Extraction] Biotec",
+            "en": "[Extraction] Biotec"
+          }
+        },
+        {
+          "value": "cx_campwhitner",
+          "label": {
+            "de": "[Extraction] Camp Whitner",
+            "en": "[Extraction] Camp Whitner"
+          }
+        },
+        {
+          "value": "cx_lakeland",
+          "label": {
+            "de": "[Extraction] Lakeland",
+            "en": "[Extraction] Lakeland"
+          }
+        },
+        {
+          "value": "cx_montclair",
+          "label": {
+            "de": "[Extraction] Montclair",
+            "en": "[Extraction] Montclair"
+          }
+        },
+        {
+          "value": "cx_stripmall",
+          "label": {
+            "de": "[Extraction] Strip Mall",
+            "en": "[Extraction] Strip Mall"
+          }
+        },
+        {
+          "value": "ch_auroraestates",
+          "label": {
+            "de": "[Hunted] Aurora Estates",
+            "en": "[Hunted] Aurora Estates"
+          }
+        },
+        {
+          "value": "ch_barlowesquare",
+          "label": {
+            "de": "[Hunted] Barlowe Square",
+            "en": "[Hunted] Barlowe Square"
+          }
+        },
+        {
+          "value": "ch_biotec",
+          "label": {
+            "de": "[Hunted] Biotec",
+            "en": "[Hunted] Biotec"
+          }
+        },
+        {
+          "value": "ch_campwhitner",
+          "label": {
+            "de": "[Hunted] Camp Whitner",
+            "en": "[Hunted] Camp Whitner"
+          }
+        },
+        {
+          "value": "ch_cypruspark",
+          "label": {
+            "de": "[Hunted] Cyprus Park",
+            "en": "[Hunted] Cyprus Park"
+          }
+        },
+        {
+          "value": "ch_cypruspark_night",
+          "label": {
+            "de": "[Hunted] Cyprus Park (Night)",
+            "en": "[Hunted] Cyprus Park (Night)"
+          }
+        },
+        {
+          "value": "ch_deathtrain",
+          "label": {
+            "de": "[Hunted] Death Train",
+            "en": "[Hunted] Death Train"
+          }
+        },
+        {
+          "value": "ch_flowerfieldmansion",
+          "label": {
+            "de": "[Hunted] Flower Field Mansion",
+            "en": "[Hunted] Flower Field Mansion"
+          }
+        },
+        {
+          "value": "ch_harvest",
+          "label": {
+            "de": "[Hunted] Harvest",
+            "en": "[Hunted] Harvest"
+          }
+        },
+        {
+          "value": "ch_lakeland",
+          "label": {
+            "de": "[Hunted] Lakeland",
+            "en": "[Hunted] Lakeland"
+          }
+        },
+        {
+          "value": "ch_lakeland_christmas",
+          "label": {
+            "de": "[Hunted] Lakeland (Christmas)",
+            "en": "[Hunted] Lakeland (Christmas)"
+          }
+        },
+        {
+          "value": "ch_montclair",
+          "label": {
+            "de": "[Hunted] Montclair",
+            "en": "[Hunted] Montclair"
+          }
+        },
+        {
+          "value": "ch_pioneerexpress",
+          "label": {
+            "de": "[Hunted] Pioneer Express",
+            "en": "[Hunted] Pioneer Express"
+          }
+        },
+        {
+          "value": "ch_roanokepd",
+          "label": {
+            "de": "[Hunted] Roanoke PD",
+            "en": "[Hunted] Roanoke PD"
+          }
+        },
+        {
+          "value": "ch_stonecreek",
+          "label": {
+            "de": "[Hunted] Stone Creek",
+            "en": "[Hunted] Stone Creek"
+          }
+        },
+        {
+          "value": "ch_unionstation",
+          "label": {
+            "de": "[Hunted] Union Station",
+            "en": "[Hunted] Union Station"
+          }
+        },
+        {
+          "value": "cp_broadway",
+          "label": {
+            "de": "[Panic] Broadway",
+            "en": "[Panic] Broadway"
+          }
+        },
+        {
+          "value": "cp_montclair",
+          "label": {
+            "de": "[Panic] Montclair",
+            "en": "[Panic] Montclair"
+          }
+        },
+        {
+          "value": "cp_passenger",
+          "label": {
+            "de": "[Panic] Passenger",
+            "en": "[Panic] Passenger"
+          }
+        },
+        {
+          "value": "cp_pioneerexpress",
+          "label": {
+            "de": "[Panic] Pioneer Express",
+            "en": "[Panic] Pioneer Express"
+          }
+        },
+        {
+          "value": "cp_roanokepd",
+          "label": {
+            "de": "[Panic] Roanoke PD",
+            "en": "[Panic] Roanoke PD"
+          }
+        },
+        {
+          "value": "cf_campwhitner",
+          "label": {
+            "de": "[Flatline] Camp Whitner",
+            "en": "[Flatline] Camp Whitner"
+          }
+        },
+        {
+          "value": "cf_clocktower",
+          "label": {
+            "de": "[Flatline] Clocktower",
+            "en": "[Flatline] Clocktower"
+          }
+        },
+        {
+          "value": "cf_clocktower_halloween",
+          "label": {
+            "de": "[Flatline] Clocktower (Halloween)",
+            "en": "[Flatline] Clocktower (Halloween)"
+          }
+        },
+        {
+          "value": "cf_harvest",
+          "label": {
+            "de": "[Flatline] Harvest",
+            "en": "[Flatline] Harvest"
+          }
+        },
+        {
+          "value": "cf_johantower",
+          "label": {
+            "de": "[Flatline] Johan Tower",
+            "en": "[Flatline] Johan Tower"
+          }
+        },
+        {
+          "value": "cf_losmuertos",
+          "label": {
+            "de": "[Flatline] Los Muertos",
+            "en": "[Flatline] Los Muertos"
+          }
+        },
+        {
+          "value": "cf_montclair",
+          "label": {
+            "de": "[Flatline] Montclair",
+            "en": "[Flatline] Montclair"
+          }
+        },
+        {
+          "value": "cf_sewage",
+          "label": {
+            "de": "[Flatline] Sewage",
+            "en": "[Flatline] Sewage"
+          }
+        },
+        {
+          "value": "cf_southwestbank",
+          "label": {
+            "de": "[Flatline] Southwest Bank",
+            "en": "[Flatline] Southwest Bank"
+          }
+        },
+        {
+          "value": "cf_stonecreek",
+          "label": {
+            "de": "[Flatline] Stone Creek",
+            "en": "[Flatline] Stone Creek"
+          }
+        },
+        {
+          "value": "cf_underground",
+          "label": {
+            "de": "[Flatline] Underground",
+            "en": "[Flatline] Underground"
+          }
+        },
+        {
+          "value": "cf_unionstation",
+          "label": {
+            "de": "[Flatline] Union Station",
+            "en": "[Flatline] Union Station"
+          }
+        },
+        {
+          "value": "chm_auroraestates",
+          "label": {
+            "de": "[Horde] Aurora Estates",
+            "en": "[Horde] Aurora Estates"
+          }
+        },
+        {
+          "value": "chm_barlowesquare",
+          "label": {
+            "de": "[Horde] Barlowe Square",
+            "en": "[Horde] Barlowe Square"
+          }
+        },
+        {
+          "value": "chm_biotec",
+          "label": {
+            "de": "[Horde] Biotec",
+            "en": "[Horde] Biotec"
+          }
+        },
+        {
+          "value": "chm_broadway",
+          "label": {
+            "de": "[Horde] Broadway",
+            "en": "[Horde] Broadway"
+          }
+        },
+        {
+          "value": "chm_cypruspark",
+          "label": {
+            "de": "[Horde] Cyprus Park",
+            "en": "[Horde] Cyprus Park"
+          }
+        },
+        {
+          "value": "chm_flowerfieldmansion",
+          "label": {
+            "de": "[Horde] Flower Field Mansion",
+            "en": "[Horde] Flower Field Mansion"
+          }
+        },
+        {
+          "value": "chm_harvest",
+          "label": {
+            "de": "[Horde] Harvest",
+            "en": "[Horde] Harvest"
+          }
+        },
+        {
+          "value": "chm_lakeland",
+          "label": {
+            "de": "[Horde] Lakeland",
+            "en": "[Horde] Lakeland"
+          }
+        },
+        {
+          "value": "chm_losmuertos",
+          "label": {
+            "de": "[Horde] Los Muertos",
+            "en": "[Horde] Los Muertos"
+          }
+        },
+        {
+          "value": "chm_roanokepd",
+          "label": {
+            "de": "[Horde] Roanoke PD",
+            "en": "[Horde] Roanoke PD"
+          }
+        }
+      ],
+      "default": "ce_barlowe"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "players": {
+    "join": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><(?<id>.+?)><>\" connected, address \".*\"$",
+    "leave": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><(?<id>.+?)><.*>\" disconnected .*$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 238430
+  }
+}

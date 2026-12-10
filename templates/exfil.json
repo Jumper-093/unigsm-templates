@@ -1,0 +1,231 @@
+{
+  "id": "exfil",
+  "name": "EXFIL",
+  "folder": "EXFIL",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 3093190,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "Exfil/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Exfil/Binaries/Win64/ExfilServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "Exfil -Port={{PORT.gameport}} -QueryPort={{PORT.queryport}} -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "860020"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required for players to join the server. Default is no password",
+        "en": "Sets the password required for players to join the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may connect to the server at one time",
+        "en": "Sets the maximum number of players that may connect to the server at one time"
+      },
+      "type": "number",
+      "default": 32,
+      "min": 1
+    },
+    {
+      "key": "AUTOSTARTTIMER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Auto Start Timer",
+        "en": "Auto Start Timer"
+      },
+      "hint": {
+        "de": "Sets the timer for auto start. 0 = disabled",
+        "en": "Sets the timer for auto start. 0 = disabled"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0
+    },
+    {
+      "key": "MINAUTOSTARTPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Minimum Auto Start Players",
+        "en": "Minimum Auto Start Players"
+      },
+      "hint": {
+        "de": "Sets the minimum number of players required to auto start",
+        "en": "Sets the minimum number of players required to auto start"
+      },
+      "type": "number",
+      "default": 2,
+      "min": 1
+    },
+    {
+      "key": "ADDAUTOSTARTTIMEONPLAYERJOIN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Auto Start Additional Time On Player Join",
+        "en": "Auto Start Additional Time On Player Join"
+      },
+      "hint": {
+        "de": "Adds additional time to the auto start timer when a player joins",
+        "en": "Adds additional time to the auto start timer when a player joins"
+      },
+      "type": "number",
+      "default": 20,
+      "min": 0
+    },
+    {
+      "key": "SERVERBRANCH",
+      "group": {
+        "de": "Steam Downloads",
+        "en": "Steam Downloads"
+      },
+      "label": {
+        "de": "Server Branch",
+        "en": "Server Branch"
+      },
+      "hint": {
+        "de": "Sets the server branch to install. Update the server after switching branches",
+        "en": "Sets the server branch to install. Update the server after switching branches"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "public",
+          "label": {
+            "de": "Public (default)",
+            "en": "Public (default)"
+          }
+        },
+        {
+          "value": "public-testing",
+          "label": {
+            "de": "Testing build",
+            "en": "Testing build"
+          }
+        },
+        {
+          "value": "demo",
+          "label": {
+            "de": "Demo build",
+            "en": "Demo build"
+          }
+        }
+      ],
+      "default": "public"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "Exfil/Saved/ServerSettings/DedicatedSettings.JSON",
+      "format": "json",
+      "values": {
+        "$.ServerName": "{{NAME}}",
+        "$.ServerPassword": "{{SET.SERVERPASSWORD}}",
+        "$.MaxPlayerCount": "{{SET.MAXPLAYERS|int}}",
+        "$.AutoStartTimer": "{{SET.AUTOSTARTTIMER|int}}",
+        "$.MinAutoStartPlayers": "{{SET.MINAUTOSTARTPLAYERS|int}}",
+        "$.AddAutoStartTimeOnPlayerJoin": "{{SET.ADDAUTOSTARTTIMEONPLAYERJOIN|int}}",
+        "ServerBranch": "{{SET.SERVERBRANCH}}"
+      }
+    }
+  ],
+  "ready": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogBlueprintUserMessages: \\[.*\\] (?:Started Dedicated Server Session|Dedicated Server Created)$",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogOnline: STEAM: Adding user (?<id>.+?):\\d+ from RegisterConnection$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogOnline: STEAM: (?<id>.+?) has been removed\\.$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 860020
+  }
+}

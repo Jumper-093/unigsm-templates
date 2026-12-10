@@ -1,0 +1,71 @@
+{
+  "id": "craftopia",
+  "name": "Craftopia",
+  "folder": "Craftopia",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1670340
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Craftopia.exe"
+    },
+    "args": [
+      {
+        "line": "-batchmode -showlogs"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1307550"
+    }
+  },
+  "ports": [
+    {
+      "key": "port1",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 6587
+    }
+  ],
+  "portStep": 10,
+  "settings": [],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "stop",
+    "timeoutSec": 30
+  },
+  "players": {
+    "join": "^ActiveSlave\\:Id\\=(?<id>.+)\\ Active\\=True\\ Name=(?<name>.+)$",
+    "leave": "^ActiveSlave\\:Id\\=(?<id>.+)\\ Active\\=False\\ Name=(?<name>.+)$"
+  },
+  "image": {
+    "steam": 1307550
+  }
+}

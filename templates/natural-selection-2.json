@@ -1,0 +1,540 @@
+{
+  "id": "natural-selection-2",
+  "name": "Natural Selection 2",
+  "folder": "Natural Selection 2",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 4940
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "x64/Server.exe"
+    },
+    "args": [
+      {
+        "line": "-port {{PORT.gameport}} -webport {{PORT.webport}} -config_path \"{{DIR}}/Natural Selection 2\" -logdir \"{{DIR}}/Natural Selection 2/logs\" {{#if SET.STARTMODSERVER}}-startmodserver {{/if}}-modstorage \"{{DIR}}/Natural Selection 2/workshop\" {{#if SET.WEBADMIN}}-webadmin {{/if}}{{#if SET.NAME}}-name \"{{SET.NAME}}\"{{/if}} {{#if SET.PASSWORD}}-password \"{{SET.PASSWORD}}\"{{/if}} -limit \"{{SET.MAXPLAYERS}}\" {{#if SET.SPECLIMIT}}-speclimit \"{{SET.SPECLIMIT}}\"{{/if}} {{#if SET.MAP}}-map \"{{SET.MAP}}\"{{/if}} {{#if SET.IP}}-ip \"{{SET.IP}}\"{{/if}} {{#if SET.MODSERVERADDRESS}}-modserveraddress \"{{SET.MODSERVERADDRESS}}\"{{/if}} {{#if SET.WEBDOMAIN}}-webdomain \"{{SET.WEBDOMAIN}}\"{{/if}} {{#if SET.WEBUSER}}-webuser \"{{SET.WEBUSER}}\"{{/if}} {{#if SET.WEBPASSWORD}}-webpassword \"{{SET.WEBPASSWORD}}\"{{/if}} {{#if SET.WEBUSERS}}-webusers \"{{SET.WEBUSERS}}\"{{/if}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "4920",
+      "STEAM_RUNTIME_HOST_ARCH": "amd64",
+      "STEAM_RUNTIME_TARGET_ARCH": "amd64",
+      "STEAM_RUNTIME_ROOT": "{{DIR}}/steam-runtime/runtime/amd64",
+      "PATH": "{{DIR}}/steam-runtime/bin:%PATH%"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27016
+    },
+    {
+      "key": "modserverport",
+      "label": {
+        "de": "Mod Server Port",
+        "en": "Mod Server Port"
+      },
+      "protocol": "tcp",
+      "default": 27017
+    },
+    {
+      "key": "webport",
+      "label": {
+        "de": "Web Port",
+        "en": "Web Port"
+      },
+      "protocol": "tcp",
+      "default": 9090
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "STARTMODSERVER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Mod Server",
+        "en": "Enable Mod Server"
+      },
+      "hint": {
+        "de": "If set, the built-in mod backup file server will be enabled, allowing connecting clients to download mods if the current version of a mod on Steam is newer than the server's or if the client failed to download the mod from Steam. Recommended",
+        "en": "If set, the built-in mod backup file server will be enabled, allowing connecting clients to download mods if the current version of a mod on Steam is newer than the server's or if the client failed to download the mod from Steam. Recommended"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "WEBADMIN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Web Admin Interface",
+        "en": "Enable Web Admin Interface"
+      },
+      "hint": {
+        "de": "If set, the built-in web interface for server administration will be enabled",
+        "en": "If set, the built-in web interface for server administration will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "NAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Name",
+        "en": "Server Name"
+      },
+      "hint": {
+        "de": "Sets the server name to be shown in the server browser. Many server operators also include the core and clock speed in the name as it affects players' performance in-game (example: 'i7 4.4GHz')",
+        "en": "Sets the server name to be shown in the server browser. Many server operators also include the core and clock speed in the name as it affects players' performance in-game (example: 'i7 4.4GHz')"
+      },
+      "type": "text",
+      "default": "UniGSM Natural Selection 2 Server"
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets a password for players to connect to the server. Default is no password",
+        "en": "Sets a password for players to connect to the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that can connect to the server at one time",
+        "en": "Sets the maximum number of players that can connect to the server at one time"
+      },
+      "type": "number",
+      "default": 20,
+      "min": 1,
+      "max": 24
+    },
+    {
+      "key": "SPECLIMIT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Spectator Limit",
+        "en": "Spectator Limit"
+      },
+      "hint": {
+        "de": "Sets the number of spectator slots on server",
+        "en": "Sets the number of spectator slots on server"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 24
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the initial map that the server starts on. Defaults to ns2_summit if not set. A map rotation list can be set in 'Natural Selection 2/MapCycle.json'",
+        "en": "Sets the initial map that the server starts on. Defaults to ns2_summit if not set. A map rotation list can be set in 'Natural Selection 2/MapCycle.json'"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "ns2_ayumi",
+          "label": {
+            "de": "Ayumi",
+            "en": "Ayumi"
+          }
+        },
+        {
+          "value": "ns2_biodome",
+          "label": {
+            "de": "Biodome",
+            "en": "Biodome"
+          }
+        },
+        {
+          "value": "ns2_caged",
+          "label": {
+            "de": "Caged",
+            "en": "Caged"
+          }
+        },
+        {
+          "value": "ns2_derelict",
+          "label": {
+            "de": "Derelict",
+            "en": "Derelict"
+          }
+        },
+        {
+          "value": "ns2_descent",
+          "label": {
+            "de": "Descent",
+            "en": "Descent"
+          }
+        },
+        {
+          "value": "ns2_dm1_skybox",
+          "label": {
+            "de": "DM1 Skybox",
+            "en": "DM1 Skybox"
+          }
+        },
+        {
+          "value": "ns2_docking",
+          "label": {
+            "de": "Docking",
+            "en": "Docking"
+          }
+        },
+        {
+          "value": "ns2_eclipse",
+          "label": {
+            "de": "Eclipse",
+            "en": "Eclipse"
+          }
+        },
+        {
+          "value": "ns2_kodiak",
+          "label": {
+            "de": "Kodiak",
+            "en": "Kodiak"
+          }
+        },
+        {
+          "value": "ns2_metro",
+          "label": {
+            "de": "Metro",
+            "en": "Metro"
+          }
+        },
+        {
+          "value": "ns2_mineshaft",
+          "label": {
+            "de": "Mineshaft",
+            "en": "Mineshaft"
+          }
+        },
+        {
+          "value": "ns2_origin",
+          "label": {
+            "de": "Origin",
+            "en": "Origin"
+          }
+        },
+        {
+          "value": "ns2_refinery",
+          "label": {
+            "de": "Refinery",
+            "en": "Refinery"
+          }
+        },
+        {
+          "value": "ns2_summit",
+          "label": {
+            "de": "Summit",
+            "en": "Summit"
+          }
+        },
+        {
+          "value": "ns2_tanith",
+          "label": {
+            "de": "Tanith",
+            "en": "Tanith"
+          }
+        },
+        {
+          "value": "ns2_tram",
+          "label": {
+            "de": "Tram",
+            "en": "Tram"
+          }
+        },
+        {
+          "value": "ns2_tram_skybox",
+          "label": {
+            "de": "Tram Skybox",
+            "en": "Tram Skybox"
+          }
+        },
+        {
+          "value": "ns2_unearthed",
+          "label": {
+            "de": "Unearthed",
+            "en": "Unearthed"
+          }
+        },
+        {
+          "value": "ns2_veil",
+          "label": {
+            "de": "Veil",
+            "en": "Veil"
+          }
+        }
+      ],
+      "default": "ns2_summit"
+    },
+    {
+      "key": "IP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server IP Address",
+        "en": "Server IP Address"
+      },
+      "hint": {
+        "de": "If needed, sets an IPv4 address to bind the server to. Empty = all available addresses",
+        "en": "If needed, sets an IPv4 address to bind the server to. Empty = all available addresses"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MODSERVERADDRESS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Mod Server IP Address",
+        "en": "Mod Server IP Address"
+      },
+      "hint": {
+        "de": "If needed, sets the domain or IPv4 address for the built-in mod backup file server. Otherwise, the Server IP Address will be used (if set), or else the public IP reported by Steam. Behind NAT the server cannot bind to the public IP, so set this to an address on the machine",
+        "en": "If needed, sets the domain or IPv4 address for the built-in mod backup file server. Otherwise, the Server IP Address will be used (if set), or else the public IP reported by Steam. Behind NAT the server cannot bind to the public IP, so set this to an address on the machine"
+      },
+      "type": "text"
+    },
+    {
+      "key": "WEBDOMAIN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Web Admin Domain",
+        "en": "Web Admin Domain"
+      },
+      "hint": {
+        "de": "Sets a web address to allow remote connections to the web interface from. If you want to use an IP address you have to set this to your internal IP (example: 192.168.1.2). If not set, the web server will only accept connections from localhost",
+        "en": "Sets a web address to allow remote connections to the web interface from. If you want to use an IP address you have to set this to your internal IP (example: 192.168.1.2). If not set, the web server will only accept connections from localhost"
+      },
+      "type": "text"
+    },
+    {
+      "key": "WEBUSER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Web Admin Username (Single-User Mode)",
+        "en": "Web Admin Username (Single-User Mode)"
+      },
+      "hint": {
+        "de": "Sets the user name for logging into the web admin server (single-user mode)",
+        "en": "Sets the user name for logging into the web admin server (single-user mode)"
+      },
+      "type": "text"
+    },
+    {
+      "key": "WEBPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Web Admin Password (Single-User Mode)",
+        "en": "Web Admin Password (Single-User Mode)"
+      },
+      "hint": {
+        "de": "Sets the password for logging into the web admin server (single-user mode)",
+        "en": "Sets the password for logging into the web admin server (single-user mode)"
+      },
+      "type": "password"
+    },
+    {
+      "key": "WEBUSERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Web Admin Users File (Multi-User Mode)",
+        "en": "Web Admin Users File (Multi-User Mode)"
+      },
+      "hint": {
+        "de": "Sets the path to a .htpasswd file to load web admin username/password data from (multi-user mode)",
+        "en": "Sets the path to a .htpasswd file to load web admin username/password data from (multi-user mode)"
+      },
+      "type": "text"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "Natural Selection 2/ServerConfig.json",
+      "format": "json",
+      "values": {},
+      "docs": {
+        "$.settings.rookie_only": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Rookie Only Server",
+            "en": "Rookie Only Server"
+          },
+          "desc": {
+            "de": "If set, enables Rookie Mode: only rookie players can join and bots fill the teams",
+            "en": "If set, enables Rookie Mode: only rookie players can join and bots fill the teams"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "false",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.settings.end_round_on_team_unbalance": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "End Round On Team Unbalance Threshold",
+            "en": "End Round On Team Unbalance Threshold"
+          },
+          "desc": {
+            "de": "Sets the team unbalance threshold before the round is ended. 0.4 = round will end when teams are 40% unbalanced (example: 16 Marines vs 9 Aliens). 0 = disabled",
+            "en": "Sets the team unbalance threshold before the round is ended. 0.4 = round will end when teams are 40% unbalanced (example: 16 Marines vs 9 Aliens). 0 = disabled"
+          }
+        },
+        "$.settings.auto_team_balance.enabled_after_seconds": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Auto Team Balance Activation Delay",
+            "en": "Auto Team Balance Activation Delay"
+          },
+          "desc": {
+            "de": "Sets how long to wait after the unbalance condition is met before the auto team balance system is activated. This allows a buffer for players to join or switch teams naturally. 0 = no delay",
+            "en": "Sets how long to wait after the unbalance condition is met before the auto team balance system is activated. This allows a buffer for players to join or switch teams naturally. 0 = no delay"
+          }
+        },
+        "$.settings.auto_team_balance.enabled_on_unbalance_amount": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Auto Team Balance Unbalance Amount",
+            "en": "Auto Team Balance Unbalance Amount"
+          },
+          "desc": {
+            "de": "Sets how many players over perfect team balance there needs to be on one team for the auto balance system to activate. For example, with 2, there would need to be 10 players on one team and 8 on the other",
+            "en": "Sets how many players over perfect team balance there needs to be on one team for the auto balance system to activate. For example, with 2, there would need to be 10 players on one team and 8 on the other"
+          }
+        }
+      }
+    }
+  ],
+  "console": {
+    "logFile": "Natural Selection 2/logs/log-Server.txt",
+    "ignoreStdout": true
+  },
+  "ready": "^Finished loading 'maps/.+\\.level'$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 4920
+  }
+}

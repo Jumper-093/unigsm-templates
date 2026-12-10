@@ -1,0 +1,909 @@
+{
+  "id": "mordhau",
+  "name": "Mordhau",
+  "folder": "Mordhau",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 629800
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Mordhau/Binaries/Win64/MordhauServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "{{#if SET.MAP=o0}}/Game/Mordhau/Maps/FeitoriaMap/BR_Feitoria{{/if}}{{#if SET.MAP=o1}}/Game/Mordhau/Maps/Grad/BR_Grad{{/if}}{{#if SET.MAP=o2}}/Game/Mordhau/Maps/TaigaMap/BR_Taiga{{/if}}{{#if SET.MAP=o3}}/Game/Mordhau/Maps/Castello/DIH_Castello{{/if}}{{#if SET.MAP=o4}}/Game/Mordhau/Maps/MaxMap/DIH_MountainPeak{{/if}}{{#if SET.MAP=o5}}/Game/Mordhau/Maps/Totenwald/DIH_Totenwald{{/if}}{{#if SET.MAP=o6}}/Game/Mordhau/Maps/Arena_Map/DU_Arena{{/if}}{{#if SET.MAP=o7}}/Game/Mordhau/Maps/Contraband/DU_Contraband{{/if}}{{#if SET.MAP=o8}}/Game/Mordhau/Maps/Cortile/DU_Cortile{{/if}}{{#if SET.MAP=o9}}/Game/Mordhau/Maps/Highlands/DU_Highlands{{/if}}{{#if SET.MAP=o10}}/Game/Mordhau/Maps/Tourney/DU_Tourney{{/if}}{{#if SET.MAP=o11}}/Game/Mordhau/Maps/Truce/DU_Truce{{/if}}{{#if SET.MAP=o12}}/Game/Mordhau/Maps/Arena_Map/FFA_Arena{{/if}}{{#if SET.MAP=o13}}/Game/Mordhau/Maps/DuelCamp/FFA_Camp{{/if}}{{#if SET.MAP=o14}}/Game/Mordhau/Maps/Castello/FFA_Castello{{/if}}{{#if SET.MAP=o15}}/Game/Mordhau/Maps/Castello/FFA_Castello_64{{/if}}{{#if SET.MAP=o16}}/Game/Mordhau/Maps/Contraband/FFA_Contraband{{/if}}{{#if SET.MAP=o17}}/Game/Mordhau/Maps/Cortile/FFA_Cortile{{/if}}{{#if SET.MAP=o18}}/Game/Mordhau/Maps/Crossroads/FFA_Crossroads{{/if}}{{#if SET.MAP=o19}}/Game/Mordhau/Maps/FeitoriaMap/FFA_Feitoria{{/if}}{{#if SET.MAP=o20}}/Game/Mordhau/Maps/Grad/FFA_Grad{{/if}}{{#if SET.MAP=o21}}/Game/Mordhau/Maps/Highlands/FFA_Highlands{{/if}}{{#if SET.MAP=o22}}/Game/Mordhau/Maps/MaxMap/FFA_MountainPeak{{/if}}{{#if SET.MAP=o23}}/Game/Mordhau/Maps/DesertMap/FFA_Noria{{/if}}{{#if SET.MAP=o24}}/Game/Mordhau/Maps/TaigaMap/FFA_Taiga{{/if}}{{#if SET.MAP=o25}}/Game/Mordhau/Maps/ThePit/FFA_ThePit{{/if}}{{#if SET.MAP=o26}}/Game/Mordhau/Maps/Tourney/FFA_Tourney{{/if}}{{#if SET.MAP=o27}}/Game/Mordhau/Maps/Truce/FFA_Truce{{/if}}{{#if SET.MAP=o28}}/Game/Mordhau/Maps/Arid/FL_Arid{{/if}}{{#if SET.MAP=o29}}/Game/Mordhau/Maps/DuelCamp/FL_Camp{{/if}}{{#if SET.MAP=o30}}/Game/Mordhau/Maps/Castello/FL_Castello{{/if}}{{#if SET.MAP=o31}}/Game/Mordhau/Maps/Crossroads/FL_Crossroads{{/if}}{{#if SET.MAP=o32}}/Game/Mordhau/Maps/FeitoriaMap/FL_Feitoria{{/if}}{{#if SET.MAP=o33}}/Game/Mordhau/Maps/Grad/FL_Grad{{/if}}{{#if SET.MAP=o34}}/Game/Mordhau/Maps/MaxMap/FL_MountainPeak{{/if}}{{#if SET.MAP=o35}}/Game/Mordhau/Maps/DesertMap/FL_Noria{{/if}}{{#if SET.MAP=o36}}/Game/Mordhau/Maps/TaigaMap/FL_Taiga{{/if}}{{#if SET.MAP=o37}}/Game/Mordhau/Maps/DuelCamp/HRD_Camp{{/if}}{{#if SET.MAP=o38}}/Game/Mordhau/Maps/Castello/HRD_Castello{{/if}}{{#if SET.MAP=o39}}/Game/Mordhau/Maps/Crossroads/HRD_Crossroads{{/if}}{{#if SET.MAP=o40}}/Game/Mordhau/Maps/FeitoriaMap/HRD_Feitoria{{/if}}{{#if SET.MAP=o41}}/Game/Mordhau/Maps/Grad/HRD_Grad{{/if}}{{#if SET.MAP=o42}}/Game/Mordhau/Maps/MaxMap/HRD_MountainPeak{{/if}}{{#if SET.MAP=o43}}/Game/Mordhau/Maps/DesertMap/HRD_Noria{{/if}}{{#if SET.MAP=o44}}/Game/Mordhau/Maps/TaigaMap/HRD_Taiga{{/if}}{{#if SET.MAP=o45}}/Game/Mordhau/Maps/Arid/INV_Arid_1{{/if}}{{#if SET.MAP=o46}}/Game/Mordhau/Maps/DuelCamp/INV_Camp_1{{/if}}{{#if SET.MAP=o47}}/Game/Mordhau/Maps/Castello/INV_Castello_0{{/if}}{{#if SET.MAP=o48}}/Game/Mordhau/Maps/Crossroads/INV_Crossroads_0{{/if}}{{#if SET.MAP=o49}}/Game/Mordhau/Maps/FeitoriaMap/INV_Feitoria_0{{/if}}{{#if SET.MAP=o50}}/Game/Mordhau/Maps/Grad/INV_Grad_0{{/if}}{{#if SET.MAP=o51}}/Game/Mordhau/Maps/Grad/INV_Grad_1{{/if}}{{#if SET.MAP=o52}}/Game/Mordhau/Maps/DesertMap/INV_Noria_1{{/if}}{{#if SET.MAP=o53}}/Game/Mordhau/Maps/TaigaMap/INV_Taiga_0{{/if}}{{#if SET.MAP=o54}}/Game/Mordhau/Maps/Arena_Map/SKM_Arena{{/if}}{{#if SET.MAP=o55}}/Game/Mordhau/Maps/DuelCamp/SKM_Camp{{/if}}{{#if SET.MAP=o56}}/Game/Mordhau/Maps/DuelCamp/SKM_Camp_64{{/if}}{{#if SET.MAP=o57}}/Game/Mordhau/Maps/Castello/SKM_Castello{{/if}}{{#if SET.MAP=o58}}/Game/Mordhau/Maps/Castello/SKM_Castello_64{{/if}}{{#if SET.MAP=o59}}/Game/Mordhau/Maps/Contraband/SKM_Contraband{{/if}}{{#if SET.MAP=o60}}/Game/Mordhau/Maps/Cortile/SKM_Cortile{{/if}}{{#if SET.MAP=o61}}/Game/Mordhau/Maps/Crossroads/SKM_Crossroads{{/if}}{{#if SET.MAP=o62}}/Game/Mordhau/Maps/FeitoriaMap/SKM_Feitoria{{/if}}{{#if SET.MAP=o63}}/Game/Mordhau/Maps/FeitoriaMap/SKM_Feitoria_64{{/if}}{{#if SET.MAP=o64}}/Game/Mordhau/Maps/Grad/SKM_Grad{{/if}}{{#if SET.MAP=o65}}/Game/Mordhau/Maps/Grad/SKM_Grad_64{{/if}}{{#if SET.MAP=o66}}/Game/Mordhau/Maps/Highlands/SKM_Highlands{{/if}}{{#if SET.MAP=o67}}/Game/Mordhau/Maps/MaxMap/SKM_MountainPeak{{/if}}{{#if SET.MAP=o68}}/Game/Mordhau/Maps/MaxMap/SKM_MountainPeak_64{{/if}}{{#if SET.MAP=o69}}/Game/Mordhau/Maps/DesertMap/SKM_Noria{{/if}}{{#if SET.MAP=o70}}/Game/Mordhau/Maps/TaigaMap/SKM_Taiga{{/if}}{{#if SET.MAP=o71}}/Game/Mordhau/Maps/TaigaMap/SKM_Taiga_64{{/if}}{{#if SET.MAP=o72}}/Game/Mordhau/Maps/ThePit/SKM_ThePit{{/if}}{{#if SET.MAP=o73}}/Game/Mordhau/Maps/Tourney/SKM_Tourney{{/if}}{{#if SET.MAP=o74}}/Game/Mordhau/Maps/Truce/SKM_Truce{{/if}}{{#if SET.MAP=o75}}/Game/Mordhau/Maps/Arena_Map/TDM_Arena{{/if}}{{#if SET.MAP=o76}}/Game/Mordhau/Maps/DuelCamp/TDM_Camp{{/if}}{{#if SET.MAP=o77}}/Game/Mordhau/Maps/DuelCamp/TDM_Camp_64{{/if}}{{#if SET.MAP=o78}}/Game/Mordhau/Maps/Castello/TDM_Castello{{/if}}{{#if SET.MAP=o79}}/Game/Mordhau/Maps/Contraband/TDM_Contraband{{/if}}{{#if SET.MAP=o80}}/Game/Mordhau/Maps/Cortile/TDM_Cortile{{/if}}{{#if SET.MAP=o81}}/Game/Mordhau/Maps/Crossroads/TDM_Crossroads{{/if}}{{#if SET.MAP=o82}}/Game/Mordhau/Maps/FeitoriaMap/TDM_Feitoria{{/if}}{{#if SET.MAP=o83}}/Game/Mordhau/Maps/FeitoriaMap/TDM_Feitoria_64{{/if}}{{#if SET.MAP=o84}}/Game/Mordhau/Maps/Grad/TDM_Grad{{/if}}{{#if SET.MAP=o85}}/Game/Mordhau/Maps/Highlands/TDM_Highlands{{/if}}{{#if SET.MAP=o86}}/Game/Mordhau/Maps/MaxMap/TDM_MountainPeak{{/if}}{{#if SET.MAP=o87}}/Game/Mordhau/Maps/DesertMap/TDM_Noria{{/if}}{{#if SET.MAP=o88}}/Game/Mordhau/Maps/TaigaMap/TDM_Taiga{{/if}}{{#if SET.MAP=o89}}/Game/Mordhau/Maps/TaigaMap/TDM_Taiga_64{{/if}}{{#if SET.MAP=o90}}/Game/Mordhau/Maps/ThePit/TDM_ThePit{{/if}}{{#if SET.MAP=o91}}/Game/Mordhau/Maps/Tourney/TDM_Tourney{{/if}}{{#if SET.MAP=o92}}/Game/Mordhau/Maps/Truce/TDM_Truce{{/if}}{{#if SET.MAP=o93}}/Game/Mordhau/Maps/Arena_Map/TF_Arena{{/if}}{{#if SET.MAP=o94}}/Game/Mordhau/Maps/Cortile/TF_Cortile{{/if}}{{#if SET.MAP=o95}}/Game/Mordhau/Maps/Highlands/TF_Highlands{{/if}}{{#if SET.MAP=o96}}/Game/Mordhau/Maps/Truce/TF_Truce{{/if}}{{#if SET.MAP=o97}}{{SET.CUSTOMMAPTEXT}}{{/if}} -Port={{PORT.port1}} -RconPort={{PORT.remoteadminport}} -QueryPort={{PORT.port2}} -BeaconPort={{PORT.port3}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "629760"
+    }
+  },
+  "ports": [
+    {
+      "key": "port1",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "both",
+      "default": 7777
+    },
+    {
+      "key": "port2",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "port3",
+      "label": {
+        "de": "Beacon Port",
+        "en": "Beacon Port"
+      },
+      "protocol": "both",
+      "default": 15000
+    },
+    {
+      "key": "remoteadminport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 7778,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "CUSTOMMAPTEXT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Map",
+        "en": "Custom Map"
+      },
+      "hint": {
+        "de": "Enter a custom map. Must select \"Custom Map\" in the Starting Map & Mode drop-down. This is the same as the folder name the map is stored under.",
+        "en": "Enter a custom map. Must select \"Custom Map\" in the Starting Map & Mode drop-down. This is the same as the folder name the map is stored under."
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Starting Map & Mode",
+        "en": "Starting Map & Mode"
+      },
+      "hint": {
+        "de": "The map and mode the server will start with: BR (Battle Royale), DIH (Demon Horde), DU (Duel), FFA (Deathmatch), FL (Frontline), HRD (Horde), INV (Invasion), SKM (Skirmish), TDM (Team Deathmatch), TF (Teamfight)",
+        "en": "The map and mode the server will start with: BR (Battle Royale), DIH (Demon Horde), DU (Duel), FFA (Deathmatch), FL (Frontline), HRD (Horde), INV (Invasion), SKM (Skirmish), TDM (Team Deathmatch), TF (Teamfight)"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "BR_Feitoria",
+            "en": "BR_Feitoria"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "BR_Grad",
+            "en": "BR_Grad"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "BR_Taiga",
+            "en": "BR_Taiga"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "DIH_Castello",
+            "en": "DIH_Castello"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "DIH_MountainPeak",
+            "en": "DIH_MountainPeak"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "DIH_Totenwald",
+            "en": "DIH_Totenwald"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "DU_Arena",
+            "en": "DU_Arena"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "DU_Contraband",
+            "en": "DU_Contraband"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "DU_Cortile",
+            "en": "DU_Cortile"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "DU_Highlands",
+            "en": "DU_Highlands"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "DU_Tourney",
+            "en": "DU_Tourney"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "DU_Truce",
+            "en": "DU_Truce"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "FFA_Arena",
+            "en": "FFA_Arena"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "FFA_Camp",
+            "en": "FFA_Camp"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "FFA_Castello",
+            "en": "FFA_Castello"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "FFA_Castello_64",
+            "en": "FFA_Castello_64"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "FFA_Contraband",
+            "en": "FFA_Contraband"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "FFA_Cortile",
+            "en": "FFA_Cortile"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "FFA_Crossroads",
+            "en": "FFA_Crossroads"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "FFA_Feitoria",
+            "en": "FFA_Feitoria"
+          }
+        },
+        {
+          "value": "o20",
+          "label": {
+            "de": "FFA_Grad",
+            "en": "FFA_Grad"
+          }
+        },
+        {
+          "value": "o21",
+          "label": {
+            "de": "FFA_Highlands",
+            "en": "FFA_Highlands"
+          }
+        },
+        {
+          "value": "o22",
+          "label": {
+            "de": "FFA_MountainPeak",
+            "en": "FFA_MountainPeak"
+          }
+        },
+        {
+          "value": "o23",
+          "label": {
+            "de": "FFA_Noria",
+            "en": "FFA_Noria"
+          }
+        },
+        {
+          "value": "o24",
+          "label": {
+            "de": "FFA_Taiga",
+            "en": "FFA_Taiga"
+          }
+        },
+        {
+          "value": "o25",
+          "label": {
+            "de": "FFA_ThePit",
+            "en": "FFA_ThePit"
+          }
+        },
+        {
+          "value": "o26",
+          "label": {
+            "de": "FFA_Tourney",
+            "en": "FFA_Tourney"
+          }
+        },
+        {
+          "value": "o27",
+          "label": {
+            "de": "FFA_Truce",
+            "en": "FFA_Truce"
+          }
+        },
+        {
+          "value": "o28",
+          "label": {
+            "de": "FL_Arid",
+            "en": "FL_Arid"
+          }
+        },
+        {
+          "value": "o29",
+          "label": {
+            "de": "FL_Camp",
+            "en": "FL_Camp"
+          }
+        },
+        {
+          "value": "o30",
+          "label": {
+            "de": "FL_Castello",
+            "en": "FL_Castello"
+          }
+        },
+        {
+          "value": "o31",
+          "label": {
+            "de": "FL_Crossroads",
+            "en": "FL_Crossroads"
+          }
+        },
+        {
+          "value": "o32",
+          "label": {
+            "de": "FL_Feitoria",
+            "en": "FL_Feitoria"
+          }
+        },
+        {
+          "value": "o33",
+          "label": {
+            "de": "FL_Grad",
+            "en": "FL_Grad"
+          }
+        },
+        {
+          "value": "o34",
+          "label": {
+            "de": "FL_MountainPeak",
+            "en": "FL_MountainPeak"
+          }
+        },
+        {
+          "value": "o35",
+          "label": {
+            "de": "FL_Noria",
+            "en": "FL_Noria"
+          }
+        },
+        {
+          "value": "o36",
+          "label": {
+            "de": "FL_Taiga",
+            "en": "FL_Taiga"
+          }
+        },
+        {
+          "value": "o37",
+          "label": {
+            "de": "HRD_Camp",
+            "en": "HRD_Camp"
+          }
+        },
+        {
+          "value": "o38",
+          "label": {
+            "de": "HRD_Castello",
+            "en": "HRD_Castello"
+          }
+        },
+        {
+          "value": "o39",
+          "label": {
+            "de": "HRD_Crossroads",
+            "en": "HRD_Crossroads"
+          }
+        },
+        {
+          "value": "o40",
+          "label": {
+            "de": "HRD_Feitoria",
+            "en": "HRD_Feitoria"
+          }
+        },
+        {
+          "value": "o41",
+          "label": {
+            "de": "HRD_Grad",
+            "en": "HRD_Grad"
+          }
+        },
+        {
+          "value": "o42",
+          "label": {
+            "de": "HRD_MountainPeak",
+            "en": "HRD_MountainPeak"
+          }
+        },
+        {
+          "value": "o43",
+          "label": {
+            "de": "HRD_Noria",
+            "en": "HRD_Noria"
+          }
+        },
+        {
+          "value": "o44",
+          "label": {
+            "de": "HRD_Taiga",
+            "en": "HRD_Taiga"
+          }
+        },
+        {
+          "value": "o45",
+          "label": {
+            "de": "INV_Arid_1",
+            "en": "INV_Arid_1"
+          }
+        },
+        {
+          "value": "o46",
+          "label": {
+            "de": "INV_Camp_1",
+            "en": "INV_Camp_1"
+          }
+        },
+        {
+          "value": "o47",
+          "label": {
+            "de": "INV_Castello_0",
+            "en": "INV_Castello_0"
+          }
+        },
+        {
+          "value": "o48",
+          "label": {
+            "de": "INV_Crossroads_0",
+            "en": "INV_Crossroads_0"
+          }
+        },
+        {
+          "value": "o49",
+          "label": {
+            "de": "INV_Feitoria_0",
+            "en": "INV_Feitoria_0"
+          }
+        },
+        {
+          "value": "o50",
+          "label": {
+            "de": "INV_Grad_0",
+            "en": "INV_Grad_0"
+          }
+        },
+        {
+          "value": "o51",
+          "label": {
+            "de": "INV_Grad_1",
+            "en": "INV_Grad_1"
+          }
+        },
+        {
+          "value": "o52",
+          "label": {
+            "de": "INV_Noria_1",
+            "en": "INV_Noria_1"
+          }
+        },
+        {
+          "value": "o53",
+          "label": {
+            "de": "INV_Taiga_0",
+            "en": "INV_Taiga_0"
+          }
+        },
+        {
+          "value": "o54",
+          "label": {
+            "de": "SKM_Arena",
+            "en": "SKM_Arena"
+          }
+        },
+        {
+          "value": "o55",
+          "label": {
+            "de": "SKM_Camp",
+            "en": "SKM_Camp"
+          }
+        },
+        {
+          "value": "o56",
+          "label": {
+            "de": "SKM_Camp_64",
+            "en": "SKM_Camp_64"
+          }
+        },
+        {
+          "value": "o57",
+          "label": {
+            "de": "SKM_Castello",
+            "en": "SKM_Castello"
+          }
+        },
+        {
+          "value": "o58",
+          "label": {
+            "de": "SKM_Castello_64",
+            "en": "SKM_Castello_64"
+          }
+        },
+        {
+          "value": "o59",
+          "label": {
+            "de": "SKM_Contraband",
+            "en": "SKM_Contraband"
+          }
+        },
+        {
+          "value": "o60",
+          "label": {
+            "de": "SKM_Cortile",
+            "en": "SKM_Cortile"
+          }
+        },
+        {
+          "value": "o61",
+          "label": {
+            "de": "SKM_Crossroads",
+            "en": "SKM_Crossroads"
+          }
+        },
+        {
+          "value": "o62",
+          "label": {
+            "de": "SKM_Feitoria",
+            "en": "SKM_Feitoria"
+          }
+        },
+        {
+          "value": "o63",
+          "label": {
+            "de": "SKM_Feitoria_64",
+            "en": "SKM_Feitoria_64"
+          }
+        },
+        {
+          "value": "o64",
+          "label": {
+            "de": "SKM_Grad",
+            "en": "SKM_Grad"
+          }
+        },
+        {
+          "value": "o65",
+          "label": {
+            "de": "SKM_Grad_64",
+            "en": "SKM_Grad_64"
+          }
+        },
+        {
+          "value": "o66",
+          "label": {
+            "de": "SKM_Highlands",
+            "en": "SKM_Highlands"
+          }
+        },
+        {
+          "value": "o67",
+          "label": {
+            "de": "SKM_MountainPeak",
+            "en": "SKM_MountainPeak"
+          }
+        },
+        {
+          "value": "o68",
+          "label": {
+            "de": "SKM_MountainPeak_64",
+            "en": "SKM_MountainPeak_64"
+          }
+        },
+        {
+          "value": "o69",
+          "label": {
+            "de": "SKM_Noria",
+            "en": "SKM_Noria"
+          }
+        },
+        {
+          "value": "o70",
+          "label": {
+            "de": "SKM_Taiga",
+            "en": "SKM_Taiga"
+          }
+        },
+        {
+          "value": "o71",
+          "label": {
+            "de": "SKM_Taiga_64",
+            "en": "SKM_Taiga_64"
+          }
+        },
+        {
+          "value": "o72",
+          "label": {
+            "de": "SKM_ThePit",
+            "en": "SKM_ThePit"
+          }
+        },
+        {
+          "value": "o73",
+          "label": {
+            "de": "SKM_Tourney",
+            "en": "SKM_Tourney"
+          }
+        },
+        {
+          "value": "o74",
+          "label": {
+            "de": "SKM_Truce",
+            "en": "SKM_Truce"
+          }
+        },
+        {
+          "value": "o75",
+          "label": {
+            "de": "TDM_Arena",
+            "en": "TDM_Arena"
+          }
+        },
+        {
+          "value": "o76",
+          "label": {
+            "de": "TDM_Camp",
+            "en": "TDM_Camp"
+          }
+        },
+        {
+          "value": "o77",
+          "label": {
+            "de": "TDM_Camp_64",
+            "en": "TDM_Camp_64"
+          }
+        },
+        {
+          "value": "o78",
+          "label": {
+            "de": "TDM_Castello",
+            "en": "TDM_Castello"
+          }
+        },
+        {
+          "value": "o79",
+          "label": {
+            "de": "TDM_Contraband",
+            "en": "TDM_Contraband"
+          }
+        },
+        {
+          "value": "o80",
+          "label": {
+            "de": "TDM_Cortile",
+            "en": "TDM_Cortile"
+          }
+        },
+        {
+          "value": "o81",
+          "label": {
+            "de": "TDM_Crossroads",
+            "en": "TDM_Crossroads"
+          }
+        },
+        {
+          "value": "o82",
+          "label": {
+            "de": "TDM_Feitoria",
+            "en": "TDM_Feitoria"
+          }
+        },
+        {
+          "value": "o83",
+          "label": {
+            "de": "TDM_Feitoria_64",
+            "en": "TDM_Feitoria_64"
+          }
+        },
+        {
+          "value": "o84",
+          "label": {
+            "de": "TDM_Grad",
+            "en": "TDM_Grad"
+          }
+        },
+        {
+          "value": "o85",
+          "label": {
+            "de": "TDM_Highlands",
+            "en": "TDM_Highlands"
+          }
+        },
+        {
+          "value": "o86",
+          "label": {
+            "de": "TDM_MountainPeak",
+            "en": "TDM_MountainPeak"
+          }
+        },
+        {
+          "value": "o87",
+          "label": {
+            "de": "TDM_Noria",
+            "en": "TDM_Noria"
+          }
+        },
+        {
+          "value": "o88",
+          "label": {
+            "de": "TDM_Taiga",
+            "en": "TDM_Taiga"
+          }
+        },
+        {
+          "value": "o89",
+          "label": {
+            "de": "TDM_Taiga_64",
+            "en": "TDM_Taiga_64"
+          }
+        },
+        {
+          "value": "o90",
+          "label": {
+            "de": "TDM_ThePit",
+            "en": "TDM_ThePit"
+          }
+        },
+        {
+          "value": "o91",
+          "label": {
+            "de": "TDM_Tourney",
+            "en": "TDM_Tourney"
+          }
+        },
+        {
+          "value": "o92",
+          "label": {
+            "de": "TDM_Truce",
+            "en": "TDM_Truce"
+          }
+        },
+        {
+          "value": "o93",
+          "label": {
+            "de": "TF_Arena",
+            "en": "TF_Arena"
+          }
+        },
+        {
+          "value": "o94",
+          "label": {
+            "de": "TF_Cortile",
+            "en": "TF_Cortile"
+          }
+        },
+        {
+          "value": "o95",
+          "label": {
+            "de": "TF_Highlands",
+            "en": "TF_Highlands"
+          }
+        },
+        {
+          "value": "o96",
+          "label": {
+            "de": "TF_Truce",
+            "en": "TF_Truce"
+          }
+        },
+        {
+          "value": "o97",
+          "label": {
+            "de": "Custom Map",
+            "en": "Custom Map"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "The password users need to join the server.",
+        "en": "The password users need to join the server."
+      },
+      "type": "password"
+    },
+    {
+      "key": "ADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Password",
+        "en": "Admin Password"
+      },
+      "hint": {
+        "de": "Leer = UniGSM erzeugt ein zufälliges Passwort. The password to become admin in the server.",
+        "en": "Empty = UniGSM generates a random password. The password to become admin in the server."
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max Players",
+        "en": "Max Players"
+      },
+      "hint": {
+        "de": "Max players that can join at a time.",
+        "en": "Max players that can join at a time."
+      },
+      "type": "number",
+      "default": 16,
+      "min": 1
+    },
+    {
+      "key": "BADVERTISESERVERVIASTEAM",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Advertise on Steam",
+        "en": "Advertise on Steam"
+      },
+      "hint": {
+        "de": "Enable to display the server in the Steam browser list.",
+        "en": "Enable to display the server in the Steam browser list."
+      },
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "Mordhau/Saved/Config/WindowsServer/Game.ini",
+      "format": "ini",
+      "values": {
+        "/Script/Mordhau.MordhauGameSession/ServerName": "{{NAME}}",
+        "/Script/Mordhau.MordhauGameSession/ServerPassword": "{{SET.SERVERPASSWORD}}",
+        "/Script/Mordhau.MordhauGameSession/RconPassword": "{{CONSOLE}}",
+        "/Script/Mordhau.MordhauGameSession/AdminPassword": "{{#if SET.ADMINPASSWORD}}{{SET.ADMINPASSWORD}}{{/if}}{{#if !SET.ADMINPASSWORD}}{{CONSOLE}}{{/if}}",
+        "/Script/Mordhau.MordhauGameSession/MaxSlots": "{{SET.MAXPLAYERS}}",
+        "/Script/Mordhau.MordhauGameSession/bAdvertiseServerViaSteam": "{{#if SET.BADVERTISESERVERVIASTEAM}}True{{/if}}{{#if !SET.BADVERTISESERVERVIASTEAM}}False{{/if}}",
+        "/Script/Mordhau.MordhauGameSession/RconPort": "{{PORT.remoteadminport}}"
+      },
+      "create": ""
+    }
+  ],
+  "console": {
+    "rcon": {
+      "port": "remoteadminport",
+      "password": "{{CONSOLE}}"
+    }
+  },
+  "ready": "^.*LogInit\\: Display\\: Starting Game.$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 629760
+  }
+}

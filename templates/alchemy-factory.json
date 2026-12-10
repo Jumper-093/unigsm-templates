@@ -1,0 +1,328 @@
+{
+  "id": "alchemy-factory",
+  "name": "Alchemy Factory",
+  "folder": "Alchemy Factory",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 4550060
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "AlchemyFactory/Binaries/Win64/AlchemyFactoryServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "-log {{SET.CUSTOMARGS}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "3669570"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 9877
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 9878
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "CUSTOMARGS",
+      "group": {
+        "de": "Server Settings",
+        "en": "Server Settings"
+      },
+      "label": {
+        "de": "Custom Server Arguments",
+        "en": "Custom Server Arguments"
+      },
+      "hint": {
+        "de": "Sets additional command line arguments to pass to the server executable. Space-separated",
+        "en": "Sets additional command line arguments to pass to the server executable. Space-separated"
+      },
+      "type": "text"
+    },
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required to join the server, alongside the join code. Default is no password",
+        "en": "Sets the password required to join the server, alongside the join code. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "ADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Password",
+        "en": "Admin Password"
+      },
+      "hint": {
+        "de": "Sets the password used to become admin in-game with the chat command /admin <password>. The server has no RCON or console, so admin actions are only available in-game. Default is no admin access",
+        "en": "Sets the password used to become admin in-game with the chat command /admin <password>. The server has no RCON or console, so admin actions are only available in-game. Default is no admin access"
+      },
+      "type": "password"
+    },
+    {
+      "key": "SERVERPUBLIC",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Public Server",
+        "en": "Public Server"
+      },
+      "hint": {
+        "de": "If enabled, lists the server in the public server browser",
+        "en": "If enabled, lists the server in the public server browser"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SERVERRELAY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Steam Relay",
+        "en": "Steam Relay"
+      },
+      "hint": {
+        "de": "If enabled, routes traffic via the Steam Datagram Relay so the server can be hosted without a public IP address or inbound ports. If disabled, the Game Port and Query Port must be forwarded and players can also connect by IP:port. The join code and public server list work in both modes",
+        "en": "If enabled, routes traffic via the Steam Datagram Relay so the server can be hosted without a public IP address or inbound ports. If disabled, the Game Port and Query Port must be forwarded and players can also connect by IP:port. The join code and public server list work in both modes"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SERVERLAN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "LAN Only",
+        "en": "LAN Only"
+      },
+      "hint": {
+        "de": "If enabled, the server is only reachable on the local network",
+        "en": "If enabled, the server is only reachable on the local network"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max Players",
+        "en": "Max Players"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may connect to the server at one time",
+        "en": "Sets the maximum number of players that may connect to the server at one time"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 64
+    },
+    {
+      "key": "MAXADMINS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Max Admins",
+        "en": "Max Admins"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may be logged in as admin at one time",
+        "en": "Sets the maximum number of players that may be logged in as admin at one time"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 1
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "ServerConfig.ini",
+      "format": "ini",
+      "values": {
+        "ServerSettings/server_name": "{{NAME}}",
+        "ServerSettings/server_password": "{{SET.SERVERPASSWORD}}",
+        "ServerSettings/admin_password": "{{SET.ADMINPASSWORD}}",
+        "ServerSettings/server_public": "{{#if SET.SERVERPUBLIC}}1{{/if}}{{#if !SET.SERVERPUBLIC}}0{{/if}}",
+        "ServerSettings/server_relay": "{{#if SET.SERVERRELAY}}1{{/if}}{{#if !SET.SERVERRELAY}}0{{/if}}",
+        "ServerSettings/server_lan": "{{#if SET.SERVERLAN}}1{{/if}}{{#if !SET.SERVERLAN}}0{{/if}}",
+        "ServerSettings/max_clients": "{{SET.MAXPLAYERS}}",
+        "ServerSettings/max_admins": "{{SET.MAXADMINS}}",
+        "ServerSettings/server_port": "{{PORT.gameport}}",
+        "ServerSettings/query_port": "{{PORT.queryport}}"
+      },
+      "docs": {
+        "ServerSettings/autosave_mode": {
+          "group": {
+            "de": "Server Settings",
+            "en": "Server Settings"
+          },
+          "label": {
+            "de": "Autosave Mode",
+            "en": "Autosave Mode"
+          },
+          "desc": {
+            "de": "Sets how often the world is saved. Progress since the last autosave may be lost when the server is stopped or restarted",
+            "en": "Sets how often the world is saved. Progress since the last autosave may be lost when the server is stopped or restarted"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Save When Sleeping",
+                "en": "Save When Sleeping"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Every 5 Minutes",
+                "en": "Every 5 Minutes"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Every 10 Minutes",
+                "en": "Every 10 Minutes"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "de": "Never",
+                "en": "Never"
+              }
+            }
+          ]
+        },
+        "ServerSettings/pause_when_empty": {
+          "group": {
+            "de": "Server Settings",
+            "en": "Server Settings"
+          },
+          "label": {
+            "de": "Pause When Empty",
+            "en": "Pause When Empty"
+          },
+          "desc": {
+            "de": "If enabled, pauses the game while no players are connected. The world is autosaved when the last player leaves",
+            "en": "If enabled, pauses the game while no players are connected. The world is autosaved when the last player leaves"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "ServerSettings/session_retry_seconds": {
+          "group": {
+            "de": "Server Settings",
+            "en": "Server Settings"
+          },
+          "label": {
+            "de": "Session Retry Delay",
+            "en": "Session Retry Delay"
+          },
+          "desc": {
+            "de": "Sets how long to wait after a failed Steam session creation before retrying. Retries never stop",
+            "en": "Sets how long to wait after a failed Steam session creation before retrying. Retries never stop"
+          }
+        }
+      },
+      "create": ""
+    }
+  ],
+  "console": {
+    "logFile": "AlchemyFactory/Saved/Logs/AlchemyFactory.log",
+    "ignoreStdout": true
+  },
+  "ready": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogTemp: \\[ServerConfig\\] session created OK \\(.*\\)$",
+  "players": {
+    "join": "\\[[\\d\\.\\-:]+\\]\\[\\s*\\d+\\]LogTemp: Warning: BeltTDGameModeBase::FinishPlayerJoin, Unique ID: (?<name>\\d+)",
+    "leave": "\\[[\\d\\.\\-:]+\\]\\[\\s*\\d+\\]LogTemp: Warning: BeltTDGameModeBase::Logout, Unique ID: (?<name>\\d+)",
+    "max": "{{SET.MAXPLAYERS}}"
+  }
+}

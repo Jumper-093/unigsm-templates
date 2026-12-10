@@ -1,0 +1,937 @@
+{
+  "id": "aska",
+  "name": "ASKA",
+  "folder": "ASKA",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 3246670
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "AskaServer.exe"
+    },
+    "args": [
+      {
+        "line": "-propertiesPath \"server properties.txt\" {{SET.CUSTOMARGS}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1898300"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "CUSTOMARGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Command Line Arguments",
+        "en": "Custom Command Line Arguments"
+      },
+      "hint": {
+        "de": "Sets custom command line arguments to start the server with. Format: -<key> \"<value>\". Don't use options already in AMP's settings!",
+        "en": "Sets custom command line arguments to start the server with. Format: -<key> \"<value>\". Don't use options already in AMP's settings!"
+      },
+      "type": "text"
+    },
+    {
+      "key": "SAVEID",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Save ID",
+        "en": "Save ID"
+      },
+      "hint": {
+        "de": "Sets the ID of a save file in the 'server' directory to load. The ID comes after 'savegame_' in the save file name. Empty = new save (the save ID that is populated in 'server properties.txt' for a new save can be imported from that file into this setting)",
+        "en": "Sets the ID of a save file in the 'server' directory to load. The ID comes after 'savegame_' in the save file name. Empty = new save (the save ID that is populated in 'server properties.txt' for a new save can be imported from that file into this setting)"
+      },
+      "type": "text"
+    },
+    {
+      "key": "DISPLAYNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Display Name",
+        "en": "Display Name"
+      },
+      "hint": {
+        "de": "Sets the server name displayed in the session list for new saves. For old saves the name is taken from the save itself. May be overridden by Server Name Override",
+        "en": "Sets the server name displayed in the session list for new saves. For old saves the name is taken from the save itself. May be overridden by Server Name Override"
+      },
+      "type": "text",
+      "default": "UniGSM ASKA Server"
+    },
+    {
+      "key": "SEED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Seed",
+        "en": "Seed"
+      },
+      "hint": {
+        "de": "Sets the seed for a new save",
+        "en": "Sets the seed for a new save"
+      },
+      "type": "text"
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password to join the server",
+        "en": "Sets the password to join the server"
+      },
+      "type": "password"
+    },
+    {
+      "key": "AUTHENTICATIONTOKEN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Server Login Token (GSLT)",
+        "en": "Game Server Login Token (GSLT)"
+      },
+      "hint": {
+        "de": "Sets the Steam Game Server Login Token to authenticate the server. Use app ID 1898300 when generating the token",
+        "en": "Sets the Steam Game Server Login Token to authenticate the server. Use app ID 1898300 when generating the token"
+      },
+      "type": "password"
+    },
+    {
+      "key": "REGION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Region",
+        "en": "Region"
+      },
+      "hint": {
+        "de": "Sets the region for the server. Leave as Default to ping the best region",
+        "en": "Sets the region for the server. Leave as Default to ping the best region"
+      },
+      "type": "text",
+      "default": "default"
+    },
+    {
+      "key": "KEEPSERVERWORLDALIVE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Keep Server World Alive",
+        "en": "Keep Server World Alive"
+      },
+      "hint": {
+        "de": "If set, the world will continue updating even without players",
+        "en": "If set, the world will continue updating even without players"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "AUTOSAVESTYLE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Autosave Interval",
+        "en": "Autosave Interval"
+      },
+      "hint": {
+        "de": "Set the interval for the server autosave",
+        "en": "Set the interval for the server autosave"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Disabled",
+            "en": "Disabled"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Every morning (default)",
+            "en": "Every morning (default)"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Every 5 minutes",
+            "en": "Every 5 minutes"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Every 10 minutes",
+            "en": "Every 10 minutes"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Every 15 minutes",
+            "en": "Every 15 minutes"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Every 20 minutes",
+            "en": "Every 20 minutes"
+          }
+        }
+      ],
+      "default": "o1"
+    },
+    {
+      "key": "MODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Gameplay Mode",
+        "en": "Gameplay Mode"
+      },
+      "hint": {
+        "de": "Set to Normal for the standard way of playing or to Custom to customize certain aspects of gameplay",
+        "en": "Set to Normal for the standard way of playing or to Custom to customize certain aspects of gameplay"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "normal",
+          "label": {
+            "de": "Normal",
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "custom",
+          "label": {
+            "de": "Custom",
+            "en": "Custom"
+          }
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "key": "TERRAINASPECT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Terrain Aspect",
+        "en": "Terrain Aspect"
+      },
+      "hint": {
+        "de": "Sets the terrain aspect. Only works in Custom gameplay mode",
+        "en": "Sets the terrain aspect. Only works in Custom gameplay mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "smooth",
+          "label": {
+            "de": "Smooth",
+            "en": "Smooth"
+          }
+        },
+        {
+          "value": "normal",
+          "label": {
+            "de": "Normal",
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "rocky",
+          "label": {
+            "de": "Rocky",
+            "en": "Rocky"
+          }
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "key": "TERRAINHEIGHT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Terrain Height",
+        "en": "Terrain Height"
+      },
+      "hint": {
+        "de": "Sets the terrain height. Only works in Custom gameplay mode",
+        "en": "Sets the terrain height. Only works in Custom gameplay mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "flat",
+          "label": {
+            "de": "Flat",
+            "en": "Flat"
+          }
+        },
+        {
+          "value": "normal",
+          "label": {
+            "de": "Normal",
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "varied",
+          "label": {
+            "de": "Varied",
+            "en": "Varied"
+          }
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "key": "STARTINGSEASON",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Starting Season",
+        "en": "Starting Season"
+      },
+      "hint": {
+        "de": "Sets the starting season. Only works in Custom gameplay mode",
+        "en": "Sets the starting season. Only works in Custom gameplay mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "spring",
+          "label": {
+            "de": "Spring",
+            "en": "Spring"
+          }
+        },
+        {
+          "value": "summer",
+          "label": {
+            "de": "Summer",
+            "en": "Summer"
+          }
+        },
+        {
+          "value": "autumn",
+          "label": {
+            "de": "Autumn",
+            "en": "Autumn"
+          }
+        },
+        {
+          "value": "winter",
+          "label": {
+            "de": "Winter",
+            "en": "Winter"
+          }
+        }
+      ],
+      "default": "spring"
+    },
+    {
+      "key": "YEARLENGTH",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Year Length",
+        "en": "Year Length"
+      },
+      "hint": {
+        "de": "Sets the year length. Only works in Custom gameplay mode",
+        "en": "Sets the year length. Only works in Custom gameplay mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "minimum",
+          "label": {
+            "de": "Minimum",
+            "en": "Minimum"
+          }
+        },
+        {
+          "value": "reduced",
+          "label": {
+            "de": "Reduced",
+            "en": "Reduced"
+          }
+        },
+        {
+          "value": "default",
+          "label": {
+            "de": "Default",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "extended",
+          "label": {
+            "de": "Extended",
+            "en": "Extended"
+          }
+        },
+        {
+          "value": "maximum",
+          "label": {
+            "de": "Maximum",
+            "en": "Maximum"
+          }
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "key": "PRECIPITATION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Precipitation",
+        "en": "Precipitation"
+      },
+      "hint": {
+        "de": "Sets the precipitation level. Only works in Custom gameplay mode",
+        "en": "Sets the precipitation level. Only works in Custom gameplay mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "0 (sunny)",
+            "en": "0 (sunny)"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "1",
+            "en": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "2",
+            "en": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "3 (default)",
+            "en": "3 (default)"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "4",
+            "en": "4"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "de": "5",
+            "en": "5"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "de": "6 (soggy)",
+            "en": "6 (soggy)"
+          }
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "key": "DAYLENGTH",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Day Length",
+        "en": "Day Length"
+      },
+      "hint": {
+        "de": "Sets the day length. Only works in Custom gameplay mode",
+        "en": "Sets the day length. Only works in Custom gameplay mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "minimum",
+          "label": {
+            "de": "Minimum",
+            "en": "Minimum"
+          }
+        },
+        {
+          "value": "reduced",
+          "label": {
+            "de": "Reduced",
+            "en": "Reduced"
+          }
+        },
+        {
+          "value": "default",
+          "label": {
+            "de": "Default",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "extended",
+          "label": {
+            "de": "Extended",
+            "en": "Extended"
+          }
+        },
+        {
+          "value": "maximum",
+          "label": {
+            "de": "Maximum",
+            "en": "Maximum"
+          }
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "key": "STRUCTUREDECAY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Structure Decay",
+        "en": "Structure Decay"
+      },
+      "hint": {
+        "de": "Sets the structure decay rate. Only works in Custom gameplay mode",
+        "en": "Sets the structure decay rate. Only works in Custom gameplay mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "low",
+          "label": {
+            "de": "Low",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "medium",
+          "label": {
+            "de": "Medium (default)",
+            "en": "Medium (default)"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "de": "High",
+            "en": "High"
+          }
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "key": "INVASIONDIFFICULTY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Invasion Difficulty",
+        "en": "Invasion Difficulty"
+      },
+      "hint": {
+        "de": "Sets the invasion difficulty. Only works in Custom gameplay mode",
+        "en": "Sets the invasion difficulty. Only works in Custom gameplay mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "off",
+          "label": {
+            "de": "Off",
+            "en": "Off"
+          }
+        },
+        {
+          "value": "easy",
+          "label": {
+            "de": "Easy",
+            "en": "Easy"
+          }
+        },
+        {
+          "value": "normal",
+          "label": {
+            "de": "Normal",
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "hard",
+          "label": {
+            "de": "Hard",
+            "en": "Hard"
+          }
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "key": "MONSTERDENSITY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Monster Density",
+        "en": "Monster Density"
+      },
+      "hint": {
+        "de": "Sets the monster density. Only works in Custom gameplay mode",
+        "en": "Sets the monster density. Only works in Custom gameplay mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "off",
+          "label": {
+            "de": "Off",
+            "en": "Off"
+          }
+        },
+        {
+          "value": "low",
+          "label": {
+            "de": "Low",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "medium",
+          "label": {
+            "de": "Medium (default)",
+            "en": "Medium (default)"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "de": "High",
+            "en": "High"
+          }
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "key": "MONSTERPOPULATION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Monster Population",
+        "en": "Monster Population"
+      },
+      "hint": {
+        "de": "Sets the monster population. Only works in Custom gameplay mode",
+        "en": "Sets the monster population. Only works in Custom gameplay mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "low",
+          "label": {
+            "de": "Low",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "medium",
+          "label": {
+            "de": "Medium (default)",
+            "en": "Medium (default)"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "de": "High",
+            "en": "High"
+          }
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "key": "WULFARPOPULATION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Wulfar Population",
+        "en": "Wulfar Population"
+      },
+      "hint": {
+        "de": "Sets the wulfar population. Only works in Custom gameplay mode",
+        "en": "Sets the wulfar population. Only works in Custom gameplay mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "low",
+          "label": {
+            "de": "Low",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "medium",
+          "label": {
+            "de": "Medium (default)",
+            "en": "Medium (default)"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "de": "High",
+            "en": "High"
+          }
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "key": "HERBIVOREPOPULATION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Herbivore Population",
+        "en": "Herbivore Population"
+      },
+      "hint": {
+        "de": "Sets the herbivore population. Only works in Custom gameplay mode",
+        "en": "Sets the herbivore population. Only works in Custom gameplay mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "low",
+          "label": {
+            "de": "Low",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "medium",
+          "label": {
+            "de": "Medium (default)",
+            "en": "Medium (default)"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "de": "High",
+            "en": "High"
+          }
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "key": "BEARPOPULATION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Bear Population",
+        "en": "Bear Population"
+      },
+      "hint": {
+        "de": "Sets the bear population. Only works in Custom gameplay mode",
+        "en": "Sets the bear population. Only works in Custom gameplay mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "low",
+          "label": {
+            "de": "Low",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "medium",
+          "label": {
+            "de": "Medium (default)",
+            "en": "Medium (default)"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "de": "High",
+            "en": "High"
+          }
+        }
+      ],
+      "default": "medium"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "server properties.txt",
+      "format": "properties",
+      "values": {
+        "steam game port": "{{PORT.gameport}}",
+        "steam query port": "{{PORT.queryport}}",
+        "save id": "{{SET.SAVEID}}",
+        "display name": "{{SET.DISPLAYNAME}}",
+        "server name": "{{NAME}}",
+        "seed": "{{SET.SEED}}",
+        "password": "{{SET.PASSWORD}}",
+        "authentication token": "{{SET.AUTHENTICATIONTOKEN}}",
+        "region": "{{SET.REGION}}",
+        "keep server world alive": "{{#if SET.KEEPSERVERWORLDALIVE}}true{{/if}}{{#if !SET.KEEPSERVERWORLDALIVE}}false{{/if}}",
+        "autosave style": "{{#if SET.AUTOSAVESTYLE=o0}}disabled{{/if}}{{#if SET.AUTOSAVESTYLE=o1}}every morning{{/if}}{{#if SET.AUTOSAVESTYLE=o2}}every 5 minutes{{/if}}{{#if SET.AUTOSAVESTYLE=o3}}every 10 minutes{{/if}}{{#if SET.AUTOSAVESTYLE=o4}}every 15 minutes{{/if}}{{#if SET.AUTOSAVESTYLE=o5}}every 20 minutes{{/if}}",
+        "mode": "{{SET.MODE}}",
+        "terrain aspect": "{{SET.TERRAINASPECT}}",
+        "terrain height": "{{SET.TERRAINHEIGHT}}",
+        "starting season": "{{SET.STARTINGSEASON}}",
+        "year length": "{{SET.YEARLENGTH}}",
+        "precipitation": "{{SET.PRECIPITATION}}",
+        "day length": "{{SET.DAYLENGTH}}",
+        "structure decay": "{{SET.STRUCTUREDECAY}}",
+        "invasion difficulty": "{{SET.INVASIONDIFFICULTY}}",
+        "monster density": "{{SET.MONSTERDENSITY}}",
+        "monster population": "{{SET.MONSTERPOPULATION}}",
+        "wulfar population": "{{SET.WULFARPOPULATION}}",
+        "herbivore population": "{{SET.HERBIVOREPOPULATION}}",
+        "bear population": "{{SET.BEARPOPULATION}}"
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^Running game version:.*$",
+  "players": {
+    "join": "^(?<name>.+?) connected!$",
+    "leave": "^(?<name>.+?) disconnected!$"
+  },
+  "image": {
+    "steam": 1898300
+  }
+}

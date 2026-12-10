@@ -1,0 +1,335 @@
+{
+  "id": "plains-of-pain",
+  "name": "Plains of Pain",
+  "folder": "Plains of Pain",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2227360
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "PlainsOfPain.exe"
+    },
+    "args": [
+      {
+        "line": "-nographics -batchmode -ignorecompilererrors -port {{PORT.serverport}} -queryPort {{PORT.queryport}} -userdir ./PlainsOfPain -namespace \"main\" -serverName \"{{NAME}}\" {{#if SET.CC}}-cc {{/if}}-worldId {{SET.WORLDID}} -seed {{SET.SEED}} {{#if SET.WORLDSIZE}}-worldSize {{SET.WORLDSIZE}}{{/if}} {{#if SET.MAPID}}-mapId {{SET.MAPID}}{{/if}} {{#if SET.PASSWORD}}-password {{SET.PASSWORD}}{{/if}} -maxPlayers {{SET.MAXPLAYERS}} {{#if SET.DIFFICULTY}}-difficulty {{SET.DIFFICULTY}}{{/if}} -ttr 0"
+      }
+    ],
+    "env": {
+      "SteamAppId": "2218970"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27016
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "CC",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Console Commands",
+        "en": "Enable Console Commands"
+      },
+      "hint": {
+        "de": "If set, enables console commands",
+        "en": "If set, enables console commands"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "WORLDID",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World ID",
+        "en": "World ID"
+      },
+      "hint": {
+        "de": "Sets the world ID to load or create",
+        "en": "Sets the world ID to load or create"
+      },
+      "type": "number",
+      "default": 1
+    },
+    {
+      "key": "SEED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World Seed",
+        "en": "World Seed"
+      },
+      "hint": {
+        "de": "Sets the seed for the world generator",
+        "en": "Sets the seed for the world generator"
+      },
+      "type": "number",
+      "default": 40377
+    },
+    {
+      "key": "WORLDSIZE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World Size",
+        "en": "World Size"
+      },
+      "hint": {
+        "de": "Sets the world size",
+        "en": "Sets the world size"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "11",
+          "label": {
+            "de": "Small (default)",
+            "en": "Small (default)"
+          }
+        },
+        {
+          "value": "21",
+          "label": {
+            "de": "Medium",
+            "en": "Medium"
+          }
+        },
+        {
+          "value": "31",
+          "label": {
+            "de": "Large",
+            "en": "Large"
+          }
+        },
+        {
+          "value": "41",
+          "label": {
+            "de": "Extra large",
+            "en": "Extra large"
+          }
+        },
+        {
+          "value": "51",
+          "label": {
+            "de": "Extra extra large",
+            "en": "Extra extra large"
+          }
+        }
+      ],
+      "default": "11"
+    },
+    {
+      "key": "MAPID",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Map ID",
+        "en": "Map ID"
+      },
+      "hint": {
+        "de": "Sets the map ID",
+        "en": "Sets the map ID"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Wasteland v0.6",
+            "en": "Wasteland v0.6"
+          }
+        },
+        {
+          "value": "256",
+          "label": {
+            "de": "Wasteland v0.6.x latest",
+            "en": "Wasteland v0.6.x latest"
+          }
+        },
+        {
+          "value": "512",
+          "label": {
+            "de": "Wasteland v0.7.x latest",
+            "en": "Wasteland v0.7.x latest"
+          }
+        },
+        {
+          "value": "768",
+          "label": {
+            "de": "Wasteland v0.8.x latest (default)",
+            "en": "Wasteland v0.8.x latest (default)"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Dunes v0.4",
+            "en": "Dunes v0.4"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Dunes v0.5",
+            "en": "Dunes v0.5"
+          }
+        }
+      ],
+      "default": "768"
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required for players to join the server. Default is no password",
+        "en": "Sets the password required for players to join the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may connect to the server at one time",
+        "en": "Sets the maximum number of players that may connect to the server at one time"
+      },
+      "type": "number",
+      "default": 10,
+      "min": 1,
+      "max": 200
+    },
+    {
+      "key": "DIFFICULTY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Difficulty Level",
+        "en": "Difficulty Level"
+      },
+      "hint": {
+        "de": "Sets the difficulty level",
+        "en": "Sets the difficulty level"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Tourist",
+            "en": "Tourist"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Rookies",
+            "en": "Rookies"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "True Wastelander (default)",
+            "en": "True Wastelander (default)"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Veteran",
+            "en": "Veteran"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "Overlord",
+            "en": "Overlord"
+          }
+        }
+      ],
+      "default": "2"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "ready": "^(Set Game State: RUNNING|Server Ready)$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 2218970
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "id": "vein",
+  "name": "VEIN",
+  "folder": "VEIN",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2131400,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "Vein/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Vein/Binaries/Win64/VeinServer-Win64-Test.exe"
+    },
+    "args": [
+      {
+        "line": "Vein -Port={{PORT.gameport}} -QueryPort={{PORT.queryport}} {{#if SET.MULTIHOME}}-MultiHome=0.0.0.0 {{/if}} -UseGameSaveDir -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1857950"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "udp",
+      "default": 7878,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MULTIHOME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable MultiHome",
+        "en": "Enable MultiHome"
+      },
+      "hint": {
+        "de": "If set, the MultiHome command line argument will be set to the instance's Application IP Binding",
+        "en": "If set, the MultiHome command line argument will be set to the instance's Application IP Binding"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may connect to the server at one time",
+        "en": "Sets the maximum number of players that may connect to the server at one time"
+      },
+      "type": "number",
+      "default": 16,
+      "min": 1
+    },
+    {
+      "key": "BPUBLIC",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Make Server Public",
+        "en": "Make Server Public"
+      },
+      "hint": {
+        "de": "If enabled, the server will be listed in the server browser",
+        "en": "If enabled, the server will be listed in the server browser"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SERVERDESCRIPTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Description",
+        "en": "Server Description"
+      },
+      "hint": {
+        "de": "Sets the description of the server that is shown in the server browser",
+        "en": "Sets the description of the server that is shown in the server browser"
+      },
+      "type": "text"
+    },
+    {
+      "key": "HEARTBEATINTERVAL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Heartbeat Interval",
+        "en": "Heartbeat Interval"
+      },
+      "hint": {
+        "de": "Sets the interval between server heartbeats",
+        "en": "Sets the interval between server heartbeats"
+      },
+      "type": "number",
+      "default": 5
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required to connect to the server. Default is no password",
+        "en": "Sets the password required to connect to the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "BVACENABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Valve Anti-Cheat",
+        "en": "Enable Valve Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, Valve Anti-Cheat (VAC) will be enabled",
+        "en": "If set, Valve Anti-Cheat (VAC) will be enabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "GS_SHOWSCOREBOARDBADGES",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Show Admin Scoreboard Badges",
+        "en": "Show Admin Scoreboard Badges"
+      },
+      "hint": {
+        "de": "If set, scoreboard badges will be shown for admins and super admins",
+        "en": "If set, scoreboard badges will be shown for admins and super admins"
+      },
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "Vein/Saved/Config/WindowsServer/Game.ini",
+      "format": "ini",
+      "values": {
+        "/Script/Engine.GameSession/MaxPlayers=": "{{SET.MAXPLAYERS}}",
+        "/Script/Vein.VeinGameSession/bPublic=": "{{#if SET.BPUBLIC}}True{{/if}}{{#if !SET.BPUBLIC}}False{{/if}}",
+        "/Script/Vein.VeinGameSession/ServerName=": "{{NAME}}",
+        "/Script/Vein.VeinGameSession/ServerDescription=": "{{SET.SERVERDESCRIPTION}}",
+        "/Script/Vein.VeinGameSession/BindAddr=": "0.0.0.0",
+        "/Script/Vein.VeinGameSession/HeartbeatInterval=": "{{SET.HEARTBEATINTERVAL}}",
+        "/Script/Vein.VeinGameSession/Password=": "{{SET.PASSWORD}}",
+        "OnlineSubsystemSteam/bVACEnabled=": "{{#if SET.BVACENABLED}}1{{/if}}{{#if !SET.BVACENABLED}}0{{/if}}",
+        "/Script/Vein.ServerSettings/GS_ShowScoreboardBadges=": "{{#if SET.GS_SHOWSCOREBOARDBADGES}}1{{/if}}{{#if !SET.GS_SHOWSCOREBOARDBADGES}}0{{/if}}"
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogInit: Display: Game Engine Initialized\\.$",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogNet: Login request: (?:\\?Password=.*)?\\?Name=(?<name>.+?)\\?\\?ID=(?<id>\\d+?)\\?Ticket=(?:.*) userId: (?:.*) platform: (?:.*)$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogNet: UChannel::CleanUp: ChIndex == \\d+\\. Closing connection\\. (?:.*?) RemoteAddr: (?<id>\\d+?):\\d+, (?:.*?)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1857950
+  }
+}

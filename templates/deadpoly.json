@@ -1,0 +1,180 @@
+{
+  "id": "deadpoly",
+  "name": "DeadPoly",
+  "folder": "DeadPoly",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2208380
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "DeadPoly/Binaries/Win64/DeadPolyServer.exe"
+    },
+    "args": [
+      {
+        "line": "DeadPoly -Port={{PORT.gameport}} -stdout -FullStdOutLogOutput -nosteam"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1621070"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Mode",
+        "en": "Game Mode"
+      },
+      "hint": {
+        "de": "Sets the game mode",
+        "en": "Sets the game mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "PvP",
+            "en": "PvP"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "PvE",
+            "en": "PvE"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "No Raid PvP",
+            "en": "No Raid PvP"
+          }
+        }
+      ],
+      "default": "0"
+    },
+    {
+      "key": "PRIVATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Make Server Private",
+        "en": "Make Server Private"
+      },
+      "hint": {
+        "de": "If set, the server will be made private, requiring players to use the direct connect option in-game to join via IP and port. Players will also need to be whitelisted in Game.ini",
+        "en": "If set, the server will be made private, requiring players to use the direct connect option in-game to join via IP and port. Players will also need to be whitelisted in Game.ini"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "TRAVELOFF",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Server Travel",
+        "en": "Disable Server Travel"
+      },
+      "hint": {
+        "de": "If set, no one can join or exit the server with gear. Note that this cannot be changed for a save after it is created",
+        "en": "If set, no one can join or exit the server with gear. Note that this cannot be changed for a save after it is created"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may connect to the server at one time",
+        "en": "Sets the maximum number of players that may connect to the server at one time"
+      },
+      "type": "number",
+      "default": 20,
+      "min": 1,
+      "max": 50
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "DeadPoly/Saved/Config/WindowsServer/Game.ini",
+      "format": "ini",
+      "values": {
+        "/Game/DeadPoly/BP_Game.BP_Game_C/ServerName": "{{NAME}}",
+        "/Game/DeadPoly/BP_Game.BP_Game_C/Mode": "{{SET.MODE}}",
+        "/Game/DeadPoly/BP_Game.BP_Game_C/Private": "{{#if SET.PRIVATE}}True{{/if}}{{#if !SET.PRIVATE}}False{{/if}}",
+        "/Game/DeadPoly/BP_Game.BP_Game_C/TravelOff": "{{#if SET.TRAVELOFF}}True{{/if}}{{#if !SET.TRAVELOFF}}False{{/if}}",
+        "/Game/DeadPoly/BP_Game.BP_Game_C/PlayerSlots": "{{SET.MAXPLAYERS}}"
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^\\[[\\d.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogRedpointEOS: Verbose: CreateSession: Successfully created session '.*' with ID '.*'$",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogNet: Login request: \\?Name=(?<name>.+?) userId: RedpointEOS:(?<id>.+?) platform: RedpointEOS$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogNet: UChannel::Close: Sending CloseBunch\\.(?:.+?) UniqueId: RedpointEOS:(?<id>.+?)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1621070
+  }
+}

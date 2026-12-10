@@ -1,0 +1,372 @@
+{
+  "id": "counter-strike-source",
+  "name": "Counter-Strike: Source",
+  "folder": "Counter-Strike Source",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 232330
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "srcds.exe"
+    },
+    "args": [
+      {
+        "line": "-game cstrike -console -usercon -nobreakpad -port {{PORT.serverport}} -ip 0.0.0.0 -maxplayers {{SET.MAXPLAYERS}} -tickrate {{SET.TICKRATE}} {{#if SET.INSECURE}}-insecure {{/if}}{{#if SET.NOHLTV}}-nohltv {{/if}}{{SET.CUSTOMPARAMETERS}} {{SET.CUSTOMCONVARS}} +tv_port {{PORT.sourcetvport}} +clientport {{PORT.clientport}} +sv_logfile 1 {{#if SET.SV_SETSTEAMACCOUNT}}+sv_setsteamaccount {{SET.SV_SETSTEAMACCOUNT}}{{/if}} +exec server.cfg +map {{#if SET.MAP=o0}}cs_compound{{/if}}{{#if SET.MAP=o1}}cs_havana{{/if}}{{#if SET.MAP=o2}}cs_italy{{/if}}{{#if SET.MAP=o3}}cs_militia{{/if}}{{#if SET.MAP=o4}}cs_office{{/if}}{{#if SET.MAP=o5}}de_aztec{{/if}}{{#if SET.MAP=o6}}de_cbble{{/if}}{{#if SET.MAP=o7}}de_chateau{{/if}}{{#if SET.MAP=o8}}de_dust{{/if}}{{#if SET.MAP=o9}}de_dust2{{/if}}{{#if SET.MAP=o10}}de_inferno{{/if}}{{#if SET.MAP=o11}}de_nuke{{/if}}{{#if SET.MAP=o12}}de_port{{/if}}{{#if SET.MAP=o13}}de_piranesi{{/if}}{{#if SET.MAP=o14}}de_prodigy{{/if}}{{#if SET.MAP=o15}}de_tides{{/if}}{{#if SET.MAP=o16}}de_train{{/if}}{{#if SET.MAP=o17}}{{SET.CUSTOMMAP}}{{/if}} +log on"
+      }
+    ],
+    "env": {
+      "SteamAppId": "240"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "sourcetvport",
+      "label": {
+        "de": "SourceTV Port",
+        "en": "SourceTV Port"
+      },
+      "protocol": "udp",
+      "default": 27020
+    },
+    {
+      "key": "clientport",
+      "label": {
+        "de": "Client Port",
+        "en": "Client Port"
+      },
+      "protocol": "udp",
+      "default": 27005
+    }
+  ],
+  "portStep": 20,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 128
+    },
+    {
+      "key": "TICKRATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Tickrate",
+        "en": "Server Tickrate"
+      },
+      "hint": {
+        "de": "Sets the server tickrate",
+        "en": "Sets the server tickrate"
+      },
+      "type": "number",
+      "default": 64,
+      "min": 1,
+      "max": 128
+    },
+    {
+      "key": "INSECURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Valve Anti-Cheat",
+        "en": "Disable Valve Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, Valve Anti-Cheat (VAC) will be disabled",
+        "en": "If set, Valve Anti-Cheat (VAC) will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NOHLTV",
+      "group": {
+        "de": "SourceTV",
+        "en": "SourceTV"
+      },
+      "label": {
+        "de": "Disable SourceTV",
+        "en": "Disable SourceTV"
+      },
+      "hint": {
+        "de": "If set, SourceTV will be disabled on the server",
+        "en": "If set, SourceTV will be disabled on the server"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "CUSTOMPARAMETERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMCONVARS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Console Variables",
+        "en": "Additional Console Variables"
+      },
+      "hint": {
+        "de": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\"",
+        "en": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "SV_SETSTEAMACCOUNT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Server Login Token (GSLT)",
+        "en": "Game Server Login Token (GSLT)"
+      },
+      "hint": {
+        "de": "Sets the Steam Game Server Login Token for the server, to allow it to be listed in the server browser. Use app ID 240 when generating the token",
+        "en": "Sets the Steam Game Server Login Token for the server, to allow it to be listed in the server browser. Use app ID 240 when generating the token"
+      },
+      "type": "password"
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Initial Map",
+        "en": "Custom Initial Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected",
+        "en": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified",
+        "en": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Compound",
+            "en": "Compound"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Havana",
+            "en": "Havana"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Italy",
+            "en": "Italy"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Militia",
+            "en": "Militia"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Office",
+            "en": "Office"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Aztec",
+            "en": "Aztec"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Cobblestone",
+            "en": "Cobblestone"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Chateau",
+            "en": "Chateau"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Dust",
+            "en": "Dust"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Dust2",
+            "en": "Dust2"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Inferno",
+            "en": "Inferno"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Nuke",
+            "en": "Nuke"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Port",
+            "en": "Port"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Piranesi",
+            "en": "Piranesi"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Prodigy",
+            "en": "Prodigy"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "Tides",
+            "en": "Tides"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "Train",
+            "en": "Train"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o4"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "players": {
+    "join": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><{{UserIDRegex}}><>\" entered the game$",
+    "leave": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><{{UserIDRegex}}><.*>\" disconnected .*$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 240
+  }
+}

@@ -1,0 +1,971 @@
+{
+  "id": "myth-of-empires",
+  "name": "Myth of Empires",
+  "folder": "Myth of Empires",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1794810
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "MOE/Binaries/Win64/MOEServer.exe"
+    },
+    "args": [
+      {
+        "line": "MOE {{SET.MAP}} -game -server -DataLocalFile -NotCheckServerSteamAuth -stdout -FullStdOutLogOutput log={{randomdigits(6)}}.log -LOCALLOGTIMES -PrivateServer -Port={{PORT.gameport}} -QueryPort={{PORT.queryport}} -ShutDownServicePort={{PORT.rconport}} -bStartShutDownServiceInPrivateServer=true -MultiHome=0.0.0.0 -ShutDownServiceIP=0.0.0.0 -OutAddress={{#if SET.OUTADDRESS=o0}}{{/if}}{{#if SET.OUTADDRESS=o1}}0.0.0.0{{/if}} -SessionName=\"{{NAME}}\" -SteamServerName=\"{{NAME}}\" -ShutDownServiceKey=\"{{CONSOLE}}\" -pakdir=\"{{DIR}}/MOE/{{randomdigits(6)}}Mods\" {{#if SET.USEACE}}-UseACE {{/if}}{{#if SET.FORCESTEAMNET}}-ForceSteamNet {{/if}}{{#if SET.SERVERID}}-ServerId=\"{{SET.SERVERID}}\"{{/if}} {{#if SET.CLUSTERID}}-ClusterId=\"{{SET.CLUSTERID}}\"{{/if}} {{#if SET.DESCRIPTION}}-Description=\"{{SET.DESCRIPTION}}\"{{/if}} -NoticeSelfEnable=\"{{#if SET.NOTICESELFENABLE}}true{{/if}}{{#if !SET.NOTICESELFENABLE}}false{{/if}}\" {{#if SET.NOTICESELFENTERSERVER}}-NoticeSelfEnterServer=\"{{SET.NOTICESELFENTERSERVER}}\"{{/if}} {{#if SET.PRIVATESERVERPASSWORD}}-PrivateServerPassword=\"{{SET.PRIVATESERVERPASSWORD}}\"{{/if}} -bUseServerAdmin=\"{{#if SET.BUSESERVERADMIN}}true{{/if}}{{#if !SET.BUSESERVERADMIN}}false{{/if}}\" {{#if SET.SERVERADMINACCOUNTS}}-ServerAdminAccounts=\"{{SET.SERVERADMINACCOUNTS}}\"{{/if}} -EnableVACBan=\"{{#if SET.ENABLEVACBAN}}1{{/if}}{{#if !SET.ENABLEVACBAN}}0{{/if}}\" -MaxPlayers=\"{{SET.MAXPLAYERS}}\" {{#if SET.STEAMMODLIST}}-SteamModList=\"{{SET.STEAMMODLIST}}\"{{/if}} -MapDifficultyRate=\"{{SET.MAPDIFFICULTYRATE}}\" -GameServerPVPType=\"{{#if SET.GAMESERVERPVPTYPE}}1{{/if}}{{#if !SET.GAMESERVERPVPTYPE}}0{{/if}}\" -bCanChat=\"{{#if SET.BCANCHAT}}true{{/if}}{{#if !SET.BCANCHAT}}false{{/if}}\" -bCanVoiceChat=\"{{#if SET.BCANVOICECHAT}}true{{/if}}{{#if !SET.BCANVOICECHAT}}false{{/if}}\" -NoticeAllEnable=\"{{#if SET.NOTICEALLENABLE}}true{{/if}}{{#if !SET.NOTICEALLENABLE}}false{{/if}}\" {{#if SET.NOTICEENTERSERVER}}-NoticeEnterServer=\"{{SET.NOTICEENTERSERVER}}\"{{/if}} {{#if SET.NOTICELEAVESERVER}}-NoticeLeaveServer=\"{{SET.NOTICELEAVESERVER}}\"{{/if}} -SaveGameIntervalMinute=\"{{SET.SAVEGAMEINTERVALMINUTE}}\" -bUseDurable=\"{{#if SET.BUSEDURABLE}}true{{/if}}{{#if !SET.BUSEDURABLE}}false{{/if}}\" -bRiderUseShooterMovingCheck=\"{{#if SET.BRIDERUSESHOOTERMOVINGCHECK}}true{{/if}}{{#if !SET.BRIDERUSESHOOTERMOVINGCHECK}}false{{/if}}\" -NpcSpawnMultiplier=\"{{SET.NPCSPAWNMULTIPLIER}}\" -InitCapitalCopper=\"{{SET.INITCAPITALCOPPER}}\" -bDeadCorpseCreateBag=\"{{#if SET.BDEADCORPSECREATEBAG}}true{{/if}}{{#if !SET.BDEADCORPSECREATEBAG}}false{{/if}}\" -bOpenWillDead=\"{{#if SET.BOPENWILLDEAD}}true{{/if}}{{#if !SET.BOPENWILLDEAD}}false{{/if}}\" -bAllCanRescue=\"{{#if SET.BALLCANRESCUE}}true{{/if}}{{#if !SET.BALLCANRESCUE}}false{{/if}}\" -bCanDropItem=\"{{#if SET.BCANDROPITEM}}true{{/if}}{{#if !SET.BCANDROPITEM}}false{{/if}}\" -bShowFleshPhysicialMaterialEffect=\"{{#if SET.BSHOWFLESHPHYSICIALMATERIALEFFECT}}true{{/if}}{{#if !SET.BSHOWFLESHPHYSICIALMATERIALEFFECT}}false{{/if}}\" -AITurretTraceProjectileRatio=\"{{SET.AITURRETTRACEPROJECTILERATIO}}\" -MaxActiveCharacterCountConfig=\"{{SET.MAXACTIVECHARACTERCOUNTCONFIG}}\" -MaxActiveStructureCountConfig=\"{{SET.MAXACTIVESTRUCTURECOUNTCONFIG}}\" -NormalReduceDurableMultiplier=\"{{SET.NORMALREDUCEDURABLEMULTIPLIER}}\" -SleepPlayerCharacterDestroyDays=\"{{SET.SLEEPPLAYERCHARACTERDESTROYDAYS}}\" -bEnableServerLevel=\"{{#if SET.BENABLESERVERLEVEL}}true{{/if}}{{#if !SET.BENABLESERVERLEVEL}}false{{/if}}\" -ServerLevelAddMul=\"{{SET.SERVERLEVELADDMUL}}\" -FoodBuffValueMulti=\"{{SET.FOODBUFFVALUEMULTI}}\" -MedicineBuffValueMulti=\"{{SET.MEDICINEBUFFVALUEMULTI}}\" -ItemCDMulti=\"{{SET.ITEMCDMULTI}}\" -FoodMedicineWineBuffTimeMulti=\"{{SET.FOODMEDICINEWINEBUFFTIMEMULTI}}\" -ButterflyDropMul=\"{{SET.BUTTERFLYDROPMUL}}\" -UnLockSkillPriceMul=\"{{SET.UNLOCKSKILLPRICEMUL}}\" -FubenCoolDownMultiplier=\"{{SET.FUBENCOOLDOWNMULTIPLIER}}\" -KillNpcConflictValueMul=\"{{SET.KILLNPCCONFLICTVALUEMUL}}\" {{SET.CUSTOMARGS}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1371580"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 7778
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "Remote Management Port",
+        "en": "Remote Management Port"
+      },
+      "protocol": "tcp",
+      "default": 7779,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with",
+        "en": "Sets the map to start the server with"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "LargeTerrain_Central_Main",
+          "label": {
+            "de": "Zhongzhou (default)",
+            "en": "Zhongzhou (default)"
+          }
+        },
+        {
+          "value": "LargeTerrain_Central2_Main",
+          "label": {
+            "de": "Dongzhou",
+            "en": "Dongzhou"
+          }
+        },
+        {
+          "value": "LargeTerrain_Desert_Main",
+          "label": {
+            "de": "Xizhou",
+            "en": "Xizhou"
+          }
+        }
+      ],
+      "default": "LargeTerrain_Central_Main"
+    },
+    {
+      "key": "OUTADDRESS",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Out IP Address",
+        "en": "Out IP Address"
+      },
+      "hint": {
+        "de": "Sets the 'OutAddress' IP parameter. Usually this should be set to 'Public IP'. However, for purely LAN servers, the 'Application IP Binding' may need to be used - make sure this is set to an actual IP for the instance, and not 0.0.0.0",
+        "en": "Sets the 'OutAddress' IP parameter. Usually this should be set to 'Public IP'. However, for purely LAN servers, the 'Application IP Binding' may need to be used - make sure this is set to an actual IP for the instance, and not 0.0.0.0"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Public IP",
+            "en": "Public IP"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Application IP Binding",
+            "en": "Application IP Binding"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "USEACE",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Enable Anti Cheat Engine",
+        "en": "Enable Anti Cheat Engine"
+      },
+      "hint": {
+        "de": "If set, the Anti Cheat Engine will be enabled",
+        "en": "If set, the Anti Cheat Engine will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "FORCESTEAMNET",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Enable Steam P2P",
+        "en": "Enable Steam P2P"
+      },
+      "hint": {
+        "de": "If set, Steam P2P will be enabled",
+        "en": "If set, Steam P2P will be enabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SERVERID",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Server ID",
+        "en": "Server ID"
+      },
+      "hint": {
+        "de": "Sets the ID of the server",
+        "en": "Sets the ID of the server"
+      },
+      "type": "text",
+      "default": "100"
+    },
+    {
+      "key": "CLUSTERID",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Cluster ID",
+        "en": "Cluster ID"
+      },
+      "hint": {
+        "de": "Sets the cluster ID for the server",
+        "en": "Sets the cluster ID for the server"
+      },
+      "type": "text",
+      "default": "1"
+    },
+    {
+      "key": "DESCRIPTION",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Server Description",
+        "en": "Server Description"
+      },
+      "hint": {
+        "de": "Sets a short description of the server that is displayed when clicked on in the server list",
+        "en": "Sets a short description of the server that is displayed when clicked on in the server list"
+      },
+      "type": "text",
+      "default": "A cool MOE server"
+    },
+    {
+      "key": "NOTICESELFENABLE",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Enable Welcome Message",
+        "en": "Enable Welcome Message"
+      },
+      "hint": {
+        "de": "If set, the Welcome Message will be displayed when players join the server",
+        "en": "If set, the Welcome Message will be displayed when players join the server"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "NOTICESELFENTERSERVER",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Welcome Message",
+        "en": "Welcome Message"
+      },
+      "hint": {
+        "de": "Sets the welcome message (or MOTD) that is displayed when players join the server",
+        "en": "Sets the welcome message (or MOTD) that is displayed when players join the server"
+      },
+      "type": "text",
+      "default": "Welcome to my Myth of Empires server!"
+    },
+    {
+      "key": "PRIVATESERVERPASSWORD",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required to join the server. Default is no password",
+        "en": "Sets the password required to join the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "BUSESERVERADMIN",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Enable Server Admins",
+        "en": "Enable Server Admins"
+      },
+      "hint": {
+        "de": "If set, server admins will be enabled on the server. Specify the admins under Server Admins",
+        "en": "If set, server admins will be enabled on the server. Specify the admins under Server Admins"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SERVERADMINACCOUNTS",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Server Admins",
+        "en": "Server Admins"
+      },
+      "hint": {
+        "de": "Semi-colon separated list of Steam64 IDs of server admins",
+        "en": "Semi-colon separated list of Steam64 IDs of server admins"
+      },
+      "type": "text"
+    },
+    {
+      "key": "ENABLEVACBAN",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Enable VAC Ban",
+        "en": "Enable VAC Ban"
+      },
+      "hint": {
+        "de": "If set, VAC ban will be enabled",
+        "en": "If set, VAC ban will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that can connect to the server at one time",
+        "en": "Sets the maximum number of players that can connect to the server at one time"
+      },
+      "type": "number",
+      "default": 100,
+      "min": 1
+    },
+    {
+      "key": "STEAMMODLIST",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Load Steam Mods",
+        "en": "Load Steam Mods"
+      },
+      "hint": {
+        "de": "List (separated by '+') of Steam mod directories to load. ONE LINE ONLY! Example for mods downloaded under the Updates menu: Mods/3181632026+Mods/3202759474. Otherwise, use mod directory paths relative to the 'MOE/Binaries/Win64' directory or full paths",
+        "en": "List (separated by '+') of Steam mod directories to load. ONE LINE ONLY! Example for mods downloaded under the Updates menu: Mods/3181632026+Mods/3202759474. Otherwise, use mod directory paths relative to the 'MOE/Binaries/Win64' directory or full paths"
+      },
+      "type": "text",
+      "maxLength": 2000
+    },
+    {
+      "key": "MAPDIFFICULTYRATE",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Difficulty Level",
+        "en": "Difficulty Level"
+      },
+      "hint": {
+        "de": "Sets the difficulty level of the server, based on the strength and HP of NPCs and animals",
+        "en": "Sets the difficulty level of the server, based on the strength and HP of NPCs and animals"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 1,
+      "max": 5
+    },
+    {
+      "key": "GAMESERVERPVPTYPE",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Enable PvE / Disable PvP",
+        "en": "Enable PvE / Disable PvP"
+      },
+      "hint": {
+        "de": "If set, PvE mode will be enabled on the server. Otherwise, PvP will be enabled",
+        "en": "If set, PvE mode will be enabled on the server. Otherwise, PvP will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "BCANCHAT",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Enable Text Chat",
+        "en": "Enable Text Chat"
+      },
+      "hint": {
+        "de": "If set, text chat will be enabled",
+        "en": "If set, text chat will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "BCANVOICECHAT",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Enable Voice Chat",
+        "en": "Enable Voice Chat"
+      },
+      "hint": {
+        "de": "If set, voice chat will be enabled",
+        "en": "If set, voice chat will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "NOTICEALLENABLE",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Enable Join/Leave Messages",
+        "en": "Enable Join/Leave Messages"
+      },
+      "hint": {
+        "de": "If set, join and leave broadcast messages will be enabled",
+        "en": "If set, join and leave broadcast messages will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "NOTICEENTERSERVER",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Join Message",
+        "en": "Join Message"
+      },
+      "hint": {
+        "de": "Sets the message broadcast when a player joins the server. Enable Join/Leave Message must be set",
+        "en": "Sets the message broadcast when a player joins the server. Enable Join/Leave Message must be set"
+      },
+      "type": "text",
+      "default": " has joined the server"
+    },
+    {
+      "key": "NOTICELEAVESERVER",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Leave Message",
+        "en": "Leave Message"
+      },
+      "hint": {
+        "de": "Sets the message broadcast when a player leaves the server. Enable Join/Leave Message must be set",
+        "en": "Sets the message broadcast when a player leaves the server. Enable Join/Leave Message must be set"
+      },
+      "type": "text",
+      "default": " has left the server"
+    },
+    {
+      "key": "SAVEGAMEINTERVALMINUTE",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Automatic Save Interval",
+        "en": "Automatic Save Interval"
+      },
+      "hint": {
+        "de": "Sets the interval between automatic saves of the server",
+        "en": "Sets the interval between automatic saves of the server"
+      },
+      "type": "number",
+      "default": 10,
+      "min": 0
+    },
+    {
+      "key": "BUSEDURABLE",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Enable Durability",
+        "en": "Enable Durability"
+      },
+      "hint": {
+        "de": "If set, durability will be enabled",
+        "en": "If set, durability will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "BRIDERUSESHOOTERMOVINGCHECK",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Enable Horse Archery View Increase",
+        "en": "Enable Horse Archery View Increase"
+      },
+      "hint": {
+        "de": "If set, horse archery view increase will be enabled",
+        "en": "If set, horse archery view increase will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "NPCSPAWNMULTIPLIER",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "NPC Spawn Multiplier",
+        "en": "NPC Spawn Multiplier"
+      },
+      "hint": {
+        "de": "Sets the NPC spawn multiplier",
+        "en": "Sets the NPC spawn multiplier"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0
+    },
+    {
+      "key": "INITCAPITALCOPPER",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Starting Copper Coins",
+        "en": "Starting Copper Coins"
+      },
+      "hint": {
+        "de": "Sets the starting copper coins for new players",
+        "en": "Sets the starting copper coins for new players"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0
+    },
+    {
+      "key": "BDEADCORPSECREATEBAG",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Enable Loot Drop On Death",
+        "en": "Enable Loot Drop On Death"
+      },
+      "hint": {
+        "de": "If set, loot will be dropped on death",
+        "en": "If set, loot will be dropped on death"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "BOPENWILLDEAD",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Enable Wounded State",
+        "en": "Enable Wounded State"
+      },
+      "hint": {
+        "de": "If set, the wounded state will be enabled",
+        "en": "If set, the wounded state will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "BALLCANRESCUE",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Allow Players To Rescue Everyone",
+        "en": "Allow Players To Rescue Everyone"
+      },
+      "hint": {
+        "de": "If set, every player can rescue everyone",
+        "en": "If set, every player can rescue everyone"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "BCANDROPITEM",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Enable Inventory Item Drop",
+        "en": "Enable Inventory Item Drop"
+      },
+      "hint": {
+        "de": "If set, items can be dropped from inventory",
+        "en": "If set, items can be dropped from inventory"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "BSHOWFLESHPHYSICIALMATERIALEFFECT",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Show Blood Effect",
+        "en": "Show Blood Effect"
+      },
+      "hint": {
+        "de": "If set, the red blood screen will be shown when wounded",
+        "en": "If set, the red blood screen will be shown when wounded"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "AITURRETTRACEPROJECTILERATIO",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Chance of Turret Hitting Enemy",
+        "en": "Chance of Turret Hitting Enemy"
+      },
+      "hint": {
+        "de": "Sets the chance of a turret hitting an enemy",
+        "en": "Sets the chance of a turret hitting an enemy"
+      },
+      "type": "number",
+      "default": -1,
+      "min": -1,
+      "max": 100
+    },
+    {
+      "key": "MAXACTIVECHARACTERCOUNTCONFIG",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Character Limit",
+        "en": "Character Limit"
+      },
+      "hint": {
+        "de": "Sets the limit for NPCs, animals and players",
+        "en": "Sets the limit for NPCs, animals and players"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0
+    },
+    {
+      "key": "MAXACTIVESTRUCTURECOUNTCONFIG",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Building Limit",
+        "en": "Building Limit"
+      },
+      "hint": {
+        "de": "Sets the limit for buildings",
+        "en": "Sets the limit for buildings"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0
+    },
+    {
+      "key": "NORMALREDUCEDURABLEMULTIPLIER",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Durability Consumption Multiplier",
+        "en": "Durability Consumption Multiplier"
+      },
+      "hint": {
+        "de": "Sets the durability consumption multiplier for gear, tools and weapons",
+        "en": "Sets the durability consumption multiplier for gear, tools and weapons"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0
+    },
+    {
+      "key": "SLEEPPLAYERCHARACTERDESTROYDAYS",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Offline Player Clearance Period",
+        "en": "Offline Player Clearance Period"
+      },
+      "hint": {
+        "de": "Sets the period after which an offline player character is destroyed",
+        "en": "Sets the period after which an offline player character is destroyed"
+      },
+      "type": "number",
+      "default": 7,
+      "min": 0
+    },
+    {
+      "key": "BENABLESERVERLEVEL",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Enable Server Level System",
+        "en": "Enable Server Level System"
+      },
+      "hint": {
+        "de": "If set, the server level system will be enabled",
+        "en": "If set, the server level system will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SERVERLEVELADDMUL",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Server Level Upgrade Multiplier",
+        "en": "Server Level Upgrade Multiplier"
+      },
+      "hint": {
+        "de": "Sets the server level upgrade multiplier",
+        "en": "Sets the server level upgrade multiplier"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0
+    },
+    {
+      "key": "FOODBUFFVALUEMULTI",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Food Restores Satiety Multiplier",
+        "en": "Food Restores Satiety Multiplier"
+      },
+      "hint": {
+        "de": "Sets the food restores satiety multiplier",
+        "en": "Sets the food restores satiety multiplier"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0
+    },
+    {
+      "key": "MEDICINEBUFFVALUEMULTI",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Medicine Restores HP Multiplier",
+        "en": "Medicine Restores HP Multiplier"
+      },
+      "hint": {
+        "de": "Sets the medicine restores HP multiplier",
+        "en": "Sets the medicine restores HP multiplier"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0
+    },
+    {
+      "key": "ITEMCDMULTI",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Food And Medicine Use Cooldown Multiplier",
+        "en": "Food And Medicine Use Cooldown Multiplier"
+      },
+      "hint": {
+        "de": "Sets the food and medicine use cooldown multiplier",
+        "en": "Sets the food and medicine use cooldown multiplier"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0
+    },
+    {
+      "key": "FOODMEDICINEWINEBUFFTIMEMULTI",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Food, Medicine And Wine Buff Time Multiplier",
+        "en": "Food, Medicine And Wine Buff Time Multiplier"
+      },
+      "hint": {
+        "de": "Sets the food, medicine and wine buff time multiplier",
+        "en": "Sets the food, medicine and wine buff time multiplier"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0
+    },
+    {
+      "key": "BUTTERFLYDROPMUL",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Butterfly Drop Multiplier",
+        "en": "Butterfly Drop Multiplier"
+      },
+      "hint": {
+        "de": "Sets the butterfly drop multiplier",
+        "en": "Sets the butterfly drop multiplier"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0
+    },
+    {
+      "key": "UNLOCKSKILLPRICEMUL",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Skill Breakthrough Copper Coin Multiplier",
+        "en": "Skill Breakthrough Copper Coin Multiplier"
+      },
+      "hint": {
+        "de": "Sets the unlock skill price multiplier",
+        "en": "Sets the unlock skill price multiplier"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0
+    },
+    {
+      "key": "FUBENCOOLDOWNMULTIPLIER",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Treasure Map Instance Cooldown Multiplier",
+        "en": "Treasure Map Instance Cooldown Multiplier"
+      },
+      "hint": {
+        "de": "Sets the treasure map instance cooldown multiplier",
+        "en": "Sets the treasure map instance cooldown multiplier"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0
+    },
+    {
+      "key": "KILLNPCCONFLICTVALUEMUL",
+      "group": {
+        "de": "Advanced",
+        "en": "Advanced"
+      },
+      "label": {
+        "de": "Guild Hostility Increase Multiplier",
+        "en": "Guild Hostility Increase Multiplier"
+      },
+      "hint": {
+        "de": "Sets the guild hostility increase multiplier",
+        "en": "Sets the guild hostility increase multiplier"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0
+    },
+    {
+      "key": "CUSTOMARGS",
+      "group": {
+        "de": "Basic",
+        "en": "Basic"
+      },
+      "label": {
+        "de": "Additional Command Line Arguments",
+        "en": "Additional Command Line Arguments"
+      },
+      "hint": {
+        "de": "Specifies additional command line arguments that are not otherwise set by AMP. Alternatively use PrivateServerTool.exe on the client to generate relevant command line arguments. Use with care",
+        "en": "Specifies additional command line arguments that are not otherwise set by AMP. Alternatively use PrivateServerTool.exe on the client to generate relevant command line arguments. Use with care"
+      },
+      "type": "text"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "ShutdownServer",
+    "timeoutSec": 30
+  },
+  "console": {
+    "rcon": {
+      "port": "rconport",
+      "password": "{{CONSOLE}}"
+    }
+  },
+  "players": {
+    "join": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogSG: PostLogin Account: (?<id>\\d+?)$",
+    "leave": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogSG: Logout Account: (?<id>\\d+?)\\. Replaced:\\d+$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1371580
+  }
+}

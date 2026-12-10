@@ -1,0 +1,699 @@
+{
+  "id": "no-one-survived",
+  "name": "No One Survived",
+  "folder": "No One Survived",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2329680
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "WRSH/Binaries/Win64/WRSHServer.exe"
+    },
+    "args": [
+      {
+        "line": "WRSH -server -stdout -FullStdOutLogOutput -Port={{PORT.gameport}} -QueryPort={{PORT.queryport}} -MultiHome=0.0.0.0"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1963370"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "ZOMBIEATTACK",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable Zombie Attack Wave",
+        "en": "Enable Zombie Attack Wave"
+      },
+      "hint": {
+        "de": "If set, the zombie attack wave will be enabled",
+        "en": "If set, the zombie attack wave will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "ZOMBIEATTACKDAY",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Zombie Attack Cycle",
+        "en": "Zombie Attack Cycle"
+      },
+      "hint": {
+        "de": "Sets the number of days between zombie attack waves",
+        "en": "Sets the number of days between zombie attack waves"
+      },
+      "type": "number",
+      "default": 7,
+      "min": 1,
+      "max": 30
+    },
+    {
+      "key": "ATTACKZOMBIENUM",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Zombie Attack Multiplier",
+        "en": "Zombie Attack Multiplier"
+      },
+      "hint": {
+        "de": "Sets the multiplier for the zombie attack wave",
+        "en": "Sets the multiplier for the zombie attack wave"
+      },
+      "type": "number",
+      "default": 2,
+      "min": 1,
+      "max": 5
+    },
+    {
+      "key": "ZOMBIENUM",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Zombie Respawn Multiplier",
+        "en": "Zombie Respawn Multiplier"
+      },
+      "hint": {
+        "de": "Sets the multiplier for the respawn of zombies (higher = more difficult)",
+        "en": "Sets the multiplier for the respawn of zombies (higher = more difficult)"
+      },
+      "type": "number",
+      "default": 2,
+      "min": 1,
+      "max": 3
+    },
+    {
+      "key": "RUNZOMBIEPERCENT",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Sprinter Zombies Proportion",
+        "en": "Sprinter Zombies Proportion"
+      },
+      "hint": {
+        "de": "Sets the proportion of sprinter zombies",
+        "en": "Sets the proportion of sprinter zombies"
+      },
+      "type": "number",
+      "default": 0.5,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "key": "ZOMBIESTRENG",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Zombie Strength",
+        "en": "Zombie Strength"
+      },
+      "hint": {
+        "de": "Sets the strength of zombies",
+        "en": "Sets the strength of zombies"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Weak",
+            "en": "Weak"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Average (default)",
+            "en": "Average (default)"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Strong",
+            "en": "Strong"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Very strong",
+            "en": "Very strong"
+          }
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "key": "YEARDAY",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Year Duration",
+        "en": "Year Duration"
+      },
+      "hint": {
+        "de": "Sets the number of days in one in-game year",
+        "en": "Sets the number of days in one in-game year"
+      },
+      "type": "number",
+      "default": 40,
+      "min": 1,
+      "max": 365
+    },
+    {
+      "key": "PERMANENTDEAD",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable Permanent Death",
+        "en": "Enable Permanent Death"
+      },
+      "hint": {
+        "de": "If set, permanent death will be enabled",
+        "en": "If set, permanent death will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "MATERIALNUM",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Loot Distribution",
+        "en": "Loot Distribution"
+      },
+      "hint": {
+        "de": "Sets how abundant loot is",
+        "en": "Sets how abundant loot is"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Rare",
+            "en": "Rare"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Normal (default)",
+            "en": "Normal (default)"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Abundant",
+            "en": "Abundant"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Very abundant",
+            "en": "Very abundant"
+          }
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "key": "ITEMSPAWN",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Loot Respawn Time",
+        "en": "Loot Respawn Time"
+      },
+      "hint": {
+        "de": "Sets the number of days before loot is respawned. 0 = disabled",
+        "en": "Sets the number of days before loot is respawned. 0 = disabled"
+      },
+      "type": "number",
+      "default": 15,
+      "min": 0
+    },
+    {
+      "key": "VIRUSFATALITYRATE",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Virus Fatality Rate",
+        "en": "Virus Fatality Rate"
+      },
+      "hint": {
+        "de": "Sets the virus fatality rate",
+        "en": "Sets the virus fatality rate"
+      },
+      "type": "number",
+      "default": 0.5,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "key": "GIFTBAGFORNOVICES",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Starter Kits",
+        "en": "Starter Kits"
+      },
+      "hint": {
+        "de": "If set, starter kits will be enabled for novices",
+        "en": "If set, starter kits will be enabled for novices"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NPCITEMSPAWN",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Merchant Restock Time",
+        "en": "Merchant Restock Time"
+      },
+      "hint": {
+        "de": "Sets the number of days before merchant items are restocked",
+        "en": "Sets the number of days before merchant items are restocked"
+      },
+      "type": "number",
+      "default": 5,
+      "min": 1
+    },
+    {
+      "key": "PVP",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable PvP / Disable PvE",
+        "en": "Enable PvP / Disable PvE"
+      },
+      "hint": {
+        "de": "If set, PvP mode will be enabled, and PvE mode disabled",
+        "en": "If set, PvP mode will be enabled, and PvE mode disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SPECIALZOMBIE",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable Special Zombies",
+        "en": "Enable Special Zombies"
+      },
+      "hint": {
+        "de": "If set, the special zombies will be enabled on the server",
+        "en": "If set, the special zombies will be enabled on the server"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "DAYLENGTH",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Day Length",
+        "en": "Day Length"
+      },
+      "hint": {
+        "de": "Sets the length of an in-game day (in real-world minutes)",
+        "en": "Sets the length of an in-game day (in real-world minutes)"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "45",
+          "label": {
+            "de": "45 minutes",
+            "en": "45 minutes"
+          }
+        },
+        {
+          "value": "90",
+          "label": {
+            "de": "90 minutes",
+            "en": "90 minutes"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "de": "120 minutes (default)",
+            "en": "120 minutes (default)"
+          }
+        }
+      ],
+      "default": "120"
+    },
+    {
+      "key": "SAVENAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Save Name",
+        "en": "Save Name"
+      },
+      "hint": {
+        "de": "Sets the name of the server save file, which will also be the save loaded by default",
+        "en": "Sets the name of the server save file, which will also be the save loaded by default"
+      },
+      "type": "text",
+      "default": "MySave"
+    },
+    {
+      "key": "OPENMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Map",
+        "en": "Server Map"
+      },
+      "hint": {
+        "de": "Sets the server map",
+        "en": "Sets the server map"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "Map01",
+          "label": {
+            "de": "Large map (default)",
+            "en": "Large map (default)"
+          }
+        },
+        {
+          "value": "Map02",
+          "label": {
+            "de": "Small map",
+            "en": "Small map"
+          }
+        }
+      ],
+      "default": "Map01"
+    },
+    {
+      "key": "NEEDPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Require Server Password",
+        "en": "Require Server Password"
+      },
+      "hint": {
+        "de": "If enabled, the password set under \"Server Password\" will be required to connect to the server",
+        "en": "If enabled, the password set under \"Server Password\" will be required to connect to the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password for the server. Default is no password. Only applies if \"Require Server Password\" is enabled",
+        "en": "Sets the password for the server. Default is no password. Only applies if \"Require Server Password\" is enabled"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that can connect to the server at any given time",
+        "en": "Sets the maximum number of players that can connect to the server at any given time"
+      },
+      "type": "number",
+      "default": 50,
+      "min": 2,
+      "max": 50
+    },
+    {
+      "key": "NUMOFZOMBIESPAWN",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Zombie Spawn Amount",
+        "en": "Zombie Spawn Amount"
+      },
+      "hint": {
+        "de": "Sets the number of zombies spawned per player in the attack wave",
+        "en": "Sets the number of zombies spawned per player in the attack wave"
+      },
+      "type": "number",
+      "default": 50,
+      "min": 25,
+      "max": 100
+    },
+    {
+      "key": "REGION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Region",
+        "en": "Server Region"
+      },
+      "hint": {
+        "de": "Sets the server region",
+        "en": "Sets the server region"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "All",
+          "label": {
+            "de": "All / Non-registered region",
+            "en": "All / Non-registered region"
+          }
+        },
+        {
+          "value": "AF",
+          "label": {
+            "de": "Africa",
+            "en": "Africa"
+          }
+        },
+        {
+          "value": "AS",
+          "label": {
+            "de": "Asia",
+            "en": "Asia"
+          }
+        },
+        {
+          "value": "EU",
+          "label": {
+            "de": "Europe",
+            "en": "Europe"
+          }
+        },
+        {
+          "value": "NA",
+          "label": {
+            "de": "North America",
+            "en": "North America"
+          }
+        },
+        {
+          "value": "OC",
+          "label": {
+            "de": "Oceania",
+            "en": "Oceania"
+          }
+        },
+        {
+          "value": "SA",
+          "label": {
+            "de": "South America",
+            "en": "South America"
+          }
+        }
+      ],
+      "default": "All"
+    },
+    {
+      "key": "ADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Password",
+        "en": "Admin Password"
+      },
+      "hint": {
+        "de": "Leer = UniGSM erzeugt ein zufälliges Passwort. Sets the server administrator password. Default is a strong random password",
+        "en": "Empty = UniGSM generates a random password. Sets the server administrator password. Default is a strong random password"
+      },
+      "type": "password"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "WRSH/Saved/Config/WindowsServer/Game.ini",
+      "format": "ini",
+      "values": {
+        "GameSettings/ZombieAttack": "{{#if SET.ZOMBIEATTACK}}True{{/if}}{{#if !SET.ZOMBIEATTACK}}False{{/if}}",
+        "GameSettings/ZombieAttackDay": "{{SET.ZOMBIEATTACKDAY}}",
+        "GameSettings/AttackZombieNum": "{{SET.ATTACKZOMBIENUM}}",
+        "GameSettings/ZombieNum": "{{SET.ZOMBIENUM}}",
+        "GameSettings/RunZombiePercent": "{{SET.RUNZOMBIEPERCENT}}",
+        "GameSettings/ZombieStreng": "{{SET.ZOMBIESTRENG}}",
+        "GameSettings/YearDay": "{{SET.YEARDAY}}",
+        "GameSettings/PermanentDead": "{{#if SET.PERMANENTDEAD}}True{{/if}}{{#if !SET.PERMANENTDEAD}}False{{/if}}",
+        "GameSettings/MaterialNum": "{{SET.MATERIALNUM}}",
+        "GameSettings/ItemSpawn": "{{SET.ITEMSPAWN}}",
+        "GameSettings/VirusFatalityRate": "{{SET.VIRUSFATALITYRATE}}",
+        "GameSettings/GiftBagForNovices": "{{#if SET.GIFTBAGFORNOVICES}}True{{/if}}{{#if !SET.GIFTBAGFORNOVICES}}False{{/if}}",
+        "GameSettings/NPCItemSpawn": "{{SET.NPCITEMSPAWN}}",
+        "GameSettings/PVP": "{{#if SET.PVP}}True{{/if}}{{#if !SET.PVP}}False{{/if}}",
+        "GameSettings/SpecialZombie": "{{#if SET.SPECIALZOMBIE}}True{{/if}}{{#if !SET.SPECIALZOMBIE}}False{{/if}}",
+        "GameSettings/DayLength": "{{SET.DAYLENGTH}}",
+        "ServerSetting/SaveName": "{{SET.SAVENAME}}",
+        "ServerSetting/ServerName": "{{NAME}}",
+        "ServerSetting/OpenMap": "{{SET.OPENMAP}}",
+        "ServerSetting/NeedPassword": "{{#if SET.NEEDPASSWORD}}True{{/if}}{{#if !SET.NEEDPASSWORD}}False{{/if}}",
+        "ServerSetting/Password": "{{SET.PASSWORD}}",
+        "ServerSetting/MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "ServerSetting/NumOfZombieSpawn": "{{SET.NUMOFZOMBIESPAWN}}",
+        "ServerSetting/Region": "{{SET.REGION}}",
+        "ServerSetting/AdminPassword": "{{#if SET.ADMINPASSWORD}}{{SET.ADMINPASSWORD}}{{/if}}{{#if !SET.ADMINPASSWORD}}{{CONSOLE}}{{/if}}"
+      },
+      "create": ""
+    },
+    {
+      "path": "WRSH/Saved/Config/WindowsServer/Engine.ini",
+      "format": "ini",
+      "values": {
+        "URL/Port": "{{PORT.gameport}}",
+        "OnlineSubsystemSteam/GameServerQueryPort": "{{PORT.queryport}}"
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogSteamSocketsAPI: Verbose: SteamSockets API: Log AuthStatus \\(steamid:\\d+\\):\\s+OK\\s+\\(OK\\)$",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogNet: Login request: \\?Name=(?<name>.+?) userId: STEAM:UNKNOWN \\[(?<id>.+?)\\] platform: STEAM$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogNet: UChannel::Close: Sending CloseBunch\\.(?:.+?) UniqueId: STEAM:UNKNOWN \\[(?<id>.+?)\\]$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1963370
+  }
+}

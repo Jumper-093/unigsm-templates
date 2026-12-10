@@ -1,0 +1,283 @@
+{
+  "id": "last-oasis",
+  "name": "Last Oasis",
+  "folder": "Last Oasis",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 920720,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "Mist/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Mist/Binaries/Win64/MistServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "Mist -force_steamclient_link -messaging -NoLiveServer -EnableCheats -backendapiurloverride=\"{{SET.BACKENDAPIURLOVERRIDE}}\" -slots={{SET.MAXPLAYERS}} -port={{PORT.port1}} -QueryPort={{PORT.port2}} {{#if SET.OVERRIDECONNECTIONADDRESS=o0}}-OverrideConnectionAddress{{/if}}{{#if SET.OVERRIDECONNECTIONADDRESS=o1}}-OverrideConnectionAddress={{/if}}{{#if SET.OVERRIDECONNECTIONADDRESS=o2}}-OverrideConnectionAddress={{SET.MANUALCONNECTIONADDRESS}}{{/if}} {{#if SET.NOEAC}}-noeac {{/if}}{{#if SET.NOUPNP}}-noupnp {{/if}}{{#if SET.PROVIDERKEY}}-ProviderKey=\"{{SET.PROVIDERKEY}}\"{{/if}} {{#if SET.CUSTOMERKEY}}-CustomerKey=\"{{SET.CUSTOMERKEY}}\"{{/if}} {{#if SET.IDENTIFIER}}-identifier=\"{{SET.IDENTIFIER}}\"{{/if}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "903950"
+    }
+  },
+  "ports": [
+    {
+      "key": "port1",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 5555
+    },
+    {
+      "key": "port3",
+      "label": {
+        "de": "Game Port +1",
+        "en": "Game Port +1"
+      },
+      "protocol": "udp",
+      "default": 5556
+    },
+    {
+      "key": "port2",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "BACKENDAPIURLOVERRIDE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Backend API URL Override",
+        "en": "Backend API URL Override"
+      },
+      "hint": {
+        "de": "Sets the backend API URL override, as appropriate to the server branch",
+        "en": "Sets the backend API URL override, as appropriate to the server branch"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "backend-production.last-oasis.com",
+          "label": {
+            "de": "Production backend (default)",
+            "en": "Production backend (default)"
+          }
+        },
+        {
+          "value": "classic-backend.last-oasis.com",
+          "label": {
+            "de": "Classic S4 backend",
+            "en": "Classic S4 backend"
+          }
+        }
+      ],
+      "default": "backend-production.last-oasis.com"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Maximum Players",
+        "en": "Maximum Players"
+      },
+      "hint": {
+        "de": "The number of player slots that this server can accomodate",
+        "en": "The number of player slots that this server can accomodate"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1
+    },
+    {
+      "key": "MANUALCONNECTIONADDRESS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Manual Connection Address",
+        "en": "Manual Connection Address"
+      },
+      "hint": {
+        "de": "Sets the connection address advertised for the server, if \"Manual address\" is selected as the Connection Address Selection Mode",
+        "en": "Sets the connection address advertised for the server, if \"Manual address\" is selected as the Connection Address Selection Mode"
+      },
+      "type": "text"
+    },
+    {
+      "key": "OVERRIDECONNECTIONADDRESS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Connection Address Selection Mode",
+        "en": "Connection Address Selection Mode"
+      },
+      "hint": {
+        "de": "Sets how the connection address advertised for the server is set. \"Server IP address\" = the server's IP address, \"Automatic public IP address\" = the public IP address automatically selected by AMP, \"Manual address\" = the address set under Manual Connection Address",
+        "en": "Sets how the connection address advertised for the server is set. \"Server IP address\" = the server's IP address, \"Automatic public IP address\" = the public IP address automatically selected by AMP, \"Manual address\" = the address set under Manual Connection Address"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Server IP address (default)",
+            "en": "Server IP address (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Automatic public IP address",
+            "en": "Automatic public IP address"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Manual address",
+            "en": "Manual address"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "NOEAC",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable EasyAntiCheat",
+        "en": "Disable EasyAntiCheat"
+      },
+      "hint": {
+        "de": "If set, the server will be started without EasyAntiCheat (EAC)",
+        "en": "If set, the server will be started without EasyAntiCheat (EAC)"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NOUPNP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable UPnP",
+        "en": "Disable UPnP"
+      },
+      "hint": {
+        "de": "If set, the server's UPnP functionality will be disabled",
+        "en": "If set, the server's UPnP functionality will be disabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "PROVIDERKEY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Provider Key",
+        "en": "Provider Key"
+      },
+      "hint": {
+        "de": "Your provider key from my Last Oasis MyRealm site",
+        "en": "Your provider key from my Last Oasis MyRealm site"
+      },
+      "type": "password"
+    },
+    {
+      "key": "CUSTOMERKEY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Customer Key",
+        "en": "Customer Key"
+      },
+      "hint": {
+        "de": "Your customer key from my Last Oasis MyRealm site",
+        "en": "Your customer key from my Last Oasis MyRealm site"
+      },
+      "type": "password"
+    },
+    {
+      "key": "IDENTIFIER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Identifier",
+        "en": "Identifier"
+      },
+      "hint": {
+        "de": "A unique name for your server to identify it",
+        "en": "A unique name for your server to identify it"
+      },
+      "type": "text"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "kill"
+  },
+  "ready": "^(LogInit: Display: Starting Game\\.)|(LogOnline: GotoState: NewState: Playing)$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 903950
+  }
+}

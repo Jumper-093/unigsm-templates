@@ -1,0 +1,445 @@
+{
+  "id": "military-conflict-vietnam",
+  "name": "Military Conflict: Vietnam",
+  "folder": "Military Conflict Vietnam",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1136190
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "srcds_x64.exe"
+    },
+    "args": [
+      {
+        "line": "-game vietnam -console -usercon -nobreakpad -port {{PORT.serverport}} -ip 0.0.0.0 -maxplayers {{SET.MAXPLAYERS}} {{#if SET.INSECURE}}-insecure {{/if}}{{#if SET.NOBOTS}}-nobots {{/if}}{{#if SET.NOHLTV}}-nohltv {{/if}}{{SET.CUSTOMPARAMETERS}} {{SET.CUSTOMCONVARS}} +tv_port {{PORT.sourcetvport}} +clientport {{PORT.clientport}} +sv_logfile 1 {{#if SET.SV_SETSTEAMACCOUNT}}+sv_setsteamaccount {{SET.SV_SETSTEAMACCOUNT}}{{/if}} {{#if SET.GAMEMODE=o0}}+game_type 0 +game_mode 0{{/if}}{{#if SET.GAMEMODE=o1}}+game_type 0 +game_mode 2{{/if}}{{#if SET.GAMEMODE=o2}}+game_type 0 +game_mode 3{{/if}}{{#if SET.GAMEMODE=o3}}+game_type 0 +game_mode 4{{/if}}{{#if SET.GAMEMODE=o4}}+game_type 0 +game_mode 7{{/if}}{{#if SET.GAMEMODE=o5}}+game_type 0 +game_mode 10{{/if}}{{#if SET.GAMEMODE=o6}}+game_type 3 +game_mode 0{{/if}}{{#if SET.GAMEMODE=o7}}+game_type 3 +game_mode 2{{/if}}{{#if SET.GAMEMODE=o8}}+game_type 3 +game_mode 3{{/if}}{{#if SET.GAMEMODE=o9}}+game_type 3 +game_mode 12{{/if}}{{#if SET.GAMEMODE=o10}}+game_type 4 +game_mode 0{{/if}} +exec server.cfg +map {{#if SET.MAP=o0}}mcv_bridge{{/if}}{{#if SET.MAP=o1}}mcv_camp{{/if}}{{#if SET.MAP=o2}}mcv_depot{{/if}}{{#if SET.MAP=o3}}mcv_embassy{{/if}}{{#if SET.MAP=o4}}mcv_mansion{{/if}}{{#if SET.MAP=o5}}mcv_outpost{{/if}}{{#if SET.MAP=o6}}mcv_post{{/if}}{{#if SET.MAP=o7}}mcv_ruins{{/if}}{{#if SET.MAP=o8}}mcv_saigon{{/if}}{{#if SET.MAP=o9}}mcv_siege{{/if}}{{#if SET.MAP=o10}}mcv_slums{{/if}}{{#if SET.MAP=o11}}mcv_tower{{/if}}{{#if SET.MAP=o12}}mcv_training{{/if}}{{#if SET.MAP=o13}}mcv_usns_card{{/if}}{{#if SET.MAP=o14}}{{SET.CUSTOMMAP}}{{/if}} +log on"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1012110"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "sourcetvport",
+      "label": {
+        "de": "SourceTV Port",
+        "en": "SourceTV Port"
+      },
+      "protocol": "udp",
+      "default": 27020
+    },
+    {
+      "key": "clientport",
+      "label": {
+        "de": "Client Port",
+        "en": "Client Port"
+      },
+      "protocol": "udp",
+      "default": 27005
+    }
+  ],
+  "portStep": 20,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 32,
+      "min": 1,
+      "max": 64
+    },
+    {
+      "key": "INSECURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Valve Anti-Cheat",
+        "en": "Disable Valve Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, Valve Anti-Cheat (VAC) will be disabled",
+        "en": "If set, Valve Anti-Cheat (VAC) will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NOBOTS",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Disable Bots",
+        "en": "Disable Bots"
+      },
+      "hint": {
+        "de": "If set, bots will not join the server. On Linux, bots on Camp, Saigon, Tower and USNS Card can crash the server shortly after the first round starts",
+        "en": "If set, bots will not join the server. On Linux, bots on Camp, Saigon, Tower and USNS Card can crash the server shortly after the first round starts"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NOHLTV",
+      "group": {
+        "de": "SourceTV",
+        "en": "SourceTV"
+      },
+      "label": {
+        "de": "Disable SourceTV",
+        "en": "Disable SourceTV"
+      },
+      "hint": {
+        "de": "If set, SourceTV will be disabled on the server",
+        "en": "If set, SourceTV will be disabled on the server"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "CUSTOMPARAMETERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMCONVARS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Console Variables",
+        "en": "Additional Console Variables"
+      },
+      "hint": {
+        "de": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\"",
+        "en": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "SV_SETSTEAMACCOUNT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Server Login Token (GSLT)",
+        "en": "Game Server Login Token (GSLT)"
+      },
+      "hint": {
+        "de": "Sets the Steam Game Server Login Token for the server, to allow it to be listed in the server browser. Use app ID 1012110 when generating the token",
+        "en": "Sets the Steam Game Server Login Token for the server, to allow it to be listed in the server browser. Use app ID 1012110 when generating the token"
+      },
+      "type": "password"
+    },
+    {
+      "key": "GAMEMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Mode",
+        "en": "Game Mode"
+      },
+      "hint": {
+        "de": "Sets the game mode the server runs. Zombies needs a Zombies map (Bridge, Mansion, Ruins or Tower)",
+        "en": "Sets the game mode the server runs. Zombies needs a Zombies map (Bridge, Mansion, Ruins or Tower)"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Team Deathmatch (default)",
+            "en": "Team Deathmatch (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Capture the Flag",
+            "en": "Capture the Flag"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Conquest",
+            "en": "Conquest"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Deathmatch",
+            "en": "Deathmatch"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Gun Game",
+            "en": "Gun Game"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Gun Game Deathmatch",
+            "en": "Gun Game Deathmatch"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "PvE: Team Deathmatch",
+            "en": "PvE: Team Deathmatch"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "PvE: Capture the Flag",
+            "en": "PvE: Capture the Flag"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "PvE: Conquest",
+            "en": "PvE: Conquest"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "PvE: Skirmish",
+            "en": "PvE: Skirmish"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Zombies",
+            "en": "Zombies"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Initial Map",
+        "en": "Custom Initial Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected",
+        "en": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified",
+        "en": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Bridge (Zombies)",
+            "en": "Bridge (Zombies)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Camp (default)",
+            "en": "Camp (default)"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Depot",
+            "en": "Depot"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Embassy",
+            "en": "Embassy"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Mansion (Zombies)",
+            "en": "Mansion (Zombies)"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Outpost",
+            "en": "Outpost"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Post",
+            "en": "Post"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Ruins (Zombies)",
+            "en": "Ruins (Zombies)"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Saigon",
+            "en": "Saigon"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Siege",
+            "en": "Siege"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Slums",
+            "en": "Slums"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Tower (Zombies)",
+            "en": "Tower (Zombies)"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Training",
+            "en": "Training"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "USNS Card",
+            "en": "USNS Card"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o0"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "players": {
+    "join": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><{{UserIDRegex}}><>\" entered the game$",
+    "leave": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><{{UserIDRegex}}><.*>\" disconnected \\(reason \".*\"\\)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1012110
+  }
+}

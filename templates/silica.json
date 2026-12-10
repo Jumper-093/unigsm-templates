@@ -1,0 +1,77 @@
+{
+  "id": "silica",
+  "name": "Silica",
+  "folder": "Silica",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2738040
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Silica.exe"
+    },
+    "args": [
+      {
+        "line": "-batchmode -nographics -logFile -"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1494420",
+      "USERPROFILE": "{{DIR}}/"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 26901
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 26900
+    }
+  ],
+  "portStep": 10,
+  "settings": [],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "ready": "^GAME MODE LOADED: .+$",
+  "image": {
+    "steam": 1494420
+  }
+}

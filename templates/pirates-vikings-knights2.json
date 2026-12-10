@@ -1,0 +1,363 @@
+{
+  "id": "pirates-vikings-knights2",
+  "name": "Pirates, Vikings, & Knights II",
+  "folder": "Pirates, Vikings, & Knights II",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 17575
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "srcds_win32.exe"
+    },
+    "args": [
+      {
+        "line": "-game pvkii -console -usercon -nobreakpad -port {{PORT.serverport}} -ip 0.0.0.0 -maxplayers {{SET.MAXPLAYERS}} -tickrate {{SET.TICKRATE}} {{#if SET.INSECURE}}-insecure {{/if}}{{#if SET.NOHLTV}}-nohltv {{/if}}{{SET.CUSTOMPARAMETERS}} {{SET.CUSTOMCONVARS}} +tv_port {{PORT.sourcetvport}} +clientport {{PORT.clientport}} +sv_logfile 1 +exec server.cfg +map {{#if SET.MAP=o0}}bt_forgotten{{/if}}{{#if SET.MAP=o1}}bt_glacier{{/if}}{{#if SET.MAP=o2}}bt_island{{/if}}{{#if SET.MAP=o3}}bt_pinegrove{{/if}}{{#if SET.MAP=o4}}bt_townsquare{{/if}}{{#if SET.MAP=o5}}dm_fort{{/if}}{{#if SET.MAP=o6}}lts_arena{{/if}}{{#if SET.MAP=o7}}lts_cathedral{{/if}}{{#if SET.MAP=o8}}lts_gravedanger{{/if}}{{#if SET.MAP=o9}}lts_town{{/if}}{{#if SET.MAP=o10}}te_cara{{/if}}{{#if SET.MAP=o11}}te_sandstorm{{/if}}{{#if SET.MAP=o12}}te_tortuga{{/if}}{{#if SET.MAP=o13}}tw_desertruin{{/if}}{{#if SET.MAP=o14}}tw_fort{{/if}}{{#if SET.MAP=o15}}tw_frostbite{{/if}}{{#if SET.MAP=o16}}tw_temple{{/if}}{{#if SET.MAP=o17}}tw_tortuga{{/if}}{{#if SET.MAP=o18}}{{SET.CUSTOMMAP}}{{/if}} +log on"
+      }
+    ],
+    "env": {
+      "SteamAppId": "17570"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "sourcetvport",
+      "label": {
+        "de": "SourceTV Port",
+        "en": "SourceTV Port"
+      },
+      "protocol": "udp",
+      "default": 27020
+    },
+    {
+      "key": "clientport",
+      "label": {
+        "de": "Client Port",
+        "en": "Client Port"
+      },
+      "protocol": "udp",
+      "default": 27005
+    }
+  ],
+  "portStep": 20,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 24,
+      "min": 1,
+      "max": 128
+    },
+    {
+      "key": "TICKRATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Tickrate",
+        "en": "Server Tickrate"
+      },
+      "hint": {
+        "de": "Sets the server tickrate",
+        "en": "Sets the server tickrate"
+      },
+      "type": "number",
+      "default": 64,
+      "min": 1,
+      "max": 128
+    },
+    {
+      "key": "INSECURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Valve Anti-Cheat",
+        "en": "Disable Valve Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, Valve Anti-Cheat (VAC) will be disabled",
+        "en": "If set, Valve Anti-Cheat (VAC) will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NOHLTV",
+      "group": {
+        "de": "SourceTV",
+        "en": "SourceTV"
+      },
+      "label": {
+        "de": "Disable SourceTV",
+        "en": "Disable SourceTV"
+      },
+      "hint": {
+        "de": "If set, SourceTV will be disabled on the server",
+        "en": "If set, SourceTV will be disabled on the server"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "CUSTOMPARAMETERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMCONVARS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Console Variables",
+        "en": "Additional Console Variables"
+      },
+      "hint": {
+        "de": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\"",
+        "en": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Initial Map",
+        "en": "Custom Initial Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected",
+        "en": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified",
+        "en": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Forgotten (Booty)",
+            "en": "Forgotten (Booty)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Glacier (Booty)",
+            "en": "Glacier (Booty)"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Island (Booty)",
+            "en": "Island (Booty)"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Pinegrove (Booty)",
+            "en": "Pinegrove (Booty)"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Town Square (Booty)",
+            "en": "Town Square (Booty)"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Fort (Deathmatch)",
+            "en": "Fort (Deathmatch)"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Arena (Last Team Standing)",
+            "en": "Arena (Last Team Standing)"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Cathedral (Last Team Standing)",
+            "en": "Cathedral (Last Team Standing)"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Grave Danger (Last Team Standing)",
+            "en": "Grave Danger (Last Team Standing)"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Town (Last Team Standing)",
+            "en": "Town (Last Team Standing)"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Cara (Team Elimination)",
+            "en": "Cara (Team Elimination)"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Sandstorm (Team Elimination)",
+            "en": "Sandstorm (Team Elimination)"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Tortuga (Team Elimination)",
+            "en": "Tortuga (Team Elimination)"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Desert Ruin (Trinket Wars)",
+            "en": "Desert Ruin (Trinket Wars)"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Fort (Trinket Wars)",
+            "en": "Fort (Trinket Wars)"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "Frostbite (Trinket Wars)",
+            "en": "Frostbite (Trinket Wars)"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "Temple (Trinket Wars)",
+            "en": "Temple (Trinket Wars)"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "Tortuga (Trinket Wars)",
+            "en": "Tortuga (Trinket Wars)"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o2"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "players": {
+    "join": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><(BOT|(?<id>(?!BOT).+?))><>\" entered the game$",
+    "leave": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><(BOT|(?<id>(?!BOT).+?))><.*>\" disconnected \\(reason \".*\"\\)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 17570
+  }
+}

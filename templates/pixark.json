@@ -1,0 +1,320 @@
+{
+  "id": "pixark",
+  "name": "PixARK",
+  "folder": "PixARK",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 824360
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "ShooterGame/Binaries/Win64/PixARKServer.exe"
+    },
+    "args": [
+      {
+        "line": "{{#if SET.MAP=o0}}CubeWorld_Light{{/if}}{{#if SET.MAP=o1}}Skypiea_light{{/if}}{{#if SET.MAP=o2}}Underground_Light{{/if}}{{#if SET.MAP=o3}}{{SET.CUSTOMMAP}}{{/if}}?listen?DelayRegisterServer=True?bRawSockets=True?Port={{PORT.gameport}}?QueryPort={{PORT.queryport}}?RCONEnabled=True?RCONPort={{PORT.rconport}}?SessionName=\"{{NAME}}\"?MultiHome=0.0.0.0?{{#if SET.SERVERPASSWORD}}ServerPassword={{SET.SERVERPASSWORD}}{{/if}} MaxPlayers={{SET.MAXPLAYERS}}?ServerAdminPassword={{CONSOLE}}{{SET.CUSTOMOPTIONS}} -Seed={{SET.SEED}} -CULTUREFORCOOKING=en -NoBattlEye -CubePort={{PORT.cubeport}} -cubeworld={{SET.CUBEWORLD}} -nosteamclient -NoHangDetection {{#if SET.NOTRANSFERFROMFILTERING}}-NoTransferFromFiltering {{/if}}-ClusterDirOverride=\"{{SET.CLUSTERDIROVERRIDE}}\" -clusterid={{SET.CLUSTERID}} -server {{SET.CUSTOMFLAGS}} -gameplaylogging -log"
+      }
+    ],
+    "env": {
+      "SteamAppId": "593600"
+    },
+    "cwd": "ShooterGame/Binaries/Win64"
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 27020,
+      "local": true
+    },
+    {
+      "key": "cubeport",
+      "label": {
+        "de": "Cube Port",
+        "en": "Cube Port"
+      },
+      "protocol": "tcp",
+      "default": 14999
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Map Name",
+        "en": "Custom Map Name"
+      },
+      "hint": {
+        "de": "Sets a custom map for the server. \"Custom\" must be selected under Server Map. Use this for maps added by a future DLC or update that are not yet listed above",
+        "en": "Sets a custom map for the server. \"Custom\" must be selected under Server Map. Use this for maps added by a future DLC or update that are not yet listed above"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Map",
+        "en": "Server Map"
+      },
+      "hint": {
+        "de": "Sets the map for the server. Terracrypt requires the Terracrypt DLC. If Custom is selected, Custom Map Name must also be set. Each map keeps its own world saves, so changing this starts a new world rather than converting the existing one",
+        "en": "Sets the map for the server. Terracrypt requires the Terracrypt DLC. If Custom is selected, Custom Map Name must also be set. Each map keeps its own world saves, so changing this starts a new world rather than converting the existing one"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "PixARK (default)",
+            "en": "PixARK (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Skyward",
+            "en": "Skyward"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Terracrypt",
+            "en": "Terracrypt"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password for players to join the server. Don't include a question mark",
+        "en": "Sets the password for players to join the server. Don't include a question mark"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server",
+        "en": "Sets the maximum number of players allowed on the server"
+      },
+      "type": "number",
+      "default": 20,
+      "min": 1
+    },
+    {
+      "key": "CUSTOMOPTIONS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Command Line Options",
+        "en": "Custom Command Line Options"
+      },
+      "hint": {
+        "de": "Sets custom command line options for the server (those that start with a ? (question mark)). Include the question mark but do not separate with a space. Don't use options already in AMP's settings!",
+        "en": "Sets custom command line options for the server (those that start with a ? (question mark)). Include the question mark but do not separate with a space. Don't use options already in AMP's settings!"
+      },
+      "type": "text"
+    },
+    {
+      "key": "SEED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Seed",
+        "en": "Server Seed"
+      },
+      "hint": {
+        "de": "Sets the seed for randomisation of the map. Default = random seed",
+        "en": "Sets the seed for randomisation of the map. Default = random seed"
+      },
+      "type": "number",
+      "default": 0
+    },
+    {
+      "key": "CUBEWORLD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World Save Name",
+        "en": "World Save Name"
+      },
+      "hint": {
+        "de": "Sets the name of the world save to load, or to create if it does not exist",
+        "en": "Sets the name of the world save to load, or to create if it does not exist"
+      },
+      "type": "text",
+      "default": "world"
+    },
+    {
+      "key": "NOTRANSFERFROMFILTERING",
+      "group": {
+        "de": "Clusters",
+        "en": "Clusters"
+      },
+      "label": {
+        "de": "Filter Transfers",
+        "en": "Filter Transfers"
+      },
+      "hint": {
+        "de": "If set, prevents ARK data usage between single player and servers that do not have a Cluster ID set. Even with a Cluster ID set, it is suggested to enable this option",
+        "en": "If set, prevents ARK data usage between single player and servers that do not have a Cluster ID set. Even with a Cluster ID set, it is suggested to enable this option"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CLUSTERDIROVERRIDE",
+      "group": {
+        "de": "Clusters",
+        "en": "Clusters"
+      },
+      "label": {
+        "de": "Cluster Directory Override",
+        "en": "Cluster Directory Override"
+      },
+      "hint": {
+        "de": "Sets the path to a shared cluster directory for a server cluster. The cluster directory must be accessible to all cluster servers. If the server is in Docker, the directory must be mounted in the container",
+        "en": "Sets the path to a shared cluster directory for a server cluster. The cluster directory must be accessible to all cluster servers. If the server is in Docker, the directory must be mounted in the container"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CLUSTERID",
+      "group": {
+        "de": "Clusters",
+        "en": "Clusters"
+      },
+      "label": {
+        "de": "Cluster ID",
+        "en": "Cluster ID"
+      },
+      "hint": {
+        "de": "Sets the cluster ID for a server cluster. The cluster ID must be the same on all servers in the cluster",
+        "en": "Sets the cluster ID for a server cluster. The cluster ID must be the same on all servers in the cluster"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMFLAGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Command Line Flags",
+        "en": "Custom Command Line Flags"
+      },
+      "hint": {
+        "de": "Sets custom command line flags for the server (those that start with a - (dash)). Include the dash and separate with a space. Don't use flags already in AMP's settings!",
+        "en": "Sets custom command line flags for the server (those that start with a - (dash)). Include the dash and separate with a space. Don't use flags already in AMP's settings!"
+      },
+      "type": "text"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "DoExit",
+    "timeoutSec": 20
+  },
+  "console": {
+    "rcon": {
+      "port": "rconport",
+      "password": "{{CONSOLE}}"
+    }
+  },
+  "players": {
+    "join": "^[\\d\\.]+_[\\d\\.]+: (?<name>.+?) joined this ARK!\\n \\n $",
+    "leave": "^[\\d\\.]+_[\\d\\.]+: (?<name>.+?) left this ARK!\\n \\n $",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 593600
+  }
+}

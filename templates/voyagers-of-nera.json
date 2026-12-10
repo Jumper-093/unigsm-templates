@@ -1,0 +1,164 @@
+{
+  "id": "voyagers-of-nera",
+  "name": "Voyagers of Nera",
+  "folder": "Voyagers of Nera",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 3937860,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "BoatGame/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "BoatGame/Binaries/Win64/BoatGameServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "BoatGame -Port={{PORT.gameport}} -log=BoatGame.log -LoggingInShippingEnabled=true {{SET.CUSTOMARGS}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "2686630",
+      "EOS_OVERRIDE_HOST_IP": "{{#if SET.EOS_OVERRIDE_HOST_IP=o0}}{{/if}}{{#if SET.EOS_OVERRIDE_HOST_IP=o1}}{{/if}}{{#if SET.EOS_OVERRIDE_HOST_IP=o2}}{{SET.MANUALPUBLICIP}}{{/if}}"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "beaconport",
+      "label": {
+        "de": "Beacon Port",
+        "en": "Beacon Port"
+      },
+      "protocol": "udp",
+      "default": 7778
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "CUSTOMARGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Arguments",
+        "en": "Additional Command Line Arguments"
+      },
+      "hint": {
+        "de": "Specifies additional command line arguments (anything that begins with a - ) that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line arguments (anything that begins with a - ) that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MANUALPUBLICIP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Public IP",
+        "en": "Server Public IP"
+      },
+      "hint": {
+        "de": "Sets the public IP advertised for the server, if \"Manual selection\" is selected as the Public IP Selection Mode. Useful if the host network has multiple public IPs, or the server is behind a public proxy or VPN",
+        "en": "Sets the public IP advertised for the server, if \"Manual selection\" is selected as the Public IP Selection Mode. Useful if the host network has multiple public IPs, or the server is behind a public proxy or VPN"
+      },
+      "type": "text"
+    },
+    {
+      "key": "EOS_OVERRIDE_HOST_IP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Public IP Selection Mode",
+        "en": "Public IP Selection Mode"
+      },
+      "hint": {
+        "de": "Sets whether the server or AMP should automatically select the public IP advertised for the server, or whether it should use the IP set under Server Public IP",
+        "en": "Sets whether the server or AMP should automatically select the public IP advertised for the server, or whether it should use the IP set under Server Public IP"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Server automatically selects (default)",
+            "en": "Server automatically selects (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "AMP automatically selects",
+            "en": "AMP automatically selects"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Manual selection",
+            "en": "Manual selection"
+          }
+        }
+      ],
+      "default": "o0"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "console": {
+    "logFile": "BoatGame/Saved/Logs/BoatGame.log",
+    "ignoreStdout": true
+  },
+  "ready": "^\\[[\\d\\.]+-[\\d\\.]+:\\d+\\]\\[[\\d ]+\\]LogCommonSession: OnStartSessionComplete\\(SessionName: GameSession, bWasSuccessful: 1\\)$",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.]+:\\d+\\]\\[[\\d ]+\\]LogNet: Login request: \\?Name=(?<name>.+?) userId: RedpointEOS:(?<id>.+?) platform: RedpointEOS$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.]+:\\d+\\]\\[[\\d ]+\\]LogNet: UChannel::Close: Sending CloseBunch\\.(?:.+?) UniqueId: RedpointEOS:(?<id>.+?)$"
+  },
+  "image": {
+    "steam": 2686630
+  }
+}

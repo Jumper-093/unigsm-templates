@@ -1,0 +1,2224 @@
+{
+  "id": "the-front",
+  "name": "The Front",
+  "folder": "The Front",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2612550,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "ProjectWar/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "server/ProjectWar/Binaries/Win64/TheFrontServer.exe"
+    },
+    "args": [
+      {
+        "line": "ProjectWar ProjectWar_Start?DedicatedServer?MaxPlayers={{SET.MAXPLAYERS}}{{#if SET.USESTEAMSOCKET}}?udrs=steam{{/if}} -server -game -ConfigServerName=\"AMP\" -Port={{PORT.gameport}} -QueryPort={{PORT.steamqueryport}} -BeaconPort={{PORT.beaconport}} -ShutDownServicePort={{PORT.shutdownserviceport}} -OutIPAddress={{#if SET.PUBLICIP=o0}}{{/if}}{{#if SET.PUBLICIP=o1}}{{SET.MANUALPUBLICIP}}{{/if}} -QueueThreshold={{SET.MAXPLAYERS}} -ServerAdminAccounts={{SET.SERVERADMINACCOUNTS}} -EnableParallelCharacterMovementTickFunction -EnableParallelCharacterTickFunction -UseDynamicPhysicsScene -fullcrashdumpalways -Game.PhysicsVehicle={{#if SET.GAMEPHYSICSVEHICLE}}true{{/if}}{{#if !SET.GAMEPHYSICSVEHICLE}}false{{/if}} -ansimalloc -Game.MaxFrameRate={{SET.GAMEMAXFRAMERATE}} -MaxQueueSize=50 -QueueValidTime=120 -UseEAC={{#if SET.USEEAC}}true{{/if}}{{#if !SET.USEEAC}}false{{/if}} -ServerTitle=\"{{NAME}}\" {{#if SET.SERVERTAGS}}-ServerTags=\"{{SET.SERVERTAGS}}\"{{/if}} {{#if SET.SERVERID}}-ServerID=\"{{#if SET.SERVERID}}{{SET.SERVERID}}{{/if}}{{#if !SET.SERVERID}}{{CONSOLE}}{{/if}}\"{{/if}} {{SET.CUSTOMSERVERARGS}} -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "2285150"
+    },
+    "cwd": "server"
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 5001
+    },
+    {
+      "key": "steamqueryport",
+      "label": {
+        "de": "Steam Query Port",
+        "en": "Steam Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "beaconport",
+      "label": {
+        "de": "Beacon Port",
+        "en": "Beacon Port"
+      },
+      "protocol": "udp",
+      "default": 5002
+    },
+    {
+      "key": "shutdownserviceport",
+      "label": {
+        "de": "Shutdown Service Port",
+        "en": "Shutdown Service Port"
+      },
+      "protocol": "tcp",
+      "default": 5003
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may connect to the server at one time",
+        "en": "Sets the maximum number of players that may connect to the server at one time"
+      },
+      "type": "number",
+      "default": 40,
+      "min": 1,
+      "max": 80
+    },
+    {
+      "key": "USESTEAMSOCKET",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Use Steam Socket",
+        "en": "Use Steam Socket"
+      },
+      "hint": {
+        "de": "If enabled, Steam servers will be used for network penetration. Enable this if you don't have a public IP but want to allow players from outside your network to join the server. DON'T enable this if you have a public IP. This setting will impact server latency",
+        "en": "If enabled, Steam servers will be used for network penetration. Enable this if you don't have a public IP but want to allow players from outside your network to join the server. DON'T enable this if you have a public IP. This setting will impact server latency"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MANUALPUBLICIP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Public IP",
+        "en": "Server Public IP"
+      },
+      "hint": {
+        "de": "Sets the public IP advertised for the server, if \"Manual\" is selected as the Out IP Address Selection Mode. Useful if the host network has multiple public IPs, or the server is behind a public proxy",
+        "en": "Sets the public IP advertised for the server, if \"Manual\" is selected as the Out IP Address Selection Mode. Useful if the host network has multiple public IPs, or the server is behind a public proxy"
+      },
+      "type": "text"
+    },
+    {
+      "key": "PUBLICIP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Out IP Address Selection Mode",
+        "en": "Out IP Address Selection Mode"
+      },
+      "hint": {
+        "de": "Sets whether AMP should automatically select the public IP advertised as the OutIPAddress for the server, or whether it should use the IP set under Server Public IP",
+        "en": "Sets whether AMP should automatically select the public IP advertised as the OutIPAddress for the server, or whether it should use the IP set under Server Public IP"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Automatic (default)",
+            "en": "Automatic (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Manual",
+            "en": "Manual"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "SERVERADMINACCOUNTS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Admins",
+        "en": "Server Admins"
+      },
+      "hint": {
+        "de": "Semi-colon separated list of Steam64 IDs of server admins",
+        "en": "Semi-colon separated list of Steam64 IDs of server admins"
+      },
+      "type": "text"
+    },
+    {
+      "key": "GAMEPHYSICSVEHICLE",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable Realistic Vehicle Physics",
+        "en": "Enable Realistic Vehicle Physics"
+      },
+      "hint": {
+        "de": "If enabled, realistic physics behaviour will apply to vehicles, stopping them drifting on corners",
+        "en": "If enabled, realistic physics behaviour will apply to vehicles, stopping them drifting on corners"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "GAMEMAXFRAMERATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Framerate",
+        "en": "Server Framerate"
+      },
+      "hint": {
+        "de": "Sets the server framerate",
+        "en": "Sets the server framerate"
+      },
+      "type": "number",
+      "default": 35
+    },
+    {
+      "key": "USEEAC",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Anticheat",
+        "en": "Enable Anticheat"
+      },
+      "hint": {
+        "de": "If set, the server's anticheat system will be enabled",
+        "en": "If set, the server's anticheat system will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "SERVERTAGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Tags",
+        "en": "Server Tags"
+      },
+      "hint": {
+        "de": "Comma separated list of up to 5 server tags to display in the server list. Available tags: 0 (PvP), 1 (PvE), 2 (EXP Multiplier), 3 (Gathering Rate), 4 (Keep Inventory), 5 (45 day wipe), 6 (15 day wipe), 7 (30 day wipe), 8 (60 day wipe)",
+        "en": "Comma separated list of up to 5 server tags to display in the server list. Available tags: 0 (PvP), 1 (PvE), 2 (EXP Multiplier), 3 (Gathering Rate), 4 (Keep Inventory), 5 (45 day wipe), 6 (15 day wipe), 7 (30 day wipe), 8 (60 day wipe)"
+      },
+      "type": "text"
+    },
+    {
+      "key": "SERVERID",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server ID",
+        "en": "Server ID"
+      },
+      "hint": {
+        "de": "Leer = UniGSM erzeugt ein zufälliges Passwort. Sets a unique ID for the server. Default = random 8 digit number",
+        "en": "Empty = UniGSM generates a random password. Sets a unique ID for the server. Default = random 8 digit number"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMSERVERARGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters that are not otherwise set by AMP. ONE LINE ONLY! Use with care",
+        "en": "Specifies additional command line parameters that are not otherwise set by AMP. ONE LINE ONLY! Use with care"
+      },
+      "type": "text",
+      "maxLength": 2000
+    },
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required to connect to the server. Default is no password",
+        "en": "Sets the password required to connect to the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "ISSHOWGMTITLE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Show Admin Icon",
+        "en": "Show Admin Icon"
+      },
+      "hint": {
+        "de": "If enabled, the special admin icon will be shown",
+        "en": "If enabled, the special admin icon will be shown"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CLEARSEVERTIME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Wipe Time",
+        "en": "Server Wipe Time"
+      },
+      "hint": {
+        "de": "Sets the next date on which all server data will be wiped. Format: YYYY-MM-DD",
+        "en": "Sets the next date on which all server data will be wiped. Format: YYYY-MM-DD"
+      },
+      "type": "text"
+    },
+    {
+      "key": "SAVEWORLDINTERVAL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Autosave Interval",
+        "en": "Autosave Interval"
+      },
+      "hint": {
+        "de": "Sets the server autosave interval",
+        "en": "Sets the server autosave interval"
+      },
+      "type": "number",
+      "default": 300,
+      "min": 150,
+      "max": 600
+    },
+    {
+      "key": "BACKUPTIMESPERDAY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Daily Backups Quantity",
+        "en": "Daily Backups Quantity"
+      },
+      "hint": {
+        "de": "Sets the number of backups performed by the server each day",
+        "en": "Sets the number of backups performed by the server each day"
+      },
+      "type": "number",
+      "default": 6
+    },
+    {
+      "key": "BACKUPRETAINEDDAYS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Backups Retention Period",
+        "en": "Backups Retention Period"
+      },
+      "hint": {
+        "de": "Sets the period after which a backup will be overwritten by new backups",
+        "en": "Sets the period after which a backup will be overwritten by new backups"
+      },
+      "type": "number",
+      "default": 7
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "TheFrontManager/ServerConfig_AMP.ini",
+      "format": "ini",
+      "values": {
+        "BaseServerConfig/Port": "{{PORT.gameport}}",
+        "BaseServerConfig/BeaconPort": "{{PORT.beaconport}}",
+        "BaseServerConfig/ShutDownServicePort": "{{PORT.shutdownserviceport}}",
+        "BaseServerConfig/ServerPassword": "{{SET.SERVERPASSWORD}}",
+        "BaseServerConfig/IsShowGmTitle": "{{#if SET.ISSHOWGMTITLE}}1{{/if}}{{#if !SET.ISSHOWGMTITLE}}0{{/if}}",
+        "BaseServerConfig/ClearSeverTime": "{{SET.CLEARSEVERTIME}}",
+        "BaseServerConfig/SaveWorldInterval": "{{SET.SAVEWORLDINTERVAL}}",
+        "BaseServerConfig/BackupTimesPerDay": "{{SET.BACKUPTIMESPERDAY}}",
+        "BaseServerConfig/BackupRetainedDays": "{{SET.BACKUPRETAINEDDAYS}}"
+      },
+      "docs": {
+        "BaseServerConfig/ServerFightModeType": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable PvE / Disable PvP",
+            "en": "Enable PvE / Disable PvP"
+          },
+          "desc": {
+            "de": "If set, PvE mode will be enabled, and PvP mode disabled. In PvP mode, players can attack other players and their structures. In PvE mode they cannot",
+            "en": "If set, PvE mode will be enabled, and PvP mode disabled. In PvP mode, players can attack other players and their structures. In PvE mode they cannot"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "BaseServerConfig/IsCanSelfDamage": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Allow Damage To Self",
+            "en": "Allow Damage To Self"
+          },
+          "desc": {
+            "de": "If enabled, players can damage themselves",
+            "en": "If enabled, players can damage themselves"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "BaseServerConfig/IsCanFriendDamage": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Allow Damage To Allies",
+            "en": "Allow Damage To Allies"
+          },
+          "desc": {
+            "de": "If enabled, squadmates can damage each other",
+            "en": "If enabled, squadmates can damage each other"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "BaseServerConfig/GuildMemberMax": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Maximum Squad Size",
+            "en": "Maximum Squad Size"
+          },
+          "desc": {
+            "de": "Sets the maximum number of members allowed for each squad",
+            "en": "Sets the maximum number of members allowed for each squad"
+          }
+        },
+        "BaseServerConfig/GMOverlapRatio": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Item Stack Rate",
+            "en": "Item Stack Rate"
+          },
+          "desc": {
+            "de": "Sets the stack limit for each type of item",
+            "en": "Sets the stack limit for each type of item"
+          }
+        },
+        "BaseServerConfig/IsUnLockAllTalentAndRecipe": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Unlock All Recipes And Talents",
+            "en": "Unlock All Recipes And Talents"
+          },
+          "desc": {
+            "de": "When enabled, all recipes and talents will be unlocked for new characters",
+            "en": "When enabled, all recipes and talents will be unlocked for new characters"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "BaseServerConfig/GMBagInitGirdNum": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Starting Inventory Size",
+            "en": "Starting Inventory Size"
+          },
+          "desc": {
+            "de": "Sets how many inventory slots a new character gets by default",
+            "en": "Sets how many inventory slots a new character gets by default"
+          }
+        },
+        "BaseServerConfig/GreenHand": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Novice Protection",
+            "en": "Enable Novice Protection"
+          },
+          "desc": {
+            "de": "If enabled, new characters will receive novice protection",
+            "en": "If enabled, new characters will receive novice protection"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "BaseServerConfig/CharacterInitItem": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Items On Respawn",
+            "en": "Items On Respawn"
+          },
+          "desc": {
+            "de": "Semi-colon separated list of items a character gets on respawn. Format: ItemID, Quality, Amount",
+            "en": "Semi-colon separated list of items a character gets on respawn. Format: ItemID, Quality, Amount"
+          }
+        },
+        "BaseServerConfig/GMDeathDropMode": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Drop Items On Death",
+            "en": "Drop Items On Death"
+          },
+          "desc": {
+            "de": "Sets the mode for dropping items on death",
+            "en": "Sets the mode for dropping items on death"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "No drops",
+                "en": "No drops"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Drop all (default)",
+                "en": "Drop all (default)"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Drop inventory (not equipped or hotkey items)",
+                "en": "Drop inventory (not equipped or hotkey items)"
+              }
+            }
+          ]
+        },
+        "BaseServerConfig/GMDeathInventoryLifeSpan": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Dropped Items Despawn",
+            "en": "Dropped Items Despawn"
+          },
+          "desc": {
+            "de": "Sets the amount of time after which items dropped on death will disappear",
+            "en": "Sets the amount of time after which items dropped on death will disappear"
+          }
+        },
+        "BaseServerConfig/CorpsePickAuthority": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Corpse Loot Permissions",
+            "en": "Corpse Loot Permissions"
+          },
+          "desc": {
+            "de": "Sets which players can loot corpses",
+            "en": "Sets which players can loot corpses"
+          },
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "de": "Self only",
+                "en": "Self only"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "de": "Squadmates",
+                "en": "Squadmates"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "de": "Everyone (default)",
+                "en": "Everyone (default)"
+              }
+            }
+          ]
+        },
+        "BaseServerConfig/GMCanDropItem": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Creatures/Structures Drop",
+            "en": "Enable Creatures/Structures Drop"
+          },
+          "desc": {
+            "de": "If enabled, creatures and structures will drop items when killed/destroyed",
+            "en": "If enabled, creatures and structures will drop items when killed/destroyed"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "BaseServerConfig/GMCanDiscardItem": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Allow Item Discard",
+            "en": "Allow Item Discard"
+          },
+          "desc": {
+            "de": "If enabled, players can discard items",
+            "en": "If enabled, players can discard items"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "BaseServerConfig/GMDiscardBoxLifeSpan": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Discarded Items Despawn",
+            "en": "Discarded Items Despawn"
+          },
+          "desc": {
+            "de": "Sets the amount of time after which items discarded will disappear",
+            "en": "Sets the amount of time after which items discarded will disappear"
+          }
+        },
+        "BaseServerConfig/GMRebirthBaseCD": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Initial Respawn Cooldown",
+            "en": "Initial Respawn Cooldown"
+          },
+          "desc": {
+            "de": "Sets the basic (or starting) revival cooldown duration",
+            "en": "Sets the basic (or starting) revival cooldown duration"
+          }
+        },
+        "BaseServerConfig/GMRebirthExtraCD": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Respawn Cooldown Penalty",
+            "en": "Respawn Cooldown Penalty"
+          },
+          "desc": {
+            "de": "Sets the amount of time by which the revival cooldown increases after multiple deaths",
+            "en": "Sets the amount of time by which the revival cooldown increases after multiple deaths"
+          }
+        },
+        "BaseServerConfig/GMPenaltiesMaxNum": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Death Penalty Stack Limit",
+            "en": "Death Penalty Stack Limit"
+          },
+          "desc": {
+            "de": "Sets the maximum number of death cooldown penalties to be applied",
+            "en": "Sets the maximum number of death cooldown penalties to be applied"
+          }
+        },
+        "BaseServerConfig/GMPenaltiesCD": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Death Penalties Respawn Time",
+            "en": "Death Penalties Respawn Time"
+          },
+          "desc": {
+            "de": "Sets the time after which stacked revival cooldowns are reset",
+            "en": "Sets the time after which stacked revival cooldowns are reset"
+          }
+        },
+        "BaseServerConfig/ConstructEnableRot": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Structure Decay",
+            "en": "Enable Structure Decay"
+          },
+          "desc": {
+            "de": "If enabled, structures will decay",
+            "en": "If enabled, structures will decay"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "BaseServerConfig/HeadNameDisplayDist_Team": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Friendly Name Display Distance",
+            "en": "Friendly Name Display Distance"
+          },
+          "desc": {
+            "de": "Sets the maximum distance at which a player can see a squadmate's name",
+            "en": "Sets the maximum distance at which a player can see a squadmate's name"
+          }
+        },
+        "BaseServerConfig/HeadNameDisplayDist_Enemy": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Non-friendly Name Display Distance",
+            "en": "Non-friendly Name Display Distance"
+          },
+          "desc": {
+            "de": "Sets the maximum distance at which a player can see a non-squadmate's name",
+            "en": "Sets the maximum distance at which a player can see a non-squadmate's name"
+          }
+        },
+        "BaseServerConfig/NpcDisplayDistance": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "NPC Name Display Distance",
+            "en": "NPC Name Display Distance"
+          },
+          "desc": {
+            "de": "Sets the maximum distance at which a player can see an NPC's name",
+            "en": "Sets the maximum distance at which a player can see an NPC's name"
+          }
+        },
+        "BaseServerConfig/OpenAllHouseFlag": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Show All Spacetime Beacons",
+            "en": "Show All Spacetime Beacons"
+          },
+          "desc": {
+            "de": "If enabled, the location of other players' beacons will be displayed on the map",
+            "en": "If enabled, the location of other players' beacons will be displayed on the map"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "BaseServerConfig/IsCanChat": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Allow Chat Including Voice",
+            "en": "Allow Chat Including Voice"
+          },
+          "desc": {
+            "de": "If enabled, players will be able to send chat messages in-game",
+            "en": "If enabled, players will be able to send chat messages in-game"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "BaseServerConfig/IsShowBlood": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Blood Effects",
+            "en": "Enable Blood Effects"
+          },
+          "desc": {
+            "de": "If enabled, blood effects will appear when damaged",
+            "en": "If enabled, blood effects will appear when damaged"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "BaseServerConfig/SensitiveWords": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Allow Profanity",
+            "en": "Allow Profanity"
+          },
+          "desc": {
+            "de": "If set, the profanity filter will be disabled",
+            "en": "If set, the profanity filter will be disabled"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "BaseServerConfig/HealthDyingState": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Enable Wounded State",
+            "en": "Enable Wounded State"
+          },
+          "desc": {
+            "de": "If enabled, the wounded state will be triggered when HP falls to 0, rather than the player immediately dying",
+            "en": "If enabled, the wounded state will be triggered when HP falls to 0, rather than the player immediately dying"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "An",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Aus",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "BaseServerConfig/AnimalBodyStayTime": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Monster NPC Corpse Despawn",
+            "en": "Monster NPC Corpse Despawn"
+          },
+          "desc": {
+            "de": "Sets the amount of time after which animal NPC corpses will disappear",
+            "en": "Sets the amount of time after which animal NPC corpses will disappear"
+          }
+        },
+        "BaseServerConfig/HumanBodyStayTime": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Human NPC Corpse Despawn",
+            "en": "Human NPC Corpse Despawn"
+          },
+          "desc": {
+            "de": "Sets the amount of time after which human NPC corpses will disappear",
+            "en": "Sets the amount of time after which human NPC corpses will disappear"
+          }
+        },
+        "BaseServerConfig/GMMaxHouseFlagNumber": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Player Beacon Limit",
+            "en": "Player Beacon Limit"
+          },
+          "desc": {
+            "de": "Sets the maximum number of beacons each player can build",
+            "en": "Sets the maximum number of beacons each player can build"
+          }
+        },
+        "BaseServerConfig/GMHFTrapMaxNum": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Beacon Trap Limit",
+            "en": "Beacon Trap Limit"
+          },
+          "desc": {
+            "de": "Sets the maximum number of traps that can be within beacon coverage",
+            "en": "Sets the maximum number of traps that can be within beacon coverage"
+          }
+        },
+        "BaseServerConfig/GMHFTurretMaxNum": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Beacon Turret Limit",
+            "en": "Beacon Turret Limit"
+          },
+          "desc": {
+            "de": "Sets the maximum number of turrets that can be within beacon coverage",
+            "en": "Sets the maximum number of turrets that can be within beacon coverage"
+          }
+        },
+        "BaseServerConfig/GMHouseFlagExcitantTime": {
+          "group": {
+            "de": "Gameplay",
+            "en": "Gameplay"
+          },
+          "label": {
+            "de": "Beacon Daily Non-Protection Duration",
+            "en": "Beacon Daily Non-Protection Duration"
+          },
+          "desc": {
+            "de": "Sets the amount of time daily that beacons can be attacked",
+            "en": "Sets the amount of time daily that beacons can be attacked"
+          }
+        },
+        "BaseServerConfig/NpcRespawnRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "All Monster Respawn Time Multiplier",
+            "en": "All Monster Respawn Time Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the time before dead wild NPCs can respawn",
+            "en": "Sets the multiplier for the time before dead wild NPCs can respawn"
+          }
+        },
+        "BaseServerConfig/GMAttackCityCdRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Monster Raid Cooldown Multiplier",
+            "en": "Monster Raid Cooldown Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the cooldown time between supply deliveries",
+            "en": "Sets the multiplier for the cooldown time between supply deliveries"
+          }
+        },
+        "BaseServerConfig/PlayerHotDefAddRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Heat Resistance Multiplier",
+            "en": "Heat Resistance Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for character heat resistance",
+            "en": "Sets the multiplier for character heat resistance"
+          }
+        },
+        "BaseServerConfig/PlayerIceDefAddRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Cold Resistance Multiplier",
+            "en": "Cold Resistance Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for character cold resistance",
+            "en": "Sets the multiplier for character cold resistance"
+          }
+        },
+        "BaseServerConfig/PlayerDeathAvatarItemDurableRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Inventory Item Durability Death Penalty",
+            "en": "Inventory Item Durability Death Penalty"
+          },
+          "desc": {
+            "de": "On death, the durability of equipped items will fall by the maximum durability multiplied by this amount (does not affect drops)",
+            "en": "On death, the durability of equipped items will fall by the maximum durability multiplied by this amount (does not affect drops)"
+          }
+        },
+        "BaseServerConfig/PlayerDeatShortcutItemDurableRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Hotbar Item Durability Death Penalty",
+            "en": "Hotbar Item Durability Death Penalty"
+          },
+          "desc": {
+            "de": "On death, the durability of hotbar items will fall by the maximum durability multiplied by this amount (does not affect drops)",
+            "en": "On death, the durability of hotbar items will fall by the maximum durability multiplied by this amount (does not affect drops)"
+          }
+        },
+        "BaseServerConfig/GMCraftTimeRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Crafting/Repair Time Multiplier",
+            "en": "Crafting/Repair Time Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the item crafting/repair time",
+            "en": "Sets the multiplier for the item crafting/repair time"
+          }
+        },
+        "BaseServerConfig/PlayerAddExpRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "All XP Multiplier",
+            "en": "All XP Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for all XP earned",
+            "en": "Sets the multiplier for all XP earned"
+          }
+        },
+        "BaseServerConfig/PlayerKillAddExpRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Kill XP Multiplier",
+            "en": "Kill XP Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for XP earned from killing monsters",
+            "en": "Sets the multiplier for XP earned from killing monsters"
+          }
+        },
+        "BaseServerConfig/PlayerFarmAddExpRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Collection XP Multiplier",
+            "en": "Collection XP Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for XP earned from collecting resources",
+            "en": "Sets the multiplier for XP earned from collecting resources"
+          }
+        },
+        "BaseServerConfig/PlayerCraftAddExpRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Crafting XP Multiplier",
+            "en": "Crafting XP Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for XP earned from crafting items",
+            "en": "Sets the multiplier for XP earned from crafting items"
+          }
+        },
+        "BaseServerConfig/MoveSpeedRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Movement Speed Multiplier",
+            "en": "Movement Speed Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for movement speed",
+            "en": "Sets the multiplier for movement speed"
+          }
+        },
+        "BaseServerConfig/JumpRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Jump Height Multiplier",
+            "en": "Jump Height Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for jump height",
+            "en": "Sets the multiplier for jump height"
+          }
+        },
+        "BaseServerConfig/PlayerLandedDamageRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Fall Damage Multiplier",
+            "en": "Fall Damage Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for damage taken from falls",
+            "en": "Sets the multiplier for damage taken from falls"
+          }
+        },
+        "BaseServerConfig/PlayerMaxHealthRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "HP Multiplier",
+            "en": "HP Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for maximum HP",
+            "en": "Sets the multiplier for maximum HP"
+          }
+        },
+        "BaseServerConfig/HealthRecoverRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "HP Recovery Multiplier",
+            "en": "HP Recovery Multiplier"
+          },
+          "desc": {
+            "de": "Sets the amount by which HP recovery will be multiplied",
+            "en": "Sets the amount by which HP recovery will be multiplied"
+          }
+        },
+        "BaseServerConfig/PlayerMaxStaminaRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Maximum Stamina Multiplier",
+            "en": "Maximum Stamina Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for maximum stamina",
+            "en": "Sets the multiplier for maximum stamina"
+          }
+        },
+        "BaseServerConfig/StaminaRecoverRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Stamina Recovery Multiplier",
+            "en": "Stamina Recovery Multiplier"
+          },
+          "desc": {
+            "de": "Sets the amount by which stamina recovery will be multiplied",
+            "en": "Sets the amount by which stamina recovery will be multiplied"
+          }
+        },
+        "BaseServerConfig/PlayerStaminaCostRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Stamina Loss Multiplier",
+            "en": "Stamina Loss Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the stamina consumption speed",
+            "en": "Sets the multiplier for the stamina consumption speed"
+          }
+        },
+        "BaseServerConfig/PlayerMaxHungerRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Maximum Fullness Multiplier",
+            "en": "Maximum Fullness Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for maximum fullness",
+            "en": "Sets the multiplier for maximum fullness"
+          }
+        },
+        "BaseServerConfig/GMHungerDecRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Fullness Loss Multiplier",
+            "en": "Fullness Loss Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the fullness consumption speed",
+            "en": "Sets the multiplier for the fullness consumption speed"
+          }
+        },
+        "BaseServerConfig/GMBodyHungerAddRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Fullness From Food Multiplier",
+            "en": "Fullness From Food Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the amount of fullness recovered by eating",
+            "en": "Sets the multiplier for the amount of fullness recovered by eating"
+          }
+        },
+        "BaseServerConfig/MaxBodyWaterRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Maximum Hydration Multiplier",
+            "en": "Maximum Hydration Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for maximum hydration",
+            "en": "Sets the multiplier for maximum hydration"
+          }
+        },
+        "BaseServerConfig/GMWaterDecRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Hydration Loss Multiplier",
+            "en": "Hydration Loss Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the hydration consumption speed",
+            "en": "Sets the multiplier for the hydration consumption speed"
+          }
+        },
+        "BaseServerConfig/GMBodyWaterAddRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Hydration From Water Multiplier",
+            "en": "Hydration From Water Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the amount of hydration recovered by drinking",
+            "en": "Sets the multiplier for the amount of hydration recovered by drinking"
+          }
+        },
+        "BaseServerConfig/MaxBreathRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Maximum Oxygen Multiplier",
+            "en": "Maximum Oxygen Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for maximum oxygen",
+            "en": "Sets the multiplier for maximum oxygen"
+          }
+        },
+        "BaseServerConfig/BreathRecoverRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Oxygen Recovery Multiplier",
+            "en": "Oxygen Recovery Multiplier"
+          },
+          "desc": {
+            "de": "Sets the amount by which oxygen recovery will be multiplied",
+            "en": "Sets the amount by which oxygen recovery will be multiplied"
+          }
+        },
+        "BaseServerConfig/PlayerBreathCostRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Oxygen Loss Multiplier",
+            "en": "Oxygen Loss Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the oxygen consumption speed",
+            "en": "Sets the multiplier for the oxygen consumption speed"
+          }
+        },
+        "BaseServerConfig/GMPlayerHealthRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Medication HP Recovery Multiplier",
+            "en": "Medication HP Recovery Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the amount of HP recovered from medication",
+            "en": "Sets the multiplier for the amount of HP recovered from medication"
+          }
+        },
+        "BaseServerConfig/GMFoodDragDurationRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Food And Medication Effect Duration Multiplier",
+            "en": "Food And Medication Effect Duration Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier applied to the duration of effect of food and medication",
+            "en": "Sets the multiplier applied to the duration of effect of food and medication"
+          }
+        },
+        "BaseServerConfig/GMNPCLootableItemRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Wild NPC Corpse Drop Multiplier",
+            "en": "Wild NPC Corpse Drop Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the amount of items dropped by a wild NPC on death",
+            "en": "Sets the multiplier for the amount of items dropped by a wild NPC on death"
+          }
+        },
+        "BaseServerConfig/NpcSpawnLevelRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Wild NPC Starting Level Multiplier",
+            "en": "Wild NPC Starting Level Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the starting level of wild NPCs, making them more powerful",
+            "en": "Sets the multiplier for the starting level of wild NPCs, making them more powerful"
+          }
+        },
+        "BaseServerConfig/WildNPCDamageRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Wild NPC Damage Multiplier",
+            "en": "Wild NPC Damage Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the damage dealt by wild NPCs",
+            "en": "Sets the multiplier for the damage dealt by wild NPCs"
+          }
+        },
+        "BaseServerConfig/WildNPCHealthRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Wild NPC HP Multiplier",
+            "en": "Wild NPC HP Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the HP of wild NPCs. Minimum is 0.1",
+            "en": "Sets the multiplier for the HP of wild NPCs. Minimum is 0.1"
+          }
+        },
+        "BaseServerConfig/WildNPCSpeedRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Wild NPC Movement Speed Multiplier",
+            "en": "Wild NPC Movement Speed Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the movement speed of wild NPCs. Minimum is 0.1",
+            "en": "Sets the multiplier for the movement speed of wild NPCs. Minimum is 0.1"
+          }
+        },
+        "BaseServerConfig/CityNPCLevelRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Raid NPC Level Multiplier",
+            "en": "Raid NPC Level Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the level of raid NPCs, making them more powerful",
+            "en": "Sets the multiplier for the level of raid NPCs, making them more powerful"
+          }
+        },
+        "BaseServerConfig/CityNPCDamageRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Raid NPC Damage Multiplier",
+            "en": "Raid NPC Damage Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the damage dealt by raid NPCs",
+            "en": "Sets the multiplier for the damage dealt by raid NPCs"
+          }
+        },
+        "BaseServerConfig/CityNPCHealthRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Raid NPC HP Multiplier",
+            "en": "Raid NPC HP Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the HP of raid NPCs. Minimum is 0.1",
+            "en": "Sets the multiplier for the HP of raid NPCs. Minimum is 0.1"
+          }
+        },
+        "BaseServerConfig/CityNPCSpeedRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Raid NPC Movement Speed Multiplier",
+            "en": "Raid NPC Movement Speed Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the movement speed of raid NPCs. Minimum is 0.1",
+            "en": "Sets the multiplier for the movement speed of raid NPCs. Minimum is 0.1"
+          }
+        },
+        "BaseServerConfig/CityNPCNumRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Raid NPC Amount Multiplier",
+            "en": "Raid NPC Amount Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the total number of raid NPCs summoned each round. Minimum is 0.1",
+            "en": "Sets the multiplier for the total number of raid NPCs summoned each round. Minimum is 0.1"
+          }
+        },
+        "BaseServerConfig/GMInventoryGainRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Collectible Resource Spawn Multiplier",
+            "en": "Collectible Resource Spawn Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the amount of resources received upon collection",
+            "en": "Sets the multiplier for the amount of resources received upon collection"
+          }
+        },
+        "BaseServerConfig/GMCityATKNPCLootItemRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Raid Corpse Drop Multiplier",
+            "en": "Raid Corpse Drop Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the amount of items dropped by a raid NPC upon death",
+            "en": "Sets the multiplier for the amount of items dropped by a raid NPC upon death"
+          }
+        },
+        "BaseServerConfig/GMSetGJConstructMaxNumRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Player Work-Type Structures Limit Multiplier",
+            "en": "Player Work-Type Structures Limit Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the maximum number of work-type structures each player can build",
+            "en": "Sets the multiplier for the maximum number of work-type structures each player can build"
+          }
+        },
+        "BaseServerConfig/GMConstructDefenseRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Non-Trap Structure Damage Resistance Multiplier",
+            "en": "Non-Trap Structure Damage Resistance Multiplier"
+          },
+          "desc": {
+            "de": "Sets multiplier for the damage taken by structures other than traps, turrets and beacons",
+            "en": "Sets multiplier for the damage taken by structures other than traps, turrets and beacons"
+          }
+        },
+        "BaseServerConfig/GMTrapDefenseRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Trap Damage Resistance Multiplier",
+            "en": "Trap Damage Resistance Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the damage taken by traps",
+            "en": "Sets the multiplier for the damage taken by traps"
+          }
+        },
+        "BaseServerConfig/GMTurretDefenseRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Turret Damage Resistance Multiplier",
+            "en": "Turret Damage Resistance Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the damage taken by turrets",
+            "en": "Sets the multiplier for the damage taken by turrets"
+          }
+        },
+        "BaseServerConfig/GMTrapDamageRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Trap Damage Multiplier",
+            "en": "Trap Damage Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the damage dealt by traps",
+            "en": "Sets the multiplier for the damage dealt by traps"
+          }
+        },
+        "BaseServerConfig/GMTurretDamageRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Turret Damage Multiplier",
+            "en": "Turret Damage Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the damage dealt by turrets",
+            "en": "Sets the multiplier for the damage dealt by turrets"
+          }
+        },
+        "BaseServerConfig/GMConstructMaxHealthRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Structure Durability Multiplier",
+            "en": "Structure Durability Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the maximum durability of structures. Minimum is 0.1",
+            "en": "Sets the multiplier for the maximum durability of structures. Minimum is 0.1"
+          }
+        },
+        "BaseServerConfig/GMConstructReturnHPRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Structure Durability Recovery Multiplier",
+            "en": "Structure Durability Recovery Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the durability recovery speed of placed structures",
+            "en": "Sets the multiplier for the durability recovery speed of placed structures"
+          }
+        },
+        "BaseServerConfig/GMHouseFlagRepairHealthRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Spacetime Beacon Auto-repair Multiplier",
+            "en": "Spacetime Beacon Auto-repair Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the durability recovery speed of structures within the auto-repair range of a beacon",
+            "en": "Sets the multiplier for the durability recovery speed of structures within the auto-repair range of a beacon"
+          }
+        },
+        "BaseServerConfig/GMTTC_Oil_Rate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Oil Well Work Production Multiplier",
+            "en": "Oil Well Work Production Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for resources collected from oil wells",
+            "en": "Sets the multiplier for resources collected from oil wells"
+          }
+        },
+        "BaseServerConfig/GMWaterCollecter_Rate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Dew Collector Work Production Multiplier",
+            "en": "Dew Collector Work Production Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for resources collected from dew collectors",
+            "en": "Sets the multiplier for resources collected from dew collectors"
+          }
+        },
+        "BaseServerConfig/GMTTC_Ore_Rate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Mine Work Production Multiplier",
+            "en": "Mine Work Production Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for resources collected from mines",
+            "en": "Sets the multiplier for resources collected from mines"
+          }
+        },
+        "BaseServerConfig/GMTTC_Fish_Rate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Fish Basket Work Production Multiplier",
+            "en": "Fish Basket Work Production Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for resources collected from fish baskets",
+            "en": "Sets the multiplier for resources collected from fish baskets"
+          }
+        },
+        "BaseServerConfig/CHFDamagedByPlayer": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Beacon Player Gun Damage Resistance Multiplier",
+            "en": "Beacon Player Gun Damage Resistance Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the damage that beacons take from player firearms",
+            "en": "Sets the multiplier for the damage that beacons take from player firearms"
+          }
+        },
+        "BaseServerConfig/CHFDamagedByVehicle": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Beacon Player Vehicle Damage Resistance Multiplier",
+            "en": "Beacon Player Vehicle Damage Resistance Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the damage that beacons take from player vehicles",
+            "en": "Sets the multiplier for the damage that beacons take from player vehicles"
+          }
+        },
+        "BaseServerConfig/CHFDamagedByNpc": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Beacon NPC Damage Resistance Multiplier",
+            "en": "Beacon NPC Damage Resistance Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the damage that beacons take from NPCs",
+            "en": "Sets the multiplier for the damage that beacons take from NPCs"
+          }
+        },
+        "BaseServerConfig/GMMaxRetrieveProductsRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Resource Collection Multiplier",
+            "en": "Resource Collection Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the maximum gains from collection. This value must be bigger than other collection multipliers",
+            "en": "Sets the multiplier for the maximum gains from collection. This value must be bigger than other collection multipliers"
+          }
+        },
+        "BaseServerConfig/GMTreeGainRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Wood Production Multiplier",
+            "en": "Wood Production Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the amount of wood collected",
+            "en": "Sets the multiplier for the amount of wood collected"
+          }
+        },
+        "BaseServerConfig/GMBushGainRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Plant Production Multiplier",
+            "en": "Plant Production Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the amount of plants collected",
+            "en": "Sets the multiplier for the amount of plants collected"
+          }
+        },
+        "BaseServerConfig/GMOreGainRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Ore Production Multiplier",
+            "en": "Ore Production Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the amount of ore collected",
+            "en": "Sets the multiplier for the amount of ore collected"
+          }
+        },
+        "BaseServerConfig/GMCropVegetableReapRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Crop Production Multiplier",
+            "en": "Crop Production Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the amount of crops collected",
+            "en": "Sets the multiplier for the amount of crops collected"
+          }
+        },
+        "BaseServerConfig/GMFleshGainRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Animal Production Multiplier",
+            "en": "Animal Production Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the amount of items collected from corpses",
+            "en": "Sets the multiplier for the amount of items collected from corpses"
+          }
+        },
+        "BaseServerConfig/GMCropVegetableGrowRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Crop Growth Speed Multiplier",
+            "en": "Crop Growth Speed Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the growth speed of planted crops",
+            "en": "Sets the multiplier for the growth speed of planted crops"
+          }
+        },
+        "BaseServerConfig/GMMeleeNpcDamageRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Melee Damage Vs NPC Multipler",
+            "en": "Melee Damage Vs NPC Multipler"
+          },
+          "desc": {
+            "de": "Sets the multiplier for melee weapon damage that characters deal to NPCs",
+            "en": "Sets the multiplier for melee weapon damage that characters deal to NPCs"
+          }
+        },
+        "BaseServerConfig/GMRangedNpcDamageRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Ranged Damage Vs NPC Multiplier",
+            "en": "Ranged Damage Vs NPC Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for ranged weapon damage that characters deal to NPCs",
+            "en": "Sets the multiplier for ranged weapon damage that characters deal to NPCs"
+          }
+        },
+        "BaseServerConfig/GMMeleePlayerDamageRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Melee PvP Damage Multiplier",
+            "en": "Melee PvP Damage Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for melee weapon damage that characters deal to players",
+            "en": "Sets the multiplier for melee weapon damage that characters deal to players"
+          }
+        },
+        "BaseServerConfig/GMRangedPlayerDamageRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Ranged PvP Damage Multiplier",
+            "en": "Ranged PvP Damage Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for ranged weapon damage that characters deal to players",
+            "en": "Sets the multiplier for ranged weapon damage that characters deal to players"
+          }
+        },
+        "BaseServerConfig/GMMeleeConstructDamageRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Melee Damage Vs Structure Multiplier",
+            "en": "Melee Damage Vs Structure Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for melee weapon damage that characters deal to structures",
+            "en": "Sets the multiplier for melee weapon damage that characters deal to structures"
+          }
+        },
+        "BaseServerConfig/GMRangedConstructDamageRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Ranged Damage Vs Structure Multiplier",
+            "en": "Ranged Damage Vs Structure Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for ranged weapon damage that characters deal to structures",
+            "en": "Sets the multiplier for ranged weapon damage that characters deal to structures"
+          }
+        },
+        "BaseServerConfig/GMToolDamageRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Collection Tool Damage Multiplier",
+            "en": "Collection Tool Damage Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the damage that tools deal to resources",
+            "en": "Sets the multiplier for the damage that tools deal to resources"
+          }
+        },
+        "BaseServerConfig/GMDurabilityCostRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Durability Loss Multiplier",
+            "en": "Durability Loss Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the durability lost when using tools, weapons and armour",
+            "en": "Sets the multiplier for the durability lost when using tools, weapons and armour"
+          }
+        },
+        "BaseServerConfig/GMVehiclePlayerDamageRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Vehicle Vs Player Damage Multiplier",
+            "en": "Vehicle Vs Player Damage Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the amount of damage vehicles deal to players",
+            "en": "Sets the multiplier for the amount of damage vehicles deal to players"
+          }
+        },
+        "BaseServerConfig/GMVehicleConstructDamageRatio": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Vehicle Vs Structure Damage Multiplier",
+            "en": "Vehicle Vs Structure Damage Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the amount of damage vehicles deal to structures",
+            "en": "Sets the multiplier for the amount of damage vehicles deal to structures"
+          }
+        },
+        "BaseServerConfig/GMVehicleDamageRate": {
+          "group": {
+            "de": "Multipliers",
+            "en": "Multipliers"
+          },
+          "label": {
+            "de": "Vehicle Collection Multiplier",
+            "en": "Vehicle Collection Multiplier"
+          },
+          "desc": {
+            "de": "Sets the multiplier for the amount of resources collected by vehicles",
+            "en": "Sets the multiplier for the amount of resources collected by vehicles"
+          }
+        }
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogLoad: \\(Engine Initialization\\) Total time: \\d+\\.\\d+ seconds$",
+  "players": {
+    "join": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogPlayer: load role data success, account=STEAM:(?<id>\\d+?), guid=(?:.+?), character guid=.*, save game=.*$",
+    "leave": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogPlayer: player leave game, account=STEAM:(?<id>\\d+?), guid=(?:.+?)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 2285150
+  }
+}

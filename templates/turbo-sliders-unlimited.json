@@ -1,0 +1,296 @@
+{
+  "id": "turbo-sliders-unlimited",
+  "name": "Turbo Sliders Unlimited",
+  "folder": "Turbo Sliders Unlimited",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1815810
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "TSUs.exe"
+    },
+    "args": [
+      {
+        "line": "{{SET.CUSTOMSERVERARGS}} -port {{PORT.serverport}} -queryPort {{PORT.queryport}} -ip 0.0.0.0 {{#if SET.VISIBILITY}}-public{{/if}}{{#if !SET.VISIBILITY}}-hidden{{/if}} {{#if SET.RELAY}}-relay {{/if}}{{#if SET.NAME}}-name \"{{SET.NAME}}\"{{/if}} {{#if SET.INFO}}-info \"{{SET.INFO}}\"{{/if}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1478340"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "udp",
+      "default": 7755
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 7756
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "CUSTOMSERVERARGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line parameters that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "VISIBILITY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Make Server Public",
+        "en": "Make Server Public"
+      },
+      "hint": {
+        "de": "If set, the server will be visible in the server browser. Otherwise it will be hidden",
+        "en": "If set, the server will be visible in the server browser. Otherwise it will be hidden"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "RELAY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Use Steam Relay",
+        "en": "Use Steam Relay"
+      },
+      "hint": {
+        "de": "If set, the server will use the Steam relay network for players to connect",
+        "en": "If set, the server will use the Steam relay network for players to connect"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Name",
+        "en": "Server Name"
+      },
+      "hint": {
+        "de": "Sets the server name visible in the server browser. Maximum 16 characters",
+        "en": "Sets the server name visible in the server browser. Maximum 16 characters"
+      },
+      "type": "text",
+      "default": "AMP TSU Server"
+    },
+    {
+      "key": "INFO",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Info",
+        "en": "Server Info"
+      },
+      "hint": {
+        "de": "Sets the server info text. Together with Server Name, maximum 63 characters",
+        "en": "Sets the server info text. Together with Server Name, maximum 63 characters"
+      },
+      "type": "text"
+    },
+    {
+      "key": "HOST_WELCOMEMESSAGE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Welcome Message",
+        "en": "Server Welcome Message"
+      },
+      "hint": {
+        "de": "Sets the player welcome message (MOTD)",
+        "en": "Sets the player welcome message (MOTD)"
+      },
+      "type": "text",
+      "default": "Welcome to TSU!"
+    },
+    {
+      "key": "HOST_PASSWORDREQUIRED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Require Server Password",
+        "en": "Require Server Password"
+      },
+      "hint": {
+        "de": "If enabled, the server will notify clients that it requires a password to connect. The password must be set under Server Password",
+        "en": "If enabled, the server will notify clients that it requires a password to connect. The password must be set under Server Password"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "HOST_PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required to connect to the server. Default is no password. Require Server Password must also be enabled",
+        "en": "Sets the password required to connect to the server. Default is no password. Require Server Password must also be enabled"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may connect to the server at one time",
+        "en": "Sets the maximum number of players that may connect to the server at one time"
+      },
+      "type": "number",
+      "default": 20,
+      "min": 1
+    },
+    {
+      "key": "HOST_SPECTATORSALLOWED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Spectator Limit",
+        "en": "Spectator Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of spectators at one time",
+        "en": "Sets the maximum number of spectators at one time"
+      },
+      "type": "number",
+      "default": 5,
+      "min": 1
+    },
+    {
+      "key": "SERVERBRANCH",
+      "group": {
+        "de": "Steam Downloads",
+        "en": "Steam Downloads"
+      },
+      "label": {
+        "de": "Server Branch",
+        "en": "Server Branch"
+      },
+      "hint": {
+        "de": "Sets the server branch to install. Update the server after switching branches",
+        "en": "Sets the server branch to install. Update the server after switching branches"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "public",
+          "label": {
+            "de": "Public (default)",
+            "en": "Public (default)"
+          }
+        },
+        {
+          "value": "beta",
+          "label": {
+            "de": "Beta",
+            "en": "Beta"
+          }
+        }
+      ],
+      "default": "public"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "config/game.json",
+      "format": "json",
+      "values": {
+        "$.host.welcomeMessage": "{{SET.HOST_WELCOMEMESSAGE}}",
+        "$.host.passwordRequired": "{{#if SET.HOST_PASSWORDREQUIRED}}true{{/if}}{{#if !SET.HOST_PASSWORDREQUIRED}}false{{/if}}",
+        "$.host.password": "{{SET.HOST_PASSWORD}}",
+        "$.host.maxPlayers": "{{SET.MAXPLAYERS|int}}",
+        "$.host.spectatorsAllowed": "{{SET.HOST_SPECTATORSALLOWED|int}}",
+        "ServerBranch": "{{SET.SERVERBRANCH}}"
+      }
+    }
+  ],
+  "ready": "^Operation Starting game\\.\\.\\. finished in \\d+ ms\\.$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1478340
+  }
+}

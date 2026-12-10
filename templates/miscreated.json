@@ -1,0 +1,240 @@
+{
+  "id": "miscreated",
+  "name": "Miscreated",
+  "folder": "Miscreated",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 302200
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Bin64_dedicated/MiscreatedServer.exe"
+    },
+    "args": [
+      {
+        "line": "-sv_port {{PORT.gameport}} -sv_bind 0.0.0.0 -mis_gameserverid {{SET.MIS_GAMESERVERID}} {{#if SET.HTTP_STARTSERVER}}+http_startserver {{/if}}{{#if SET.MIS_WHITELIST}}-mis_whitelist {{/if}}+sv_servername \"{{NAME}}\" {{#if SET.MAP}}+map \"{{#if SET.MAP=o0}}islands{{/if}}{{#if SET.MAP=o1}}canyonlands{{/if}}{{#if SET.MAP=o2}}{{SET.CUSTOMMAP}}{{/if}}\"{{/if}} +sv_maxplayers \"{{SET.MAXPLAYERS}}\""
+      }
+    ],
+    "env": {
+      "SteamAppId": "299740"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 64090
+    },
+    {
+      "key": "steamport",
+      "label": {
+        "de": "Steam Port",
+        "en": "Steam Port"
+      },
+      "protocol": "udp",
+      "default": 64091
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 64092
+    },
+    {
+      "key": "voipport",
+      "label": {
+        "de": "VOIP Port",
+        "en": "VOIP Port"
+      },
+      "protocol": "udp",
+      "default": 64093
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 64094,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "MIS_GAMESERVERID",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server ID",
+        "en": "Server ID"
+      },
+      "hint": {
+        "de": "Sets a unique numeric identifier for the server",
+        "en": "Sets a unique numeric identifier for the server"
+      },
+      "type": "number",
+      "default": 100,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "HTTP_STARTSERVER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable RCON",
+        "en": "Enable RCON"
+      },
+      "hint": {
+        "de": "If set, the RCON server will be enabled. Connect online",
+        "en": "If set, the RCON server will be enabled. Connect online"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "MIS_WHITELIST",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Whitelist",
+        "en": "Enable Whitelist"
+      },
+      "hint": {
+        "de": "If set, only whitelisted SteamIDs will be able to connect to the server",
+        "en": "If set, only whitelisted SteamIDs will be able to connect to the server"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Map Name",
+        "en": "Custom Map Name"
+      },
+      "hint": {
+        "de": "If 'Custom' map is selected, sets the name of the map. The map directory must be included in GameSDK/Levels",
+        "en": "If 'Custom' map is selected, sets the name of the map. The map directory must be included in GameSDK/Levels"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Map",
+        "en": "Map"
+      },
+      "hint": {
+        "de": "Sets the map for the server. If 'Custom' is selected, the Custom Map Name must also be set",
+        "en": "Sets the map for the server. If 'Custom' is selected, the Custom Map Name must also be set"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Islands (default)",
+            "en": "Islands (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Canyonlands",
+            "en": "Canyonlands"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server",
+        "en": "Sets the maximum number of players allowed on the server"
+      },
+      "type": "number",
+      "default": 36,
+      "min": 1,
+      "max": 100
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "console": {
+    "logFile": "server.log",
+    "ignoreStdout": true
+  },
+  "ready": "^\\<[\\d:]+\\> CGame::OnPolicyResponse - LoggedOn: 1, Secure: 1, SteamID: \\d+$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 299740
+  }
+}

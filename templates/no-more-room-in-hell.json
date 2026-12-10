@@ -1,0 +1,475 @@
+{
+  "id": "no-more-room-in-hell",
+  "name": "No More Room in Hell",
+  "folder": "No More Room in Hell",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 317670
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "srcds.exe"
+    },
+    "args": [
+      {
+        "line": "-game nmrih -console -usercon -nobreakpad -port {{PORT.serverport}} -ip 0.0.0.0 -maxplayers {{SET.MAXPLAYERS}} -tickrate {{SET.TICKRATE}} {{#if SET.INSECURE}}-insecure {{/if}}{{#if SET.NOHLTV}}-nohltv {{/if}}{{SET.CUSTOMPARAMETERS}} {{SET.CUSTOMCONVARS}} +tv_port {{PORT.sourcetvport}} +clientport {{PORT.clientport}} +sv_logfile 1 +exec server.cfg +map {{#if SET.MAP=o0}}nmo_anxiety{{/if}}{{#if SET.MAP=o1}}nms_arpley{{/if}}{{#if SET.MAP=o2}}nmo_asylum{{/if}}{{#if SET.MAP=o3}}nmo_boardwalk{{/if}}{{#if SET.MAP=o4}}nmo_broadway{{/if}}{{#if SET.MAP=o5}}nmo_broadway2{{/if}}{{#if SET.MAP=o6}}nmo_brooklyn{{/if}}{{#if SET.MAP=o7}}nmo_cabin{{/if}}{{#if SET.MAP=o8}}nms_camilla{{/if}}{{#if SET.MAP=o9}}nms_campblood{{/if}}{{#if SET.MAP=o10}}nmo_chinatown{{/if}}{{#if SET.MAP=o11}}nmo_cleopas{{/if}}{{#if SET.MAP=o12}}nms_drugstore{{/if}}{{#if SET.MAP=o13}}nms_favela{{/if}}{{#if SET.MAP=o14}}nmo_fema{{/if}}{{#if SET.MAP=o15}}nms_flooded{{/if}}{{#if SET.MAP=o16}}nms_isolated{{/if}}{{#if SET.MAP=o17}}nmo_junction{{/if}}{{#if SET.MAP=o18}}nmo_lakeside{{/if}}{{#if SET.MAP=o19}}nms_laundry{{/if}}{{#if SET.MAP=o20}}nms_midwest{{/if}}{{#if SET.MAP=o21}}nms_notld{{/if}}{{#if SET.MAP=o22}}nms_northway{{/if}}{{#if SET.MAP=o23}}nmo_quarantine{{/if}}{{#if SET.MAP=o24}}nms_ransack{{/if}}{{#if SET.MAP=o25}}nmo_rockpit{{/if}}{{#if SET.MAP=o26}}nmo_shelter{{/if}}{{#if SET.MAP=o27}}nms_silence{{/if}}{{#if SET.MAP=o28}}nmo_shoreline{{/if}}{{#if SET.MAP=o29}}nmo_suzhou{{/if}}{{#if SET.MAP=o30}}nmo_toxteth{{/if}}{{#if SET.MAP=o31}}nmo_toxtethdark{{/if}}{{#if SET.MAP=o32}}nmo_underground{{/if}}{{#if SET.MAP=o33}}nmo_zephyr{{/if}}{{#if SET.MAP=o34}}{{SET.CUSTOMMAP}}{{/if}} +log on"
+      }
+    ],
+    "env": {
+      "SteamAppId": "224260"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Game and RCON Port",
+        "en": "Game and RCON Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "sourcetvport",
+      "label": {
+        "de": "SourceTV Port",
+        "en": "SourceTV Port"
+      },
+      "protocol": "udp",
+      "default": 27020
+    },
+    {
+      "key": "clientport",
+      "label": {
+        "de": "Client Port",
+        "en": "Client Port"
+      },
+      "protocol": "udp",
+      "default": 27005
+    }
+  ],
+  "portStep": 20,
+  "settings": [
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time. By default the server does not support more than 8 players",
+        "en": "Sets the maximum number of players allowed on the server at one time. By default the server does not support more than 8 players"
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 64
+    },
+    {
+      "key": "TICKRATE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Tickrate",
+        "en": "Server Tickrate"
+      },
+      "hint": {
+        "de": "Sets the server tickrate",
+        "en": "Sets the server tickrate"
+      },
+      "type": "number",
+      "default": 64,
+      "min": 1,
+      "max": 128
+    },
+    {
+      "key": "INSECURE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Valve Anti-Cheat",
+        "en": "Disable Valve Anti-Cheat"
+      },
+      "hint": {
+        "de": "If set, Valve Anti-Cheat (VAC) will be disabled",
+        "en": "If set, Valve Anti-Cheat (VAC) will be disabled"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "NOHLTV",
+      "group": {
+        "de": "SourceTV",
+        "en": "SourceTV"
+      },
+      "label": {
+        "de": "Disable SourceTV",
+        "en": "Disable SourceTV"
+      },
+      "hint": {
+        "de": "If set, SourceTV will be disabled on the server",
+        "en": "If set, SourceTV will be disabled on the server"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "CUSTOMPARAMETERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Parameters",
+        "en": "Additional Command Line Parameters"
+      },
+      "hint": {
+        "de": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care",
+        "en": "Specifies additional command line parameters (anything that begins with a -) that are not otherwise set by AMP. Use with care"
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMCONVARS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Console Variables",
+        "en": "Additional Console Variables"
+      },
+      "hint": {
+        "de": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\"",
+        "en": "Specifies additional console variables (anything that begins with a +) that are not otherwise set by AMP. Use with care. Preferably, specify the equivalent under \"Additional Server Settings\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Initial Map",
+        "en": "Custom Initial Map"
+      },
+      "hint": {
+        "de": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected",
+        "en": "Sets a custom map to use for the Initial Map, if \"Custom\" is selected"
+      },
+      "type": "text"
+    },
+    {
+      "key": "MAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Initial Map",
+        "en": "Initial Map"
+      },
+      "hint": {
+        "de": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified",
+        "en": "Sets the map to start the server with. If \"Custom\" is selected, Custom Initial Map must also be specified"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Anxiety",
+            "en": "Anxiety"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Arpley",
+            "en": "Arpley"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Asylum",
+            "en": "Asylum"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Boardwalk (default)",
+            "en": "Boardwalk (default)"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Broadway",
+            "en": "Broadway"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Broadway2",
+            "en": "Broadway2"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Brooklyn",
+            "en": "Brooklyn"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Cabin",
+            "en": "Cabin"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Camilla",
+            "en": "Camilla"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Camp Blood",
+            "en": "Camp Blood"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Chinatown",
+            "en": "Chinatown"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Cleopas",
+            "en": "Cleopas"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Drugstore",
+            "en": "Drugstore"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Favela",
+            "en": "Favela"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Fema",
+            "en": "Fema"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "Flooded",
+            "en": "Flooded"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "Isolated",
+            "en": "Isolated"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "Junction",
+            "en": "Junction"
+          }
+        },
+        {
+          "value": "o18",
+          "label": {
+            "de": "Lakeside",
+            "en": "Lakeside"
+          }
+        },
+        {
+          "value": "o19",
+          "label": {
+            "de": "Laundry",
+            "en": "Laundry"
+          }
+        },
+        {
+          "value": "o20",
+          "label": {
+            "de": "Midwest",
+            "en": "Midwest"
+          }
+        },
+        {
+          "value": "o21",
+          "label": {
+            "de": "Night of the Living Dead",
+            "en": "Night of the Living Dead"
+          }
+        },
+        {
+          "value": "o22",
+          "label": {
+            "de": "Northway",
+            "en": "Northway"
+          }
+        },
+        {
+          "value": "o23",
+          "label": {
+            "de": "Quarantine",
+            "en": "Quarantine"
+          }
+        },
+        {
+          "value": "o24",
+          "label": {
+            "de": "Ransack",
+            "en": "Ransack"
+          }
+        },
+        {
+          "value": "o25",
+          "label": {
+            "de": "Rockpit",
+            "en": "Rockpit"
+          }
+        },
+        {
+          "value": "o26",
+          "label": {
+            "de": "Shelter",
+            "en": "Shelter"
+          }
+        },
+        {
+          "value": "o27",
+          "label": {
+            "de": "Silence",
+            "en": "Silence"
+          }
+        },
+        {
+          "value": "o28",
+          "label": {
+            "de": "Shoreline",
+            "en": "Shoreline"
+          }
+        },
+        {
+          "value": "o29",
+          "label": {
+            "de": "Suzhou",
+            "en": "Suzhou"
+          }
+        },
+        {
+          "value": "o30",
+          "label": {
+            "de": "Toxteth",
+            "en": "Toxteth"
+          }
+        },
+        {
+          "value": "o31",
+          "label": {
+            "de": "Toxteth Dark",
+            "en": "Toxteth Dark"
+          }
+        },
+        {
+          "value": "o32",
+          "label": {
+            "de": "Underground",
+            "en": "Underground"
+          }
+        },
+        {
+          "value": "o33",
+          "label": {
+            "de": "Zephyr",
+            "en": "Zephyr"
+          }
+        },
+        {
+          "value": "o34",
+          "label": {
+            "de": "--Custom--",
+            "en": "--Custom--"
+          }
+        }
+      ],
+      "default": "o3"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "quit",
+    "timeoutSec": 30
+  },
+  "players": {
+    "join": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><(BOT|(?<id>(?!BOT).+?))><>\" entered the game$",
+    "leave": "^(?:L )?[\\d\\/]+ - [\\d:]+: \"(?<name>.+?)<\\d+><(BOT|(?<id>(?!BOT).+?))><.*>\" disconnected \\(reason \".*\"\\)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 224260
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "id": "stormforge",
+  "name": "Stormforge",
+  "folder": "Stormforge",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 5486900
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "StormforgeServer.exe"
+    },
+    "args": [],
+    "env": {
+      "SteamAppId": "2826790"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 8017
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Password players must enter to join. Leave blank for an open server.",
+        "en": "Password players must enter to join. Leave blank for an open server."
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Maximum Players",
+        "en": "Maximum Players"
+      },
+      "hint": {
+        "de": "Maximum number of players that may be connected at one time.",
+        "en": "Maximum number of players that may be connected at one time."
+      },
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 8
+    },
+    {
+      "key": "PAUSEWHENEMPTY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Pause When Empty",
+        "en": "Pause When Empty"
+      },
+      "hint": {
+        "de": "Pause the world when no players are connected.",
+        "en": "Pause the world when no players are connected."
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "LOCALONLY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Local Only",
+        "en": "Local Only"
+      },
+      "hint": {
+        "de": "Restrict the server to local connections.",
+        "en": "Restrict the server to local connections."
+      },
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "settings.json",
+      "format": "json",
+      "values": {
+        "$.serverName": "{{NAME}}",
+        "$.password": "{{SET.PASSWORD}}",
+        "$.maxPlayers": "{{SET.MAXPLAYERS|int}}",
+        "$.port": "{{PORT.gameport|int}}",
+        "$.pauseWhenEmpty": "{{#if SET.PAUSEWHENEMPTY}}true{{/if}}{{#if !SET.PAUSEWHENEMPTY}}false{{/if}}",
+        "$.localOnly": "{{#if SET.LOCALONLY}}true{{/if}}{{#if !SET.LOCALONLY}}false{{/if}}"
+      },
+      "docs": {
+        "$.worldSettings.name": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "World Name",
+            "en": "World Name"
+          },
+          "desc": {
+            "de": "Name of the world. Up to 24 characters. Only applies when a new world is created.",
+            "en": "Name of the world. Up to 24 characters. Only applies when a new world is created."
+          }
+        },
+        "$.worldSettings.seed": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "World Seed",
+            "en": "World Seed"
+          },
+          "desc": {
+            "de": "Starting value for world generation. Leave blank for a random world. Only applies when a new world is created.",
+            "en": "Starting value for world generation. Leave blank for a random world. Only applies when a new world is created."
+          }
+        },
+        "$.worldSettings.combatDifficulty": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Combat Difficulty",
+            "en": "Combat Difficulty"
+          },
+          "desc": {
+            "de": "How hard enemies hit. Only applies when a new world is created.",
+            "en": "How hard enemies hit. Only applies when a new world is created."
+          },
+          "options": [
+            {
+              "value": "Easy",
+              "label": {
+                "de": "Easy",
+                "en": "Easy"
+              }
+            },
+            {
+              "value": "Casual",
+              "label": {
+                "de": "Casual",
+                "en": "Casual"
+              }
+            },
+            {
+              "value": "Normal",
+              "label": {
+                "de": "Normal",
+                "en": "Normal"
+              }
+            },
+            {
+              "value": "Hard",
+              "label": {
+                "de": "Hard",
+                "en": "Hard"
+              }
+            }
+          ]
+        },
+        "$.worldSettings.deathPenalty": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Death Penalty",
+            "en": "Death Penalty"
+          },
+          "desc": {
+            "de": "What a player drops on death. Only applies when a new world is created.",
+            "en": "What a player drops on death. Only applies when a new world is created."
+          },
+          "options": [
+            {
+              "value": "KeepAll",
+              "label": {
+                "de": "Keep All (keep all items on death)",
+                "en": "Keep All (keep all items on death)"
+              }
+            },
+            {
+              "value": "DropRecoverable",
+              "label": {
+                "de": "Drop Resources (drop everything except tools, weapons, armor and food)",
+                "en": "Drop Resources (drop everything except tools, weapons, armor and food)"
+              }
+            },
+            {
+              "value": "LoseAll",
+              "label": {
+                "de": "Drop All (all items dropped on death)",
+                "en": "Drop All (all items dropped on death)"
+              }
+            }
+          ]
+        },
+        "$.worldSettings.movingStormsDifficulty": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Moving Storms",
+            "en": "Moving Storms"
+          },
+          "desc": {
+            "de": "Roaming storms. On is the game's standard setting. Only applies when a new world is created.",
+            "en": "Roaming storms. On is the game's standard setting. Only applies when a new world is created."
+          },
+          "options": [
+            {
+              "value": "Normal",
+              "label": {
+                "de": "On",
+                "en": "On"
+              }
+            },
+            {
+              "value": "Off",
+              "label": {
+                "de": "Off",
+                "en": "Off"
+              }
+            }
+          ]
+        },
+        "$.worldSettings.resourceRate": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Resource Rate",
+            "en": "Resource Rate"
+          },
+          "desc": {
+            "de": "Loot multiplier, from 0.5 to 3.0. Only applies when a new world is created.",
+            "en": "Loot multiplier, from 0.5 to 3.0. Only applies when a new world is created."
+          }
+        },
+        "$.worldSettings.enemyHealthScale": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Enemy Health Scale",
+            "en": "Enemy Health Scale"
+          },
+          "desc": {
+            "de": "Enemy health multiplier, from 0.5 to 1.5. Only applies when a new world is created.",
+            "en": "Enemy health multiplier, from 0.5 to 1.5. Only applies when a new world is created."
+          }
+        },
+        "$.worldSettings.durabilityLossScale": {
+          "group": {
+            "de": "World",
+            "en": "World"
+          },
+          "label": {
+            "de": "Durability",
+            "en": "Durability"
+          },
+          "desc": {
+            "de": "Whether items lose durability with use. Only applies when a new world is created.",
+            "en": "Whether items lose durability with use. Only applies when a new world is created."
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "de": "On",
+                "en": "On"
+              }
+            },
+            {
+              "value": "0",
+              "label": {
+                "de": "Off",
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "ready": "^.*INFO - SharedTimeOfDayManager started.*$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  }
+}

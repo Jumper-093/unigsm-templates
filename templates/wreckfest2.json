@@ -1,0 +1,129 @@
+{
+  "id": "wreckfest2",
+  "name": "Wreckfest 2",
+  "folder": "Wreckfest 2",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 3519390
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Wreckfest2.exe"
+    },
+    "args": [
+      {
+        "line": "--server --save-dir=.\\server_data"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1203190"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 30100
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "NET_SERVER_CONFIG_NAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Name",
+        "en": "Server Name"
+      },
+      "hint": {
+        "de": "Sets the name of the server displayed in the server list",
+        "en": "Sets the name of the server displayed in the server list"
+      },
+      "type": "text",
+      "default": "UniGSM Wreckfest 2 Server"
+    },
+    {
+      "key": "NET_SERVER_CONFIG_DESCRIPTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Description",
+        "en": "Server Description"
+      },
+      "hint": {
+        "de": "Sets the description of the server displayed in the server list",
+        "en": "Sets the description of the server displayed in the server list"
+      },
+      "type": "text",
+      "default": "Welcome to my server!"
+    },
+    {
+      "key": "NET_SERVER_CONFIG_PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required to join the server. Default is no password",
+        "en": "Sets the password required to join the server. Default is no password"
+      },
+      "type": "password"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "server_data/server_config.scnf",
+      "format": "json",
+      "values": {
+        "$['net server config'][0]['game port']": "{{PORT.gameport|int}}",
+        "$['net server config'][0]['name']": "{{SET.NET_SERVER_CONFIG_NAME}}",
+        "$['net server config'][0]['description']": "{{SET.NET_SERVER_CONFIG_DESCRIPTION}}",
+        "$['net server config'][0]['password']": "{{SET.NET_SERVER_CONFIG_PASSWORD}}"
+      }
+    }
+  ],
+  "image": {
+    "steam": 1203190
+  }
+}

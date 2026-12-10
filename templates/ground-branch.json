@@ -1,0 +1,621 @@
+{
+  "id": "ground-branch",
+  "name": "Ground Branch",
+  "folder": "Ground Branch",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 476400
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "GroundBranch/Binaries/Win64/GroundBranchServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "{{#if SET.SERVERMAP=o0}}747{{/if}}{{#if SET.SERVERMAP=o1}}Arena{{/if}}{{#if SET.SERVERMAP=o2}}Arena2{{/if}}{{#if SET.SERVERMAP=o3}}City{{/if}}{{#if SET.SERVERMAP=o4}}Compound{{/if}}{{#if SET.SERVERMAP=o5}}Creek{{/if}}{{#if SET.SERVERMAP=o6}}Depot{{/if}}{{#if SET.SERVERMAP=o7}}Depot_Compound{{/if}}{{#if SET.SERVERMAP=o8}}Docks{{/if}}{{#if SET.SERVERMAP=o9}}Paintball{{/if}}{{#if SET.SERVERMAP=o10}}PowerStation{{/if}}{{#if SET.SERVERMAP=o11}}RunDown{{/if}}{{#if SET.SERVERMAP=o12}}Rig{{/if}}{{#if SET.SERVERMAP=o13}}SmallTown{{/if}}{{#if SET.SERVERMAP=o14}}StorageFacility{{/if}}{{#if SET.SERVERMAP=o15}}Tanker{{/if}}{{#if SET.SERVERMAP=o16}}TheFarm{{/if}}{{#if SET.SERVERMAP=o17}}{{SET.CUSTOMMAP}}{{/if}}?Mission={{#if SET.SERVERMISSION=o0}}Deathmatch{{/if}}{{#if SET.SERVERMISSION=o1}}DTAS{{/if}}{{#if SET.SERVERMISSION=o2}}HostageRescue{{/if}}{{#if SET.SERVERMISSION=o3}}IntelRetrieval{{/if}}{{#if SET.SERVERMISSION=o4}}LastManStanding{{/if}}{{#if SET.SERVERMISSION=o5}}TeamElimination{{/if}}{{#if SET.SERVERMISSION=o6}}TerroristHunt{{/if}}{{#if SET.SERVERMISSION=o7}}Training{{/if}}{{#if SET.SERVERMISSION=o8}}Uplink{{/if}}{{#if SET.SERVERMISSION=o9}}{{SET.CUSTOMMISSION}}{{/if}}?MaxPlayers={{SET.MAXPLAYERS}} MaxAI={{SET.MAXAI}} OpForCount={{SET.OPFORCOUNT}} {{#if SET.DIFFICULTY}}Difficulty={{SET.DIFFICULTY}}{{/if}} TimeLimit={{SET.TIMELIMIT}} ReadyCountdownTime={{SET.READYCOUNTDOWNTIME}} PreRoundWaitTime={{SET.PREROUNDWAITTIME}} RoundTime={{SET.ROUNDTIME}} PostRoundWaitTime={{SET.POSTROUNDWAITTIME}} TimeOfDay={{SET.TIMEOFDAY}} SpectateFreeCam={{#if SET.SPECTATEFREECAM}}1{{/if}}{{#if !SET.SPECTATEFREECAM}}0{{/if}} SpectateEnemies={{#if SET.SPECTATEENEMIES}}1{{/if}}{{#if !SET.SPECTATEENEMIES}}0{{/if}} SpectateForceFirstPerson={{#if SET.SPECTATEFORCEFIRSTPERSON}}1{{/if}}{{#if !SET.SPECTATEFORCEFIRSTPERSON}}0{{/if}}{{SET.CUSTOMSERVERARGS}} QueryPort={{PORT.queryport}} MultiHome=0.0.0.0 -nohomedir -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "16900"
+    }
+  },
+  "ports": [
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "CUSTOMMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Map Name",
+        "en": "Custom Map Name"
+      },
+      "hint": {
+        "de": "Sets a custom map for the server. Custom type must be selected under \"Server Map\"",
+        "en": "Sets a custom map for the server. Custom type must be selected under \"Server Map\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "SERVERMAP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Map",
+        "en": "Server Map"
+      },
+      "hint": {
+        "de": "Sets the map for the server, if no map list is specified in MapList.ini. Requires the Server Mission also to be set, otherwise the Server Default map will be used. To use a map not listed in the dropdown, select Custom and set the \"Custom Map Name\"",
+        "en": "Sets the map for the server, if no map list is specified in MapList.ini. Requires the Server Mission also to be set, otherwise the Server Default map will be used. To use a map not listed in the dropdown, select Custom and set the \"Custom Map Name\""
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "747",
+            "en": "747"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Arena",
+            "en": "Arena"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Arena II",
+            "en": "Arena II"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "City",
+            "en": "City"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Compound",
+            "en": "Compound"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Creek",
+            "en": "Creek"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Depot",
+            "en": "Depot"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Depot (Compound)",
+            "en": "Depot (Compound)"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Docks",
+            "en": "Docks"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Paintball",
+            "en": "Paintball"
+          }
+        },
+        {
+          "value": "o10",
+          "label": {
+            "de": "Power Station",
+            "en": "Power Station"
+          }
+        },
+        {
+          "value": "o11",
+          "label": {
+            "de": "Run Down",
+            "en": "Run Down"
+          }
+        },
+        {
+          "value": "o12",
+          "label": {
+            "de": "Rig",
+            "en": "Rig"
+          }
+        },
+        {
+          "value": "o13",
+          "label": {
+            "de": "Small Town",
+            "en": "Small Town"
+          }
+        },
+        {
+          "value": "o14",
+          "label": {
+            "de": "Storage Facility",
+            "en": "Storage Facility"
+          }
+        },
+        {
+          "value": "o15",
+          "label": {
+            "de": "Tanker",
+            "en": "Tanker"
+          }
+        },
+        {
+          "value": "o16",
+          "label": {
+            "de": "The Farm",
+            "en": "The Farm"
+          }
+        },
+        {
+          "value": "o17",
+          "label": {
+            "de": "Custom",
+            "en": "Custom"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "CUSTOMMISSION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Mission Name",
+        "en": "Custom Mission Name"
+      },
+      "hint": {
+        "de": "Sets a custom mission to be used with the selected map. Custom type must be selected under \"Server Mission\"",
+        "en": "Sets a custom mission to be used with the selected map. Custom type must be selected under \"Server Mission\""
+      },
+      "type": "text"
+    },
+    {
+      "key": "SERVERMISSION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Mission",
+        "en": "Server Mission"
+      },
+      "hint": {
+        "de": "Sets the mission to be used with the selected map. Check missions available for a map in GroundBranch/Content/GroundBranch/Mission. To use a mission not listed in the dropdown, select Custom and set the \"Custom Mission Name\"",
+        "en": "Sets the mission to be used with the selected map. Check missions available for a map in GroundBranch/Content/GroundBranch/Mission. To use a mission not listed in the dropdown, select Custom and set the \"Custom Mission Name\""
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Deathmatch",
+            "en": "Deathmatch"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Dynamic Take and Secure (DTAS)",
+            "en": "Dynamic Take and Secure (DTAS)"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Hostage Rescue",
+            "en": "Hostage Rescue"
+          }
+        },
+        {
+          "value": "o3",
+          "label": {
+            "de": "Intel Retrieval",
+            "en": "Intel Retrieval"
+          }
+        },
+        {
+          "value": "o4",
+          "label": {
+            "de": "Last Man Standing",
+            "en": "Last Man Standing"
+          }
+        },
+        {
+          "value": "o5",
+          "label": {
+            "de": "Team Elimination",
+            "en": "Team Elimination"
+          }
+        },
+        {
+          "value": "o6",
+          "label": {
+            "de": "Terrorist Hunt",
+            "en": "Terrorist Hunt"
+          }
+        },
+        {
+          "value": "o7",
+          "label": {
+            "de": "Training",
+            "en": "Training"
+          }
+        },
+        {
+          "value": "o8",
+          "label": {
+            "de": "Uplink",
+            "en": "Uplink"
+          }
+        },
+        {
+          "value": "o9",
+          "label": {
+            "de": "Custom",
+            "en": "Custom"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "type": "number",
+      "default": 16
+    },
+    {
+      "key": "MAXAI",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Maximum AI",
+        "en": "Maximum AI"
+      },
+      "hint": {
+        "de": "Sets the maximum number of AI used in any game mode. Recommended maximum = 30",
+        "en": "Sets the maximum number of AI used in any game mode. Recommended maximum = 30"
+      },
+      "type": "number",
+      "default": 2,
+      "min": 0,
+      "max": 50
+    },
+    {
+      "key": "OPFORCOUNT",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "AI Number For Intel Retrieval / Terrorist Hunt",
+        "en": "AI Number For Intel Retrieval / Terrorist Hunt"
+      },
+      "hint": {
+        "de": "Sets the number of AI to spawn in the Intel Retrieval and Terrorist Hunt mission types. Limited to Maximum AI",
+        "en": "Sets the number of AI to spawn in the Intel Retrieval and Terrorist Hunt mission types. Limited to Maximum AI"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 1,
+      "max": 50
+    },
+    {
+      "key": "DIFFICULTY",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "AI Difficulty Level",
+        "en": "AI Difficulty Level"
+      },
+      "hint": {
+        "de": "Sets the difficulty settings to use for AI in the Intel Retrieval and Terrorist Hunt mission types",
+        "en": "Sets the difficulty settings to use for AI in the Intel Retrieval and Terrorist Hunt mission types"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Custom",
+            "en": "Custom"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Easy",
+            "en": "Easy"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Normal",
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Hard",
+            "en": "Hard"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "Veteran",
+            "en": "Veteran"
+          }
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "key": "TIMELIMIT",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Time Limit",
+        "en": "Time Limit"
+      },
+      "hint": {
+        "de": "Sets the time period until the game ends and the map changes. 0 = disabled",
+        "en": "Sets the time period until the game ends and the map changes. 0 = disabled"
+      },
+      "type": "number",
+      "default": 0,
+      "min": 0
+    },
+    {
+      "key": "READYCOUNTDOWNTIME",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Ready Countdown Time",
+        "en": "Ready Countdown Time"
+      },
+      "hint": {
+        "de": "Sets the time period between declaring ready and everyone being sent to the play area",
+        "en": "Sets the time period between declaring ready and everyone being sent to the play area"
+      },
+      "type": "number",
+      "default": 5,
+      "min": 5
+    },
+    {
+      "key": "PREROUNDWAITTIME",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Pre Round Wait Time",
+        "en": "Pre Round Wait Time"
+      },
+      "hint": {
+        "de": "Sets the time period for which players are frozen before the round begins",
+        "en": "Sets the time period for which players are frozen before the round begins"
+      },
+      "type": "number",
+      "default": 5,
+      "min": 5
+    },
+    {
+      "key": "ROUNDTIME",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Round Time",
+        "en": "Round Time"
+      },
+      "hint": {
+        "de": "Sets the time period for which each round lasts",
+        "en": "Sets the time period for which each round lasts"
+      },
+      "type": "number",
+      "default": 3,
+      "min": 3
+    },
+    {
+      "key": "POSTROUNDWAITTIME",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Post Round Wait Time",
+        "en": "Post Round Wait Time"
+      },
+      "hint": {
+        "de": "Sets the time period after a round ends before players are sent back to the ready room",
+        "en": "Sets the time period after a round ends before players are sent back to the ready room"
+      },
+      "type": "number",
+      "default": 5,
+      "min": 5
+    },
+    {
+      "key": "TIMEOFDAY",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Time Of Day",
+        "en": "Time Of Day"
+      },
+      "hint": {
+        "de": "Sets the time of day for starting the server, in military time",
+        "en": "Sets the time of day for starting the server, in military time"
+      },
+      "type": "number",
+      "default": 1200,
+      "min": 0,
+      "max": 2400
+    },
+    {
+      "key": "SPECTATEFREECAM",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Enable Spectator Free Camera",
+        "en": "Enable Spectator Free Camera"
+      },
+      "hint": {
+        "de": "If enabled, spectators will be able to fly around freely without following anyone",
+        "en": "If enabled, spectators will be able to fly around freely without following anyone"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SPECTATEENEMIES",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Allow Spectators To Follow Enemies",
+        "en": "Allow Spectators To Follow Enemies"
+      },
+      "hint": {
+        "de": "If enabled, spectators will be able to follow members of enemy teams",
+        "en": "If enabled, spectators will be able to follow members of enemy teams"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SPECTATEFORCEFIRSTPERSON",
+      "group": {
+        "de": "Gameplay",
+        "en": "Gameplay"
+      },
+      "label": {
+        "de": "Force Spectator First Person View",
+        "en": "Force Spectator First Person View"
+      },
+      "hint": {
+        "de": "If enabled, spectators' view mode will be forced to first-person only",
+        "en": "If enabled, spectators' view mode will be forced to first-person only"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "CUSTOMSERVERARGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Additional Command Line Options",
+        "en": "Additional Command Line Options"
+      },
+      "hint": {
+        "de": "Specifies additional command line options (if any) that are not otherwise set by AMP. ONE LINE ONLY! Format: ?<setting>=<value> (with no spaces between settings). Use with care",
+        "en": "Specifies additional command line options (if any) that are not otherwise set by AMP. ONE LINE ONLY! Format: ?<setting>=<value> (with no spaces between settings). Use with care"
+      },
+      "type": "text",
+      "maxLength": 2000
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "ready": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogWorld: Bringing up level for play took: \\d+\\.\\d+$",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogNet: SteamSockets: New connection \\(\\d+\\) over listening socket accepted (?<id>\\d+?):\\d+$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogNet: UChannel::CleanUp: ChIndex == \\d+\\. Closing connection\\. (?:.*?) RemoteAddr: (?<id>\\d+?):\\d+, (?:.*?)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 16900
+  }
+}

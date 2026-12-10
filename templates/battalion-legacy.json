@@ -1,0 +1,175 @@
+{
+  "id": "battalion-legacy",
+  "name": "BATTALION: Legacy",
+  "folder": "BATTALION Legacy",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 805140
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Battalion/Binaries/Win64/BattalionServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "Battalion -MULTIHOME=0.0.0.0 -Port={{PORT.port1}} -QueryPort={{PORT.port2}} -Queue=\"{{SET.QUEUE}}\" -SteamServerName=\"{{SET.STEAMSERVERNAME}}\" -ServerPassword=\"{{SET.SERVERPASSWORD}}\" -AdminPassword=\"{{SET.ADMINPASSWORD}}\" -log -FORCELOGFLUSH {{SET.CUSTOMARGS}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "489940"
+    }
+  },
+  "ports": [
+    {
+      "key": "port1",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "udp",
+      "default": 7777
+    },
+    {
+      "key": "port2",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "QUEUE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Game Mode",
+        "en": "Game Mode"
+      },
+      "hint": {
+        "de": "Game mode queue the server runs. Arcade plays Team Deathmatch on the arcade map list; Wartide plays the bomb defusal mode on the Wartide map list",
+        "en": "Game mode queue the server runs. Arcade plays Team Deathmatch on the arcade map list; Wartide plays the bomb defusal mode on the Wartide map list"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "Wartide",
+          "label": {
+            "de": "Wartide",
+            "en": "Wartide"
+          }
+        },
+        {
+          "value": "Arcade",
+          "label": {
+            "de": "Arcade",
+            "en": "Arcade"
+          }
+        }
+      ],
+      "default": "Wartide"
+    },
+    {
+      "key": "STEAMSERVERNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Name",
+        "en": "Server Name"
+      },
+      "hint": {
+        "de": "Name shown in the server browser",
+        "en": "Name shown in the server browser"
+      },
+      "type": "text",
+      "default": "AMP BATTALION Legacy Server"
+    },
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Password required to join the server. Leave blank for a public server",
+        "en": "Password required to join the server. Leave blank for a public server"
+      },
+      "type": "password"
+    },
+    {
+      "key": "ADMINPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Password",
+        "en": "Admin Password"
+      },
+      "hint": {
+        "de": "Password players use in the in-game console with Server.Login <password> to get admin commands. Leave blank to disable",
+        "en": "Password players use in the in-game console with Server.Login <password> to get admin commands. Leave blank to disable"
+      },
+      "type": "password"
+    },
+    {
+      "key": "CUSTOMARGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Custom Arguments",
+        "en": "Custom Arguments"
+      },
+      "hint": {
+        "de": "Extra command line arguments passed to the server",
+        "en": "Extra command line arguments passed to the server"
+      },
+      "type": "text"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "ready": "^(?:\\[[^\\]]+\\]\\[[\\d ]+\\])?LogNet: Display: SteamNetDriver_\\d+ bound to port \\d+\\s*$",
+  "image": {
+    "steam": 489940
+  }
+}

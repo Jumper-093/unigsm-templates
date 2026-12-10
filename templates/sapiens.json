@@ -1,0 +1,237 @@
+{
+  "id": "sapiens",
+  "name": "Sapiens",
+  "folder": "Sapiens",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2886350
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "SapiensServer.exe"
+    },
+    "args": [
+      {
+        "line": "{{#if SET.PROVIDELOGS=o0}}{{/if}}{{#if SET.PROVIDELOGS=o1}}--yes {{/if}}{{#if SET.PROVIDELOGS=o2}}--yes-upload-world {{/if}}{{#if SET.ADVERTISE}}--advertise {{/if}}--server-id \"AMPServer\" {{#if SET.STARTUPMODE=o0}}--new \"{{SET.WORLDNAME}}\" --seed \"{{SET.WORLDSEED}}\"{{/if}}{{#if SET.STARTUPMODE=o1}}--load \"{{SET.WORLDNAME}}\"{{/if}}{{#if SET.STARTUPMODE=o2}}--load \"{{SET.WORLDID}}\"{{/if}} --port \"{{PORT.serverport}}\" --http-port \"{{PORT.httpport}}\" --savedir \".\""
+      }
+    ],
+    "env": {
+      "SteamAppId": "1060230"
+    }
+  },
+  "ports": [
+    {
+      "key": "serverport",
+      "label": {
+        "de": "Server Port",
+        "en": "Server Port"
+      },
+      "protocol": "udp",
+      "default": 16161
+    },
+    {
+      "key": "steamport",
+      "label": {
+        "de": "Steam Port",
+        "en": "Steam Port"
+      },
+      "protocol": "udp",
+      "default": 16162
+    },
+    {
+      "key": "httpport",
+      "label": {
+        "de": "HTTP Port",
+        "en": "HTTP Port"
+      },
+      "protocol": "tcp",
+      "default": 16168
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "PROVIDELOGS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Send Bug Reports",
+        "en": "Send Bug Reports"
+      },
+      "hint": {
+        "de": "Sets whether to automatically send bug reports (and optionally a world save, if requested by a developer) to the Sapiens developers",
+        "en": "Sets whether to automatically send bug reports (and optionally a world save, if requested by a developer) to the Sapiens developers"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Do not send (default)",
+            "en": "Do not send (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Send bug reports",
+            "en": "Send bug reports"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Send bug reports and world save",
+            "en": "Send bug reports and world save"
+          }
+        }
+      ],
+      "default": "o0"
+    },
+    {
+      "key": "ADVERTISE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Advertise Server",
+        "en": "Advertise Server"
+      },
+      "hint": {
+        "de": "If enabled, the server will be shown in the in-game server list",
+        "en": "If enabled, the server will be shown in the in-game server list"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "WORLDNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World Name",
+        "en": "World Name"
+      },
+      "hint": {
+        "de": "Sets the name of the world to create or load, as specified under Startup Mode. This will also be the name displayed in the server list, unless set otherwise in 'advertiseName' in config.lua for the world",
+        "en": "Sets the name of the world to create or load, as specified under Startup Mode. This will also be the name displayed in the server list, unless set otherwise in 'advertiseName' in config.lua for the world"
+      },
+      "type": "text",
+      "default": "World"
+    },
+    {
+      "key": "WORLDSEED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World Seed",
+        "en": "World Seed"
+      },
+      "hint": {
+        "de": "Sets the seed to create a new world with. Empty = random seed",
+        "en": "Sets the seed to create a new world with. Empty = random seed"
+      },
+      "type": "text"
+    },
+    {
+      "key": "WORLDID",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "World ID",
+        "en": "World ID"
+      },
+      "hint": {
+        "de": "Sets the ID of the world to load, as specified under Startup Mode. Find the world ID in 'sapiens/players/AMPServer/worlds'",
+        "en": "Sets the ID of the world to load, as specified under Startup Mode. Find the world ID in 'sapiens/players/AMPServer/worlds'"
+      },
+      "type": "text"
+    },
+    {
+      "key": "STARTUPMODE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Startup Mode",
+        "en": "Startup Mode"
+      },
+      "hint": {
+        "de": "Sets the server startup mode",
+        "en": "Sets the server startup mode"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "o0",
+          "label": {
+            "de": "Create new world with World Name and Seed (default)",
+            "en": "Create new world with World Name and Seed (default)"
+          }
+        },
+        {
+          "value": "o1",
+          "label": {
+            "de": "Load existing world by World Name",
+            "en": "Load existing world by World Name"
+          }
+        },
+        {
+          "value": "o2",
+          "label": {
+            "de": "Load existing world by World ID",
+            "en": "Load existing world by World ID"
+          }
+        }
+      ],
+      "default": "o0"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "stop",
+    "timeoutSec": 30
+  },
+  "ready": "^(?:INFO: )?Server is running and ready for connections$",
+  "players": {
+    "join": "^(?:INFO: )?\\d+\\.\\d+:client connected: (?<name>.+) clientID:(?:.+?) tribeID:.*$",
+    "leave": "^(?:INFO: )?\\d+\\.\\d+:client disconnected: (?:.+?)\\s*:\\s*(?<name>.+)$"
+  },
+  "image": {
+    "steam": 1060230
+  }
+}

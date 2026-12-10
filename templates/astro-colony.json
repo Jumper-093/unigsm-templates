@@ -1,0 +1,323 @@
+{
+  "id": "astro-colony",
+  "name": "Astro Colony",
+  "folder": "Astro Colony",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2662210,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "AstroColony/Binaries/Win64"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "AstroColony/Binaries/Win64/AstroColonyServer.exe"
+    },
+    "args": [
+      {
+        "line": "AstroColony -QueryPort={{PORT.steamqueryport}} -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1614550"
+    }
+  },
+  "ports": [
+    {
+      "key": "steamqueryport",
+      "label": {
+        "de": "Steam Query Port",
+        "en": "Steam Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "SERVERPASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required to connect to the server. Default is no password",
+        "en": "Sets the password required to connect to the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "SEED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Seed",
+        "en": "Seed"
+      },
+      "hint": {
+        "de": "Sets a seed to create a new savegame with. Default is a random seed",
+        "en": "Sets a seed to create a new savegame with. Default is a random seed"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 1,
+      "max": 2147483647
+    },
+    {
+      "key": "MAPNAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Map Name",
+        "en": "Map Name"
+      },
+      "hint": {
+        "de": "Sets the map name to be displayed in the server list",
+        "en": "Sets the map name to be displayed in the server list"
+      },
+      "type": "text",
+      "default": "MyAstroColony"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players that may connect to the server at one time",
+        "en": "Sets the maximum number of players that may connect to the server at one time"
+      },
+      "type": "number",
+      "default": 5,
+      "min": 1
+    },
+    {
+      "key": "SHOULDLOADLATESTSAVEGAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Load Latest Savegame",
+        "en": "Load Latest Savegame"
+      },
+      "hint": {
+        "de": "If enabled, the latest savegame will be loaded on server start",
+        "en": "If enabled, the latest savegame will be loaded on server start"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "ADMINLIST",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Admins",
+        "en": "Server Admins"
+      },
+      "hint": {
+        "de": "Comma separated list of Steam64 IDs of server admins",
+        "en": "Comma separated list of Steam64 IDs of server admins"
+      },
+      "type": "text"
+    },
+    {
+      "key": "SHAREDTECHNOLOGIES",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Shared Technologies",
+        "en": "Enable Shared Technologies"
+      },
+      "hint": {
+        "de": "If enabled, technologies will be shared between players, so that research is not duplicated",
+        "en": "If enabled, technologies will be shared between players, so that research is not duplicated"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "OXYGENCONSUMPTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Oxygen Consumption",
+        "en": "Enable Oxygen Consumption"
+      },
+      "hint": {
+        "de": "If enabled, players will consume oxygen. If disabled, oxygen will not be required by players",
+        "en": "If enabled, players will consume oxygen. If disabled, oxygen will not be required by players"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "FREECONSTRUCTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Free Construction",
+        "en": "Enable Free Construction"
+      },
+      "hint": {
+        "de": "If enabled, construction will be allowed without cost or spending of resources",
+        "en": "If enabled, construction will be allowed without cost or spending of resources"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SANDBOX",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Sandbox Mode",
+        "en": "Enable Sandbox Mode"
+      },
+      "hint": {
+        "de": "If set, sanbox mode will be enabled, allowing all technologies",
+        "en": "If set, sanbox mode will be enabled, allowing all technologies"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "UNLIMITEDRESOURCESTACK",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Unlimited Resource Stack",
+        "en": "Enable Unlimited Resource Stack"
+      },
+      "hint": {
+        "de": "If enabled, resource stack sizes will be unlimited",
+        "en": "If enabled, resource stack sizes will be unlimited"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "AUTOSAVEINTERVAL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Autosave Interval",
+        "en": "Autosave Interval"
+      },
+      "hint": {
+        "de": "Sets the server autosave interval. 0 = disabled",
+        "en": "Sets the server autosave interval. 0 = disabled"
+      },
+      "type": "number",
+      "default": 5,
+      "min": 0
+    },
+    {
+      "key": "AUTOSAVESCOUNT",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Autosave Count",
+        "en": "Autosave Count"
+      },
+      "hint": {
+        "de": "Sets the limit on the number of autosaves that are retained",
+        "en": "Sets the limit on the number of autosaves that are retained"
+      },
+      "type": "number",
+      "default": 10,
+      "min": 0
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "ctrl-c",
+    "timeoutSec": 30
+  },
+  "configFiles": [
+    {
+      "path": "AstroColony/Saved/Config/WindowsServer/ServerSettings.ini",
+      "format": "ini",
+      "values": {
+        "/Script/ACFeature.EHServerSubsystem/ServerPassword": "{{SET.SERVERPASSWORD}}",
+        "/Script/ACFeature.EHServerSubsystem/Seed": "{{SET.SEED}}",
+        "/Script/ACFeature.EHServerSubsystem/MapName": "{{SET.MAPNAME}}",
+        "/Script/ACFeature.EHServerSubsystem/MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "/Script/ACFeature.EHServerSubsystem/ShouldLoadLatestSavegame": "{{#if SET.SHOULDLOADLATESTSAVEGAME}}True{{/if}}{{#if !SET.SHOULDLOADLATESTSAVEGAME}}False{{/if}}",
+        "/Script/ACFeature.EHServerSubsystem/AdminList": "{{SET.ADMINLIST}}",
+        "/Script/ACFeature.EHServerSubsystem/SharedTechnologies": "{{#if SET.SHAREDTECHNOLOGIES}}True{{/if}}{{#if !SET.SHAREDTECHNOLOGIES}}False{{/if}}",
+        "/Script/ACFeature.EHServerSubsystem/OxygenConsumption": "{{#if SET.OXYGENCONSUMPTION}}True{{/if}}{{#if !SET.OXYGENCONSUMPTION}}False{{/if}}",
+        "/Script/ACFeature.EHServerSubsystem/FreeConstruction": "{{#if SET.FREECONSTRUCTION}}True{{/if}}{{#if !SET.FREECONSTRUCTION}}False{{/if}}",
+        "/Script/ACFeature.EHServerSubsystem/Sandbox": "{{#if SET.SANDBOX}}True{{/if}}{{#if !SET.SANDBOX}}False{{/if}}",
+        "/Script/ACFeature.EHServerSubsystem/UnlimitedResourceStack": "{{#if SET.UNLIMITEDRESOURCESTACK}}True{{/if}}{{#if !SET.UNLIMITEDRESOURCESTACK}}False{{/if}}",
+        "/Script/ACFeature.EHServerSubsystem/AutosaveInterval": "{{SET.AUTOSAVEINTERVAL}}",
+        "/Script/ACFeature.EHServerSubsystem/AutosavesCount": "{{SET.AUTOSAVESCOUNT}}"
+      },
+      "create": ""
+    }
+  ],
+  "ready": "^\\[[\\d.]+-[\\d.:]+\\]\\[[\\d ]+\\]LogBlueprintUserMessages: \\[BP_DedicatedServerPlayerController_C_\\d+\\] server create success$",
+  "players": {
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1614550
+  }
+}

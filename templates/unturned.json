@@ -1,0 +1,140 @@
+{
+  "id": "unturned",
+  "name": "Unturned",
+  "folder": "Unturned",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 1110390
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "Unturned.exe"
+    },
+    "args": [
+      {
+        "line": "-batchmode -nographics +{{SET.SERVERTYPE}}/{{SET.SERVERID}}"
+      }
+    ],
+    "env": {
+      "SteamAppId": "304930"
+    }
+  },
+  "ports": [
+    {
+      "key": "port1",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "both",
+      "default": 27015
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "both",
+      "default": 27016
+    },
+    {
+      "key": "remoteadminport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 27115,
+      "local": true
+    }
+  ],
+  "portStep": 110,
+  "settings": [
+    {
+      "key": "SERVERTYPE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Type",
+        "en": "Server Type"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "InternetServer",
+          "label": {
+            "de": "Internet Server",
+            "en": "Internet Server"
+          }
+        },
+        {
+          "value": "LanServer",
+          "label": {
+            "de": "LAN Server",
+            "en": "LAN Server"
+          }
+        }
+      ],
+      "default": "InternetServer"
+    },
+    {
+      "key": "SERVERID",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server ID",
+        "en": "Server ID"
+      },
+      "hint": {
+        "de": "Server ID for the directory where savedata and configuration files are stored. WARNING: Do not change unless you know what you are doing! Make sure you update the server if this is changed, and you may also need to reconfigure config files, including for RocketMod and OpenMod, as applicable",
+        "en": "Server ID for the directory where savedata and configuration files are stored. WARNING: Do not change unless you know what you are doing! Make sure you update the server if this is changed, and you may also need to reconfigure config files, including for RocketMod and OpenMod, as applicable"
+      },
+      "type": "text",
+      "default": "Unturned"
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "shutdown",
+    "timeoutSec": 20
+  },
+  "console": {
+    "telnet": {
+      "port": "remoteadminport"
+    }
+  },
+  "ready": "^(?:\\[[\\d:]+ INF\\]\\[SDG\\.Unturned\\] )?Loading level: 100%$",
+  "players": {
+    "join": "^(?:\\[[\\d:]+ INF\\]\\[SDG\\.Unturned\\] )?Connecting: PlayerID: (?<id>.+?) Name: (?<name>.+?) Character: (?:.+?)$",
+    "leave": "^(?:\\[[\\d:]+ INF\\]\\[SDG\\.Unturned\\] )?Disconnecting: PlayerID: (?<id>.+?) Name: (?<name>.+?) Character: (?:.+?)$"
+  }
+}

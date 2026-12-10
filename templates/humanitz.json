@@ -1,0 +1,1239 @@
+{
+  "id": "humanitz",
+  "name": "HumanitZ",
+  "folder": "HumanitZ",
+  "category": "Sonstige",
+  "status": "new",
+  "version": 1,
+  "minVersion": "0.45.0",
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "de": "Automatisch aus der AMP-Vorlage übernommen (noch ungeprüft)",
+          "en": "Taken over automatically from the AMP template (not checked yet)"
+        }
+      ]
+    }
+  ],
+  "os": [
+    "win32"
+  ],
+  "install": {
+    "type": "steamcmd",
+    "appId": 2728330,
+    "extra": [
+      {
+        "appId": 1007,
+        "dir": "HumanitZServer/Binaries/Win64/"
+      }
+    ]
+  },
+  "start": {
+    "type": "exe",
+    "exe": {
+      "win32": "HumanitZServer/Binaries/Win64/HumanitZServer-Win64-Shipping.exe"
+    },
+    "args": [
+      {
+        "line": "HumanitZServer -Port={{PORT.gameport}} -QueryPort={{PORT.queryport}} -SteamServerName=\"{{NAME}}\" -stdout -FullStdOutLogOutput"
+      }
+    ],
+    "env": {
+      "SteamAppId": "1766060"
+    }
+  },
+  "ports": [
+    {
+      "key": "gameport",
+      "label": {
+        "de": "Game Port",
+        "en": "Game Port"
+      },
+      "protocol": "both",
+      "default": 7777
+    },
+    {
+      "key": "queryport",
+      "label": {
+        "de": "Query Port",
+        "en": "Query Port"
+      },
+      "protocol": "udp",
+      "default": 27015
+    },
+    {
+      "key": "rconport",
+      "label": {
+        "de": "RCON Port",
+        "en": "RCON Port"
+      },
+      "protocol": "tcp",
+      "default": 8888,
+      "local": true
+    }
+  ],
+  "portStep": 10,
+  "settings": [
+    {
+      "key": "SAVENAME",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Save Name",
+        "en": "Save Name"
+      },
+      "hint": {
+        "de": "Sets the name of the server save file",
+        "en": "Sets the name of the server save file"
+      },
+      "type": "text",
+      "default": "DedicatedSaveMP"
+    },
+    {
+      "key": "PASSWORD",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Server Password",
+        "en": "Server Password"
+      },
+      "hint": {
+        "de": "Sets the password required for players to join the server. Default is no password",
+        "en": "Sets the password required for players to join the server. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "ADMINPASS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Admin Password",
+        "en": "Admin Password"
+      },
+      "hint": {
+        "de": "Sets the password for server admins. Default is no password",
+        "en": "Sets the password for server admins. Default is no password"
+      },
+      "type": "password"
+    },
+    {
+      "key": "MAXPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Player Limit",
+        "en": "Player Limit"
+      },
+      "hint": {
+        "de": "Sets the maximum number of players allowed on the server at one time",
+        "en": "Sets the maximum number of players allowed on the server at one time"
+      },
+      "type": "number",
+      "default": 16,
+      "min": 1,
+      "max": 24
+    },
+    {
+      "key": "ONLYALLOWEDPLAYERS",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Whitelist",
+        "en": "Enable Whitelist"
+      },
+      "hint": {
+        "de": "If enabled, only whitelisted players will be allowed to join the server. May not work",
+        "en": "If enabled, only whitelisted players will be allowed to join the server. May not work"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "SAVEINTERVALSEC",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Autosave Interval",
+        "en": "Autosave Interval"
+      },
+      "hint": {
+        "de": "Sets the server's automatic save interval. 0 = disabled",
+        "en": "Sets the server's automatic save interval. 0 = disabled"
+      },
+      "type": "number",
+      "default": 300,
+      "min": 0
+    },
+    {
+      "key": "NODEATHFEEDBACK",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Disable Death Notifications",
+        "en": "Disable Death Notifications"
+      },
+      "hint": {
+        "de": "If set, player deaths will not be notified in the in-game chat",
+        "en": "If set, player deaths will not be notified in the in-game chat"
+      },
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "PERMADEATH",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Perma Death",
+        "en": "Perma Death"
+      },
+      "hint": {
+        "de": "Sets what save data is deleted when a player dies",
+        "en": "Sets what save data is deleted when a player dies"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Off (default)",
+            "en": "Off (default)"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Individual",
+            "en": "Individual"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "All",
+            "en": "All"
+          }
+        }
+      ],
+      "default": "0"
+    },
+    {
+      "key": "ONDEATH",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "On Death Drop",
+        "en": "On Death Drop"
+      },
+      "hint": {
+        "de": "Sets what will be dropped when a player dies",
+        "en": "Sets what will be dropped when a player dies"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Lose nothing",
+            "en": "Lose nothing"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Only lose backpack and weapon in hand",
+            "en": "Only lose backpack and weapon in hand"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Lose all previous + pocket and backpack",
+            "en": "Lose all previous + pocket and backpack"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Lose all previous + equipment (default)",
+            "en": "Lose all previous + equipment (default)"
+          }
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "key": "PVP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable PvP",
+        "en": "Enable PvP"
+      },
+      "hint": {
+        "de": "If enabled, players will be able to deal damage to each other (PvP)",
+        "en": "If enabled, players will be able to deal damage to each other (PvP)"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "CLEARINFECTION",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Clear Infection On Death",
+        "en": "Clear Infection On Death"
+      },
+      "hint": {
+        "de": "If enabled, a player's infection will be cleared when the player dies and respawns",
+        "en": "If enabled, a player's infection will be cleared when the player dies and respawns"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "EAGLEEYE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Eagle Eye Purchase",
+        "en": "Enable Eagle Eye Purchase"
+      },
+      "hint": {
+        "de": "If enabled, players can purchase the eagle eye skill, which shows the location of other players on the map screen",
+        "en": "If enabled, players can purchase the eagle eye skill, which shows the location of other players on the map screen"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "AIRDROP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Air Drops",
+        "en": "Enable Air Drops"
+      },
+      "hint": {
+        "de": "If set, air drop events will be enabled",
+        "en": "If set, air drop events will be enabled"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "WEAPONBREAK",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Weapon Break",
+        "en": "Enable Weapon Break"
+      },
+      "hint": {
+        "de": "If enabled, weapons (except crowbars) will break when durability reaches 0%. Otherwise, only improvised weapons will break",
+        "en": "If enabled, weapons (except crowbars) will break when durability reaches 0%. Otherwise, only improvised weapons will break"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "MULTIPLAYERSLEEP",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Sleep Mode",
+        "en": "Enable Sleep Mode"
+      },
+      "hint": {
+        "de": "If enabled, time passes if all players perform the sleep emote at the same time. Otherwise, time stops",
+        "en": "If enabled, time passes if all players perform the sleep emote at the same time. Otherwise, time stops"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "LOOTRESPAWN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Loot Respawn",
+        "en": "Enable Loot Respawn"
+      },
+      "hint": {
+        "de": "If enabled, loot will respawn",
+        "en": "If enabled, loot will respawn"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "LOOTRESPAWNTIMER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Loot Respawn Timer",
+        "en": "Loot Respawn Timer"
+      },
+      "hint": {
+        "de": "Sets how long loot takes to respawn, if Loot Respawn is enabled",
+        "en": "Sets how long loot takes to respawn, if Loot Respawn is enabled"
+      },
+      "type": "number",
+      "default": 60,
+      "min": 0
+    },
+    {
+      "key": "LOOTRARITY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Loot Rarity",
+        "en": "Loot Rarity"
+      },
+      "hint": {
+        "de": "Sets the rarity of items to be spawned",
+        "en": "Sets the rarity of items to be spawned"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Scarce",
+            "en": "Scarce"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Low",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Default",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Plentiful",
+            "en": "Plentiful"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "Abundant",
+            "en": "Abundant"
+          }
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "key": "AIRDROPINTERVAL",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Air Drop Interval",
+        "en": "Air Drop Interval"
+      },
+      "hint": {
+        "de": "Sets the number of days between air drops events",
+        "en": "Sets the number of days between air drops events"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 1,
+      "max": 30
+    },
+    {
+      "key": "ZOMBIEDIFFHEALTH",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Zombie Difficulty Level",
+        "en": "Zombie Difficulty Level"
+      },
+      "hint": {
+        "de": "Sets the difficulty level for the health of zombies (zeeks)",
+        "en": "Sets the difficulty level for the health of zombies (zeeks)"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Very Easy",
+            "en": "Very Easy"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Easy",
+            "en": "Easy"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Default",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Hard",
+            "en": "Hard"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "Very Hard",
+            "en": "Very Hard"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "de": "Nightmare",
+            "en": "Nightmare"
+          }
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "key": "ZOMBIEDIFFSPEED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Zombie Speed Level",
+        "en": "Zombie Speed Level"
+      },
+      "hint": {
+        "de": "Sets the difficulty level for the speed of zombies",
+        "en": "Sets the difficulty level for the speed of zombies"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Very Easy",
+            "en": "Very Easy"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Easy",
+            "en": "Easy"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Default",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Hard",
+            "en": "Hard"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "Very Hard",
+            "en": "Very Hard"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "de": "Nightmare",
+            "en": "Nightmare"
+          }
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "key": "ZOMBIEDIFFDAMAGE",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Zombie Damage Level",
+        "en": "Zombie Damage Level"
+      },
+      "hint": {
+        "de": "Sets the difficulty level for damage by zombies",
+        "en": "Sets the difficulty level for damage by zombies"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Very Easy",
+            "en": "Very Easy"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Easy",
+            "en": "Easy"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Default",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Hard",
+            "en": "Hard"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "Very Hard",
+            "en": "Very Hard"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "de": "Nightmare",
+            "en": "Nightmare"
+          }
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "key": "HUMANDIFFICULTY",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Hostile Human Difficulty",
+        "en": "Hostile Human Difficulty"
+      },
+      "hint": {
+        "de": "Sets the difficulty level for hostile human AI",
+        "en": "Sets the difficulty level for hostile human AI"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Very Easy",
+            "en": "Very Easy"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Easy",
+            "en": "Easy"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Default",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Hard",
+            "en": "Hard"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "de": "Very Hard",
+            "en": "Very Hard"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "de": "Nightmare",
+            "en": "Nightmare"
+          }
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "key": "ZOMBIEAMOUNTMULTI",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Zombie Amount Multiplier",
+        "en": "Zombie Amount Multiplier"
+      },
+      "hint": {
+        "de": "Sets the multiplier for the level of zombies spawn",
+        "en": "Sets the multiplier for the level of zombies spawn"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0
+    },
+    {
+      "key": "HUMANAMOUNTMULTI",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Human Amount Multiplier",
+        "en": "Human Amount Multiplier"
+      },
+      "hint": {
+        "de": "Sets the multiplier for the level of hostile humans spawn",
+        "en": "Sets the multiplier for the level of hostile humans spawn"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0
+    },
+    {
+      "key": "ZOMBIEDOGMULTI",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Zombie Dog Multiplier",
+        "en": "Zombie Dog Multiplier"
+      },
+      "hint": {
+        "de": "Sets the multiplier for the level of zombie dogs spawn",
+        "en": "Sets the multiplier for the level of zombie dogs spawn"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0
+    },
+    {
+      "key": "ZOMBIERESPAWNTIMER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Zombie Respawn Timer",
+        "en": "Zombie Respawn Timer"
+      },
+      "hint": {
+        "de": "Set the time period for respawn of zombies",
+        "en": "Set the time period for respawn of zombies"
+      },
+      "type": "number",
+      "default": 90
+    },
+    {
+      "key": "HUMANRESPAWNTIMER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Human Respawn Timer",
+        "en": "Human Respawn Timer"
+      },
+      "hint": {
+        "de": "Sets the time period for respawn of humans",
+        "en": "Sets the time period for respawn of humans"
+      },
+      "type": "number",
+      "default": 90
+    },
+    {
+      "key": "ANIMALRESPAWNTIMER",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Animal Respawn Timer",
+        "en": "Animal Respawn Timer"
+      },
+      "hint": {
+        "de": "Sets the time period for respawn of animals",
+        "en": "Sets the time period for respawn of animals"
+      },
+      "type": "number",
+      "default": 90
+    },
+    {
+      "key": "STARTINGSEASON",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Starting Season",
+        "en": "Starting Season"
+      },
+      "hint": {
+        "de": "Sets the starting season for the game",
+        "en": "Sets the starting season for the game"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Summer",
+            "en": "Summer"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Autumn (default)",
+            "en": "Autumn (default)"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Winter",
+            "en": "Winter"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "de": "Spring",
+            "en": "Spring"
+          }
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "key": "DAYSPERSEASON",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Days Per Season",
+        "en": "Days Per Season"
+      },
+      "hint": {
+        "de": "Sets the number of days per season",
+        "en": "Sets the number of days per season"
+      },
+      "type": "number",
+      "default": 5
+    },
+    {
+      "key": "DAYDUR",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Day Duration",
+        "en": "Day Duration"
+      },
+      "hint": {
+        "de": "Sets the in-game day duration",
+        "en": "Sets the in-game day duration"
+      },
+      "type": "number",
+      "default": 40
+    },
+    {
+      "key": "NIGHTDUR",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Night Duration",
+        "en": "Night Duration"
+      },
+      "hint": {
+        "de": "Sets the in-game night duration",
+        "en": "Sets the in-game night duration"
+      },
+      "type": "number",
+      "default": 20
+    },
+    {
+      "key": "VITALDRAIN",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Vitals Drain Speed",
+        "en": "Vitals Drain Speed"
+      },
+      "hint": {
+        "de": "Sets the drain speed for vitals (hunger, thirst and stamina)",
+        "en": "Sets the drain speed for vitals (hunger, thirst and stamina)"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Slow",
+            "en": "Slow"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Normal",
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "Fast",
+            "en": "Fast"
+          }
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "key": "DOGENABLED",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Enable Dog Companions",
+        "en": "Enable Dog Companions"
+      },
+      "hint": {
+        "de": "If enabled, players can find dog companions to recruit",
+        "en": "If enabled, players can find dog companions to recruit"
+      },
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "DOGNUM",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Dog Companion Number",
+        "en": "Dog Companion Number"
+      },
+      "hint": {
+        "de": "Sets the number of dog companions that can spawn randomly",
+        "en": "Sets the number of dog companions that can spawn randomly"
+      },
+      "type": "number",
+      "default": 8
+    },
+    {
+      "key": "COMPANIONHEALTH",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Companion Health Level",
+        "en": "Companion Health Level"
+      },
+      "hint": {
+        "de": "Sets the health level of dog companions",
+        "en": "Sets the health level of dog companions"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Low",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Default",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "High",
+            "en": "High"
+          }
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "key": "COMPANIONDMG",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Companion Damage Level",
+        "en": "Companion Damage Level"
+      },
+      "hint": {
+        "de": "Sets the damage level of dog companions",
+        "en": "Sets the damage level of dog companions"
+      },
+      "type": "select",
+      "options": [
+        {
+          "value": "0",
+          "label": {
+            "de": "Low",
+            "en": "Low"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "de": "Default",
+            "en": "Default"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "de": "High",
+            "en": "High"
+          }
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "key": "BUILDINGHEALTH",
+      "group": {
+        "de": "Server",
+        "en": "Server"
+      },
+      "label": {
+        "de": "Building Health Multiplier",
+        "en": "Building Health Multiplier"
+      },
+      "hint": {
+        "de": "Sets the health multiplier for player-placed buildings",
+        "en": "Sets the health multiplier for player-placed buildings"
+      },
+      "type": "number",
+      "default": 1,
+      "min": 0
+    }
+  ],
+  "memory": {
+    "default": 4096,
+    "min": 2048
+  },
+  "stop": {
+    "type": "command",
+    "command": "shutdown",
+    "timeoutSec": 20
+  },
+  "configFiles": [
+    {
+      "path": "HumanitZServer/GameServerSettings.ini",
+      "format": "ini",
+      "values": {
+        "Host Settings/RConPort": "{{PORT.rconport}}",
+        "Host Settings/RCONPass": "{{CONSOLE}}",
+        "Host Settings/SaveName": "{{SET.SAVENAME}}",
+        "Host Settings/Password": "{{SET.PASSWORD}}",
+        "Host Settings/AdminPass": "{{SET.ADMINPASS}}",
+        "Host Settings/MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "Host Settings/OnlyAllowedPlayers": "{{#if SET.ONLYALLOWEDPLAYERS}}1{{/if}}{{#if !SET.ONLYALLOWEDPLAYERS}}0{{/if}}",
+        "World Settings/SaveIntervalSec": "{{SET.SAVEINTERVALSEC}}",
+        "World Settings/NoDeathFeedback": "{{#if SET.NODEATHFEEDBACK}}1{{/if}}{{#if !SET.NODEATHFEEDBACK}}0{{/if}}",
+        "World Settings/PermaDeath": "{{SET.PERMADEATH}}",
+        "World Settings/OnDeath": "{{SET.ONDEATH}}",
+        "World Settings/PVP": "{{#if SET.PVP}}1{{/if}}{{#if !SET.PVP}}0{{/if}}",
+        "World Settings/ClearInfection": "{{#if SET.CLEARINFECTION}}1{{/if}}{{#if !SET.CLEARINFECTION}}0{{/if}}",
+        "World Settings/EagleEye": "{{#if SET.EAGLEEYE}}1{{/if}}{{#if !SET.EAGLEEYE}}0{{/if}}",
+        "World Settings/AirDrop": "{{#if SET.AIRDROP}}1{{/if}}{{#if !SET.AIRDROP}}0{{/if}}",
+        "World Settings/WeaponBreak": "{{#if SET.WEAPONBREAK}}1{{/if}}{{#if !SET.WEAPONBREAK}}0{{/if}}",
+        "World Settings/MultiplayerSleep": "{{#if SET.MULTIPLAYERSLEEP}}1{{/if}}{{#if !SET.MULTIPLAYERSLEEP}}0{{/if}}",
+        "World Settings/LootRespawn": "{{#if SET.LOOTRESPAWN}}1{{/if}}{{#if !SET.LOOTRESPAWN}}0{{/if}}",
+        "World Settings/LootRespawnTimer": "{{SET.LOOTRESPAWNTIMER}}",
+        "World Settings/LootRarity": "{{SET.LOOTRARITY}}",
+        "World Settings/AirDropInterval": "{{SET.AIRDROPINTERVAL}}",
+        "World Settings/ZombieDiffHealth": "{{SET.ZOMBIEDIFFHEALTH}}",
+        "World Settings/ZombieDiffSpeed": "{{SET.ZOMBIEDIFFSPEED}}",
+        "World Settings/ZombieDiffDamage": "{{SET.ZOMBIEDIFFDAMAGE}}",
+        "World Settings/HumanDifficulty": "{{SET.HUMANDIFFICULTY}}",
+        "World Settings/ZombieAmountMulti": "{{SET.ZOMBIEAMOUNTMULTI}}",
+        "World Settings/HumanAmountMulti": "{{SET.HUMANAMOUNTMULTI}}",
+        "World Settings/ZombieDogMulti": "{{SET.ZOMBIEDOGMULTI}}",
+        "World Settings/ZombieRespawnTimer": "{{SET.ZOMBIERESPAWNTIMER}}",
+        "World Settings/HumanRespawnTimer": "{{SET.HUMANRESPAWNTIMER}}",
+        "World Settings/AnimalRespawnTimer": "{{SET.ANIMALRESPAWNTIMER}}",
+        "World Settings/StartingSeason": "{{SET.STARTINGSEASON}}",
+        "World Settings/DaysPerSeason": "{{SET.DAYSPERSEASON}}",
+        "World Settings/DayDur": "{{SET.DAYDUR}}",
+        "World Settings/NightDur": "{{SET.NIGHTDUR}}",
+        "World Settings/VitalDrain": "{{SET.VITALDRAIN}}",
+        "World Settings/DogEnabled": "{{#if SET.DOGENABLED}}1{{/if}}{{#if !SET.DOGENABLED}}0{{/if}}",
+        "World Settings/DogNum": "{{SET.DOGNUM}}",
+        "World Settings/CompanionHealth": "{{SET.COMPANIONHEALTH}}",
+        "World Settings/CompanionDmg": "{{SET.COMPANIONDMG}}",
+        "World Settings/BuildingHealth": "{{SET.BUILDINGHEALTH}}"
+      },
+      "create": ""
+    },
+    {
+      "path": "HumanitZServer/GameServerSettings.ini",
+      "format": "ini",
+      "values": {
+        "Host Settings/RConPort": "{{PORT.rconport}}",
+        "Host Settings/RCONPass": "{{CONSOLE}}",
+        "Host Settings/SaveName": "{{SET.SAVENAME}}",
+        "Host Settings/Password": "{{SET.PASSWORD}}",
+        "Host Settings/AdminPass": "{{SET.ADMINPASS}}",
+        "Host Settings/MaxPlayers": "{{SET.MAXPLAYERS}}",
+        "Host Settings/OnlyAllowedPlayers": "{{#if SET.ONLYALLOWEDPLAYERS}}1{{/if}}{{#if !SET.ONLYALLOWEDPLAYERS}}0{{/if}}",
+        "World Settings/SaveIntervalSec": "{{SET.SAVEINTERVALSEC}}",
+        "World Settings/NoDeathFeedback": "{{#if SET.NODEATHFEEDBACK}}1{{/if}}{{#if !SET.NODEATHFEEDBACK}}0{{/if}}",
+        "World Settings/PermaDeath": "{{SET.PERMADEATH}}",
+        "World Settings/OnDeath": "{{SET.ONDEATH}}",
+        "World Settings/PVP": "{{#if SET.PVP}}1{{/if}}{{#if !SET.PVP}}0{{/if}}",
+        "World Settings/ClearInfection": "{{#if SET.CLEARINFECTION}}1{{/if}}{{#if !SET.CLEARINFECTION}}0{{/if}}",
+        "World Settings/EagleEye": "{{#if SET.EAGLEEYE}}1{{/if}}{{#if !SET.EAGLEEYE}}0{{/if}}",
+        "World Settings/AirDrop": "{{#if SET.AIRDROP}}1{{/if}}{{#if !SET.AIRDROP}}0{{/if}}",
+        "World Settings/WeaponBreak": "{{#if SET.WEAPONBREAK}}1{{/if}}{{#if !SET.WEAPONBREAK}}0{{/if}}",
+        "World Settings/MultiplayerSleep": "{{#if SET.MULTIPLAYERSLEEP}}1{{/if}}{{#if !SET.MULTIPLAYERSLEEP}}0{{/if}}",
+        "World Settings/LootRespawn": "{{#if SET.LOOTRESPAWN}}1{{/if}}{{#if !SET.LOOTRESPAWN}}0{{/if}}",
+        "World Settings/LootRespawnTimer": "{{SET.LOOTRESPAWNTIMER}}",
+        "World Settings/LootRarity": "{{SET.LOOTRARITY}}",
+        "World Settings/AirDropInterval": "{{SET.AIRDROPINTERVAL}}",
+        "World Settings/ZombieDiffHealth": "{{SET.ZOMBIEDIFFHEALTH}}",
+        "World Settings/ZombieDiffSpeed": "{{SET.ZOMBIEDIFFSPEED}}",
+        "World Settings/ZombieDiffDamage": "{{SET.ZOMBIEDIFFDAMAGE}}",
+        "World Settings/HumanDifficulty": "{{SET.HUMANDIFFICULTY}}",
+        "World Settings/ZombieAmountMulti": "{{SET.ZOMBIEAMOUNTMULTI}}",
+        "World Settings/HumanAmountMulti": "{{SET.HUMANAMOUNTMULTI}}",
+        "World Settings/ZombieDogMulti": "{{SET.ZOMBIEDOGMULTI}}",
+        "World Settings/ZombieRespawnTimer": "{{SET.ZOMBIERESPAWNTIMER}}",
+        "World Settings/HumanRespawnTimer": "{{SET.HUMANRESPAWNTIMER}}",
+        "World Settings/AnimalRespawnTimer": "{{SET.ANIMALRESPAWNTIMER}}",
+        "World Settings/StartingSeason": "{{SET.STARTINGSEASON}}",
+        "World Settings/DaysPerSeason": "{{SET.DAYSPERSEASON}}",
+        "World Settings/DayDur": "{{SET.DAYDUR}}",
+        "World Settings/NightDur": "{{SET.NIGHTDUR}}",
+        "World Settings/VitalDrain": "{{SET.VITALDRAIN}}",
+        "World Settings/DogEnabled": "{{#if SET.DOGENABLED}}1{{/if}}{{#if !SET.DOGENABLED}}0{{/if}}",
+        "World Settings/DogNum": "{{SET.DOGNUM}}",
+        "World Settings/CompanionHealth": "{{SET.COMPANIONHEALTH}}",
+        "World Settings/CompanionDmg": "{{SET.COMPANIONDMG}}",
+        "World Settings/BuildingHealth": "{{SET.BUILDINGHEALTH}}"
+      },
+      "create": ""
+    }
+  ],
+  "console": {
+    "rcon": {
+      "port": "rconport",
+      "password": "{{CONSOLE}}"
+    }
+  },
+  "ready": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogInit: Display: Engine is initialized\\. Leaving FEngineLoop::Init\\(\\)$",
+  "players": {
+    "join": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogKaiHelper: Player Connected (?<name>.+?) NetID\\((?<id>.+?)\\)$",
+    "leave": "^\\[[\\d\\.]+-[\\d\\.:]+\\]\\[[\\d ]+\\]LogKaiHelper: Player Disconnected (?<name>.+?) NetID\\((?<id>.+?)\\)$",
+    "max": "{{SET.MAXPLAYERS}}"
+  },
+  "image": {
+    "steam": 1766060
+  }
+}
